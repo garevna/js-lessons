@@ -20,9 +20,9 @@
     "ua": "Якщо вона робить це без використання ключового слова **_~⟦f1⟧~_**, то така функція є **фабрикою**:"
   },
   "p5": {
-    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: у неё нет внутреннего метода **[[Construct]]**, и вызов с **~⟦f1⟧~** бросит **~TypeError~**. Свойства **~⟦f2⟧~** у неё тоже нет, но дело не в нём: обычная функция, у которой ~⟦f2⟧~ отняли, вызывается с ~⟦f1⟧~ как ни в чём не бывало.",
-    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: it has no internal **[[Construct]]** method, and calling it with **~⟦f1⟧~** throws a **~TypeError~**. It has no **~⟦f2⟧~** property either, but that is not the reason: an ordinary function whose ~⟦f2⟧~ has been taken away is called with ~⟦f1⟧~ as if nothing had happened.",
-    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: у неї немає внутрішнього методу **[[Construct]]**, і виклик із **~⟦f1⟧~** кине **~TypeError~**. Властивості **~⟦f2⟧~** у неї теж немає, але річ не в ній: звичайна функція, в якої ~⟦f2⟧~ відібрали, викликається з ~⟦f1⟧~ як ні в чому не бувало."
+    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: как мы знаем из уроков «Модель наследования JS» и «Стрелочные функции», у неё нет внутреннего метода **[[Construct]]**, и вызов с **~⟦f1⟧~** бросит **~TypeError~**.",
+    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~⟦f1⟧~** throws a **~TypeError~**.",
+    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: як ми знаємо з уроків «Модель успадкування в JS» і «Стрілкові функції», у неї немає внутрішнього методу **[[Construct]]**, і виклик із **~⟦f1⟧~** кине **~TypeError~**."
   },
   "p6": {
     "ru": "Она является фабрикой, потому что возвращает объект.",
@@ -610,8 +610,8 @@
     "ua": "на невідому фігуру фабрика кидає TypeError"
   },
   "newCreates": {
-    "ru": "Строго говоря, конструктор объект не создаёт: его создаёт оператор **~⟦f1⟧~** — сразу с прототипом **~F.prototype~** — и передаёт функции как **~this~**. Функция его только заполняет.",
-    "eng": "Strictly speaking, a constructor does not create the object: the **~⟦f1⟧~** operator does — with **~F.prototype~** as its prototype from the start — and hands it to the function as **~this~**. The function only fills it in.",
-    "ua": "Строго кажучи, конструктор об’єкт не створює: його створює оператор **~⟦f1⟧~** — одразу з прототипом **~F.prototype~** — і передає функції як **~this~**. Функція його лише заповнює."
+    "ru": "Вспомним, кто что делает при **~⟦f1⟧~** (урок «Модель наследования JS»): объект создаёт движок, выполняя **[[Construct]]**, — сразу с прототипом **~F.prototype~** — и передаёт его функции как **~this~**. Функция его только заполняет. А вот что будет, если функция вернёт что-то сама, мы сейчас и разберём.",
+    "eng": "Recall who does what on **~⟦f1⟧~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as **~this~**. The function only fills it in. What happens when the function returns something of its own is what we look at now.",
+    "ua": "Пригадаймо, хто що робить під час **~⟦f1⟧~** (урок «Модель успадкування в JS»): об’єкт створює рушій, виконуючи **[[Construct]]**, — одразу з прототипом **~F.prototype~** — і передає його функції як **~this~**. Функція його лише заповнює. А от що буде, якщо функція поверне щось сама, ми зараз і розберемо."
   }
 }

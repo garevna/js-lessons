@@ -107,7 +107,7 @@ We have called webpack without any parameters or options
 A warning appears in the console stating that the option  **~mode~** is missing,
 so the default value – **_~production~_** – is used
 
-![](createPath("illustrations","webpack-1.png"))
+![](illustrations/webpack-1.png)
 
 Note that a new folder,  ![ico-20 folder] **dist**, has appeared in the project folder,
 

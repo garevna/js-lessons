@@ -33,7 +33,7 @@ ________________________________________________________________________________
 
 The folder for global package installation
 
-![](createPath("illustrations","npm-root.png"))
+![](illustrations/npm-root.png)
 
 _____________________________________________________________________________________________
 

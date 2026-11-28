@@ -30,4 +30,4 @@ getCurrentPostComments(postId)
 
 {{p13}}
 
-![](createPath("images",'practice-03.png'))
+![](illustrations/practice-03.png)

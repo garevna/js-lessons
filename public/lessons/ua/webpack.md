@@ -107,7 +107,7 @@ promise.then(response => document.write(response))
 У консолі видно попередження, що опція  **~mode~** відсутня,
 тому використано значення за замовчуванням — **_~production~_**
 
-![](createPath("illustrations","webpack-1.png"))
+![](illustrations/webpack-1.png)
 
 Зверніть увагу, що в папці проєкту з’явилася нова папка  ![ico-20 folder] **dist**,
 

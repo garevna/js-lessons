@@ -107,7 +107,7 @@ promise.then(response => document.write(response))
 {{p24}}
 {{p25}}
 
-![](createPath("illustrations","webpack-1.png"))
+![](illustrations/webpack-1.png)
 
 {{p26}}
 

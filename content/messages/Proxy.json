@@ -1,47 +1,117 @@
 {
   "p1": {
     "ru": "Поместим в глобальный реестр символов символ ~⟦f0⟧~, в котором будут описаны права текущего пользователя:",
-    "eng": "",
-    "ua": ""
+    "eng": "Let’s put a symbol ~⟦f0⟧~ into the global symbol registry, describing the current user’s permissions:",
+    "ua": "Покладемо в глобальний реєстр символів символ ~⟦f0⟧~, у якому будуть описані права поточного користувача:"
   },
   "p2": {
     "ru": "С помощью этого символа мы будем контролировать доступ к свойствам проксируемого объекта",
-    "eng": "",
-    "ua": ""
+    "eng": "With this symbol we shall control access to the properties of the proxied object",
+    "ua": "За допомогою цього символу ми контролюватимемо доступ до властивостей об’єкта, що проксіюється"
   },
   "p3": {
     "ru": "Для проксирования доступа к некоему объекту ~⟦f1⟧~ нам нужен объект ~⟦f2⟧~ с набором методов доступа:",
-    "eng": "",
-    "ua": ""
+    "eng": "To proxy access to some object ~⟦f1⟧~ we need an object ~⟦f2⟧~ with a set of access methods:",
+    "ua": "Щоб проксіювати доступ до певного об’єкта ~⟦f1⟧~, нам потрібен об’єкт ~⟦f2⟧~ з набором методів доступу:"
   },
   "p4": {
     "ru": "А теперь создадим проксируемый объект:",
-    "eng": "",
-    "ua": ""
+    "eng": "And now let’s create the proxied object:",
+    "ua": "А тепер створимо об’єкт, що проксіюється:"
   },
   "p5": {
     "ru": "Теперь можно \"читать\" содержимое объекта user, но изменить что-то в этом объекте нельзя",
-    "eng": "",
-    "ua": ""
+    "eng": "Now the contents of the user object can be ‘read’, but nothing in it can be changed",
+    "ua": "Тепер можна «читати» вміст об’єкта user, але змінити щось у цьому об’єкті не можна"
   },
   "p6": {
-    "ru": "Однако если изменить символ ~⟦f0⟧~, то можно предоставить права на измение содержимого объекта",
-    "eng": "",
-    "ua": ""
+    "ru": "Однако если изменить символ ~⟦f0⟧~, то можно предоставить права на изменение содержимого объекта",
+    "eng": "However, by changing the symbol ~⟦f0⟧~ we can grant the right to change the object’s contents",
+    "ua": "Однак, якщо змінити символ ~⟦f0⟧~, можна надати права на зміну вмісту об’єкта"
   },
   "p7": {
     "ru": "Например, можно предоставить доступ на перезапись свойств:",
-    "eng": "",
-    "ua": ""
+    "eng": "For example, we can allow its properties to be overwritten:",
+    "ua": "Наприклад, можна надати доступ на перезапис властивостей:"
   },
   "p8": {
     "ru": "или полный доступ к объекту:",
-    "eng": "",
-    "ua": ""
+    "eng": "or full access to the object:",
+    "ua": "або повний доступ до об’єкта:"
   },
   "p9": {
     "ru": "для обеспечения полного проксирования объекта стоит включить в ~⟦f2⟧~:",
-    "eng": "",
-    "ua": ""
+    "eng": "to proxy the object completely, it is worth adding to ~⟦f2⟧~:",
+    "ua": "для повного проксіювання об’єкта варто додати до ~⟦f2⟧~:"
+  },
+  "constructHead": {
+    "ru": "Перехват new: ловушка construct",
+    "eng": "Intercepting new: the construct trap",
+    "ua": "Перехоплення new: пастка construct"
+  },
+  "constructWhat": {
+    "ru": "Ловушка **~construct~** срабатывает, когда прокси вызывают с **~new~**. Она перехватывает внутренний метод **[[Construct]]** — работу, которую иначе выполнил бы движок (урок «Модель наследования JS»). Теперь решает наш код. Параметры ловушки:",
+    "eng": "The **~construct~** trap fires when the proxy is called with **~new~**. It intercepts the internal **[[Construct]]** method — work the engine would otherwise do (the lesson ‘The JS inheritance model’). Now our code decides. The trap’s parameters:",
+    "ua": "Пастка **~construct~** спрацьовує, коли проксі викликають із **~new~**. Вона перехоплює внутрішній метод **[[Construct]]** — роботу, яку інакше виконав би рушій (урок «Модель успадкування в JS»). Тепер вирішує наш код. Параметри пастки:"
+  },
+  "constructTarget": {
+    "ru": "![ico-20 green-ok] **~target~** — функция, которую обернули в прокси;",
+    "eng": "![ico-20 green-ok] **~target~** — the function wrapped in the proxy;",
+    "ua": "![ico-20 green-ok] **~target~** — функція, яку обгорнули в проксі;"
+  },
+  "constructArgs": {
+    "ru": "![ico-20 green-ok] **~args~** — массив аргументов, с которыми вызвали **~new~**;",
+    "eng": "![ico-20 green-ok] **~args~** — an array of the arguments **~new~** was called with;",
+    "ua": "![ico-20 green-ok] **~args~** — масив аргументів, із якими викликали **~new~**;"
+  },
+  "constructNewTarget": {
+    "ru": "![ico-20 green-ok] **~newTarget~** — то, что стояло после **~new~**: обычно сам прокси.",
+    "eng": "![ico-20 green-ok] **~newTarget~** — whatever stood after **~new~**: usually the proxy itself.",
+    "ua": "![ico-20 green-ok] **~newTarget~** — те, що стояло після **~new~**: зазвичай сам проксі."
+  },
+  "constructLogLead": {
+    "ru": "Вот прокси, который сообщает о каждом новом экземпляре и передаёт работу дальше:",
+    "eng": "Here is a proxy that reports every new instance and passes the work on:",
+    "ua": "Ось проксі, який повідомляє про кожен новий екземпляр і передає роботу далі:"
+  },
+  "constructRules": {
+    "ru": "![ico-20 warn] ловушка обязана вернуть объект: на примитив прокси ответит **~TypeError~** — ^^'construct' on proxy: trap returned non-object^^;",
+    "eng": "![ico-20 warn] the trap must return an object: a primitive gets a **~TypeError~** from the proxy — ^^'construct' on proxy: trap returned non-object^^;",
+    "ua": "![ico-20 warn] пастка мусить повернути об’єкт: на примітив проксі відповість **~TypeError~** — ^^'construct' on proxy: trap returned non-object^^;"
+  },
+  "constructOnlyFunctions": {
+    "ru": "![ico-20 warn] **[[Construct]]** прокси получает только от своей цели. Обёрнутый вокруг стрелочной функции — или вокруг обычного объекта, как наш **~user~** из начала урока, — он с **~new~** не вызывается: будет **~TypeError~**, а ловушка даже не сработает.",
+    "eng": "![ico-20 warn] a proxy gets **[[Construct]]** only from its target. Wrapped round an arrow function — or round a plain object, like our **~user~** from the start of the lesson — it cannot be called with **~new~**: there is a **~TypeError~**, and the trap never even fires.",
+    "ua": "![ico-20 warn] **[[Construct]]** проксі отримує лише від своєї цілі. Обгорнутий навколо стрілкової функції — або навколо звичайного об’єкта, як наш **~user~** з початку уроку, — він із **~new~** не викликається: буде **~TypeError~**, а пастка навіть не спрацює."
+  },
+  "reflectWhat": {
+    "ru": "Экземпляр внутри ловушки создал **~Reflect.construct~**. Объект **~Reflect~** собирает методы с теми же именами, что и ловушки прокси — **~get~**, **~set~**, **~deleteProperty~**, **~construct~** и другие, — и каждый поручает движку ту работу, которую тот выполнил бы без перехвата. Поэтому внутри ловушки удобно вызывать его, а не повторять работу движка руками.",
+    "eng": "Inside the trap the instance was made by **~Reflect.construct~**. The **~Reflect~** object gathers methods named like the proxy traps — **~get~**, **~set~**, **~deleteProperty~**, **~construct~** and the rest — and each hands the engine the work it would have done without the interception. That is why it is handy to call it inside a trap instead of redoing the engine’s work by hand.",
+    "ua": "Екземпляр усередині пастки створив **~Reflect.construct~**. Об’єкт **~Reflect~** збирає методи з тими самими іменами, що й пастки проксі, — **~get~**, **~set~**, **~deleteProperty~**, **~construct~** та інші, — і кожен доручає рушію ту роботу, яку той виконав би без перехоплення. Тому всередині пастки зручно викликати його, а не повторювати роботу рушія вручну."
+  },
+  "reflectConstruct": {
+    "ru": "**~Reflect.construct(target, args, newTarget)~** — это **~new target(...args)~**, только аргументы передаются массивом, а необязательный третий параметр говорит, чей **~prototype~** получит новый объект:",
+    "eng": "**~Reflect.construct(target, args, newTarget)~** is **~new target(...args)~**, except that the arguments come as an array, and the optional third parameter says whose **~prototype~** the new object gets:",
+    "ua": "**~Reflect.construct(target, args, newTarget)~** — це **~new target(...args)~**, тільки аргументи передаються масивом, а необов’язковий третій параметр каже, чий **~prototype~** отримає новий об’єкт:"
+  },
+  "reflectTwoThings": {
+    "ru": "Здесь хорошо видно, что движок, выполняя **[[Construct]]**, делает две разные вещи: прототип берёт у **~newTarget~**, а заполнять объект поручает функции **~target~**. Обычно это одна и та же функция — поэтому разницы мы и не замечали. Так же движок работает и с **~super()~** в классе-наследнике: объект заполняет родитель, а прототип у него — наследника.",
+    "eng": "This shows clearly that the engine, carrying out **[[Construct]]**, does two separate things: it takes the prototype from **~newTarget~** and leaves filling the object to the **~target~** function. Usually they are one and the same function — which is why we never noticed the difference. The engine works the same way with **~super()~** in a subclass: the parent fills the object, and its prototype is the subclass’s.",
+    "ua": "Тут добре видно, що рушій, виконуючи **[[Construct]]**, робить дві різні речі: прототип бере в **~newTarget~**, а заповнювати об’єкт доручає функції **~target~**. Зазвичай це та сама функція — тому різниці ми й не помічали. Так само рушій працює й із **~super()~** у класі-нащадку: об’єкт заповнює батько, а прототип у нього — нащадка."
+  },
+  "reflectNoConstruct": {
+    "ru": "Функцию без **[[Construct]]** **~Reflect.construct~** не примет: ^^TypeError: … is not a constructor^^.",
+    "eng": "A function without **[[Construct]]** is refused by **~Reflect.construct~**: ^^TypeError: … is not a constructor^^.",
+    "ua": "Функцію без **[[Construct]]** **~Reflect.construct~** не прийме: ^^TypeError: … is not a constructor^^."
+  },
+  "singletonLead": {
+    "ru": "А вот пример, ради которого **~construct~** пишут на практике, — одиночка (_singleton_): класс, у которого может быть только один экземпляр. Сколько ни вызывай **~new~**, вернётся один и тот же объект:",
+    "eng": "And here is the kind of thing **~construct~** is written for in practice — a singleton: a class that can have only one instance. However many times **~new~** is called, the same object comes back:",
+    "ua": "А ось приклад, заради якого **~construct~** пишуть на практиці, — одинак (_singleton_): клас, у якого може бути лише один екземпляр. Скільки не викликай **~new~**, повернеться той самий об’єкт:"
+  },
+  "singletonNote": {
+    "ru": "**~this~** внутри ловушки — сам объект-обработчик, поэтому созданный экземпляр мы храним прямо в нём.",
+    "eng": "**~this~** inside a trap is the handler object itself, so the instance that has been made is kept right in it.",
+    "ua": "**~this~** усередині пастки — сам об’єкт-обробник, тому створений екземпляр ми зберігаємо просто в ньому."
   }
 }

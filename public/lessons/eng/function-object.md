@@ -790,7 +790,7 @@ In the console, we’ll see the following output:
 ![ico-20 pin] This object has a **~constructor~** property.
 ![ico-20 pin] The property **~constructor~** is a reference to the function **_~sample()~_** itself.
 
-Thus, the function is, by its very nature, a constructor, as is explicitly stated in its property **_~prototype~_**.
+Why a function needs this object, and what a ‘constructor’ is, we shall work out in the lessons on prototypal inheritance. For now, remember: a function declared with **~function~** has a **_~prototype~_** property, and in it a reference to the function itself.
 
 _____________________
 

@@ -1323,5 +1323,15 @@
     "ru": "Лечится это двумя способами. Первый — снимать с учёта руками: метод, который убирает холст из документа и вычёркивает экземпляр из реестра. Он прост, но его надо не забыть вызвать. Второй — держать в реестре слабые ссылки, и о нём ниже.",
     "eng": "There are two cures. One is to deregister by hand: a method that takes the canvas out of the document and strikes the instance off the registry. It is simple, and it has to be remembered. The other is to keep weak references in the registry, and that is below.",
     "ua": "Лікується це двома способами. Перший — знімати з обліку руками: метод, який прибирає полотно з документа й викреслює екземпляр із реєстру. Він простий, але його треба не забути викликати. Другий — тримати в реєстрі слабкі посилання, і про нього нижче."
+  },
+  "classConstruct": {
+    "ru": "Почему так? У класса, как и у функции, объявленной через **~function~**, есть внутренний метод **[[Construct]]** — движок выполняет его, когда класс вызывают с **_~new~_**. А обычный вызов (**[[Call]]**) у класса движок не выполняет вовсе: сразу бросает **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^.",
+    "eng": "Why? A class, like a function declared with **~function~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **_~new~_**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.",
+    "ua": "Чому так? У класу, як і у функції, оголошеної через **~function~**, є внутрішній метод **[[Construct]]** — рушій виконує його, коли клас викликають із **_~new~_**. А звичайний виклик (**[[Call]]**) класу рушій не виконує взагалі: одразу кидає **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^."
+  },
+  "superCreates": {
+    "ru": "![ico-20 pin] Почему **~super()~** — первым? Выполняя **[[Construct]]** наследника, движок не создаёт объект сам: этот шаг он поручает конструктору родителя, и происходит это внутри **~super()~**. Пока **~super()~** не вызван, объекта ещё нет — и обращение к **~this~** бросит **_^^ReferenceError^^_**.",
+    "eng": "![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching **~this~** throws a **_^^ReferenceError^^_**.",
+    "ua": "![ico-20 pin] Чому **~super()~** — першим? Виконуючи **[[Construct]]** нащадка, рушій не створює об’єкт сам: цей крок він доручає конструктору батька, і відбувається це всередині **~super()~**. Поки **~super()~** не викликано, об’єкта ще немає — і звернення до **~this~** кине **_^^ReferenceError^^_**."
   }
 }

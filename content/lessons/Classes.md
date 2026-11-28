@@ -82,6 +82,8 @@ class User {
 
 {{rule_new}}
 
+{{classConstruct}}
+
 ~~~demo
 > class User {}
 < undefined
@@ -1132,6 +1134,8 @@ ___________________________________________________
 {{p93}}
 
 {{p94}}
+
+{{superCreates}}
 
 ♦♦♦15♦♦♦
 

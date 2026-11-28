@@ -14,7 +14,7 @@ _________________________
 
 @@@@
 
-![](createPath("images", "smoke-monkey.gif"))
+![](illustrations/smoke-monkey.gif)
 {{p7}}
 
 @@@@
@@ -46,7 +46,7 @@ _____________________________________________________________
 
 {{p19}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+◘◘![ico-25 cap] **1**◘◘
 
 ~~~js
 var sample = {
@@ -73,7 +73,7 @@ ______________________
 
 @@@@
 
-![](createPath("images", "cat-no.gif"))
+![](illustrations/cat-no.gif)
 {{p25}}
 
 @@@@
@@ -181,7 +181,7 @@ ___________________________________________________________________
 
 {{p53}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+◘◘![ico-25 cap] **2**◘◘
 
 ~~~js
 console.dir(function Sigma () {})
@@ -369,6 +369,178 @@ __________________________________________________________________________
 
 ________________________________________________________
 
+## ![ico-25 icon] {{constructHead}}
+
+{{constructIntro}}
+
+{{constructSlot}}
+
+{{constructTwo}}
+
+{{constructCall}}
+{{constructConstruct}}
+
+{{constructIsWhat}}
+
+{{constructExpression}}
+
+{{constructE1}}
+{{constructE2}}
+{{constructE3}}
+{{constructE4}}
+{{constructE5}}
+{{constructE6}}
+
+{{constructWhoWorks}}
+
+{{constructByHand}}
+
+◘◘![ico-25 cap] **3**◘◘
+
+~~~js
+function User (name) {
+  this.name = name
+}
+
+User.prototype.hello = function () {
+  return 'Hi, ' + this.name
+}
+
+var byHand = {}                     // 4
+byHand.__proto__ = User.prototype   // 4
+
+byHand.init = User                  // 5
+byHand.init('Ann')                  // 5
+delete byHand.init
+~~~
+
+{{constructCompare}}
+
+~~~js
+var byNew = new User('Ann')         // 1–6
+~~~
+
+~~~demo
+> byHand
+< ► User {name: 'Ann'}
+> byNew
+< ► User {name: 'Ann'}
+> byHand.hello()
+< 'Hi, Ann'
+> byNew.hello()
+< 'Hi, Ann'
+> byHand instanceof User
+< true
+> byNew instanceof User
+< true
+~~~
+
+{{constructHandNote}}
+
+___
+
+{{constructReturn}}
+
+◘◘![ico-25 cap] **4**◘◘
+
+~~~js
+function Strange () {
+  this.name = 'lost'
+  return { name: 'returned' }
+}
+
+function Plain () {
+  this.name = 'kept'
+  return 42
+}
+~~~
+
+~~~demo
+> new Strange()
+< ► {name: 'returned'}
+> new Plain()
+< ► Plain {name: 'kept'}
+~~~
+
+{{constructReturnNote}}
+
+___
+
+{{constructNotPrototype}}
+
+◘◘![ico-25 cap] **5**◘◘
+
+~~~js
+function Delta () {
+  this.ok = true
+}
+
+Delta.prototype = 42
+~~~
+
+~~~demo
+> var delta = new Delta()
+< undefined
+> delta
+< ► {ok: true}
+> delta.__proto__ === Object.prototype
+< true
+~~~
+
+___
+
+{{constructWithoutNew}}
+
+◘◘![ico-25 cap] **6**◘◘
+
+~~~js
+var ann = User('Ann')
+~~~
+
+~~~demo
+> ann
+< undefined
+> window.name
+< 'Ann'
+~~~
+
+___
+
+{{constructWhoElse}}
+
+{{constructBuiltin}}
+
+◘◘![ico-25 cap] **7**◘◘
+
+~~~js
+var date = new Date(2020, 0, 1)
+
+var fake = {}
+fake.__proto__ = Date.prototype
+~~~
+
+~~~demo
+> date.getFullYear()
+< 2020
+> fake.getFullYear()
+! TypeError: this is not a Date object.
+~~~
+
+{{constructBuiltinNote}}
+
+{{constructHost}}
+
+{{constructBuiltinMethods}}
+
+~~~demo
+> new parseInt('5')
+! TypeError: parseInt is not a constructor
+~~~
+
+{{constructLater}}
+
+________________________________________________________
+
 ## ![ico-25 icon] {{p113}}
 
 {{p114}}
@@ -440,7 +612,7 @@ ____________________________________
 
 {{p124}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+◘◘![ico-25 cap] **8**◘◘
 
 ~~~js
 var sample = Object.create({ type: 'figure' })
@@ -466,7 +638,7 @@ _________________________________________
 
 {{p130}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+◘◘![ico-25 cap] **9**◘◘
 
 ~~~js
 var sample = {

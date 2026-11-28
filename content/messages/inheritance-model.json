@@ -15,14 +15,14 @@
     "ua": "**Прототип** — це **об’єкт**"
   },
   "p4": {
-    "ru": "^^Предшественником JS в плане прототипной модели наследования является язык^^ [<img src=\"assets/self-logo.png\" width=\"80\"/>](⟦f0⟧)",
-    "eng": "^^The predecessor to JavaScript in terms of the prototype-based inheritance model is the language^^ [<img src=\"assets/self-logo.png\" width=\"80\"/>](⟦f0⟧)",
-    "ua": "^^Попередником JS у плані прототипної моделі успадкування є мова^^ [<img src=\"assets/self-logo.png\" width=\"80\"/>](⟦f0⟧)"
+    "ru": "^^Предшественником JS в плане прототипной модели наследования является язык^^ [<img src=\"images/self-logo.png\" width=\"80\"/>](⟦f0⟧)",
+    "eng": "^^The predecessor to JavaScript in terms of the prototype-based inheritance model is the language^^ [<img src=\"images/self-logo.png\" width=\"80\"/>](⟦f0⟧)",
+    "ua": "^^Попередником JS у плані прототипної моделі успадкування є мова^^ [<img src=\"images/self-logo.png\" width=\"80\"/>](⟦f0⟧)"
   },
   "p5": {
-    "ru": "^^Стремление сделать синтаксис Javascript похожим на **Java** привело к появлению в языке таких \"рудиментов\", как ключевое слово **~⟦f1⟧~**, лишенное практического смысла в языках с прототипной моделью наследования и создающее иллюзию наличия классов^^",
-    "eng": "^^The desire to make JavaScript’s syntax resemble **Java** led to the emergence of ‘vestiges’ in the language, such as the keyword **~⟦f1⟧~**, which serves no practical purpose in languages with a prototype-based inheritance model and creates the illusion of classes^^",
-    "ua": "^^Прагнення зробити синтаксис JavaScript схожим на **Java** призвело до появи в мові таких «рудиментів», як ключове слово **~⟦f1⟧~**, позбавлене практичного сенсу в мовах із прототипною моделлю успадкування та створює ілюзію наявності класів^^"
+    "ru": "^^Стремление сделать синтаксис Javascript похожим на **Java** принесло в язык ключевое слово **~⟦f1⟧~**, которое создаёт иллюзию наличия классов. Классов при этом нет — есть функции и объекты. Что на самом деле делает **~⟦f1⟧~**, мы разберём в этом уроке.^^",
+    "eng": "^^The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~⟦f1⟧~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects. What **~⟦f1⟧~** really does we shall work out in this lesson.^^",
+    "ua": "^^Прагнення зробити синтаксис JavaScript схожим на **Java** принесло в мову ключове слово **~⟦f1⟧~**, яке створює ілюзію наявності класів. Класів при цьому немає — є функції та об’єкти. Що насправді робить **~⟦f1⟧~**, ми розберемо в цьому уроці.^^"
   },
   "p6": {
     "ru": "Класс - это абстракция, объект - это воплощение",
@@ -280,14 +280,14 @@
     "ua": "Куди вказує властивість **~⟦f8⟧~**? — на функцію **_~⟦f11⟧~_**"
   },
   "p57": {
-    "ru": "То есть она по дефолту уже конструктор",
-    "eng": "In other words, by default, it is already a constructor",
-    "ua": "Тобто вона за замовчуванням уже є конструктором"
+    "ru": "То есть «сундук с наследством» у неё готов с самого рождения",
+    "eng": "In other words, its ‘inheritance chest’ is ready from the moment it is born",
+    "ua": "Тобто «скриня зі спадщиною» в неї готова від самого народження"
   },
   "p58": {
-    "ru": "У нее есть все, чтобы выступать в роли \"дедушки\"",
-    "eng": "It has everything it needs to act as a ‘grandfather’",
-    "ua": "У неї є все, щоб виступати в ролі «дідуся»"
+    "ru": "Наследство для будущих экземпляров у неё уже есть. А почему её можно вызвать с **~⟦f1⟧~** — это другой вопрос, и ответ на него мы найдём ниже, в разделе «Что делает new»",
+    "eng": "It already holds the inheritance for its future instances. Why it can be called with **~⟦f1⟧~** is another question, and we shall find the answer below, in the section ‘What new does’",
+    "ua": "Спадщина для майбутніх екземплярів у неї вже є. А чому її можна викликати з **~⟦f1⟧~** — це інше питання, і відповідь на нього ми знайдемо нижче, у розділі «Що робить new»"
   },
   "p59": {
     "ru": "Давайте именовать такие объекты \"**конструкторы**\", а не \"_дедушки_\" - это ближе к семантике языка",
@@ -351,7 +351,7 @@
   },
   "p71": {
     "ru": "И правильно сделаете ![ico-20 smile]",
-    "eng": "And you’d be quite right! [ico-20 smile]",
+    "eng": "And you’d be quite right ![ico-20 smile]",
     "ua": "І правильно зробите ![ico-20 smile]"
   },
   "p72": {
@@ -395,9 +395,9 @@
     "ua": "Давайте ще раз поглянемо"
   },
   "p80": {
-    "ru": "Итак, мы уже поняли, что любая функция в JS является конструктором по своей сути, поскольку имеет контейнер для \"наследства\" - свойство **_~⟦f3⟧~_**",
-    "eng": "So, we’ve already understood that any function in JS is essentially a constructor, as it has a container for ‘inheritance’ – the **_~⟦f3⟧~_** property",
-    "ua": "Отже, ми вже зрозуміли, що будь-яка функція в JS є конструктором за своєю суттю, оскільки має контейнер для «успадкування» — властивість **_~⟦f3⟧~_**"
+    "ru": "Итак, у функции, объявленной через **~function~**, с рождения есть контейнер для «наследства» — свойство **_~⟦f3⟧~_**",
+    "eng": "So, a function declared with **~function~** has a container for ‘inheritance’ from birth — the **_~⟦f3⟧~_** property",
+    "ua": "Отже, у функції, оголошеної через **~function~**, від народження є контейнер для «спадщини» — властивість **_~⟦f3⟧~_**"
   },
   "p81": {
     "ru": "Но что еще мы знаем о функциях JS ?",
@@ -466,7 +466,7 @@
   },
   "p94": {
     "ru": "Другими словами, когда один из наследников вызывает унаследованный метод, то контекстом вызова этого метода будет данный конкретный наследник",
-    "eng": "In other words, when one of the subclasses calls an inherited method, the call context for that method will be that specific subclass",
+    "eng": "In other words, when one of the heirs calls an inherited method, the call context of that method is that very heir",
     "ua": "Іншими словами, коли один із спадкоємців викликає успадкований метод, то контекстом виклику цього методу буде саме цей конкретний спадкоємець"
   },
   "p95": {
@@ -481,7 +481,7 @@
   },
   "p97": {
     "ru": "То есть каждый наследник может попользоваться, и в момент, когда он пользуется, этот метод принадлежит ему",
-    "eng": "In other words, every subclass can make use of it, and at the moment it does so, this method belongs to it",
+    "eng": "In other words, every heir can make use of it, and at the moment it does so, the method belongs to it",
     "ua": "Тобто кожен спадкоємець може ним скористатися, і в той момент, коли він цим користується, цей метод належить йому"
   },
   "p98": {
@@ -550,14 +550,14 @@
     "ua": "Що це означає?"
   },
   "p111": {
-    "ru": "Что при обращении к какому-либо свойству ( методу ) экземпляра **~⟦f12⟧~** поиск будет происходить сверху вниз по цепочке прототипов",
-    "eng": "It means that when accessing any property (or method) of the instance **~⟦f12⟧~**, the search will proceed downwards along the prototype chain",
-    "ua": "Що при зверненні до будь-якої властивості (методу) екземпляра **~⟦f12⟧~** пошук відбуватиметься зверху вниз по ланцюжку прототипів"
+    "ru": "Что при обращении к какому-либо свойству ( методу ) экземпляра **~⟦f12⟧~** поиск начнётся с самого объекта и пойдёт по цепочке прототипов — от ближнего звена к дальнему ^^(в консоли это сверху вниз)^^",
+    "eng": "It means that when a property (or method) of the instance **~⟦f12⟧~** is looked up, the search starts at the object itself and goes along the prototype chain — from the nearest link to the farthest ^^(top to bottom in the console)^^",
+    "ua": "Що при зверненні до будь-якої властивості (методу) екземпляра **~⟦f12⟧~** пошук почнеться із самого об’єкта й піде ланцюжком прототипів — від ближньої ланки до дальньої ^^(у консолі це згори донизу)^^"
   },
   "p112": {
-    "ru": "Значит, если свойство с таким именем есть на нескольких уровнях, то будет использовано значение, которое находится выше остальных в цепочке прототипов",
-    "eng": "This means that if a property with that name exists at several levels, the value located higher up in the prototype chain will be used",
-    "ua": "Отже, якщо властивість із таким ім’ям є на кількох рівнях, то буде використано значення, яке знаходиться вище за інші в ланцюжку прототипів"
+    "ru": "Значит, если свойство с таким именем есть на нескольких уровнях, будет использовано то, которое найдено первым, — ближайшее к объекту",
+    "eng": "So if a property of that name exists at several levels, the one found first — the nearest to the object — is the one used",
+    "ua": "Отже, якщо властивість із таким ім’ям є на кількох рівнях, буде використано ту, яку знайдено першою, — найближчу до об’єкта"
   },
   "p113": {
     "ru": "Конструктор Object",
@@ -671,7 +671,7 @@
   },
   "p135": {
     "ru": "Зато все по-честному ![ico-25 smile]",
-    "eng": "But at least it’s all above board! [ico-25 smile]",
+    "eng": "But at least it’s all above board ![ico-25 smile]",
     "ua": "Зате все чесно ![ico-25 smile]"
   },
   "p136": {
@@ -701,7 +701,7 @@
   },
   "p141": {
     "ru": "Вот такие \"сиамские близнецы\" ![ico-25 smile]",
-    "eng": "Now that’s what I call ‘Siamese twins’! [ico-25 smile]",
+    "eng": "Now that’s what I call ‘Siamese twins’ ![ico-25 smile]",
     "ua": "Ось такі «сіамські близнюки» ![ico-25 smile]"
   },
   "p142": {
@@ -793,5 +793,145 @@
     "ru": "Выведите результат в консоль",
     "eng": "Print the result to the console",
     "ua": "Виведіть результат у консоль"
+  },
+  "constructHead": {
+    "ru": "Что делает new",
+    "eng": "What new does",
+    "ua": "Що робить new"
+  },
+  "constructIntro": {
+    "ru": "До сих пор мы получали наследника двумя способами: вызывали функцию с ключевым словом **~⟦f1⟧~** — и вручную записывали ссылку на **_~⟦f3⟧~_** в свойство **_~⟦f2⟧~_** объекта. Результат похож, но **~⟦f1⟧~** делает больше. Разберём, что именно.",
+    "eng": "So far we have had two ways to get an heir: calling a function with the keyword **~⟦f1⟧~**, and writing a reference to **_~⟦f3⟧~_** into an object’s **_~⟦f2⟧~_** property by hand. The results look alike, but **~⟦f1⟧~** does more. Let us see what exactly.",
+    "ua": "Досі ми отримували спадкоємця двома способами: викликали функцію з ключовим словом **~⟦f1⟧~** — і вручну записували посилання на **_~⟦f3⟧~_** у властивість **_~⟦f2⟧~_** об’єкта. Результат схожий, але **~⟦f1⟧~** робить більше. Розберімо, що саме."
+  },
+  "constructSlot": {
+    "ru": "В консоли вы уже видели запись **[[Prototype]]** — в двойных квадратных скобках. Так спецификация языка обозначает **внутренние** свойства и методы. Работает с ними сам **движок JavaScript**: они есть у объекта «под капотом», но обратиться к ним из нашего кода по имени нельзя.",
+    "eng": "You have already seen **[[Prototype]]** in the console, in double square brackets. That is how the language specification marks **internal** properties and methods. It is the **JavaScript engine** itself that works with them: an object has them ‘under the bonnet’, but our code cannot reach them by name.",
+    "ua": "У консолі ви вже бачили запис **[[Prototype]]** — у подвійних квадратних дужках. Так специфікація мови позначає **внутрішні** властивості й методи. Працює з ними сам **рушій JavaScript**: вони є в об’єкта «під капотом», але звернутися до них із нашого коду за ім’ям не можна."
+  },
+  "constructTwo": {
+    "ru": "У функции, объявленной через **~function~**, два таких внутренних метода:",
+    "eng": "A function declared with **~function~** has two such internal methods:",
+    "ua": "У функції, оголошеної через **~function~**, два такі внутрішні методи:"
+  },
+  "constructCall": {
+    "ru": "![ico-20 green-ok] **[[Call]]** движок выполняет при обычном вызове: **~User('Ann')~**;",
+    "eng": "![ico-20 green-ok] **[[Call]]** — the engine carries it out on an ordinary call: **~User('Ann')~**;",
+    "ua": "![ico-20 green-ok] **[[Call]]** рушій виконує під час звичайного виклику: **~User('Ann')~**;"
+  },
+  "constructConstruct": {
+    "ru": "![ico-20 green-ok] **[[Construct]]** движок выполняет при вызове с **~⟦f1⟧~**: **~new User('Ann')~**.",
+    "eng": "![ico-20 green-ok] **[[Construct]]** — the engine carries it out on a call with **~⟦f1⟧~**: **~new User('Ann')~**.",
+    "ua": "![ico-20 green-ok] **[[Construct]]** рушій виконує під час виклику з **~⟦f1⟧~**: **~new User('Ann')~**."
+  },
+  "constructIsWhat": {
+    "ru": "Конструктором функцию делает именно **[[Construct]]**: раз он у неё есть, движок разрешит вызвать её с **~⟦f1⟧~**.",
+    "eng": "It is **[[Construct]]** that makes a function a constructor: if the function has it, the engine lets it be called with **~⟦f1⟧~**.",
+    "ua": "Конструктором функцію робить саме **[[Construct]]**: якщо він у неї є, рушій дозволить викликати її з **~⟦f1⟧~**."
+  },
+  "constructByHand": {
+    "ru": "Повторим шаги 4–6 вручную — теми средствами, которые мы уже знаем. Шаг 5 сделаем так: временно положим функцию в объект и вызовем её как метод, ведь **~⟦f14⟧~** указывает на того, кто вызвал:",
+    "eng": "Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, **~⟦f14⟧~** points at whoever made the call:",
+    "ua": "Повторімо кроки 4–6 вручну — тими засобами, які ми вже знаємо. Крок 5 зробимо так: тимчасово покладемо функцію в об’єкт і викличемо її як метод, адже **~⟦f14⟧~** вказує на того, хто викликав:"
+  },
+  "constructCompare": {
+    "ru": "А теперь то же самое — одной строкой, с **~⟦f1⟧~**:",
+    "eng": "And now the same thing in one line, with **~⟦f1⟧~**:",
+    "ua": "А тепер те саме — одним рядком, з **~⟦f1⟧~**:"
+  },
+  "constructHandNote": {
+    "ru": "Результат тот же. Разница только в деталях: движок создаёт объект сразу с нужным прототипом, а не дописывает ссылку потом, и передаёт его функции как **~⟦f14⟧~** без временного свойства **~init~**. Но по сути происходит именно это.",
+    "eng": "The result is the same. The difference is only in the detail: the engine makes the object with the right prototype from the start rather than writing the reference in afterwards, and hands it to the function as **~⟦f14⟧~** without a temporary **~init~** property. In substance, though, this is exactly what happens.",
+    "ua": "Результат той самий. Різниця лише в деталях: рушій створює об’єкт одразу з потрібним прототипом, а не дописує посилання потім, і передає його функції як **~⟦f14⟧~** без тимчасової властивості **~init~**. Але по суті відбувається саме це."
+  },
+  "constructReturn": {
+    "ru": "У шага 6 есть оговорка. Если функция сама вернёт объект, значением выражения станет он, а объект, созданный на шаге 4, пропадёт. Примитив же движок просто не заметит:",
+    "eng": "Step 6 has a proviso. If the function returns an object of its own, that object becomes the value of the expression, and the one made in step 4 is lost. A primitive, on the other hand, the engine simply ignores:",
+    "ua": "Крок 6 має застереження. Якщо функція сама поверне об’єкт, значенням виразу стане він, а об’єкт, створений на кроці 4, пропаде. Примітив же рушій просто не помітить:"
+  },
+  "constructReturnNote": {
+    "ru": "К этому правилу мы ещё вернёмся — в уроке о фабричных методах.",
+    "eng": "We shall come back to this rule in the lesson on factory methods.",
+    "ua": "До цього правила ми ще повернемося — в уроці про фабричні методи."
+  },
+  "constructNotPrototype": {
+    "ru": "![ico-20 warn] Обратите внимание: конструктором функцию делает **[[Construct]]**, а не свойство **_~⟦f3⟧~_**. **_~⟦f3⟧~_** — это только то, что унаследуют экземпляры. Отнимем его — **~⟦f1⟧~** всё равно сработает, просто экземпляр унаследует от **_~Object.prototype~_**:",
+    "eng": "![ico-20 warn] Note that what makes a function a constructor is **[[Construct]]**, not the **_~⟦f3⟧~_** property. **_~⟦f3⟧~_** is only what the instances inherit. Take it away and **~⟦f1⟧~** still works — the instance simply inherits from **_~Object.prototype~_**:",
+    "ua": "![ico-20 warn] Зверніть увагу: конструктором функцію робить **[[Construct]]**, а не властивість **_~⟦f3⟧~_**. **_~⟦f3⟧~_** — це лише те, що успадкують екземпляри. Відберемо його — **~⟦f1⟧~** однаково спрацює, просто екземпляр успадкує від **_~Object.prototype~_**:"
+  },
+  "constructWithoutNew": {
+    "ru": "А если **~⟦f1⟧~** забыть, движок выполнит **[[Call]]** — обычный вызов. Нового объекта он не создаст, **~⟦f14⟧~** укажет на глобальный объект, и свойство уйдёт туда, а функция вернёт **~undefined~**:",
+    "eng": "And if **~⟦f1⟧~** is forgotten, the engine carries out **[[Call]]** — an ordinary call. It makes no new object, **~⟦f14⟧~** points at the global object, the property goes there, and the function returns **~undefined~**:",
+    "ua": "А якщо **~⟦f1⟧~** забути, рушій виконає **[[Call]]** — звичайний виклик. Нового об’єкта він не створить, **~⟦f14⟧~** вкаже на глобальний об’єкт, і властивість піде туди, а функція поверне **~undefined~**:"
+  },
+  "constructLater": {
+    "ru": "Дальше по курсу мы встретим функции, у которых **[[Construct]]** нет: вызвать их с **~⟦f1⟧~** нельзя, это закончится **~TypeError~**. И такие, у которых, наоборот, обычный вызов запрещён: их вызывают только с **~⟦f1⟧~**. О каждой — в своём уроке.",
+    "eng": "Further on in the course we shall meet functions that have no **[[Construct]]**: they cannot be called with **~⟦f1⟧~**, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with **~⟦f1⟧~** only. Each of them in its own lesson.",
+    "ua": "Далі за курсом ми зустрінемо функції, у яких **[[Construct]]** немає: викликати їх з **~⟦f1⟧~** не можна, це закінчиться **~TypeError~**. І такі, у яких, навпаки, звичайний виклик заборонено: їх викликають лише з **~⟦f1⟧~**. Про кожну — у своєму уроці."
+  },
+  "constructExpression": {
+    "ru": "**~new User('Ann')~** — это **выражение**. Чтобы получить его значение, движок выполняет последовательность действий: большую часть — сам, одну — поручает нашей функции:",
+    "eng": "**~new User('Ann')~** is an **expression**. To get its value, the engine goes through a sequence of actions: most of them it performs itself, one it hands to our function:",
+    "ua": "**~new User('Ann')~** — це **вираз**. Щоб отримати його значення, рушій виконує послідовність дій: більшість — сам, одну — доручає нашій функції:"
+  },
+  "constructE1": {
+    "ru": "**1.** _движок_ вычисляет **~User~**: находит по имени значение — объект-функцию. Такого имени нет — **~ReferenceError~**;",
+    "eng": "**1.** _the engine_ evaluates **~User~**: it looks up the name and finds its value — a function object. No such name — a **~ReferenceError~**;",
+    "ua": "**1.** _рушій_ обчислює **~User~**: знаходить за ім’ям значення — об’єкт-функцію. Такого імені немає — **~ReferenceError~**;"
+  },
+  "constructE2": {
+    "ru": "**2.** _движок_ вычисляет аргументы, слева направо: **~'Ann'~**;",
+    "eng": "**2.** _the engine_ evaluates the arguments, left to right: **~'Ann'~**;",
+    "ua": "**2.** _рушій_ обчислює аргументи, зліва направо: **~'Ann'~**;"
+  },
+  "constructE3": {
+    "ru": "**3.** _движок_ проверяет, есть ли у **~User~** внутренний метод **[[Construct]]**. Нет — вычисление заканчивается **~TypeError~**: ^^User is not a constructor^^;",
+    "eng": "**3.** _the engine_ checks whether **~User~** has the internal method **[[Construct]]**. If not, evaluation ends in a **~TypeError~**: ^^User is not a constructor^^;",
+    "ua": "**3.** _рушій_ перевіряє, чи є в **~User~** внутрішній метод **[[Construct]]**. Немає — обчислення закінчується **~TypeError~**: ^^User is not a constructor^^;"
+  },
+  "constructE4": {
+    "ru": "**4.** _движок_ выполняет **[[Construct]]**: берёт **_~User.prototype~_** и создаёт новый пустой объект, сразу записывая в его **_~⟦f2⟧~_** ссылку на **_~User.prototype~_**. Никакой конструктор для этого не вызывается — ни **~Object~**, ни другой: объект создаёт сам движок;",
+    "eng": "**4.** _the engine_ carries out **[[Construct]]**: it takes **_~User.prototype~_** and makes a new, empty object, writing a reference to **_~User.prototype~_** into its **_~⟦f2⟧~_** at once. No constructor is called for this — not **~Object~**, not any other: the engine makes the object itself;",
+    "ua": "**4.** _рушій_ виконує **[[Construct]]**: бере **_~User.prototype~_** і створює новий порожній об’єкт, одразу записуючи в його **_~⟦f2⟧~_** посилання на **_~User.prototype~_**. Жоден конструктор для цього не викликається — ні **~Object~**, ні інший: об’єкт створює сам рушій;"
+  },
+  "constructE5": {
+    "ru": "**5.** _движок_ вызывает **~User~** с аргументами, и **~⟦f14⟧~** внутри неё указывает на новый объект. Здесь работает _наш код_: функция заполняет готовый объект свойствами;",
+    "eng": "**5.** _the engine_ calls **~User~** with the arguments, with **~⟦f14⟧~** inside it pointing at the new object. This is where _our code_ works: the function fills the ready-made object with properties;",
+    "ua": "**5.** _рушій_ викликає **~User~** з аргументами, і **~⟦f14⟧~** усередині неї вказує на новий об’єкт. Тут працює _наш код_: функція заповнює готовий об’єкт властивостями;"
+  },
+  "constructE6": {
+    "ru": "**6.** _движок_ решает, что станет значением выражения: если функция вернула объект — этот объект, иначе — объект, созданный на шаге 4.",
+    "eng": "**6.** _the engine_ decides what the value of the expression is: if the function returned an object, that object; otherwise the object made in step 4.",
+    "ua": "**6.** _рушій_ вирішує, що стане значенням виразу: якщо функція повернула об’єкт — цей об’єкт, інакше — об’єкт, створений на кроці 4."
+  },
+  "constructWhoWorks": {
+    "ru": "Шаги 1–4 и 6 — работа движка. Наш код работает только на шаге 5.",
+    "eng": "Steps 1–4 and 6 are the engine’s work. Our code works in step 5 only.",
+    "ua": "Кроки 1–4 і 6 — робота рушія. Наш код працює лише на кроці 5."
+  },
+  "constructWhoElse": {
+    "ru": "А кто выполняет шаги 4 и 5, если после **~⟦f1⟧~** стоит не наша функция?",
+    "eng": "And who performs steps 4 and 5 when what follows **~⟦f1⟧~** is not our function?",
+    "ua": "А хто виконує кроки 4 і 5, якщо після **~⟦f1⟧~** стоїть не наша функція?"
+  },
+  "constructBuiltin": {
+    "ru": "![ico-20 green-ok] **встроенный конструктор** — **~Date~**, **~Array~**, **~Error~** — написан внутри самого движка. Шаги 4 и 5 выполняет код движка, и объект получается особый: в нём есть внутренние данные, которые иначе не получить. Одного прототипа для этого мало:",
+    "eng": "![ico-20 green-ok] a **built-in constructor** — **~Date~**, **~Array~**, **~Error~** — is written inside the engine itself. Steps 4 and 5 are performed by the engine’s own code, and the object comes out special: it holds internal data that cannot be had any other way. A prototype alone is not enough for that:",
+    "ua": "![ico-20 green-ok] **вбудований конструктор** — **~Date~**, **~Array~**, **~Error~** — написаний усередині самого рушія. Кроки 4 і 5 виконує код рушія, і об’єкт виходить особливий: у ньому є внутрішні дані, яких інакше не отримати. Одного прототипу для цього замало:"
+  },
+  "constructBuiltinNote": {
+    "ru": "У **~fake~** те же методы, что у даты, — но внутри нет момента времени, который создаёт только сам конструктор **~Date~**.",
+    "eng": "**~fake~** has the same methods as a date — but inside it there is no moment in time, which only the **~Date~** constructor itself creates.",
+    "ua": "У **~fake~** ті самі методи, що й у дати, — але всередині немає моменту часу, який створює лише сам конструктор **~Date~**."
+  },
+  "constructHost": {
+    "ru": "![ico-20 green-ok] **хост-конструктор** даёт среда выполнения — браузер (вспомните хост-объекты из урока «Объекты JS»). Например, **~Image~** создаёт картинку. Шаги 1–3 и 6 и здесь выполняет движок, а шаги 4 и 5 он поручает коду браузера. С такими конструкторами мы встретимся в уроках о BOM и DOM;",
+    "eng": "![ico-20 green-ok] a **host constructor** is supplied by the runtime environment — the browser (recall the host objects from the lesson ‘JS objects’). **~Image~**, for instance, makes a picture. Here too the engine performs steps 1–3 and 6, and hands steps 4 and 5 to the browser’s code. We shall meet such constructors in the lessons on BOM and DOM;",
+    "ua": "![ico-20 green-ok] **хост-конструктор** дає середовище виконання — браузер (пригадайте хост-об’єкти з уроку «Об’єкти JS»). Наприклад, **~Image~** створює картинку. Кроки 1–3 і 6 і тут виконує рушій, а кроки 4 і 5 доручає коду браузера. З такими конструкторами ми зустрінемося в уроках про BOM і DOM;"
+  },
+  "constructBuiltinMethods": {
+    "ru": "![ico-20 warn] а у встроенных **функций**, которые конструкторами не задуманы, — например, **~parseInt~**, — **[[Construct]]** нет вовсе. Движок вычислит имя и аргументы и остановится на шаге 3:",
+    "eng": "![ico-20 warn] and built-in **functions** that were never meant to be constructors — **~parseInt~**, for instance — have no **[[Construct]]** at all. The engine evaluates the name and the arguments and stops at step 3:",
+    "ua": "![ico-20 warn] а вбудовані **функції**, які конструкторами не задумані, — наприклад, **~parseInt~**, — **[[Construct]]** не мають зовсім. Рушій обчислить ім’я та аргументи й зупиниться на кроці 3:"
   }
 }
