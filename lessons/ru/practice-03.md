@@ -30,4 +30,4 @@ getCurrentPostComments(postId)
 
 Результат работы функции **getCurrentPostComments**:
 
-![](createPath("images",'practice-03.png'))
+![](illustrations/practice-03.png)

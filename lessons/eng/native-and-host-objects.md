@@ -346,8 +346,8 @@ It’s time to get to grips with what a constructor actually is
 ![ico-25 warn] For it to act as a **constructor**, you must prefix its name with the keyword **~new~** when calling it; in this case:
 ![ico-20 green-ok] it does not require the ~return~ statement, but it will return an **instance** of the object
 ![ico-20 green-ok] inside it, **~this~** will refer not to the _global object_, but to the returned **instance**
-![ico-20 green-ok] all variables and functions declared within it will be _encapsulated_ in the created **instance** (_i.e. they will be the instance’s own properties and methods_)
-![ico-20 green-ok] it will have a property **~prototype~** (_which only functions have_)
+![ico-20 green-ok] whatever it writes into **~this~** becomes the _own_ properties and methods of the **instance**. The variables and functions declared inside it, though, do not go to the instance — they stay inside the function (_that is where something can be hidden_)
+![ico-20 green-ok] it has a **~prototype~** property (_which only functions have_)
 ![ico-20 green-ok] Whatever we place in the property **~prototype~** will be _inherited_ by all instances
 
 ![ico-25 warn] It is customary for constructor names to begin with a capital letter
@@ -372,7 +372,7 @@ Let’s print the instance **obj** to the console:
 ~~~
 
 • We have created an empty object of the **Sample** class ^^(more precisely, we have created an instance of the object)^^
-• It has no properties of its own ^^(because nothing has been declared in the constructor)^^
+• it has no own properties ^^(because the constructor wrote nothing into **this**)^^
 • It has a _prototype chain_ – these are properties nested one within the other  **~&#95;&#95;proto&#95;&#95;~**
 • The first ‘link’ in the prototype chain is a reference to the property **~prototype~** of the **Sample** constructor function
 • The property **~prototype~** of the constructor function **Sample** is an object

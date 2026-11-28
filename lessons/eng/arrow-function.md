@@ -127,10 +127,10 @@ ____________________________________________________
 
 ## ![ico-25 icon] Key features of arrow functions⟪Key_features_of_arrow_functions⟫
 
-### ![ico-20 icon] prototype⟪prototype⟫
+### ![ico-20 icon] [[Construct]] / prototype⟪[[Construct]]_/_prototype⟫
 
 @@@@
-Arrow functions do not have an object **~prototype~**.<br><br>![ico-20 warn] Therefore, arrow functions cannot be constructors.
+Arrow functions have no internal **[[Construct]]** method — the very one the engine carries out on a call with **~new~** (we took it apart in the lesson ‘The JS inheritance model’).<br><br>![ico-20 warn] So the engine will not let an arrow function be called with **~new~**: it cannot be a constructor. And since it never has instances, it has no use for a **~prototype~** property either — and it has none.
 ![](slogans/arrow-funcs-neutered-kitties.svg)
 @@@@
 

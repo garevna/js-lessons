@@ -9,7 +9,7 @@
 
 The keyword **~new~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~return~ statement.
 
-Strictly speaking, a constructor does not create the object: the **~new~** operator does — with **~F.prototype~** as its prototype from the start — and hands it to the function as **~this~**. The function only fills it in.
+Recall who does what on **~new~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as **~this~**. The function only fills it in. What happens when the function returns something of its own is what we look at now.
 
 If it does this without using the keyword **_~new~_**, then such a function is a **factory**:
 
@@ -17,7 +17,7 @@ If it does this without using the keyword **_~new~_**, then such a function is a
 const creator = (name, age) => ({ name, age })
 ~~~
 
-In this example we use an arrow function, and it cannot be a constructor at all: it has no internal **[[Construct]]** method, and calling it with **~new~** throws a **~TypeError~**. It has no **~prototype~** property either, but that is not the reason: an ordinary function whose ~prototype~ has been taken away is called with ~new~ as if nothing had happened.
+In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~new~** throws a **~TypeError~**.
 It is a factory because it returns an object.
 And this object will know nothing about the function **~creator~**. It will be an instance of **~Object~**.
 

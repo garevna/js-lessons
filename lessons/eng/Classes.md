@@ -82,6 +82,8 @@ class User {
 
 ![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without **_~new~_** you get a **_^^TypeError^^_**.
 
+Why? A class, like a function declared with **~function~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **_~new~_**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.
+
 ~~~demo
 > class User {}
 < undefined
@@ -1132,6 +1134,8 @@ In the previous examples, we did not use the constructor of the derived class
 ![ico-20 warning] When you need to add your own properties to an instance of the derived class, this cannot be done without a constructor.
 
 ![ico-20 warning] The first thing you need to do in the constructor of the derived class is to call the **~super()~** method
+
+![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching **~this~** throws a **_^^ReferenceError^^_**.
 
 ♦♦♦15♦♦♦
 
