@@ -133,6 +133,8 @@ So, inheritance has been successfully implemented ![ico-25 smile]
 
 ![ico-25 question] Why do we even need the keyword **~new~**?
 
+Good question. We have just got an heir with no **~new~** at all: we wrote a literal, and grandad’s chest is ours already. That would not work in Java: there **~new~** is the only way to ‘give birth’ to an object from a class. In JS, **~new~** is a jacket at a family party: put on to look like Java, and very respectable it looks too. There is no class behind it — only the same objects and references to the chest. What work **~new~** does after all, we shall honestly work out below, in the section ‘What new does’ ![ico-25 smile]
+
 So, let’s summarise:
 
 ![ico-20 green-ok] ‘inheritance’ is stored in the **~prototype~** property of the ‘grandfather’
