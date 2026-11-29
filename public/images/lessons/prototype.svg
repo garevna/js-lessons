@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 10 950 650" width="100%" height="100%">
+  <!--
+    Прототип — объект, то есть значение ссылочного типа. Поэтому и
+    конструктор, и каждый его экземпляр владеют только ссылкой на него, а все
+    ссылки ведут к одному и тому же объекту.
+
+    Ссылка нарисована как свойство внутри своего владельца: prototype у
+    конструктора, [[Prototype]] у экземпляров — так его показывает консоль,
+    а из кода оно доступно как __proto__. Стрелка выходит из этого свойства.
+    Пунктирные дуги говорят только одно: справа — экземпляры Object.
+
+    Подписи — код, одинаковый на всех трёх языках урока. Шрифты крупные:
+    в уроке картинка выводится шириной около 700 px.
+
+    Область свечения задана с запасом во все стороны: по умолчанию она
+    считается от рамки элемента, и у горизонтальной стрелки (рамка нулевой
+    высоты) свечение съедало всю линию.
+  -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1b" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#070d1b" />
+    </linearGradient>
+
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+      <circle cx="0" cy="0" r="1.2" fill="#284b7a" opacity="0.6" />
+    </pattern>
+
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="glowStrong" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <radialGradient id="ctorGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1f2918" />
+      <stop offset="100%" stop-color="#0f1526" />
+    </radialGradient>
+
+    <radialGradient id="protoGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#14332a" />
+      <stop offset="100%" stop-color="#0c1c2e" />
+    </radialGradient>
+
+    <radialGradient id="instGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#132944" />
+      <stop offset="100%" stop-color="#0b1426" />
+    </radialGradient>
+
+    <marker id="arrowCyan" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#22d3ee" />
+    </marker>
+
+    <marker id="arrowMagenta" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#e879f9" />
+    </marker>
+
+    <marker id="arrowAmber" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="740" fill="url(#bgGrad)" />
+  <rect x="0" y="0" width="1240" height="740" fill="url(#gridPattern)" />
+
+  <!-- ——— кто чей экземпляр: пунктир от конструктора к каждому ——— -->
+
+  <g fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" filter="url(#glow)">
+    <path d="M 196 220 C 200 50, 620 26, 780 94" marker-end="url(#arrowAmber)" />
+    <path d="M 214 440 C 236 600, 690 610, 784 378" marker-end="url(#arrowAmber)" />
+    <path d="M 244 430 C 310 636, 660 660, 780 574" marker-end="url(#arrowAmber)" />
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" text-anchor="middle">
+    <rect x="390" y="40" width="160" height="32" rx="8" fill="#1e190b" stroke="#fbbf24" stroke-width="1.4" />
+    <text x="470" y="62" fill="#fde68a" font-size="18" font-weight="700">new Object()</text>
+  </g>
+
+  <!-- ——— владельцы и объект ——— -->
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+
+    <!-- конструктор: владеет ссылкой в свойстве prototype -->
+    <g transform="translate(200, 330)">
+      <circle r="122" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45" />
+      <circle r="110" fill="url(#ctorGrad)" stroke="#fde047" stroke-width="4" filter="url(#glowStrong)" />
+      <text y="-18" text-anchor="middle" fill="#fef08a" font-size="27" font-weight="700">ƒ Object()</text>
+      <line x1="-80" y1="2" x2="80" y2="2" stroke="#fde047" stroke-width="1.2" opacity="0.35" />
+      <text x="-68" y="34" fill="#67e8f9" font-size="21" font-weight="700">prototype</text>
+      <circle cx="78" cy="27" r="6" fill="#22d3ee" />
+    </g>
+
+    <!-- один объект на всех: «сундук с наследством» -->
+    <g transform="translate(520, 330)">
+      <circle r="144" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="8 6" opacity="0.5" />
+      <circle r="130" fill="url(#protoGrad)" stroke="#4ade80" stroke-width="4.5" filter="url(#glowStrong)" />
+      <text y="-22" text-anchor="middle" fill="#86efac" font-size="23" font-weight="700">Object.prototype</text>
+      <line x1="-96" y1="-4" x2="96" y2="-4" stroke="#4ade80" stroke-width="1.2" opacity="0.4" />
+      <text y="52" text-anchor="middle" fill="#86efac" font-size="46" font-weight="700" opacity="0.75">{ }</text>
+    </g>
+
+    <!-- экземпляры: у каждого — только ссылка, [[Prototype]] = __proto__ -->
+    <g transform="translate(860, 118)">
+      <circle r="92" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.4" />
+      <circle r="82" fill="url(#instGrad)" stroke="#38bdf8" stroke-width="3.5" filter="url(#glow)" />
+      <text y="-24" text-anchor="middle" fill="#7dd3fc" font-size="20" font-weight="700">instance1</text>
+      <circle cx="-62" cy="8" r="5.5" fill="#e879f9" />
+      <text x="-50" y="14" fill="#f5d0fe" font-size="16" font-weight="700">[[Prototype]]</text>
+      <text x="-50" y="38" fill="#f5d0fe" font-size="16" font-weight="700">__proto__</text>
+    </g>
+
+    <g transform="translate(860, 330)">
+      <circle r="92" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.4" />
+      <circle r="82" fill="url(#instGrad)" stroke="#38bdf8" stroke-width="3.5" filter="url(#glow)" />
+      <text y="-24" text-anchor="middle" fill="#7dd3fc" font-size="20" font-weight="700">instance2</text>
+      <circle cx="-62" cy="8" r="5.5" fill="#e879f9" />
+      <text x="-50" y="14" fill="#f5d0fe" font-size="16" font-weight="700">[[Prototype]]</text>
+      <text x="-50" y="38" fill="#f5d0fe" font-size="16" font-weight="700">__proto__</text>
+    </g>
+
+    <g transform="translate(860, 542)">
+      <circle r="92" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.4" />
+      <circle r="82" fill="url(#instGrad)" stroke="#38bdf8" stroke-width="3.5" filter="url(#glow)" />
+      <text y="-24" text-anchor="middle" fill="#7dd3fc" font-size="20" font-weight="700">instance3</text>
+      <circle cx="-62" cy="8" r="5.5" fill="#e879f9" />
+      <text x="-50" y="14" fill="#f5d0fe" font-size="16" font-weight="700">[[Prototype]]</text>
+      <text x="-50" y="38" fill="#f5d0fe" font-size="16" font-weight="700">__proto__</text>
+    </g>
+  </g>
+
+  <!-- ——— ссылки: из свойства владельца — в один и тот же объект ——— -->
+
+  <g fill="none" stroke-linecap="round" filter="url(#glow)">
+    <path d="M 284 357 C 320 357, 350 350, 380 345" stroke="#22d3ee" stroke-width="5" marker-end="url(#arrowCyan)" />
+
+    <path d="M 792 126 C 720 126, 660 182, 622 228" stroke="#e879f9" stroke-width="4.5" marker-end="url(#arrowMagenta)" />
+    <path d="M 792 338 C 740 338, 700 336, 664 336" stroke="#e879f9" stroke-width="4.5" marker-end="url(#arrowMagenta)" />
+    <path d="M 792 550 C 720 550, 660 478, 622 434" stroke="#e879f9" stroke-width="4.5" marker-end="url(#arrowMagenta)" />
+  </g>
+</svg>

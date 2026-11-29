@@ -1,46 +1,53 @@
 # ![ico-30 study] {{p1}}
 
+••••
 {{p2}}
 
 {{p3}}
+••••
 
+@@@@
 {{p4}}
+<img src="images/self-logo.png"/>
+@@@@
 
 {{p5}}
 
-{{p6}}
+••{{p6}}••
 
-_________________________
+___
 
 @@@@
-
 ![](illustrations/smoke-monkey.gif)
 {{p7}}
-
 @@@@
 
-__________________________________
+___
 
-
+••••
 {{p8}}
 {{p9}}
 {{p10}}
 {{p11}}
+••••
 
+••••
 {{p12}}
 {{p13}}
 {{p14}}
-
+••••
 
 {{p15}}
 
+••••
 {{p16}}
 
 {{p17}}
 
 {{p18}}
 
-_____________________________________________________________
+••••
+___
 
 ## ![ico-25 icon] prototype
 
@@ -66,25 +73,22 @@ var sample = {
 
 {{p22}}
 
-{{p23}}
-{{p24}}
-
-______________________
+___
 
 @@@@
 
 ![](illustrations/cat-no.gif)
-{{p25}}
+{{p23}}<br /><br />{{p24}}<br /><br />{{p25}}
 
 @@@@
 
-__________________________
+___
 
 {{p26}}
 
 {{p27}}
 
-~~~~console
+~~~console
 ▼ { name: "master" }
     name: "master"
   ► [[Prototype]]:
@@ -101,7 +105,7 @@ __________________________
       ► __lookupSetter__: ƒ __lookupSetter__()
       ► get __proto__: ƒ __proto__()
       ► set __proto__: ƒ __proto__()
-~~~~
+~~~
 
 {{p28}}
 
@@ -109,34 +113,18 @@ __________________________
 
 {{p30}}
 
+••••warn
 {{p31}}
+••••
 
-^^^[Object.prototype]
-~~~console
-▼ {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
-  ► constructor: ƒ Object()
-  ► hasOwnProperty: ƒ hasOwnProperty()
-  ► isPrototypeOf: ƒ isPrototypeOf()
-  ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-  ► toLocaleString: ƒ toLocaleString()
-  ► toString: ƒ toString()
-  ► valueOf: ƒ valueOf()
-  ► __defineGetter__: ƒ __defineGetter__()
-  ► __defineSetter__: ƒ __defineSetter__()
-  ► __lookupGetter__: ƒ __lookupGetter__()
-  ► __lookupSetter__: ƒ __lookupSetter__()
-  ► get __proto__: ƒ __proto__()
-  ► set __proto__: ƒ __proto__()
+~~~demo
+> sample.__proto__ === Object.prototype
+< true
 ~~~
-^^^
 
 {{p32}}
 
 {{p33}}
-
-~~~js
-sample.hasOwnProperty('name')   // true
-~~~
 
 {{p34}}
 
@@ -150,7 +138,9 @@ sample.hasOwnProperty('name')   // true
 {{p39}}
 {{p40}}
 
-_________________________________________________________________
+![](illustrations/prototype.svg)
+
+___
 
 ## ![ico-25 icon] constructor
 
@@ -177,7 +167,7 @@ _________________________________________________________________
 
 {{p52}}
 
-___________________________________________________________________
+___
 
 {{p53}}
 
@@ -273,7 +263,7 @@ obj.say()
 
 {{p79}}
 
-_________________________________________________________________________
+___
 
 ## ![ico-25 icon] this
 
@@ -328,7 +318,7 @@ obj.say()   // My name is  Google
 
 {{p98}}
 
-__________________________________________________________________________
+___
 
 ## ![ico-25 icon] {{p99}}
 
@@ -367,7 +357,7 @@ __________________________________________________________________________
 
 [%%%super в литералах объектов%%%](page/super-in-object-literals)
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] {{constructHead}}
 
@@ -539,7 +529,7 @@ fake.__proto__ = Date.prototype
 
 {{constructLater}}
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] {{p113}}
 
@@ -566,8 +556,7 @@ var obj = {}
 obj.__proto__ = null
 ~~~
 
-_____________________________________________________
-
+___
 
 ### ![ico-20 icon] {{p120}}
 
@@ -608,7 +597,7 @@ _____________________________________________________
 
 {{p123}}
 
-____________________________________
+___
 
 {{p124}}
 
@@ -634,7 +623,7 @@ sample.name = 'circle'
 {{p128}}
 {{p129}}
 
-_________________________________________
+___
 
 {{p130}}
 
@@ -674,7 +663,7 @@ test.draw = function () {
 
 {{p135}}
 
-_______________________________________________________________________
+___
 
 ### ![ico-20 icon] Object.&#95;&#95;proto&#95;&#95;
 
@@ -737,7 +726,7 @@ console.dir( Object.__proto__.constructor.name)
 | ~Object.&#95;&#95;proto&#95;&#95;~ | ~Function.prototype~ |
 | ~Function.prototype.&#95;&#95;proto&#95;&#95;~ | ~Object.prototype~ |
 
-_____________________________________________________
+___
 
 ## ![ico-25 cap] {{common.example}}
 
@@ -871,6 +860,7 @@ var group = [
   }
 ]
 ~~~~
+
 {{p158}}
 
 ~~~js
@@ -886,11 +876,11 @@ for (var student of group) {
 
 {{p159}}
 
-_____________________________________________________
+___
 
 ※※※exercises ⟦f39⟧※※※
 
-__________________________________________________
+___
 
 [![ico-20 link] ^^Global_Objects^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)
 [![ico-20 link] ^^Object-Oriented JavaScript^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript)

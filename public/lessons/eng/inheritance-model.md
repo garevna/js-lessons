@@ -1,46 +1,54 @@
 # ![ico-30 study] The JS inheritance model⟪The_JS_inheritance_model⟫
 
+••••
 The **_JS_** inheritance model is based on the concept of a **prototype**
 
-A **prototype** is an **object**
-
-^^The predecessor to JavaScript in terms of the prototype-based inheritance model is the language^^ [<img src="images/self-logo.png" width="80"/>](http://www.selflanguage.org/)
-
-^^The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~new~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects. What **~new~** really does we shall work out in this lesson.^^
-
-A class is an abstraction; an object is an instantiation
-
-_________________________
+A **prototype** is an **_object_**
+••••
 
 @@@@
+The predecessor to JavaScript in terms of the prototype-based inheritance model is the language [<img src="images/self-logo.png" width="80"/>](http://www.selflanguage.org/)
+<img src="images/self-logo.png"/>
+@@@@
 
+The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~new~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects.
+What **~new~** really does we shall work out in this lesson.
+
+••A _class_ is an abstraction; an _object_ is an instantiation••
+
+___
+
+@@@@
 ![](illustrations/smoke-monkey.gif)
 ![ico-25 yes] Ladies and gentlemen<br>Smoking is harmful to your health,<br>and smoking specifically in this block of flats could seriously undermine it
-
 @@@@
 
-__________________________________
+___
 
-
+••••
 ![ico-25 speach] **Class and object**
-^^A cup is an abstraction,^^
-^^but the cup from which you are currently drinking tea is a concrete instantiation of the abstraction ‘cup’^^
-^^To create a concrete instance of the ‘cup’ class in the classical model, the keyword **~new~** is used^^
+^^The concept of a ‘cup’ is an abstraction,^^
+^^but the cup from which you are currently drinking tea is a concrete instantiation of the abstraction ‘cup’.^^
+^^To create a concrete instance of the ‘cup’ class in the classical model, the keyword **_new_** is used.^^
+••••
 
+••••
 ![ico-25 speach] **Inheritance in the classical model**
-^^The abstraction ‘cup’ is nested within another abstraction – ‘container’ – since a saucepan, a tank and a flask are also containers^^
-^^Thus, the ‘cup’ class inherits from the ‘container’ class^^
-
+^^The abstraction ‘cup’ is nested within another abstraction – ‘container’ – since a saucepan, a tank and a flask are also containers.^^
+^^Thus, the ‘cup’ class inherits from the ‘container’ class.^^
+••••
 
 So here’s the thing:
 
+••••
 ![ico-25 yes] **In JS, inheritance occurs from an _object_, not a _class_**,
 
-**i.e. from a _specific instance_, not from an abstraction**
+i.e. from a _specific instance_, not from an **_abstraction_**.
 
 In other words, **JS** is a very concrete language ![ico-25 smile]
 
-_____________________________________________________________
+••••
+___
 
 ## ![ico-25 icon] prototype⟪prototype⟫
 
@@ -54,7 +62,7 @@ var sample = {
 }
 ~~~
 
-When we do this, our object ‘magically’ acquires a property called **_~&#95;&#95;proto&#95;&#95;~_**:
+When we do this, our object ‘magically’ acquires a property called **_~[[Prototype]]~_**:
 
 ~~~console
 ▼ { name: "master" }
@@ -62,29 +70,26 @@ When we do this, our object ‘magically’ acquires a property called **_~&#95;
   ► [[Prototype]]: Object
 ~~~
 
-This property is a reference to the object **~prototype~**, which actually exists
+This property is a reference to the object **~prototype~**, which actually exists within the built-in native constructor **~Object~**.
 
-within the built-in native object **~Object~**
+In essence, this is a reference to the "chest of inheritance" that all descendants of constructor receive.
 
-In my view, this corresponds quite well with reality:
-![ico-20 question] Is it possible to inherit from the _class_ “grandfather”?
-
-______________________
+___
 
 @@@@
 
 ![](illustrations/cat-no.gif)
-Even a cat would understand that only a **specific** grandfather can leave you an inheritance
+In my view, this corresponds quite well with reality:<br /><br />![ico-20 question] Is it possible to inherit from abstract “grandfather”?<br /><br />Even a cat would understand that only a **specific** grandfather can leave you an inheritance
 
 @@@@
 
-__________________________
+___
 
-Thus, **~sample~** inherited from **~Object~**
+Thus, **~sample~** inherited from **~Object~**.
 
-To see what exactly **~sample~** inherited from **~Object~**, let’s expand its property **_~&#95;&#95;proto&#95;&#95;~_** in the console:
+To see what exactly **~sample~** inherited from **~Object~**, let’s expand its property **_~[[Prototype]]~_** in the console:
 
-~~~~console
+~~~console
 ▼ { name: "master" }
     name: "master"
   ► [[Prototype]]:
@@ -101,44 +106,28 @@ To see what exactly **~sample~** inherited from **~Object~**, let’s expand its
       ► __lookupSetter__: ƒ __lookupSetter__()
       ► get __proto__: ƒ __proto__()
       ► set __proto__: ƒ __proto__()
-~~~~
-
-The “grandfather” **~Object~** itself is not an inheritance
-
-It stands to reason that the “grandfather’s” inheritance is stored somewhere…
-
-It is stored in the **~prototype~** property of the “grandfather” (the **~Object~** object)
-
-Let’s check:
-
-^^^[Object.prototype]
-~~~console
-▼ {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
-  ► constructor: ƒ Object()
-  ► hasOwnProperty: ƒ hasOwnProperty()
-  ► isPrototypeOf: ƒ isPrototypeOf()
-  ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-  ► toLocaleString: ƒ toLocaleString()
-  ► toString: ƒ toString()
-  ► valueOf: ƒ valueOf()
-  ► __defineGetter__: ƒ __defineGetter__()
-  ► __defineSetter__: ƒ __defineSetter__()
-  ► __lookupGetter__: ƒ __lookupGetter__()
-  ► __lookupSetter__: ƒ __lookupSetter__()
-  ► get __proto__: ƒ __proto__()
-  ► set __proto__: ƒ __proto__()
-~~~
-^^^
-
-For example, the “inheritance” includes the method **_~hasOwnProperty~_**
-
-Let’s try using it:
-
-~~~js
-sample.hasOwnProperty('name')   // true
 ~~~
 
-Oops, we’ve got ~true~, i.e. the method works!
+![ico-20 green-ok] We assert that our instance **~sample~** of the chest **_~[[Prototype]]~_** was inherited from its ‘grandfather’ **~Object~**.
+
+![ico-20 green-ok] We also assert that the “grandfather’s” inheritance is stored in its property **~prototype~**.
+
+Let’s prove this.
+
+••••warn
+The property of the instance **sample**, which we see in the console as **_[[Prototype]]_**, is accessible from the code as **_&#95;&#95;proto&#95;&#95;_**.
+••••
+
+~~~demo
+> sample.__proto__ === Object.prototype
+< true
+~~~
+
+Please note that we are comparing two objects. Objects are a reference data type, so comparing objects means comparing the references to them. In other words, the inheritance obtained by the instance is a reference to the inheritance chest, which is stored in the **~prototype~** property of ‘grandfather’.
+
+So, we have confirmed that the ‘inheritance’ has been successfully obtained although it is in the form of a reference. ![ico-25 smile]
+
+This reference will be received by all instances of the constructor **~sample~**.
 
 So, inheritance has been successfully implemented ![ico-25 smile]
 
@@ -150,7 +139,9 @@ So, let’s summarise:
 ![ico-20 green-ok] the ‘heir’ receives the **_~&#95;&#95;proto&#95;&#95;~_** property
 ![ico-20 green-ok] the property **_~&#95;&#95;proto&#95;&#95;~_** is a reference to the  chest containing the inheritance (the object **~prototype~**)
 
-_________________________________________________________________
+![](illustrations/prototype.svg)
+
+___
 
 ## ![ico-25 icon] constructor⟪constructor⟫
 
@@ -177,7 +168,7 @@ And ‘grandad’ has a very specific role – he is **~constructor~**
 
 Now the question is: what made him a **_~constructor~_**?
 
-___________________________________________________________________
+___
 
 Let’s try the following ‘trick’:
 
@@ -273,7 +264,7 @@ We’ve previously come across the keyword **_~this~_** in the context of functi
 
 Let’s take another look
 
-_________________________________________________________________________
+___
 
 ## ![ico-25 icon] this⟪this⟫
 
@@ -328,7 +319,7 @@ In other words, every heir can make use of it, and at the moment it does so, the
 
 Got it? ![ico-25 smile]
 
-__________________________________________________________________________
+___
 
 ## ![ico-25 icon] The prototype chain⟪The_prototype_chain⟫
 
@@ -367,7 +358,7 @@ So if a property of that name exists at several levels, the one found first — 
 
 [%%%super в литералах объектов%%%](page/super-in-object-literals)
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] What new does⟪What_new_does⟫
 
@@ -539,7 +530,7 @@ fake.__proto__ = Date.prototype
 
 Further on in the course we shall meet functions that have no **[[Construct]]**: they cannot be called with **~new~**, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with **~new~** only. Each of them in its own lesson.
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] The Object constructor⟪The_Object_constructor⟫
 
@@ -566,8 +557,7 @@ var obj = {}
 obj.__proto__ = null
 ~~~
 
-_____________________________________________________
-
+___
 
 ### ![ico-20 icon] Static properties of Object⟪Static_properties_of_Object⟫
 
@@ -608,7 +598,7 @@ Properties and methods of the **Object** object that are not contained within th
 
 As they are not passed to instances, they are referred to as **_~static~_**
 
-____________________________________
+___
 
 Let’s use the method **~Object.create~** to create a new instance of the object:
 
@@ -634,7 +624,7 @@ and have successfully created an instance **~sample~**,
 whose first link in the prototype chain is a reference to the unnamed object ~{ type: "figure" }~,
 followed by a reference to the **_~prototype~_** property of the **~Object~** constructor
 
-_________________________________________
+___
 
 Let’s use the method **~Object.setPrototypeOf()~**:
 
@@ -674,7 +664,7 @@ Admittedly, we don’t have any class emulation here (the **~constructor~** prop
 
 But at least it’s all above board ![ico-25 smile]
 
-_______________________________________________________________________
+___
 
 ### ![ico-20 icon] Object.&#95;&#95;proto&#95;&#95;⟪Object.&#95;&#95;proto&#95;&#95;⟫
 
@@ -737,7 +727,7 @@ Now that’s what I call ‘Siamese twins’ ![ico-25 smile]
 | ~Object.&#95;&#95;proto&#95;&#95;~ | ~Function.prototype~ |
 | ~Function.prototype.&#95;&#95;proto&#95;&#95;~ | ~Object.prototype~ |
 
-_____________________________________________________
+___
 
 ## ![ico-25 cap] Example⟪Example⟫
 
@@ -871,6 +861,7 @@ var group = [
   }
 ]
 ~~~~
+
 and run the loop:
 
 ~~~js
@@ -886,11 +877,11 @@ for (var student of group) {
 
 Print the result to the console
 
-_____________________________________________________
+___
 
 ※※※exercises https://docs.google.com/forms/d/e/1FAIpQLSf-i0cr7AEXzSJrggqS1AgZz-OBW5ES-l_ntO1R4Q7XZqZaEw/viewform※※※
 
-__________________________________________________
+___
 
 [![ico-20 link] ^^Global_Objects^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects)
 [![ico-20 link] ^^Object-Oriented JavaScript^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript)
