@@ -500,5 +500,8 @@
 		"webpack-package-json",
 		"when-defined",
 		"while"
+	],
+	"maps": [
+		"Classes"
 	]
 }

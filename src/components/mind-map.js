@@ -283,6 +283,21 @@ class MindMap extends HTMLElement {
   }
 
   /**
+   * The lessons that have a map, from lessons/index.json — the registry the
+   * build writes. Fetched once per page load; null when it cannot be read
+   * or is older than the list, and then every map is asked for directly.
+   */
+  static listed () {
+    if (!MindMap.registry) {
+      MindMap.registry = fetch('lessons/index.json', { headers: { Accept: 'application/json' } })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => data && Array.isArray(data.maps) ? data.maps : null)
+        .catch(() => null)
+    }
+    return MindMap.registry
+  }
+
+  /**
    * The map file, fetched once per lesson and kept. Also the answer to
    * whether this lesson has a map at all: the contents panel asks before
    * offering the way in, because a line that opens an apology is worse than
@@ -295,6 +310,16 @@ class MindMap extends HTMLElement {
     const page = which || MindMap.page()
     if (this.loaded === page) return this.map
     this.loaded = page
+
+    // The registry says which lessons have a map, so a lesson without one
+    // costs no request — and leaves no 404 behind. Without the registry the
+    // file itself is asked: not knowing is not the same as knowing there is
+    // none.
+    const listed = await MindMap.listed()
+    if (listed && !listed.includes(page)) {
+      this.map = null
+      return this.map
+    }
 
     try {
       const response = await fetch(`maps/${page}.json`, { headers: { Accept: 'application/json' } })

@@ -91,7 +91,7 @@ ___
 ~~~console
 ▼ { name: "master" }
     name: "master"
-  ► [[Prototype]]:
+  ▼ [[Prototype]]:
       ► constructor: ƒ Object()
       ► hasOwnProperty: ƒ hasOwnProperty()
       ► isPrototypeOf: ƒ isPrototypeOf()
@@ -128,17 +128,20 @@ ___
 
 {{p34}}
 
+•••• question
 {{p35}}
+
+{{newWhy}}
+••••
 
 {{p36}}
 
-{{newWhy}}
-
+••••
 {{p37}}
-
 {{p38}}
 {{p39}}
 {{p40}}
+••••
 
 ![](illustrations/prototype.svg)
 
@@ -146,76 +149,339 @@ ___
 
 ## ![ico-25 icon] constructor
 
-{{p41}}
-
-{{p42}}
-
-{{p43}}
-
-{{p44}}
-
-{{p45}}
-
-{{p46}}
-
-{{p47}}
-{{p48}}
-
-{{p49}}
-
-{{p50}}
-
-{{p51}}
-
-{{p52}}
-
-___
-
-{{p53}}
+{{constructor_1}}
 
 ◘◘![ico-25 cap] **2**◘◘
 
 ~~~js
-console.dir(function Sigma () {})
+function User () {}
+
+var user = new User()
+
+user.name = 'Piter'
+
+console.dir(User)
+
+console.log(user)
 ~~~
 
-{{p54}}
-
-{{p55}}
+{{constructor_2}}
 
 ~~~console
-▼ ƒ Sigma()
+▼ ƒ User()
+    length: 0
+    name: "User"
+  ▼ prototype:
+      ► constructor: ƒ User()
+      ► [[Prototype]]: Object
     arguments: null
     caller: null
-    length: 0
-    name: "Sigma"
-  ▼ prototype:
-    ► constructor: ƒ Sigma()
-    ► [[Prototype]]: Object
   ► [[Prototype]]: ƒ ()
 ~~~
 
-{{p56}}
+~~~console
+▼ User {name: 'Piter'}
+    name: "Piter"
+  ▼ [[Prototype]]: Object
+    ► constructor: ƒ User()
+    ► [[Prototype]]: Object
+~~~
 
-{{p57}}
+{{constructor_3}}
 
-{{p58}}
+{{constructor_4}}
 
+{{constructor_5}}
+
+{{constructor_6}}
+
+~~~demo
+> User.prototype.constructor === user.__proto__.constructor
+< true
+~~~
+
+{{constructor_7}}:
+
+~~~js
+const clone = new user.__proto__.constructor()
+~~~
+
+{{constructor_8}}
+
+~~~demo
+> user.__proto__ === User.prototype
+< true
+> clone.__proto__ === User.prototype
+< true
+~~~
+
+^^{{constructor_9}}^^
+
+••••
+{{constructor_10}}
+••••
+
+☼☼☼ {{function_slogan}} ☼☼☼
+
+•••• none
+{{constructor_11}}
+
+{{constructor_12}}
+
+{{constructor_13}}
+{{constructor_14}}
+{{constructor_15}}
+{{constructor_16}}
+••••
+
+••••
+{{constructor_17}}
+{{constructor_18}}
+{{constructor_19}}
+••••
+
+◘◘![ico-25 cap] **3**◘◘
+
+~~~js
+function User (name = 'Unknown', speciality = 'developer') {
+  this.name = name
+  this.speciality = speciality
+}
+~~~
+
+~~~demo
+> var user = new User('Piter', 'worker')
+< undefined
+> user
+< ▼ User {name: 'Piter', speciality: 'worker'}
+<     name: "Piter"
+<     speciality: "worker"
+<   ▼ [[Prototype]]: Object
+<       ► constructor: ƒ User(name = 'Unknown', speciality = 'developer')
+<       ► [[Prototype]]: Object
+~~~
+
+![](illustrations/constructor.svg)
+
+___
+
+^^^[4]
+
+^^{{example}}^^
+
+~~~demo
+> var sigma = new (function Sigma () {})
+< undefined
+> var sample = new (function Sigma () {})
+< undefined
+> sigma.__proto__.constructor
+< ƒ Sigma () {}
+> sample.__proto__.constructor
+< ƒ Sigma () {}
+> sample.__proto__.constructor === sigma.__proto__.constructor
+< false
+~~~
+
+^^{{constructor_20}}^^
+^^{{constructor_21}}^^
+^^{{constructor_22}}^^
+^^{{constructor_23}}^^
+
+^^^
+___
+
+## ![ico-25 icon] {{delegation}}
+
+{{delegation_1}}
+{{delegation_2}}
+
+••••
+{{delegation_3}}
+••••
+
+{{delegation_4}}
+{{delegation_5}}
+
+••••
+{{delegation_6}}
+••••
+
+___
+
+### ![ico-20 icon] Object.setPrototypeOf
+
+{{setPrototypeOf_1}}
+
+~~~demo
+> var dev = new (function Developer () { this.name = 'Piter' })
+< undefined
+> var proto = { speciality: 'developer', profile: 'front-end' }
+< undefined
+> Object.setPrototypeOf(proto, null)
+< ► {speciality: 'developer', profile: 'front-end'}
+> Object.setPrototypeOf(dev, proto)
+< ▼ Developer {name: 'Piter'}
+<     name: "Piter"
+<   ▼ [[Prototype]]: Object
+<       profile: "front-end"
+<       speciality: "developer"
+> dev.__proto__
+< undefined
+> proto.__proto__
+< undefined
+~~~
+
+^^{{setPrototypeOf_2}}^^
+^^{{setPrototypeOf_3}}^^
+^^{{setPrototypeOf_4}}^^
+^^{{setPrototypeOf_5}}^^
+
+~~~demo
+> dev.__proto__.constructor
+! Uncaught TypeError: Cannot read properties of undefined (reading 'constructor')
+~~~
+
+{{another}}
+
+___
+
+### ![ico-20 icon] OLOO
+
+^^{{oloo_1}}^^
+
+◘◘![ico-25 cap] **5**◘◘
+
+~~~js
+const proto = {
+  say () {
+    return `Hi, I am ${this.name}`
+  }
+}
+
+const dev = Object.create(proto)
+dev.name = 'Piter'
+~~~
+
+^^{{oloo_2}}^^
+^^{{oloo_3}}^^
+
+◘◘![ico-25 cap] **6**◘◘
+
+~~~js
+var Employee = {
+  setName (name) {
+    this.name = name
+  },
+  getName () {
+    return this.name
+  }
+}
+
+var Developer = Object.create(Employee)
+
+Developer.setup = function (name, stack) {
+  this.setName(name)
+  this.stack = stack
+}
+
+Developer.code = function () {
+  return `${this.getName()} writes ${this.stack}`
+}
+~~~
+
+~~~demo
+> var dev = Object.create(Developer)
+< undefined
+> dev.setup('Piter', 'Vue.js')
+< undefined
+> dev.code()
+< 'Piter writes Vue.js'
+~~~
+
+^^{{oloo_4}}^^
+
+•••• none
+_dev_ → **_Developer_** → **_Employee_** → **_Object.prototype_**
+••••
+
+___
+
+### ![ico-20 icon] Object.getPrototypeOf()
+
+•••• warn
+{{oloo_8}}
+••••
+
+{{example}}
+
+~~~demo
+> const proto = Object.create(null)
+< undefined
+> const user = Object.create(null)
+< undefined
+> Object.setPrototypeOf(user, proto)
+< ► {}
+> proto.role = 'user'
+< 'user'
+> user
+< ▼ {}
+<    ▼ [[Prototype]]: Object
+<        role: "user"
+> user.__proto__
+< undefined
+> Object.getPrototypeOf(user)
+< ► {role: 'user'}
+> proto.__proto__
+< undefined
+> Object.getPrototypeOf(proto)
+< null
+~~~
+
+^^{{oloo_5}}^^
+
+~~~console
+    ▼ [[Prototype]]: Object
+~~~
+
+^^{{oloo_6}}^^
+
+^^{{oloo_7}}^^
+
+___
+
+Добавим объекту **~user~** из предыдущего примера свойство **~_name_~**:
+
+~~~demo
+> user.name = 'Piter'
+< 'Piter'
+> user.name
+< 'Piter'
+> user.role
+< 'user'
+> user
+< ▼ {name: 'Piter'}
+<      name: "Piter"
+<    ▼ [[Prototype]]: Object
+<        role: "user"
+~~~
+
+Свойство **~_name_~** объекта **~user~** является _собственным_ свойством, а свойство **~_role_~** - _унаследованным_, поскольку это свойство принадлежит объекту **~[[Prototype]]~**, однако мы получаем доступ к этому свойству так же, как и к свойству **~_name_~**.
+
+•••• warn
 {{p59}}
-
 {{p60}}
-
 {{p61}}
+••••
 
 {{p62}}
 
-~~~js
-var obj = new Sigma
-~~~
+___
 
-{{p63}}
+### ![ico-25 warn] {{anti_pattern}}
 
-{{p64}}
+{{anti_pattern_0}}
+
+◘◘![ico-25 cap] **7**◘◘
 
 ~~~js
 function Sigma () {}
@@ -227,132 +493,159 @@ var obj = {}
 obj.__proto__ = Sigma.prototype
 ~~~
 
-{{p65}}
+{{anti_pattern_1}}
 
-{{p66}}
-
-~~~js
-obj.__proto__ = Sigma.prototype
-~~~
-
-{{p67}}
-
-{{p68}}
-
-~~~js
-obj.say()
-~~~
-
-{{p69}}
-
-{{p70}}
-
-{{p71}}
-
-{{p72}}
-
-{{p73}}
-
-{{p74}}
-
-{{p75}}
-
-{{p76}}
-
-{{p77}}
-
-{{p78}}
-
-{{p79}}
+•••• error
+{{anti_pattern_2}}
+{{anti_pattern_3}}
+{{anti_pattern_4}}
+{{anti_pattern_5}}
+••••
 
 ___
 
 ## ![ico-25 icon] this
 
-{{p80}}
+![](illustrations/call-context.svg)
 
-{{p81}}
+{{call_context_1}}
 
-{{p82}}
+{{call_context_2}}
 
-{{p83}}
+{{call_context_3}}
 
-{{p84}}
+{{call_context_4}}
 
-{{p85}}
+{{call_context_5}}
+
+{{call_context_6}}
+
+◘◘![ico-25 cap] **8**◘◘
 
 ~~~js
-Sigma.prototype.say = function () {
-  console.log(`My name is ${this.name}`)
+function Post (author) {
+  this.published = Date.now()
+  this.author = author
+  this.title = prompt('Enter the title:')
+  this.text = prompt('Enter the text:')
+}
+
+Post.prototype.getAuthor = function () {
+  return `Post author: ${this.author}`
 }
 ~~~
 
-{{p86}}
-
-~~~js
-obj.name = 'Google'
+~~~demo
+> var post1 = new Post('Piter')
+< undefined
+> var post2 = new Post('Helen')
+< undefined
+> post1.getAuthor()
+< 'Piter'
+> post2.getAuthor()
+< 'Helen'
 ~~~
 
-{{p87}}
+{{call_context_7}}
+
+{{call_context_8}}
+
+{{call_context_9}}
+
+{{call_context_10}}
 
 ~~~js
-obj.say()   // My name is  Google
+Post.prototype.setPublisher = function (name) {
+  var ref = Object.getPrototypeOf(this)
+  ref.publisher = name
+}
 ~~~
 
-{{p88}}
+{{call_context_11}}
+{{call_context_12}}
 
-{{p89}}
-
-{{p90}}
-
-{{p91}}
-
-{{p92}}
-{{p93}}
-
-{{p94}}
-
-{{p95}}
-
-{{p96}}
-
-{{p97}}
-
-{{p98}}
+~~~demo
+> post1.setPublisher('Google')
+< undefined
+> post1.publisher
+< 'Google'
+> post2.publisher
+< 'Google'
+> post2.setPublisher('Youtube')
+< undefined
+> post1.publisher
+< 'Youtube'
+> post2.publisher
+< 'Youtube'
+~~~
 
 ___
 
-## ![ico-25 icon] {{p99}}
+## ![ico-25 icon] {{prototype_chain}}
 
-{{p100}}
+{{prototype_chain_1}}
 
 ~~~console
-▼ Sigma {name: "Google"}
-    name: "Google"
-  ▼ [[Prototype]]:
-    ► say: ƒ ()
-    ► constructor: ƒ Sigma()
-    ► [[Prototype]]: Object
+▼ Post {published: 1796284775075, author: 'Helen', title: 'Hi!', text: "I'm Helen!"}
+    author: "Helen"
+    published: 1796284775075
+    text: "I'm Helen!"
+    title: "Hi!"
+  ▼ [[Prototype]]: Object
+      ► getAuthor: ƒ ()
+        publisher: "Youtube"
+      ► setPublisher: ƒ (name)
+      ► constructor: ƒ Post(author)
+      ► [[Prototype]]: Object
+        ► constructor: ƒ Object()
+        ► hasOwnProperty: ƒ hasOwnProperty()
+        ► isPrototypeOf: ƒ isPrototypeOf()
+        ► propertyIsEnumerable: ƒ propertyIsEnumerable()
+        ► toLocaleString: ƒ toLocaleString()
+        ► toString: ƒ toString()
+        ► valueOf: ƒ valueOf()
+        ► __defineGetter__: ƒ __defineGetter__()
+        ► __defineSetter__: ƒ __defineSetter__()
+        ► __lookupGetter__: ƒ __lookupGetter__()
+        ► __lookupSetter__: ƒ __lookupSetter__()
+        ► __proto__: (...)
+        ► get __proto__: ƒ __proto__()
+        ► set __proto__: ƒ __proto__()
 ~~~
 
-{{p101}}
+{{prototype_chain_2}}
 
-{{p102}}
-{{p103}}
-{{p104}}
-{{p105}}
-{{p106}}
-{{p107}}
+{{prototype_chain_3}}
 
-{{p108}}
+^^{{prototype_chain_4}}^^
 
-{{p109}}
+{{prototype_chain_5}}
+{{prototype_chain_6}}
 
-{{p110}}
+~~~demo
+> post2.hasOwnProperty('author')
+< true
+> post2.propertyIsEnumerable('author')
+< true
+> post2.hasOwnProperty('constructor')
+< false
+> Object.getPrototypeOf(post2).hasOwnProperty('constructor')
+< true
+> Object.getPrototypeOf(post2).propertyIsEnumerable('constructor')
+< false
+~~~
 
-{{p111}}
+{{prototype_chain_7}}
 
-{{p112}}
+{{prototype_chain_8}}
+
+{{prototype_chain_9}}
+
+{{prototype_chain_10}}
+
+{{prototype_chain_11}}
+
+{{prototype_chain_12}}
 
 ^^![ico-25 pin] Из метода объекта до его прототипа можно дотянуться и напрямую —
 ключевым словом **~super~**, без всяких классов:^^
@@ -367,21 +660,27 @@ ___
 
 {{constructSlot}}
 
+•••• none
 {{constructTwo}}
 
 {{constructCall}}
 {{constructConstruct}}
+••••
 
 {{constructIsWhat}}
 
 {{constructExpression}}
 
-{{constructE1}}
-{{constructE2}}
-{{constructE3}}
-{{constructE4}}
-{{constructE5}}
-{{constructE6}}
+{{constructScheme}}
+
+•••• none
+{{step_1}}
+{{step_2}}
+{{step_3}}
+{{step_4}}
+{{step_5}}
+{{step_6}}
+••••
 
 {{constructWhoWorks}}
 
@@ -398,18 +697,17 @@ User.prototype.hello = function () {
   return 'Hi, ' + this.name
 }
 
-var byHand = {}                     // 4
-byHand.__proto__ = User.prototype   // 4
+var byHand = Object.create(User.prototype)   // 4
 
-byHand.init = User                  // 5
-byHand.init('Ann')                  // 5
+byHand.init = User                           // 5
+byHand.init('Ann')                           // 5
 delete byHand.init
 ~~~
 
 {{constructCompare}}
 
 ~~~js
-var byNew = new User('Ann')         // 1–6
+var byNew = new User('Ann')                  // 1–6
 ~~~
 
 ~~~demo
@@ -507,8 +805,7 @@ ___
 ~~~js
 var date = new Date(2020, 0, 1)
 
-var fake = {}
-fake.__proto__ = Date.prototype
+var fake = Object.create(Date.prototype)
 ~~~
 
 ~~~demo

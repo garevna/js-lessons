@@ -42,7 +42,7 @@ export const blackClass = `
 .accent-blue,
 .black b em,
 .black em b {
-  color: #09b;
+  color: #0BD;
   font-weight: 700;
   font-style: italic;
 }

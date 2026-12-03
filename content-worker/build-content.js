@@ -45,6 +45,20 @@ for (const lang of LANGS) {
 // it is a page that does not exist at all — that list is what "pages" means.
 registry.pages = registry.ru || []
 
+// Which lessons have a map of their own: public/maps/<page>.json. The page
+// used to find out by asking for the file, and every lesson without one left
+// a 404 in the server log and the Network tab — the line that makes a working
+// page look broken. With the list here, it asks only for maps that exist.
+// course.json is the course map, not a lesson's, and is not a page.
+const mapsDir = path.join(__dirname, '../public/maps')
+registry.maps = fs.existsSync(mapsDir)
+  ? fs.readdirSync(mapsDir)
+    .filter(name => name.endsWith('.json'))
+    .map(name => name.slice(0, -5))
+    .filter(name => registry.pages.includes(name))
+    .sort()
+  : []
+
 const target = path.join(dirPath, 'index.json')
 const text = JSON.stringify(registry, null, '\t') + '\n'
 
@@ -53,8 +67,8 @@ const text = JSON.stringify(registry, null, '\t') + '\n'
 const current = fs.existsSync(target) ? fs.readFileSync(target, 'utf-8') : null
 
 if (current === text) {
-  console.log(`lessons/index.json unchanged (${registry.pages.length} pages)`)
+  console.log(`lessons/index.json unchanged (${registry.pages.length} pages, ${registry.maps.length} lesson maps)`)
 } else {
   fs.writeFileSync(target, text, { encoding: 'utf-8' })
-  console.log(`lessons/index.json — ${registry.pages.length} pages, ${Object.keys(registry).length - 1} languages`)
+  console.log(`lessons/index.json — ${registry.pages.length} pages, ${LANGS.filter(lang => registry[lang]).length} languages, ${registry.maps.length} lesson maps`)
 }

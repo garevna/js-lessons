@@ -269,6 +269,20 @@ const watchSource = () => {
 
 watchSource()
 
+// A lesson map is a file in public/maps, and the registry lists which lessons
+// have one: a map added or removed has to reach that list, or the page never
+// asks for the new map. course.json is the course map — not a lesson's.
+const MAPS = path.join(root, 'public/maps')
+let mapsTimer = null
+
+if (fs.existsSync(MAPS)) {
+  fs.watch(MAPS, { persistent: true }, (event, file) => {
+    if (!file || !file.endsWith('.json') || file === 'course.json') return
+    clearTimeout(mapsTimer)
+    mapsTimer = setTimeout(refreshRegistry, PAUSE)
+  })
+}
+
 console.log(`
   Слежу за content/ — правь, страница пересоберётся сама (~0,35 с).
   И за src/ — стили и компоненты пересоберутся в бандлы (~1,5 с).
