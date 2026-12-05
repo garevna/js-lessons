@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" height="100%">
+  <!-- Сгенерировано tools/constructor-animation.js — правьте там. -->
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .a { animation-duration: 16s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+    .engine { animation-name: engine; transform-box: fill-box; transform-origin: 50% 100%; }
+    .eyes { animation-name: eyes; }
+    .pupils { animation-name: pupils; }
+    .dizzy { animation-name: dizzy; }
+    .gear { animation-name: gear; animation-timing-function: linear; transform-box: fill-box; transform-origin: center; }
+    .orb { animation-name: orb; transform-box: fill-box; transform-origin: 50% 100%; }
+    .fn { animation-name: fn; }
+    .proto { animation-name: proto; transform-box: fill-box; transform-origin: center; }
+    .protoLine { animation-name: protoLine; stroke-dasharray: 120; }
+    .protoHead { animation-name: protoHead; }
+    .protoLabel { animation-name: protoLabel; }
+    .linkHead { animation-name: linkHead; }
+    .thisHead { animation-name: thisHead; }
+    .object { animation-name: object; transform-box: fill-box; transform-origin: center; }
+    .slot { animation-name: slot; transform-box: fill-box; transform-origin: center; }
+    .wrench { animation-name: wrench; transform-box: view-box; transform-origin: 893px 423px; }
+    .link { animation-name: link; stroke-dasharray: 720; }
+    .linkLabel { animation-name: linkLabel; }
+    .thisArc { animation-name: thisArc; stroke-dasharray: 900; }
+    .thisLabel { animation-name: thisLabel; }
+    .propName { animation-name: propName; transform-box: fill-box; transform-origin: center; }
+    .propAge { animation-name: propAge; transform-box: fill-box; transform-origin: center; }
+    .tag { animation-name: tag; }
+
+    /* Без движения — финальный кадр: всё уже на месте. */
+    @media (prefers-reduced-motion: reduce) {
+      .a { animation-play-state: paused; animation-delay: -12s; }
+    }
+
+    @keyframes orb {
+      0.00% { opacity: 0; transform: translate(600px, -80px) scale(1) }
+      1.88% { opacity: 1; transform: translate(600px, -80px) scale(1) }
+      4.69% { opacity: 1; transform: translate(600px, 70px) scale(1) }
+      6.56% { opacity: 1; transform: translate(600px, 230px) scale(1.14, 0.84) }
+      7.81% { opacity: 1; transform: translate(600px, 178px) scale(0.94, 1.06) }
+      9.38% { opacity: 1; transform: translate(600px, 230px) scale(1.05, 0.95) }
+      10.31% { opacity: 1; transform: translate(600px, 228px) scale(1) }
+      91.25% { opacity: 1; transform: translate(600px, 228px) scale(1) }
+      96.25% { opacity: 0; transform: translate(600px, 228px) scale(1) }
+      100.00% { opacity: 0; transform: translate(600px, -80px) scale(1) }
+    }
+
+    @keyframes engine {
+      0.00% { transform: rotate(0deg) scale(1, 1) }
+      6.56% { transform: rotate(0deg) scale(1, 1) }
+      7.19% { transform: rotate(0deg) scale(1.08, 0.88) }
+      8.44% { transform: rotate(0deg) scale(0.96, 1.05) }
+      9.69% { transform: rotate(0deg) scale(1, 1) }
+      25.62% { transform: rotate(0deg) scale(1, 1) }
+      26.25% { transform: rotate(-5deg) scale(1, 1) }
+      26.88% { transform: rotate(5deg) scale(1, 1) }
+      27.50% { transform: rotate(-2deg) scale(1, 1) }
+      28.13% { transform: rotate(0deg) scale(1, 1) }
+      100.00% { transform: rotate(0deg) scale(1, 1) }
+    }
+
+    @keyframes eyes {
+      0.00% { opacity: 1 }
+      6.56% { opacity: 1 }
+      6.88% { opacity: 0 }
+      15.00% { opacity: 0 }
+      15.31% { opacity: 1 }
+      100.00% { opacity: 1 }
+    }
+
+    @keyframes dizzy {
+      0.00% { opacity: 0 }
+      6.56% { opacity: 0 }
+      6.88% { opacity: 1 }
+      15.00% { opacity: 1 }
+      15.31% { opacity: 0 }
+      100.00% { opacity: 0 }
+    }
+
+    @keyframes fn {
+      0.00% { opacity: 0; transform: translate(-160px, 330px) scale(1) }
+      15.00% { opacity: 1; transform: translate(-160px, 330px) scale(1) }
+      18.13% { opacity: 1; transform: translate(228px, 330px) scale(1) }
+      19.06% { opacity: 1; transform: translate(202px, 330px) scale(1) }
+      20.00% { opacity: 1; transform: translate(210px, 330px) scale(1) }
+      91.25% { opacity: 1; transform: translate(210px, 330px) scale(1) }
+      96.25% { opacity: 0; transform: translate(210px, 330px) scale(1) }
+      100.00% { opacity: 0; transform: translate(-160px, 330px) scale(1) }
+    }
+
+    @keyframes gear {
+      0.00% { transform: rotate(0deg) }
+      49.38% { transform: rotate(45deg) }
+      50.63% { transform: rotate(60deg) }
+      68.13% { transform: rotate(945deg) }
+      100.00% { transform: rotate(990deg) }
+    }
+
+    @keyframes proto {
+      0.00% { opacity: 0; transform: scale(0.3) }
+      20.63% { opacity: 0; transform: scale(0.3) }
+      22.50% { opacity: 1; transform: scale(1.08) }
+      23.44% { opacity: 1; transform: scale(1) }
+      91.25% { opacity: 1; transform: scale(1) }
+      96.25% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0.3) }
+    }
+
+    @keyframes protoLine {
+      0.00% { opacity: 0; stroke-dashoffset: 120 }
+      20.81% { opacity: 0; stroke-dashoffset: 120 }
+      20.94% { opacity: 1; stroke-dashoffset: 120 }
+      23.13% { opacity: 1; stroke-dashoffset: 0 }
+      91.25% { opacity: 1; stroke-dashoffset: 0 }
+      96.25% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 120 }
+    }
+
+    @keyframes protoHead {
+      0.00% { opacity: 0;  }
+      22.81% { opacity: 0;  }
+      23.13% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes protoLabel {
+      0.00% { opacity: 0;  }
+      22.50% { opacity: 0;  }
+      24.06% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes object {
+      0.00% { opacity: 0; transform: translate(600px, 360px) scale(0.2) }
+      27.19% { opacity: 0; transform: translate(600px, 360px) scale(0.2) }
+      27.50% { opacity: 1; transform: translate(600px, 360px) scale(0.2) }
+      31.25% { opacity: 1; transform: translate(976px, 330px) scale(1.08) }
+      32.50% { opacity: 1; transform: translate(958px, 330px) scale(0.97) }
+      33.44% { opacity: 1; transform: translate(960px, 330px) scale(1) }
+      67.50% { opacity: 1; transform: translate(960px, 330px) scale(1) }
+      68.75% { opacity: 1; transform: translate(960px, 330px) scale(1.06) }
+      70.00% { opacity: 1; transform: translate(960px, 330px) scale(1) }
+      91.25% { opacity: 1; transform: translate(960px, 330px) scale(1) }
+      96.25% { opacity: 0; transform: translate(960px, 330px) scale(1) }
+      100.00% { opacity: 0; transform: translate(600px, 360px) scale(0.2) }
+    }
+
+    @keyframes slot {
+      0.00% { opacity: 0; transform: scale(0) }
+      34.69% { opacity: 0; transform: scale(0) }
+      35.63% { opacity: 1; transform: scale(1.4) }
+      36.56% { opacity: 1; transform: scale(1) }
+      91.25% { opacity: 1; transform: scale(1) }
+      96.25% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0) }
+    }
+
+    @keyframes wrench {
+      0.00% { opacity: 0; transform: rotate(0deg) }
+      34.38% { opacity: 0; transform: rotate(0deg) }
+      35.00% { opacity: 1; transform: rotate(0deg) }
+      36.25% { opacity: 1; transform: rotate(-40deg) }
+      37.50% { opacity: 1; transform: rotate(20deg) }
+      38.75% { opacity: 1; transform: rotate(-40deg) }
+      40.00% { opacity: 1; transform: rotate(20deg) }
+      41.25% { opacity: 1; transform: rotate(-40deg) }
+      42.50% { opacity: 1; transform: rotate(0deg) }
+      43.75% { opacity: 0; transform: rotate(0deg) }
+      100.00% { opacity: 0; transform: rotate(0deg) }
+    }
+
+    @keyframes link {
+      0.00% { opacity: 0; stroke-dashoffset: 720 }
+      36.75% { opacity: 0; stroke-dashoffset: 720 }
+      36.88% { opacity: 1; stroke-dashoffset: 720 }
+      43.13% { opacity: 1; stroke-dashoffset: 0 }
+      91.25% { opacity: 1; stroke-dashoffset: 0 }
+      96.25% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 720 }
+    }
+
+    @keyframes linkHead {
+      0.00% { opacity: 0;  }
+      42.81% { opacity: 0;  }
+      43.13% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes linkLabel {
+      0.00% { opacity: 0;  }
+      42.50% { opacity: 0;  }
+      44.06% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes thisArc {
+      0.00% { opacity: 0; stroke-dashoffset: 900 }
+      47.38% { opacity: 0; stroke-dashoffset: 900 }
+      47.50% { opacity: 1; stroke-dashoffset: 900 }
+      51.88% { opacity: 1; stroke-dashoffset: 0 }
+      91.25% { opacity: 1; stroke-dashoffset: 0 }
+      96.25% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 900 }
+    }
+
+    @keyframes thisHead {
+      0.00% { opacity: 0;  }
+      51.56% { opacity: 0;  }
+      51.88% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes thisLabel {
+      0.00% { opacity: 0;  }
+      50.94% { opacity: 0;  }
+      52.50% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+
+    @keyframes propName {
+      0.00% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+      53.13% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+      53.44% { opacity: 1; transform: translate(282px, 266px) scale(0.4) }
+      55.94% { opacity: 1; transform: translate(596px, 116px) scale(0.8) }
+      58.44% { opacity: 1; transform: translate(923px, 345px) scale(1.18) }
+      59.38% { opacity: 1; transform: translate(923px, 345px) scale(1) }
+      91.25% { opacity: 1; transform: translate(923px, 345px) scale(1) }
+      96.25% { opacity: 0; transform: translate(923px, 345px) scale(1) }
+      100.00% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+    }
+
+    @keyframes propAge {
+      0.00% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+      58.75% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+      59.06% { opacity: 1; transform: translate(282px, 266px) scale(0.4) }
+      61.56% { opacity: 1; transform: translate(596px, 116px) scale(0.8) }
+      64.06% { opacity: 1; transform: translate(1003px, 345px) scale(1.18) }
+      65.00% { opacity: 1; transform: translate(1003px, 345px) scale(1) }
+      91.25% { opacity: 1; transform: translate(1003px, 345px) scale(1) }
+      96.25% { opacity: 0; transform: translate(1003px, 345px) scale(1) }
+      100.00% { opacity: 0; transform: translate(282px, 266px) scale(0.4) }
+    }
+
+    @keyframes tag {
+      0.00% { opacity: 0;  }
+      67.50% { opacity: 0;  }
+      70.00% { opacity: 1;  }
+      91.25% { opacity: 1;  }
+      96.25% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+      <circle cx="0" cy="0" r="1.2" fill="#284b7a" opacity="0.6" />
+    </pattern>
+
+    <!-- Область свечения — с запасом во все стороны: по умолчанию она
+         считается от рамки элемента, и у прямых линий съедает их целиком. -->
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <radialGradient id="engineGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#1d3557" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </radialGradient>
+    <radialGradient id="newGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="65%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </radialGradient>
+    <radialGradient id="fnGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3b2160" />
+      <stop offset="100%" stop-color="#14112b" />
+    </radialGradient>
+    <radialGradient id="objGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#132f52" />
+      <stop offset="100%" stop-color="#0a1324" />
+    </radialGradient>
+    <linearGradient id="protoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14332a" />
+      <stop offset="100%" stop-color="#0b1b2c" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="680" fill="#070d1b" />
+  <rect width="1200" height="680" fill="url(#grid)" />
+
+  <!-- линии — под фигурами: они выходят из-под краёв. Наконечники —
+       отдельные треугольники: маркер на конце пунктира виден и тогда,
+       когда сама линия ещё не прорисована. -->
+  <path class="a protoLine" d="M 210 432 L 210 532" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+  <polygon class="a protoHead" points="0,0 -18,-10 -18,10" fill="#22d3ee" transform="translate(210 546) rotate(90)" />
+  <path class="a link" d="M 893 423 C 800 560, 520 612, 346 592" fill="none" stroke="#e879f9" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+  <polygon class="a linkHead" points="0,0 -18,-10 -18,10" fill="#e879f9" transform="translate(332 590) rotate(186.7)" />
+  <path class="a thisArc" d="M 282 266 C 360 70, 820 50, 896 192" fill="none" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)" />
+  <polygon class="a thisHead" points="0,0 -18,-10 -18,10" fill="#fbbf24" transform="translate(904 208) rotate(61.8)" />
+
+  <!-- User.prototype: при функции с рождения -->
+  <g transform="translate(210, 580)">
+    <g class="a proto">
+      <rect x="-120" y="-34" width="240" height="68" rx="14" fill="url(#protoGrad)" stroke="#4ade80" stroke-width="4" filter="url(#glow)" />
+      <text y="9" text-anchor="middle" fill="#86efac" class="mono" font-size="23" font-weight="700">User.prototype</text>
+    </g>
+  </g>
+  <text class="a protoLabel mono" x="226" y="498" fill="#67e8f9" font-size="21" font-weight="700">prototype</text>
+
+  <!-- функция User: шестерёнка с глазами и ƒ на груди -->
+  <g class="a fn">
+    <text y="-122" text-anchor="middle" fill="#f5d0fe" class="mono" font-size="28" font-weight="800">User</text>
+    <g class="a gear">
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(0)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(45)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(90)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(135)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(180)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(225)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(270)" />
+      <rect x="-13" y="-100" width="26" height="28" rx="5" fill="#e879f9" transform="rotate(315)" />
+      <circle r="80" fill="url(#fnGrad)" stroke="#e879f9" stroke-width="5" />
+    </g>
+    <circle cx="-24" cy="-36" r="10" fill="#fdf4ff" />
+    <circle cx="24" cy="-36" r="10" fill="#fdf4ff" />
+    <circle cx="-21" cy="-34" r="4.5" fill="#1e1035" />
+    <circle cx="27" cy="-34" r="4.5" fill="#1e1035" />
+    <text y="40" text-anchor="middle" fill="#fdf4ff" class="mono" font-size="66" font-weight="800">ƒ</text>
+  </g>
+
+  <!-- движок -->
+  <g transform="translate(600, 360)">
+    <g class="a engine">
+      <rect x="-124" y="-4" width="30" height="66" rx="13" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="94" y="-4" width="30" height="66" rx="13" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="-64" y="96" width="46" height="20" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="18" y="96" width="46" height="20" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="-96" y="-100" width="192" height="200" rx="36" fill="url(#engineGrad)" stroke="#38bdf8" stroke-width="5" filter="url(#glow)" />
+
+      <g class="a eyes">
+        <circle cx="-38" cy="-42" r="19" fill="#070d1b" stroke="#67e8f9" stroke-width="3" />
+        <circle cx="38" cy="-42" r="19" fill="#070d1b" stroke="#67e8f9" stroke-width="3" />
+        <g class="a pupils">
+          <circle cx="-33" cy="-40" r="8" fill="#fef08a" />
+          <circle cx="43" cy="-40" r="8" fill="#fef08a" />
+        </g>
+      </g>
+      <g class="a dizzy" fill="#fef08a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="56" font-weight="800" text-anchor="middle">
+        <text x="-38" y="-24">×</text>
+        <text x="38" y="-24">×</text>
+      </g>
+
+      <path d="M -26 6 Q 0 26 26 6" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+      <rect x="-46" y="38" width="92" height="46" rx="10" fill="#fde047" />
+      <text y="72" text-anchor="middle" fill="#1e1b08" class="mono" font-size="31" font-weight="900">V8</text>
+    </g>
+  </g>
+
+  <!-- объект: сначала пустой -->
+  <g class="a object">
+    <circle r="122" fill="url(#objGrad)" stroke="#22d3ee" stroke-width="4.5" filter="url(#glow)" />
+    <text x="-97" y="30" text-anchor="middle" fill="#67e8f9" class="mono" font-size="92" font-weight="700">{</text>
+    <text x="97" y="30" text-anchor="middle" fill="#67e8f9" class="mono" font-size="92" font-weight="700">}</text>
+  </g>
+
+  <!-- собственные свойства, которые записывает функция -->
+  <g class="a propName">
+    <rect x="-35" y="-23" width="70" height="46" rx="9" fill="#2b1738" stroke="#e879f9" stroke-width="3" />
+    <text y="7" text-anchor="middle" fill="#f5d0fe" class="mono" font-size="19" font-weight="700">name</text>
+  </g>
+  <g class="a propAge">
+    <circle r="29" fill="#0f293a" stroke="#38bdf8" stroke-width="3" />
+    <text y="7" text-anchor="middle" fill="#bae6fd" class="mono" font-size="20" font-weight="700">age</text>
+  </g>
+
+  <!-- болт и ключ: ссылку прикручивает движок -->
+  <circle class="a slot" cx="893" cy="423" r="10" fill="#e879f9" stroke="#fdf4ff" stroke-width="2.5" />
+  <g class="a wrench">
+    <line x1="893" y1="423" x2="962" y2="360" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+    <circle cx="893" cy="423" r="20" fill="none" stroke="#cbd5e1" stroke-width="9" />
+    <rect x="880" y="392" width="26" height="22" fill="#070d1b" transform="rotate(-42 893 423)" />
+  </g>
+
+  <!-- 1. new — шапкой на голове движка -->
+  <g class="a orb">
+    <circle r="36" fill="url(#newGrad)" stroke="#fef9c3" stroke-width="3" filter="url(#glow)" />
+    <text y="8" text-anchor="middle" fill="#1e1b08" class="mono" font-size="23" font-weight="900">new</text>
+  </g>
+
+  <!-- подписи связей -->
+  <g class="a linkLabel">
+    <rect x="574" y="514" width="172" height="36" rx="8" fill="#170e29" stroke="#e879f9" stroke-width="1.6" />
+    <text x="660" y="539" text-anchor="middle" fill="#f5d0fe" class="mono" font-size="21" font-weight="700">[[Prototype]]</text>
+  </g>
+  <g class="a thisLabel">
+    <rect x="556" y="78" width="84" height="36" rx="8" fill="#1e190b" stroke="#fbbf24" stroke-width="1.6" />
+    <text x="598" y="103" text-anchor="middle" fill="#fde68a" class="mono" font-size="23" font-weight="800">this</text>
+  </g>
+
+  <!-- 6. значение выражения -->
+  <g class="a tag">
+    <text x="960" y="190" text-anchor="middle" fill="#fde68a" class="mono" font-size="28" font-weight="800">user</text>
+  </g>
+</svg>

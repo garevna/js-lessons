@@ -7,12 +7,12 @@ A **prototype** is an **_object_**
 ••••
 
 @@@@
-The predecessor to JavaScript in terms of the prototype-based inheritance model is the language [<img src="images/self-logo.png" width="80"/>](http://www.selflanguage.org/)
+The predecessor of JS in terms of the prototype-based inheritance model is the language [Self](http://www.selflanguage.org/)
 <img src="images/self-logo.png"/>
 @@@@
 
-The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~new~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects.
-What **~new~** really does we shall work out in this lesson.
+The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~_new_~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects.
+What **~_new_~** really does we shall work out in this lesson.
 
 ••A _class_ is an abstraction; an _object_ is an instantiation••
 
@@ -41,7 +41,7 @@ ___
 So here’s the thing:
 
 ••••
-![ico-25 yes] **In JS, inheritance occurs from an _object_, not a _class_**,
+in JS, inheritance comes from an _object_, not from a **_class_**,
 
 i.e. from a _specific instance_, not from an **_abstraction_**.
 
@@ -62,7 +62,7 @@ var sample = {
 }
 ~~~
 
-When we do this, our object ‘magically’ acquires a property called **_~[[Prototype]]~_**:
+When we do this, our object ‘magically’ acquires a property called _~^^[[Prototype]]^^~_:
 
 ~~~console
 ▼ { name: "master" }
@@ -70,7 +70,7 @@ When we do this, our object ‘magically’ acquires a property called **_~[[Pro
   ► [[Prototype]]: Object
 ~~~
 
-This property is a reference to the object **~prototype~**, which actually exists within the built-in native constructor **~Object~**.
+This property is a reference to the object stored in the **~_prototype_~** property of the built-in constructor **~Object~**.
 
 In essence, this is a reference to the "chest of inheritance" that all descendants of constructor receive.
 
@@ -87,12 +87,12 @@ ___
 
 Thus, **~sample~** inherited from **~Object~**.
 
-To see what exactly **~sample~** inherited from **~Object~**, let’s expand its property **_~[[Prototype]]~_** in the console:
+To see what exactly **~sample~** inherited from **~Object~**, let’s expand its property _~^^[[Prototype]]^^~_ in the console:
 
 ~~~console
 ▼ { name: "master" }
     name: "master"
-  ► [[Prototype]]:
+  ▼ [[Prototype]]:
       ► constructor: ƒ Object()
       ► hasOwnProperty: ƒ hasOwnProperty()
       ► isPrototypeOf: ƒ isPrototypeOf()
@@ -108,14 +108,14 @@ To see what exactly **~sample~** inherited from **~Object~**, let’s expand its
       ► set __proto__: ƒ __proto__()
 ~~~
 
-![ico-20 green-ok] We assert that our instance **~sample~** of the chest **_~[[Prototype]]~_** was inherited from its ‘grandfather’ **~Object~**.
+![ico-20 green-ok] We assert that our instance **~sample~** of the chest _~^^[[Prototype]]^^~_ was inherited from its ‘grandfather’ **~Object~**.
 
-![ico-20 green-ok] We also assert that the “grandfather’s” inheritance is stored in its property **~prototype~**.
+![ico-20 green-ok] We also assert that the inheritance of “grandfather” **~Object~** is stored in its property **~_prototype_~**.
 
 Let’s prove this.
 
 ••••warn
-The property of the instance **sample**, which we see in the console as **_[[Prototype]]_**, is accessible from the code as **_&#95;&#95;proto&#95;&#95;_**.
+The property of the instance **sample**, which we see in the console as _[[Prototype]]_, is accessible from the code as _&#95;&#95;proto&#95;&#95;_.
 ••••
 
 ~~~demo
@@ -123,23 +123,26 @@ The property of the instance **sample**, which we see in the console as **_[[Pro
 < true
 ~~~
 
-Please note that we are comparing two objects. Objects are a reference data type, so comparing objects means comparing the references to them. In other words, the inheritance obtained by the instance is a reference to the inheritance chest, which is stored in the **~prototype~** property of ‘grandfather’.
+Please note that we are comparing two objects. Objects are a reference data type, so comparing objects means comparing the references to them. In other words, the inheritance obtained by the instance is a reference to the inheritance chest, which is stored in the **~_prototype_~** property of ‘grandfather’.
 
 So, we have confirmed that the ‘inheritance’ has been successfully obtained although it is in the form of a reference. ![ico-25 smile]
 
-This reference will be received by all instances of the constructor **~sample~**.
+Every object created with a literal or with the **~Object~** constructor gets this very same reference.
 
-So, inheritance has been successfully implemented ![ico-25 smile]
+•••• question
+Why do we even need the keyword **_new_**?
 
-![ico-25 question] Why do we even need the keyword **~new~**?
-
-Good question. We have just got an heir with no **~new~** at all: we wrote a literal, and grandad’s chest is ours already. That would not work in Java: there **~new~** is the only way to ‘give birth’ to an object from a class. In JS, **~new~** is a jacket at a family party: put on to look like Java, and very respectable it looks too. There is no class behind it — only the same objects and references to the chest. What work **~new~** does after all, we shall honestly work out below, in the section ‘What new does’ ![ico-25 smile]
+Good question. We have just got an heir with no **_new_** at all: we wrote a literal, and grandad’s chest is ours already. That would not work in **Java**: there **_new_** is the only way to ‘give birth’ to an object from a class. In _JS_, **_new_** is a jacket at a family party: put on to look like **Java**, and very respectable it looks too. There is no class behind it — only the same objects and references to the chest. What work **_new_** does after all, we shall honestly work out below, in the section ‘What new does’ ![ico-25 smile]
+••••
 
 So, let’s summarise:
 
-![ico-20 green-ok] ‘inheritance’ is stored in the **~prototype~** property of the ‘grandfather’
-![ico-20 green-ok] the ‘heir’ receives the **_~&#95;&#95;proto&#95;&#95;~_** property
-![ico-20 green-ok] the property **_~&#95;&#95;proto&#95;&#95;~_** is a reference to the  chest containing the inheritance (the object **~prototype~**)
+••••
+![ico-20 green-ok] ‘inheritance’ is stored in the _prototype_ property of the ‘grandfather’;
+![ico-20 green-ok] the ‘heir’ receives the _&#95;&#95;proto&#95;&#95;_ property (which appears in the console as _[[Prototype]]_);
+![ico-20 green-ok] the property _&#95;&#95;proto&#95;&#95;_ is a reference to the ‘inheritance chest’;
+![ico-20 green-ok] The prototype object is a reference data type; therefore, both the _prototype_ property of the ‘grandfather’ and the _&#95;&#95;proto&#95;&#95;_ property of all its ‘descendants’ are references to the same object (‘the chest of inheritance’).
+••••
 
 ![](illustrations/prototype.svg)
 
@@ -147,76 +150,352 @@ ___
 
 ## ![ico-25 icon] constructor⟪constructor⟫
 
-Now let’s look at the first thing we see in the constructor’s **~prototype~** object and in the instance’s **_~&#95;&#95;proto&#95;&#95;~_** property
-
-This is the **~constructor~** property
-
-Its value is ••_ ƒ_ Object()••
-
-The letter ~ ƒ~ tells us that this is a function
-
-~Object()~ tells us that this function is the constructor **~Object~**
-
-So, we have established that the built-in native object **~Object~**:
-
-• is a function
-• acts as **~constructor~**
-
-Thus, in the inheritance chest (the **~prototype~** object) there is a reference to the ‘grandfather’ from whom inheritance is derived
-
-Furthermore, the ‘grandfather’ is a **function**
-
-And ‘grandad’ has a very specific role – he is **~constructor~**
-
-Now the question is: what made him a **_~constructor~_**?
-
-___
-
-Let’s try the following ‘trick’:
+Let’s declare a function called **~User~** and call it using the keyword **~_new_~**:
 
 ◘◘![ico-25 cap] **2**◘◘
 
 ~~~js
-console.dir(function Sigma () {})
+function User () {}
+
+var user = new User()
+
+user.name = 'Piter'
+
+console.dir(User)
+
+console.log(user)
 ~~~
 
-and note the presence of the property **~prototype~**,
-
-which contains the property **~constructor~**
+Now let’s pay attention to the first thing we see in the object **~_prototype_~** of the **~User~** function and in the _~^^[[Prototype]]^^~_ property of the instance **~user~**: it is the property **~_constructor_~**:
 
 ~~~console
-▼ ƒ Sigma()
+▼ ƒ User()
+    length: 0
+    name: "User"
+  ▼ prototype:
+      ► constructor: ƒ User()
+      ► [[Prototype]]: Object
     arguments: null
     caller: null
-    length: 0
-    name: "Sigma"
-  ▼ prototype:
-    ► constructor: ƒ Sigma()
-    ► [[Prototype]]: Object
   ► [[Prototype]]: ƒ ()
 ~~~
 
-Where does the property **~constructor~** point to? – to the function **_~Sigma~_**
-
-In other words, its ‘inheritance chest’ is ready from the moment it is born
-
-It already holds the inheritance for its future instances. Why it can be called with **~new~** is another question, and we shall find the answer below, in the section ‘What new does’
-
-Let’s refer to such objects as “**constructors**” rather than “_grandfathers_” – this is closer to the semantics of the language
-
-And once again, I draw your attention to the fact that everything here is entirely concrete; there are no abstractions, no classes – only objects (functions are objects too)
-
-The entirely concrete function **_~Sigma~_** is already ready to pass on its entirely concrete object **~prototype~** to its descendants as inheritance
-
-All that remains is to call it using the keyword **~new~**:
-
-~~~js
-var obj = new Sigma
+~~~console
+▼ User {name: 'Piter'}
+    name: "Piter"
+  ▼ [[Prototype]]: Object
+    ► constructor: ƒ User()
+    ► [[Prototype]]: Object
 ~~~
 
-and we’ll get a descendant...
+That is, the function **~User~** is the **~_constructor_~**.
 
-But is it possible to pass on inheritance without **~new~**?
+We also see that the function has a **~_prototype_~** property. It holds an object, and that object has a **~_constructor_~** property — a reference to the function **~User~** itself.
+
+The _~^^[[Prototype]]^^~_ of the **~user~** instance refers to that very same object, so through it we also reach **~_constructor_~**, i.e. the function **~User~**.
+
+Let’s check that both references point to the same function:
+
+~~~demo
+> User.prototype.constructor === user.__proto__.constructor
+< true
+~~~
+
+So, the **~user~** instance has a reference to both the **~User~** function and its prototype. The paradox is that now each instance can create new instances using the reference to the constructor function that is stored in its prototype:
+
+~~~js
+const clone = new user.__proto__.constructor()
+~~~
+
+Let’s ensure that the _~^^[[Prototype]]^^~_ property of the **~clone~** instance is a reference to the **~_prototype_~** object of the **~User~** function:
+
+~~~demo
+> user.__proto__ === User.prototype
+< true
+> clone.__proto__ === User.prototype
+< true
+~~~
+
+^^Thus, our ‘grandfather’ is a **_function_**, i.e. an acting agent, not some kind of scheme. In addition, in the ‘inheritance chest’ (the **~_prototype_~** object) there is a reference to the ‘grandfather’ from whom the inheritance was obtained.^^
+
+••••
+Such references are called **cyclical**: the _prototype_ object refers to the function through its **_constructor_** property, and the function refers back to that object through its _prototype_ property.
+••••
+
+☼☼☼ Funcs are our jam! ☼☼☼
+
+•••• none
+We see that **_functions are the basis of the prototype inheritance model._**
+
+The question is what a constructor function does during the instance creation process.
+
+The point is that the body of any function contains some code that is executed when the function is called.
+Every function has a reference to the call context _this_ at the moment of its call.
+When a function is called as a constructor, the call context will be the newly created **instance**.
+What does a constructor function do? It creates its **own** properties on the instance it creates using the _this_ reference.
+••••
+
+••••
+So, the function participates in the creation of an instance in two ways:
+![ico-20 green-ok] Passive participation: it stores **_inheritance_** for future instances.
+![ico-20 green-ok] Active participation: it creates its _own properties_ on the instance.
+••••
+
+◘◘![ico-25 cap] **3**◘◘
+
+~~~js
+function User (name = 'Unknown', speciality = 'developer') {
+  this.name = name
+  this.speciality = speciality
+}
+~~~
+
+~~~demo
+> var user = new User('Piter', 'worker')
+< undefined
+> user
+< ▼ User {name: 'Piter', speciality: 'worker'}
+<     name: "Piter"
+<     speciality: "worker"
+<   ▼ [[Prototype]]: Object
+<       ► constructor: ƒ User(name = 'Unknown', speciality = 'developer')
+<       ► [[Prototype]]: Object
+~~~
+
+![](illustrations/constructor.svg)
+
+___
+
+^^^[4]
+
+^^Let's consider such an example:^^
+
+~~~demo
+> var sigma = new (function Sigma () {})
+< undefined
+> var sample = new (function Sigma () {})
+< undefined
+> sigma.__proto__.constructor
+< ƒ Sigma () {}
+> sample.__proto__.constructor
+< ƒ Sigma () {}
+> sample.__proto__.constructor === sigma.__proto__.constructor
+< false
+~~~
+
+^^For creating two instances **~sigma~** and **~sample~**, we used the functional expression **_~(function Sigma () {})~_**.^^
+^^![ico-25 warn] Note that outside the parentheses, the name **~_Sigma_~** is not visible. That is, when creating the next instance, this would be a new function.^^
+^^Both instances received the property **_~&#95;&#95;proto&#95;&#95;~_** (_~^^[[Prototype]]^^~_), which is a reference to the **~_prototype_~** property of the constructor, i.e., a certain function declared using the functional expression **_~(function Sigma () {})~_**.^^
+^^![ico-25 warn] As a result of evaluating the two functional expressions used when creating the instances **~sigma~** and **~sample~**, two references to different functions were created, and these references were stored in the **_~&#95;&#95;proto&#95;&#95;.constructor~_** property of each instance.^^
+
+^^^
+___
+
+## ![ico-25 icon] Delegation instead of inheritance⟪Delegation_instead_of_inheritance⟫
+
+In the class-based inheritance model, objects are assembled according to class blueprints. All their properties and methods are hardcoded in the class and copied into the new object during creation.
+In JavaScript, things are different: here we deal only with objects, not blueprints. Even a constructor function is an object. It has a special property called **~_prototype_~**.
+
+••••
+When a new instance is created (via **_new_**), the engine creates an empty object whose hidden reference points to the _prototype_ of the constructor function from the moment it is born. It is thanks to this reference that the new object becomes an **instance** of the constructor function. This is the reference we see in the console as _[[Prototype]]_.
+••••
+
+What happens when we access a property that doesn't exist in the instance itself? The instance doesn't go to the constructor — it directly accesses the prototype via its hidden reference: 'I don't have this, check your own.'
+If the prototype finds the property — it returns its value; if not — it continues along the prototype chain until it hits emptiness (~null~), and then returns ~undefined~.
+
+••••
+Therefore, **delegation** is a much more accurate name for this model than _inheritance_: objects don't copy anything from each other, but simply delegate the search for missing properties to their prototype.
+••••
+
+___
+
+### ![ico-20 icon] Object.setPrototypeOf⟪Object.setPrototypeOf⟫
+
+With the help of the **~_Object.setPrototypeOf()_~** method, you can establish such a connection between objects without using the **~_new_~** keyword.
+
+~~~demo
+> var dev = new (function Developer () { this.name = 'Piter' })
+< undefined
+> var proto = { speciality: 'developer', profile: 'front-end' }
+< undefined
+> Object.setPrototypeOf(proto, null)
+< ► {speciality: 'developer', profile: 'front-end'}
+> Object.setPrototypeOf(dev, proto)
+< ▼ Developer {name: 'Piter'}
+<     name: "Piter"
+<   ▼ [[Prototype]]: Object
+<       profile: "front-end"
+<       speciality: "developer"
+> dev.__proto__
+< undefined
+> proto.__proto__
+< undefined
+~~~
+
+^^There are two oddities here. The first: _~dev.&#95;&#95;proto&#95;&#95;~_ returned ~undefined~, although **~dev~** does have a prototype — **~proto~**. The thing is, **_~&#95;&#95;proto&#95;&#95;~_** is not an own property of an object but the get/set pair we saw in the console inside **~Object.prototype~**. We cut the chain: **~proto~** no longer has a prototype (~null~), so **~Object.prototype~** is gone from the chain of **~dev~** — and that pair went with it.^^
+^^The second: the console still prints _~Developer {name: 'Piter'}~_. This name comes not from the JavaScript language but from the engine's internal data (V8, for example), which the browser console or Node.js displays. JS code cannot reach it.^^
+^^The object **~dev~** itself no longer remembers the function ~_Developer_~: there is no **~_constructor_~** property either in it or in **~proto~**, and the chain ends there. Delegation still works, though — everything in **~proto~** is available to **~dev~**:^^
+
+~~~demo
+> dev.constructor
+< undefined
+> dev.speciality
+< 'developer'
+~~~
+
+There are also other ways to create objects without a constructor and inheritance through its **~_prototype_~** property. These include factory methods, which we will discuss later, and other approaches.
+
+___
+
+### ![ico-20 icon] OLOO⟪OLOO⟫
+
+^^In the middle of the 2000s, Douglas Crockford (author of **JavaScript: The Good Parts**) proposed stopping to pretend that JavaScript has classes and instead linking objects directly. He popularized a pattern that in the ES5 standard became the **~_Object.create()_~** method:^^
+
+◘◘![ico-25 cap] **5**◘◘
+
+~~~js
+const proto = {
+  say () {
+    return `Hi, I am ${this.name}`
+  }
+}
+
+const dev = Object.create(proto)
+dev.name = 'Piter'
+~~~
+
+^^In the series of books _You Don't Know JS_, Kyle Simpson developed the idea of Crockford into a full-fledged architectural style **OLOO** (_Objects Linked to Other Objects_).^^
+^^The essence of OLOO lies in abandoning the mental model of 'parent → child' in favor of behavior delegation (_Behavior Delegation_) between equal objects.^^
+
+◘◘![ico-25 cap] **6**◘◘
+
+~~~js
+var Employee = {
+  setName (name) {
+    this.name = name
+  },
+  getName () {
+    return this.name
+  }
+}
+
+var Developer = Object.create(Employee)
+
+Developer.setup = function (name, stack) {
+  this.setName(name)
+  this.stack = stack
+}
+
+Developer.code = function () {
+  return `${this.getName()} writes ${this.stack}`
+}
+~~~
+
+~~~demo
+> var dev = Object.create(Developer)
+< undefined
+> dev.setup('Piter', 'Vue.js')
+< undefined
+> dev.code()
+< 'Piter writes Vue.js'
+~~~
+
+^^With **OLOO**, we eliminate the confusion with **~_new_~**, the lost context ~_this_~ when forgetting **~_new_~**, and the properties ~_.prototype_~ and ~_.constructor_~. The chain of connections is maximally transparent:^^
+
+•••• none
+_dev_ → **_Developer_** → **_Employee_** → _Object.prototype_
+••••
+
+___
+
+### ![ico-20 icon] Object.getPrototypeOf()⟪Object.getPrototypeOf⟫
+
+•••• warn
+The property _&#95;&#95;proto&#95;&#95;_ is considered deprecated in modern JavaScript: it depends on the presence of _Object.prototype_ in the chain and can be easily broken or overwritten (for example, when parsing JSON with the key '_&#95;&#95;proto&#95;&#95;_'). Instead, static methods **_Object.getPrototypeOf()_** and **_Object.setPrototypeOf()_** are always used, which directly access the internal slot _[[Prototype]]_ bypassing the inheritance chain.
+••••
+
+Let's consider such an example:
+
+~~~demo
+> const proto = Object.create(null)
+< undefined
+> const user = Object.create(null)
+< undefined
+> Object.setPrototypeOf(user, proto)
+< ► {}
+> proto.role = 'user'
+< 'user'
+> user
+< ▼ {}
+<    ▼ [[Prototype]]: Object
+<        role: "user"
+> user.__proto__
+< undefined
+> Object.getPrototypeOf(user)
+< ► {role: 'user'}
+> proto.__proto__
+< undefined
+> Object.getPrototypeOf(proto)
+< null
+~~~
+
+^^And don't let the line in the console confuse you:^^
+
+~~~console
+    ▼ [[Prototype]]: Object
+~~~
+
+^^The console labels this way any object it found no other name for. In fact, neither **~user~** nor **~proto~** is connected to **~Object~**: their chain is **~user~** → **~proto~** → ~null~.^^
+
+^^That is why they have no **_~&#95;&#95;proto&#95;&#95;~_** either: this get/set pair lives in **~Object.prototype~**, which is not in their chain. Inheritance still works, though: everything in the object **~proto~** is available to the object **~user~**.^^
+
+___
+
+^^Let's add the property **~_name_~** to the object **~user~** from the previous example:^^
+
+~~~demo
+> user.name = 'Piter'
+< 'Piter'
+> user.name
+< 'Piter'
+> user.role
+< 'user'
+> user
+< ▼ {name: 'Piter'}
+<      name: "Piter"
+<    ▼ [[Prototype]]: Object
+<        role: "user"
+~~~
+
+The property **~_name_~** of the object **~user~** is an _own_ property, while the property **~_role_~** is an _inherited_ property, since this property belongs to the object _~^^[[Prototype]]^^~_, but we access this property in the same way as we do with the property **~_name_~**.
+
+•••• warn
+Since the prototype is an object, instances ‘inherit’ a set of properties and methods from it. What this means is that all properties and methods present in the prototype object will be accessible to every instance, and the instance will be able to access them in the same way as its own properties; however, these properties and methods are not the instance’s own properties. These are _inherited_ properties and methods.
+The difference between **own** and _inherited_ properties is very significant: own properties belong to each instance separately — color or size, for example — while inherited ones are shared by all. Change a value in the prototype itself, and every instance sees the new value at once.
+••••
+
+But assignment through an instance does not change the prototype: it creates an **own** property with the same name on the instance, and that property hides the inherited one. This is called **shadowing**:
+
+~~~demo
+> user.role = 'admin'
+< 'admin'
+> proto.role
+< 'user'
+> delete user.role
+< true
+> user.role
+< 'user'
+~~~
+
+The real danger is elsewhere: if the prototype holds an array or an object and an instance **changes** it (adds an item to the array, say), every instance sees the change — there is only one such array for all of them.
+
+___
+
+### ![ico-25 warn] Anti-pattern⟪Anti-pattern⟫
+
+Anti-pattern of inheritance without **~_new_~**
+
+◘◘![ico-25 cap] **7**◘◘
 
 ~~~js
 function Sigma () {}
@@ -226,169 +505,208 @@ Sigma.prototype.say = function () {
 }
 var obj = {}
 obj.__proto__ = Sigma.prototype
-~~~
-
-And we’re all set!
-
-One line:
-
-~~~js
-obj.__proto__ = Sigma.prototype
-~~~
-
-made the object **~obj~** a descendant of **~Sigma~**
-
-Moreover, the statement _~instanceof~_ quite correctly returns ~true~ to us, as if **~obj~** were an instance of the class **~Sigma~**:
-
-~~~js
 obj.say()
 ~~~
 
-**Result in the console:** ••I'm the instance of Sigma:  true••
+At the language and syntax level, this code will run without errors and output **~true~**, but in modern development it is considered an unacceptable anti-pattern for four reasons: engine performance, skipping constructor initialization, deprecated API, and insecurity.
 
-But there is no such class as **~Sigma~** – as you will quite rightly point out
-
-And you’d be quite right ![ico-20 smile]
-
-**~Sigma~** is simply a function, not a class
-
-^^We gave it a name starting with a capital letter to give it a ‘sense of class’ – it’s a complete sham^^
-
-In reality, all that happened was that a reference to the object **_~prototype~_** of the function **~Sigma~** was placed in the property **_~&#95;&#95;proto&#95;&#95;~_** of the object **~obj~**
-
-^^Why imitate the class model, hiding the true nature of inheritance in JS ‘under the bonnet’?^^
-
-^^This is confusing and leads to a misunderstanding of the true nature of what is happening^^
-
-In this example, we’ve encountered another important concept – **_~this~_**
-
-We’ve previously come across the keyword **_~this~_** in the context of function execution
-
-Let’s take another look
+•••• error
+![ico-20 error] Critical hit to performance: Changing the prototype of an already created object is one of the most expensive operations in modern JS engines;
+![ico-20 error] The prototype (methods) binding was performed, but the state initialization step (own properties of the instance) was skipped;
+![ico-20 error] Use of the deprecated _&#95;&#95;proto&#95;&#95;_ API, which is considered unsafe in modern engines and may be removed in the future;
+![ico-20 error] Direct writing to _&#95;&#95;proto&#95;&#95;_ is a classic vector for Prototype Pollution attacks if the key or value comes from untrusted data. Modern linters (e.g., ESLint with the no-proto rule) strictly prohibit such syntax.
+••••
 
 ___
 
 ## ![ico-25 icon] this⟪this⟫
 
-So, a function declared with **~function~** has a container for ‘inheritance’ from birth — the **_~prototype~_** property
+☼☼☼ Reference is a lockpick ☼☼☼
 
-But what else do we know about JS functions?
+![](illustrations/call-context.svg)
 
-We know that when they are called, they acquire a reference to the call context – **~this~**
+Once again about the call context of a function: when a function is called, it receives a reference to the call context through the Lexical Environment. Inside the function body, we access this reference through the keyword ~_this_~.
 
-Did you notice that in the example above, this keyword is used inside the function **~say~**?
+As mentioned above, when a function is called as a constructor, the call context will be the created **instance**.
 
-The function **~say~** itself is contained within the **_~prototype~_** object of the function **~Sigma~**
+The instance is created by the engine when we call the function using the **~_new_~** keyword. It creates it before the function body is executed and passes a reference to it as the call context of the constructor function.
 
-Let’s modify the function **~say~** without changing anything else:
+The constructor creates the instance's own properties and methods using the ~_this_~ keyword. That is, if an instance's own method accesses any of the instance's properties (whether its own or inherited), it does so through the ~_this_~ keyword.
+
+Inherited methods of an instance also access the instance's properties through the ~_this_~ keyword. In other words, inherited methods do not know that they are inherited. They simply execute in the context of the instance that calls them.
+
+That is, when creating prototype (or **inherited**) methods, we use the ~_this_~ keyword, understanding that it will be a reference to the instance that calls the method.
+
+◘◘![ico-25 cap] **8**◘◘
 
 ~~~js
-Sigma.prototype.say = function () {
-  console.log(`My name is ${this.name}`)
+function Post (author) {
+  this.published = Date.now()
+  this.author = author
+  this.title = prompt('Enter the title:')
+  this.text = prompt('Enter the text:')
+}
+
+Post.prototype.getAuthor = function () {
+  return `Post author: ${this.author}`
 }
 ~~~
 
-and let’s add the property **_~name~_** to the object **~obj~**:
-
-~~~js
-obj.name = 'Google'
+~~~demo
+> var post1 = new Post('Piter')
+< undefined
+> var post2 = new Post('Helen')
+< undefined
+> post1.getAuthor()
+< 'Post author: Piter'
+> post2.getAuthor()
+< 'Post author: Helen'
 ~~~
 
-Now let’s call the method **~say~**, which the object **~obj~** has inherited:
+In this example, the inherited method **~_getAuthor_~** accesses the instance's own property **_~author~_** through the ~_this_~ keyword.
+
+Having created two instances **~post1~** and **~post2~**, we confirmed that the function **~Post~** creates the instance's own property **_~author~_** with a unique value for each instance.
+
+We also confirmed that when each of these instances calls the inherited method **~_getAuthor_~**, the value of the property **_~author~_** of that very instance that called the method is returned.
+
+Let's add a prototype property **~_publisher_~**, which will become an **^^inherited^^** property of the instances. To do this, we declare the inherited method **~_setPublisher_~**:
 
 ~~~js
-obj.say()   // My name is  Google
+Post.prototype.setPublisher = function (name) {
+  var ref = Object.getPrototypeOf(this)
+  ref.publisher = name
+}
 ~~~
 
-Oops, _~this.name~_ turned out to be ‘Google’!
+Note that to access the inherited property **~_publisher_~**, we use the **~Object.getPrototypeOf(this)~** method to obtain a reference to the prototype.
+If we had used ~_this_~ directly, we would have set the value of the **^^_own_^^**, not the **^^_inherited_^^** property of the instance. Then each instance would have its own **~_publisher_~** property, rather than a shared inherited one.
 
-In other words, ~this~ is a reference to **~obj~**!
-
-How is that possible?
-
-It’s all correct and logical:
-
-• Firstly, the method **_~say~_** is available to the object **~obj~** because it is inherited
-• Secondly, when calling ~obj.say()~, we explicitly specified the call context
-
-In other words, when one of the heirs calls an inherited method, the call context of that method is that very heir
-
-**~this~** will refer to the caller within the method
-
-After all, **~this~** is a reference to the **call context**
-
-In other words, every heir can make use of it, and at the moment it does so, the method belongs to it
-
-Got it? ![ico-25 smile]
+~~~demo
+> post1.setPublisher('Google')
+< undefined
+> post1.publisher
+< 'Google'
+> post2.publisher
+< 'Google'
+> post2.setPublisher('Youtube')
+< undefined
+> post1.publisher
+< 'Youtube'
+> post2.publisher
+< 'Youtube'
+~~~
 
 ___
 
 ## ![ico-25 icon] The prototype chain⟪The_prototype_chain⟫
 
-Please note that in the previous example, we created an object **~obj~** with two nested properties **_~&#95;&#95;proto&#95;&#95;~_**
+Let's log the instance **_~post2~_** from the previous example 8 to the console:
 
 ~~~console
-▼ Sigma {name: "Google"}
-    name: "Google"
-  ▼ [[Prototype]]:
-    ► say: ƒ ()
-    ► constructor: ƒ Sigma()
-    ► [[Prototype]]: Object
+▼ Post {published: 1796284775075, author: 'Helen', title: 'Hi!', text: "I'm Helen!"}
+    author: "Helen"
+    published: 1796284775075
+    text: "I'm Helen!"
+    title: "Hi!"
+  ▼ [[Prototype]]: Object
+      ► getAuthor: ƒ ()
+        publisher: "Youtube"
+      ► setPublisher: ƒ (name)
+      ► constructor: ƒ Post(author)
+      ► [[Prototype]]: Object
+        ► constructor: ƒ Object()
+        ► hasOwnProperty: ƒ hasOwnProperty()
+        ► isPrototypeOf: ƒ isPrototypeOf()
+        ► propertyIsEnumerable: ƒ propertyIsEnumerable()
+        ► toLocaleString: ƒ toLocaleString()
+        ► toString: ƒ toString()
+        ► valueOf: ƒ valueOf()
+        ► __defineGetter__: ƒ __defineGetter__()
+        ► __defineSetter__: ƒ __defineSetter__()
+        ► __lookupGetter__: ƒ __lookupGetter__()
+        ► __lookupSetter__: ƒ __lookupSetter__()
+        ► __proto__: (...)
+        ► get __proto__: ƒ __proto__()
+        ► set __proto__: ƒ __proto__()
 ~~~
 
-The first property **_~&#95;&#95;proto&#95;&#95;~_** is a reference to **_an object_**, which contains:
+Notice that the property _~^^[[Prototype]]^^~_ appears twice. In the first _~^^[[Prototype]]^^~_, we see ~constructor: ƒ Post(author)~, and in the second — ~constructor: ƒ Object()~.
 
-• the property **_~say~_**
-• a function that prints the value of _~this.name~_ to the console
-• the property **_~constructor~_**
-• a reference to the function **~Sigma~**
-• another property **_~&#95;&#95;proto&#95;&#95;~_**
-• a reference to the object **_~prototype~_** of the constructor **~Object~**
+This is the **_^^prototype chain^^_** of the instance **_~post2~_**.
 
-So, our prototype chain now consists of two links
+^^In the console this chain looks like a matryoshka doll: each next _~^^[[Prototype]]^^~_ is nested inside the previous one. In fact the objects are not nested — each one merely holds a reference to the next.^^
 
-There may be significantly more of these links
+Each property and method in this chain is accessible to any instance via a reference to the prototype. No matter how long the chain is, the instance will always have access to all properties and methods present in this chain.
+Let's check that the instance **_~post2~_** has access to inherited methods from the second _~^^[[Prototype]]^^~_, i.e., methods inherited from the **~Object~** constructor:
 
-What does this mean?
+~~~demo
+> post2.hasOwnProperty('author')
+< true
+> post2.propertyIsEnumerable('author')
+< true
+> post2.hasOwnProperty('constructor')
+< false
+> Object.getPrototypeOf(post2).hasOwnProperty('constructor')
+< true
+> Object.getPrototypeOf(post2).propertyIsEnumerable('constructor')
+< false
+~~~
 
-It means that when a property (or method) of the instance **~obj~** is looked up, the search starts at the object itself and goes along the prototype chain — from the nearest link to the farthest ^^(top to bottom in the console)^^
+Each time we access a property or method of an instance, the engine first looks for it in the instance itself, and then traverses down the prototype chain. If the property or method is not found in the chain, ~undefined~ is returned.
 
-So if a property of that name exists at several levels, the one found first — the nearest to the object — is the one used
+Note that if the instance's own property **_~author~_** of **~post2~** is **^^enumerable^^**, then the **~_constructor_~** property in both the first and second _~^^[[Prototype]]^^~_ is already **^^non-enumerable^^**.
 
-^^![ico-25 pin] Из метода объекта до его прототипа можно дотянуться и напрямую —
-ключевым словом **~super~**, без всяких классов:^^
+•••• warn
+All properties and methods that we create ourselves without calling **_Object.defineProperty()_** or **_Object.defineProperties()_** will be **enumerable**. And all properties and methods that are created by the engine (for example, **_constructor_**), will be **non-enumerable**.
+By default, all built-in properties and methods of the standard (both native and host objects) are **non-enumerable** regardless of whether they are in the prototype (**_Array.prototype.push_**), in the constructor itself (**_Object.keys_**), or in the instance (_arr.length_).
+••••
 
-[%%%super в литералах объектов%%%](page/super-in-object-literals)
+^^![ico-25 pin] From an object's method to its prototype, you can reach directly — using the **~super~** keyword, without any classes:^^
+
+[%%%**~super~** in object literals%%%](page/super-in-object-literals)
 
 ___
 
 ## ![ico-25 icon] What new does⟪What_new_does⟫
 
-So far we have had two ways to get an heir: calling a function with the keyword **~new~**, and writing a reference to **_~prototype~_** into an object’s **_~&#95;&#95;proto&#95;&#95;~_** property by hand. The results look alike, but **~new~** does more. Let us see what exactly.
+So far we have obtained an inheritor in four ways: with an object literal, by calling a function with the keyword **~_new_~**, with the method **~_Object.setPrototypeOf()_~** and with the method **~_Object.create()_~**. The result is similar, but **~_new_~** does more. Let’s break down what exactly.
 
-You have already seen **[[Prototype]]** in the console, in double square brackets. That is how the language specification marks **internal** properties and methods. It is the **JavaScript engine** itself that works with them: an object has them ‘under the bonnet’, but our code cannot reach them by name.
+You have already seen _~^^[[Prototype]]^^~_ in the console, in double square brackets. That is how the language specification marks **^^internal^^** properties and methods. It is the **^^JavaScript engine^^** itself that works with them: an object has them ‘under the bonnet’, but our code cannot reach them by name.
 
-A function declared with **~function~** has two such internal methods:
+•••• none
+A function declared with **_function_** has two such internal methods:
 
-![ico-20 green-ok] **[[Call]]** — the engine carries it out on an ordinary call: **~User('Ann')~**;
-![ico-20 green-ok] **[[Construct]]** — the engine carries it out on a call with **~new~**: **~new User('Ann')~**.
+![ico-20 pin] **_[[Call]]_** — the engine carries it out on an ordinary call: _User('Ann')_
+![ico-20 pin] **_[[Construct]]_** — the engine carries it out on a call with **_new_**: _new User('Ann')_
+••••
 
-It is **[[Construct]]** that makes a function a constructor: if the function has it, the engine lets it be called with **~new~**.
+It is **~_[[Construct]]_~** that makes a function a constructor: if the function has it, the engine lets it be called with **~_new_~**.
+
+![ico-20 warn] And built-in **functions** that were never meant to be constructors — **~parseInt~**, for instance — have no **~_[[Construct]]_~** at all, so a call with **~_new_~** ends in an error:
+
+~~~demo
+> new parseInt('5')
+! Uncaught TypeError: parseInt is not a constructor
+~~~
 
 **~new User('Ann')~** is an **expression**. To get its value, the engine goes through a sequence of actions: most of them it performs itself, one it hands to our function:
 
-**1.** _the engine_ evaluates **~User~**: it looks up the name and finds its value — a function object. No such name — a **~ReferenceError~**;
-**2.** _the engine_ evaluates the arguments, left to right: **~'Ann'~**;
-**3.** _the engine_ checks whether **~User~** has the internal method **[[Construct]]**. If not, evaluation ends in a **~TypeError~**: ^^User is not a constructor^^;
-**4.** _the engine_ carries out **[[Construct]]**: it takes **_~User.prototype~_** and makes a new, empty object, writing a reference to **_~User.prototype~_** into its **_~&#95;&#95;proto&#95;&#95;~_** at once. No constructor is called for this — not **~Object~**, not any other: the engine makes the object itself;
-**5.** _the engine_ calls **~User~** with the arguments, with **~this~** inside it pointing at the new object. This is where _our code_ works: the function fills the ready-made object with properties;
-**6.** _the engine_ decides what the value of the expression is: if the function returned an object, that object; otherwise the object made in step 4.
+![](illustrations/block-scheme-new-eng.svg)
+
+•••• none
+1. the engine evaluates _User_: it looks up the name and finds its value — a function object. No such name — a **ReferenceError**;
+2. the engine evaluates the arguments, left to right: **_'Ann'_**;
+3. the engine checks whether _User_ has the internal method **_[[Construct]]_**. If not, evaluation ends in a **TypeError: User is not a constructor**;
+4. the engine carries out **_[[Construct]]_**: it takes **_User.prototype_** and makes a new, empty object whose internal slot _[[Prototype]]_ holds a reference to **_User.prototype_** from birth — as with **_Object.create(User.prototype)_**. No constructor is called for this — not **_Object_**, not any other: the engine makes the object itself;
+5. the engine calls _User_ with the arguments, with _this_ inside it pointing at the new object. This is where _our code_ works: the function fills the ready-made object with properties;
+6. the engine decides what the value of the expression is: if the function returned an object, that object; otherwise the object made in step 4.
+••••
 
 Steps 1–4 and 6 are the engine’s work. Our code works in step 5 only.
 
-Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, **~this~** points at whoever made the call:
+Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, ~_this_~ points at whoever made the call:
 
-◘◘![ico-25 cap] **3**◘◘
+◘◘![ico-25 cap] **9**◘◘
 
 ~~~js
 function User (name) {
@@ -399,18 +717,17 @@ User.prototype.hello = function () {
   return 'Hi, ' + this.name
 }
 
-var byHand = {}                     // 4
-byHand.__proto__ = User.prototype   // 4
+var byHand = Object.create(User.prototype)   // 4
 
-byHand.init = User                  // 5
-byHand.init('Ann')                  // 5
+byHand.init = User                           // 5
+byHand.init('Ann')                           // 5
 delete byHand.init
 ~~~
 
-And now the same thing in one line, with **~new~**:
+And now the same thing in one line, with **~_new_~**:
 
 ~~~js
-var byNew = new User('Ann')         // 1–6
+var byNew = new User('Ann')                  // 1–6
 ~~~
 
 ~~~demo
@@ -428,13 +745,13 @@ var byNew = new User('Ann')         // 1–6
 < true
 ~~~
 
-The result is the same. The difference is only in the detail: the engine makes the object with the right prototype from the start rather than writing the reference in afterwards, and hands it to the function as **~this~** without a temporary **~init~** property. In substance, though, this is exactly what happens.
+The result is the same. The only difference: the engine hands the object to the function as ~_this_~ directly, without a temporary **~init~** property. In substance, though, this is exactly what happens.
 
 ___
 
 Step 6 has a proviso. If the function returns an object of its own, that object becomes the value of the expression, and the one made in step 4 is lost. A primitive, on the other hand, the engine simply ignores:
 
-◘◘![ico-25 cap] **4**◘◘
+◘◘![ico-25 cap] **10**◘◘
 
 ~~~js
 function Strange () {
@@ -459,9 +776,9 @@ We shall come back to this rule in the lesson on factory methods.
 
 ___
 
-![ico-20 warn] Note that what makes a function a constructor is **[[Construct]]**, not the **_~prototype~_** property. **_~prototype~_** is only what the instances inherit. Take it away and **~new~** still works — the instance simply inherits from **_~Object.prototype~_**:
+![ico-20 warn] Note that what makes a function a constructor is **~_[[Construct]]_~**, not the **~_prototype_~** property. **~_prototype_~** is only what the instances inherit. Take it away and **~_new_~** still works — the instance simply inherits from **~Object.prototype~**:
 
-◘◘![ico-25 cap] **5**◘◘
+◘◘![ico-25 cap] **11**◘◘
 
 ~~~js
 function Delta () {
@@ -482,406 +799,465 @@ Delta.prototype = 42
 
 ___
 
-And if **~new~** is forgotten, the engine carries out **[[Call]]** — an ordinary call. It makes no new object, **~this~** points at the global object, the property goes there, and the function returns **~undefined~**:
-
-◘◘![ico-25 cap] **6**◘◘
-
-~~~js
-var ann = User('Ann')
-~~~
+And if **~_new_~** is forgotten, the engine carries out **~_[[Call]]_~** — an ordinary call. It makes no new object, ~_this_~ points at the global object, the property goes there, and the function returns ~undefined~:
 
 ~~~demo
+> var ann = User('Ann')
+< undefined
 > ann
 < undefined
 > window.name
 < 'Ann'
 ~~~
 
+Further on in the course we shall meet functions that have no **~_[[Construct]]_~**: they cannot be called with **~_new_~**, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with **~_new_~** only. Each of them in its own lesson.
+
 ___
 
-And who performs steps 4 and 5 when what follows **~new~** is not our function?
+## ![ico-25 icon] native and host constructors⟪native_and_host_constructors⟫
 
-![ico-20 green-ok] a **built-in constructor** — **~Date~**, **~Array~**, **~Error~** — is written inside the engine itself. Steps 4 and 5 are performed by the engine’s own code, and the object comes out special: it holds internal data that cannot be had any other way. A prototype alone is not enough for that:
+### ![ico-20 icon] Built-in constructors⟪Built-in_constructors⟫
 
-◘◘![ico-25 cap] **7**◘◘
-
-~~~js
-var date = new Date(2020, 0, 1)
-
-var fake = {}
-fake.__proto__ = Date.prototype
-~~~
+Built-in / Native objects are defined by the ECMAScript specification and exist in any JavaScript execution environment (in the browser, in Node.js, in Deno, in embedded microcontrollers).
+Built-in constructors are constructors whose code is inside the engine itself. When we call them with the keyword **~_new_~**, the engine carries out all steps 1–6, and the object is special: it has internal data that cannot be obtained otherwise.
+These include **~Object~**, **~Function~**, ~Array~, ~String~, ~Number~, ~Boolean~, **~Date~**, ~RegExp~, **~Error~**, ~Map~, ~Set~, ~Promise~, ~Proxy~ and others.
+That is why instances of built-in constructors cannot be created 'manually' using methods **~_Object.setPrototypeOf()_~** or **~_Object.create()_~**. For example, a date has an internal time moment, which only the **~Date~** constructor itself creates. If we try to do something like:
 
 ~~~demo
-> date.getFullYear()
-< 2020
+> var fake = Object.create(Date.prototype)
+< undefined
 > fake.getFullYear()
-! TypeError: this is not a Date object.
+! Uncaught TypeError: this is not a Date object.
+> fake.toISOString()
+! Uncaught TypeError: Method Date.prototype.toISOString called on incompatible receiver [object Object]
+> fake.setFullYear(2026)
+! Uncaught TypeError: Method Date.prototype.setFullYear called on incompatible receiver [object Object]
+> fake.valueOf()
+! Uncaught TypeError: this is not a Date object.
 ~~~
 
-**~fake~** has the same methods as a date — but inside it there is no moment in time, which only the **~Date~** constructor itself creates.
-
-![ico-20 green-ok] a **host constructor** is supplied by the runtime environment — the browser (recall the host objects from the lesson ‘JS objects’). **~Image~**, for instance, makes a picture. Here too the engine performs steps 1–3 and 6, and hands steps 4 and 5 to the browser’s code. We shall meet such constructors in the lessons on BOM and DOM;
-
-![ico-20 warn] and built-in **functions** that were never meant to be constructors — **~parseInt~**, for instance — have no **[[Construct]]** at all. The engine evaluates the name and the arguments and stops at step 3:
+Similarly, we cannot create 'manually' an instance of the built-in constructor **~Error~**:
 
 ~~~demo
-> new parseInt('5')
-! TypeError: parseInt is not a constructor
+> var fakeError = Object.create(Error.prototype)
+< undefined
+> throw fakeError
+! Uncaught Error {}
+> fakeError.stack
+< undefined
+> throw new Error('Bug')
+! Uncaught Error: Bug
 ~~~
 
-Further on in the course we shall meet functions that have no **[[Construct]]**: they cannot be called with **~new~**, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with **~new~** only. Each of them in its own lesson.
+The fake can be thrown, but it has not become a real error: it has neither a message nor a call stack (~stack~) — only the **~Error~** constructor itself writes them into the object.
+
+**~Math~**, **~JSON~** and **~Reflect~**, on the other hand, are not constructors and not functions at all: they are ready-made ‘toolbox’ objects with neither **~_[[Call]]_~** nor **~_[[Construct]]_~**. **~Symbol~** and **~BigInt~** are functions, but without **~_[[Construct]]_~**: they are called without **~_new_~**.
 
 ___
 
-## ![ico-25 icon] The Object constructor⟪The_Object_constructor⟫
+☼☼☼ Everything comes from Object, the Adam of all ☼☼☼
 
-**~Object~** is the ‘Adam’ of all objects in JS
+@@@@
+<img src="/images/slogans/object-adam-en.svg" width=340 height=340/>
+The built-in **~Object~** constructor is a kind of ‘Adam’, the eldest ‘grandfather’ of the JS world. His ‘inheritance chest’, **~Object.prototype~**, closes the prototype chain of almost every standard entity: arrays, functions, dates, ordinary objects. The _~^^[[Prototype]]^^~_ slot of the chest itself is empty (~null~): there is no one older in the chain.
+@@@@
 
-The root from which everything grows
+The ‘grandfather’ himself is not in the chain — his chest is. But the chest holds a reference to the ‘grandfather’: ~_Object.prototype.constructor_~ is **~Object~**. Through it, any ordinary object finds the one who left it the inheritance. For an array or a date, a closer reference of its own shadows this one: ~_Array.prototype.constructor_~, ~_Date.prototype.constructor_~.
 
-A reference to its **_~prototype~_** property will be the final link in any prototype chain, before the ‘fat dot’ at the end – **~null~**
-
-However, you have complete freedom to be creative
-
-You can create an object without a prototype, for example, like this:
-
-~~~js
-var obj = Object.create(null)
-~~~
-
-^^(we’ve put the ‘dot’ straight away)^^
-
-or like this:
+However, in JS you can create ‘orphans’ without ancestors:
 
 ~~~js
-var obj = {}
-obj.__proto__ = null
+var orphan = Object.create(null)
 ~~~
 
-___
+**~Object.prototype~** is the ‘gene pool’ (‘DNA’) of the **~Object~** constructor: a passive set of basic traits and skills (~toString~, ~valueOf~) that is passed down to every descendant through an invisible ‘umbilical cord’ (_~^^[[Prototype]]^^~_).
 
-### ![ico-20 icon] Static properties of Object⟪Static_properties_of_Object⟫
+Static methods of the **~Object~** constructor are the ‘Tools of Adam himself’: personal skills and implements of the first ancestor, which he uses himself but does not record in the common gene pool for passing on to his children.
 
-**constructor’s own properties ~Object~**
-
-Properties and methods of the **Object** object that are not contained within the **~prototype~** property are not inherited by instances, and can only be accessed as properties and methods of the **Object** object:
-
-~~~~console
-▼ Object()
-    arguments: (...)
-  ► assign: ƒ assign()
-    caller: (...)
-  ► create: ƒ create()
-  ► defineProperties: ƒ defineProperties()
-  ► defineProperty: ƒ defineProperty()
-  ► entries: ƒ entries()
-  ► freeze: ƒ freeze()
-  ► fromEntries: ƒ fromEntries()
-  ► getOwnPropertyDescriptor: ƒ getOwnPropertyDescriptor()
-  ► getOwnPropertyDescriptors: ƒ getOwnPropertyDescriptors()
-  ► getOwnPropertyNames: ƒ getOwnPropertyNames()
-  ► getOwnPropertySymbols: ƒ getOwnPropertySymbols()
-  ► getPrototypeOf: ƒ getPrototypeOf()
-  ► is: ƒ is()
-  ► isExtensible: ƒ isExtensible()
-  ► isFrozen: ƒ isFrozen()
-  ► isSealed: ƒ isSealed()
-  ► keys: ƒ keys()
-    length: 1
-    name: "Object"
-  ► preventExtensions: ƒ preventExtensions()
-  ► prototype: {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
-  ► seal: ƒ seal()
-  ► setPrototypeOf: ƒ setPrototypeOf()
-  ► values: ƒ values()
-  ► [[Prototype]]: ƒ ()
-~~~~
-
-As they are not passed to instances, they are referred to as **_~static~_**
-
-___
-
-Let’s use the method **~Object.create~** to create a new instance of the object:
-
-◘◘![ico-25 cap] **8**◘◘
+The instance calls the methods from the **~Object.prototype~** chest as if they were its own.
 
 ~~~js
-var sample = Object.create({ type: 'figure' })
-sample.name = 'circle'
-~~~
-
-and print it to the console:
-
-~~~console
-▼ { name: "circle" }
-    name: "circle"
-  ▼ [[Prototype]]:
-        type: "figure"
-      ► [[Prototype]]: Object
-~~~
-
-As you can see, we have once again managed without the keyword **~new~**,
-and have successfully created an instance **~sample~**,
-whose first link in the prototype chain is a reference to the unnamed object ~{ type: "figure" }~,
-followed by a reference to the **_~prototype~_** property of the **~Object~** constructor
-
-___
-
-Let’s use the method **~Object.setPrototypeOf()~**:
-
-◘◘![ico-25 cap] **9**◘◘
-
-~~~js
-var sample = {
-  name: 'circle'
+var user = {
+  name: 'Piter'
 }
-var sample = Object.setPrototypeOf(sample, { type: 'figure' })
+user.hasOwnProperty('name')
 ~~~
 
-The result will be exactly the same as in the previous example, and once again we have managed without the keyword **~new~**
-
-Let’s ‘tinker’ a bit further:
+Static methods of the **~Object~** constructor are called from outside the instance, and the instance is passed to the method as a ‘patient’.
 
 ~~~js
-var test = Object.create(sample)
-test.draw = function () {
-  console.log(this.name)
+var user = {
+  name: 'Piter'
+}
+Object.hasOwn(user, 'name')
+~~~
+
+And most importantly: static methods do not care whether the object has a ‘lineage’: even if you create an ‘orphan’ without ancestors, the external Object tools will still work on it flawlessly:
+
+~~~js
+var orphan = Object.create(null)
+orphan.name = 'Piter'
+~~~
+
+~~~demo
+> Object.keys(orphan)
+< ► ['name']
+> Object.getOwnPropertyDescriptor(orphan, 'name')
+< ► {value: 'Piter', writable: true, enumerable: true, configurable: true}
+~~~
+
+The transition from the inherited method ~_user.hasOwnProperty('name')_~ to the static method ~_Object.hasOwn(user, 'name')_~ appeared in the **^^ES2022^^** standard — this is a classic example of how the 'surgical tool from the outside' proved to be more reliable and safer than the 'genes inherited from ancestors'.
+Calling ~_user.hasOwnProperty('name')_~ breaks in three quite real situations, and in all three the static ~_Object.hasOwn()_~ saves the code:
+
+![ico-25 warn] ‘Orphan’ objects without a prototype: ~_Object.create(null)_~ (such objects are often created by libraries, URL parsers, and template engines ‘under the hood’).
+
+~~~js
+var user = Object.create(null)
+user.name = 'Piter'
+~~~
+
+~~~demo
+> user.hasOwnProperty('name')
+! Uncaught TypeError: user.hasOwnProperty is not a function
+> Object.hasOwn(user, 'name')
+< true
+~~~
+
+![ico-25 warn] Accidental shadowing (property overwrite). Since ~_hasOwnProperty()_~ lies deep in **~Object.prototype~**, any own property with the same name on the object itself will override it (the shadowing rule applies):
+
+~~~js
+var user = {
+  name: 'Piter',
+  hasOwnProperty: 'Nothing here...'
 }
 ~~~
 
-The new instance ~test~ inherits everything from the object ~sample~, including its prototype chain:
-
-~~~console
-▼ { draw: ƒ }
-    draw: ƒ ()
-  ▼ [[Prototype]]:
-        name: "circle"
-      ► [[Prototype]]:
-            type: "figure"
-          ► [[Prototype]]: Object
+~~~demo
+> user.hasOwnProperty('name')
+! Uncaught TypeError: user.hasOwnProperty is not a function
+> Object.hasOwn(user, 'name')
+< true
 ~~~
 
-Admittedly, we don’t have any class emulation here (the **~constructor~** property is missing from the prototype chain) and the **~instanceof~** statement becomes useless
+![ico-25 warn] Data from an untrusted source. Imagine that your server accepts JSON from a user (for example, from a registration form or an API request). An attacker can send JSON with a ~_hasOwnProperty_~ key — the own property shadows the method from the prototype, and an access check that relies on it breaks:
 
-But at least it’s all above board ![ico-25 smile]
+~~~demo
+> const payload = JSON.parse('{"hasOwnProperty": null, "isAdmin": true}')
+< undefined
+> payload.hasOwnProperty('isAdmin')
+! Uncaught TypeError: payload.hasOwnProperty is not a function
+> Object.hasOwn(payload, 'isAdmin')
+< true
+~~~
 
 ___
 
-### ![ico-20 icon] Object.&#95;&#95;proto&#95;&#95;⟪Object.&#95;&#95;proto&#95;&#95;⟫
+### ![ico-20 icon] Host constructors⟪Host_constructors⟫
 
-Let’s print the **_~&#95;&#95;proto&#95;&#95;~_** property of the **~Object~** constructor to the console
+Host constructors (and host objects in general) are not part of the JavaScript language itself: they are ‘lent’ to it by the host program in which this JavaScript is running. In a browser the host is the browser itself: it supplies, for example, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. In Node.js the host is the Node.js runtime with its ~Buffer~ and ~process~; the V8 engine there only executes the code.
 
-~~~~console
-▼ [[Prototype]]: ƒ ()
-    ► apply: ƒ ()
-      arguments: (...)
-    ► bind: ƒ ()
-    ► call: ƒ ()
-      caller: (...)
-    ► constructor: ƒ ()
-      length: 0
-      name: ""
-    ► toString: ƒ ()
-    ► Symbol(Symbol.hasInstance): ƒ ()
-    ► get arguments: ƒ ()
-    ► set arguments: ƒ ()
-    ► get caller: ƒ ()
-    ► set caller: ƒ ()
-    ► [[Prototype]]: Object
-~~~~
-
-and now let’s print the **~prototype~** property of the **Function** constructor to the console
-
-~~~~console
-▼ prototype: ƒ ()
-    ► apply: ƒ ()
-      arguments: (...)
-    ► bind: ƒ ()
-    ► call: ƒ ()
-      caller: (...)
-    ► constructor: ƒ ()
-      length: 0
-      name: ""
-    ► toString: ƒ ()
-    ► Symbol(Symbol.hasInstance): ƒ ()
-    ► get arguments: ƒ ()
-    ► set arguments: ƒ ()
-    ► get caller: ƒ ()
-    ► set caller: ƒ ()
-    ► [[Prototype]]: Object
-~~~~
-
-It is clear that **~Object~** inherits from **~Function~**, which makes sense, since **~Object~** is a constructor, i.e. a function
-
-~~~js
-console.dir( Object.__proto__.constructor.name)
-// Function
-~~~
-
-At the same time, the object **~Function.prototype~** inherits from **~Object~**
-
-(the property **~Function.prototype.&#95;&#95;proto&#95;&#95;~** is a reference to **~Object.prototype~**)
-
-Now that’s what I call ‘Siamese twins’ ![ico-25 smile]
-
-| ^^Property^^ | ^^link to^^ |
-| ~Object.&#95;&#95;proto&#95;&#95;~ | ~Function.prototype~ |
-| ~Function.prototype.&#95;&#95;proto&#95;&#95;~ | ~Object.prototype~ |
+But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation (Object.prototype).
 
 ___
 
-## ![ico-25 cap] Example⟪Example⟫
+### ![ico-20 icon] The console host object⟪The_console_host_object⟫
 
-The host object  **~console~**  has properties   ~log~,  ~dir~,  ~info~,  ~warn~,  ~error~...
+You have been working with one host object since the very start of the course — **~console~**. It is not in the ECMAScript specification: the host, a browser or Node.js, provides it. It has the methods ~log~, ~dir~, ~info~, ~warn~, ~error~ and others.
 
-^^To retrieve all the enumerable properties of the host object ~console~, use the  for...in^^ statement
+You can go over the enumerable properties of an object with a **~for...in~** loop. Note that **~for...in~** visits not only the object’s own properties but also the inherited ones — along the whole prototype chain. Only enumerable ones, though: that is why it will not show, say, ~toString~ from **~Object.prototype~**.
 
 ~~~js
 for (var prop in console) console.log(prop)
 ~~~
 
-We can access these properties as elements of an associative array:
+You can call a method by writing its name in square brackets — which means the method name can be **computed** while the program runs:
 
 ~~~js
-console['log']
-console['dir']
-console['info']
-console['warn']
-console['error']
+console['info']('Hi!')
+console['error']('Hi!')
 ~~~
 
-The listed properties have the data type  ‘**~function~**’
+Let’s put this to use. Suppose we have a status summary of services: **~true~** means the service is up, **~false~** means it is down. We print the names of working services with **~console.info~** and the names of failed ones with **~console.error~**, so they catch the eye at once. The ternary operator picks the method name:
 
-This means that they are methods of the object ~console~
-
-^^To call a method, you must use round brackets, which may (or may not) contain arguments^^
-
-The listed methods are called with an argument
+◘◘![ico-25 cap] **12**◘◘
 
 ~~~js
-console['log']('Привет!')
-~~~
-
-^^The console will display “Hello!”^^
-
-Let’s create a **presence** object with the following structure:
-
-~~~~js
-var presence = {
-  'Артюх Илья' : true,
-  'Боднарь Михаил' : true,
-  'Гончар Виктор' : true,
-  'Дмитренко Пётр' : true,
-  'Дорошенко Дмитрий' : true,
-  'Калашников Григорий' : true,
-  'Кержакова Марина' : true,
-  'Москаленко Андрей' : true,
-  'Ничипоренко Иван' : true,
-  'Опрышкин Дмитрий' : true,
-  'Подобреева Юлия' : true,
-  'Саратова Ольга' : false,
-  'Алескерова Евгения' : false
+var services = {
+  auth: true,
+  payments: true,
+  search: false,
+  mail: true,
+  storage: false
 }
-~~~~
 
-Now let’s print the names of all the properties of the **presence** object to the console as follows:
-
-• if a property has the value  _~true~_, then we’ll print the property name  to the console using the **~console.info~** method
-
-• and if a property has the value  _~false~_, then we’ll print the property’s name  to the console  using the method **~console.error~**
-
-To determine the name of the object’s method  ~console~, we’ll use a ternary operator:
-
-~~~js
-presence[student] ? 'info' : 'error'
-~~~
-
-which will return the value **‘info’** if  ~presence[student]~ is **~true~**, or the value **‘error’** if  ~presence[student]~ is **~false~**
-
-~~~js
-for (var student in presence) {
-  console[presence[student] ? 'info' : 'error'](student)
+for (var service in services) {
+  console[services[service] ? 'info' : 'error'](service)
 }
 ~~~
 
-Now let’s create a group log:
-
-~~~~js
-var group = [
-  {
-    name: 'Артюх Илья',
-    present: []
-  },
-  {
-    name: 'Боднарь Михаил',
-    present: []
-  },
-  {
-    name: 'Гончар Виктор',
-    present: []
-  },
-  {
-    name: 'Дмитренко Пётр',
-    present: []
-  },
-  {
-    name: 'Дорошенко Дмитрий',
-    present: []
-  },
-  {
-    name: 'Калашников Григорий',
-    present: []
-  },
-  {
-    name: 'Кержакова Марина',
-    present: []
-  },
-  {
-    name: 'Москаленко Андрей',
-    present: []
-  },
-  {
-    name: 'Ничипоренко Иван',
-    present: []
-  },
-  {
-    name: 'Опрышкин Дмитрий',
-    present: []
-  },
-  {
-    name: 'Подобреева Юлия',
-    present: []
-  },
-  {
-    name: 'Саратова Ольга',
-    present: []
-  },
-  {
-    name: 'Алескерова Евгения',
-    present: []
-  }
-]
-~~~~
-
-and run the loop:
-
-~~~js
-var lessonDate = new Date().toLocaleString().split(', ')[0]
-
-for (var student of group) {
-  student.present.push({
-    data: lessonDate,
-    name: presence[student.name]
-  })
-}
-~~~
-
-Print the result to the console
+Here **~for...in~** is safe: **~services~** is a plain literal, and its chain (**~Object.prototype~**) has no enumerable properties. If an object has inherited enumerable properties, **~for...in~** will list them too — tell own properties apart with **~Object.hasOwn()~**, which we met above.
 
 ___
 
-※※※exercises https://docs.google.com/forms/d/e/1FAIpQLSf-i0cr7AEXzSJrggqS1AgZz-OBW5ES-l_ntO1R4Q7XZqZaEw/viewform※※※
+### ![ico-20 icon] Constructors Object and Function: which is first?⟪Constructors_Object_and_Function:_which_is_first?⟫
+
+A function is a **^^callable object^^**. Functions declared using the **~_function_~** keyword are instances of the **~Function~** constructor. On the other hand, functions are objects, i.e., instances of the **~Object~** constructor.
+
+~~~demo
+> function sigma () {}
+< undefined
+> sigma instanceof Function
+< true
+> sigma instanceof Object
+< true
+~~~
+
+The built-in constructors **~Object~** and **~Function~** are functions, hence they are instances of the **~Function~** constructor. On the other hand, they are objects, i.e., instances of the **~Object~** constructor.
+Let's check this with the function **_~getPrototypeChain()~_**, which returns the prototype chain of an object as one string. It labels a prototype by its full name — ~_User.prototype_~ — only if the prototype has its own **~_constructor_~** property; a nameless prototype shows up as ~{ … }~:
+
+◘◘![ico-25 cap] **_getPrototypeChain()_**◘◘
+
+~~~js
+function getPrototypeChain (obj) {
+  var chain = []
+  var proto = Object.getPrototypeOf(obj)
+  while (proto !== null) {
+    chain.push(Object.hasOwn(proto, 'constructor')
+      ? proto.constructor.name + '.prototype'
+      : '{ … }')
+    proto = Object.getPrototypeOf(proto)
+  }
+  chain.push('null')
+  return chain.join(' → ')
+}
+~~~
+
+~~~demo
+> getPrototypeChain(Object)
+< 'Function.prototype → Object.prototype → null'
+> getPrototypeChain(Function)
+< 'Function.prototype → Object.prototype → null'
+~~~
+
+This is one of the most interesting paradoxes of JS: the **~Function~** constructor is its own instance, just as the **~Object~** constructor is an instance of the **~Object~** constructor.
+If they were created by ordinary code using the **~_new_~** operator, a deadlock would arise: to create the **~Function~** constructor, you need the **~Function~** constructor, which does not yet exist. But since they are created not by JavaScript itself, but by the engine in **^^C++^^**, it simply allocates four chunks of data in memory and manually sets up references between them.
+
+•••• none
+Even before your code runs, the engine performs four steps to create the **_Object_** and **_Function_** constructors and link them together:
+
+1. _Object.prototype_ is created (the main ‘gene pool’ of all objects). The engine ‘molds’ it from nothing (**_null_**) and puts basic methods (**_toString_**, **_valueOf_** ...) there.
+2. _Function.prototype_ is created (a shared ‘garage’ for all functions). The engine turns it into a function object (but an empty one that does nothing when called) and writes a reference to _Object.prototype_ from step 1 into its hidden slot _[[Prototype]]_. This is where **_.call()_**, **_.apply()_** and **_.bind()_** are placed.
+3. The engine creates the function **_Function_**, writes a reference to the object _Function.prototype_ from step 2 into its _prototype_ property, and manually writes a reference to that very same _Function.prototype_ into its own hidden slot _[[Prototype]]_. This results in a closed loop: **_Function_** is itself a function, and it also stores the blueprints for all functions.
+4. The engine creates the function **_Object_**, links its property _Object.prototype_ to the object from step 1, and its own hidden prototype _[[Prototype]]_ points to _Function.prototype_ from step 2 (because **_Object_** is also a function!).
+••••
+
+![](illustrations/intrinsics-eng.svg)
+
+___
+
+## ![ico-25 hw] Tests⟪Tests⟫
+
+♣♣♣♣
+? Where is the thing that all instances of the constructor function **_User_** will inherit stored?
+
++ In the object **_User.prototype_**
+= Correct! Every instance gets a reference to this object in its hidden _[[Prototype]]_ slot — one object for all.
+
+- In the hidden _[[Prototype]]_ slot of the function **_User_** itself
+= Wrong. That slot leads to **_Function.prototype_**: it holds what the function itself inherits (**_call_**, **_apply_**, **_bind_**), not what its instances inherit.
+
+- Each instance holds its own copy
+= Wrong. Nothing is copied: an instance holds only a reference to the prototype and turns to it when it lacks a property of its own.
+
+- In the **_constructor_** property of the instance
+= Wrong. **_constructor_** is a reference to the function **_User_** itself, and it lives not in the instance but in **_User.prototype_**.
+
+? We ran **_Cup.prototype.color = 'white'_**, created instances **_a_** and **_b_** with **_new Cup()_**, then ran **_a.color = 'red'_**. What is **_b.color_**?
+
+- **_'red'_**: the property is shared, and **_a_** changed it
+= Wrong. Assignment through an instance does not touch the prototype: it creates an own **_color_** property on **_a_**.
+
++ **_'white'_**
+= Correct! **_a_** got an own **_color_** property that shadows the inherited one. The prototype did not change, and **_b_** still sees **_'white'_**.
+
+- **_undefined_**
+= Wrong. **_b_** has no own **_color_**, so the engine finds it in the prototype: **_'white'_**.
+
+- **_TypeError_**
+= Wrong. There is no error: the assignment simply creates an own property on **_a_**.
+
+? What does the engine do at step 4 when it evaluates **_new User('Ann')_**?
+
+- Calls the **_Object_** constructor to get an empty object
+= Wrong. No constructor is called: the engine makes the empty object itself.
+
+- Creates an empty object and then assigns its _&#95;&#95;proto&#95;&#95;_
+= Wrong. Nothing is assigned: the object has its prototype reference from the moment it is born.
+
++ Creates an empty object whose _[[Prototype]]_ refers to **_User.prototype_** from birth
+= Correct! Just like **_Object.create(User.prototype)_**. Our code will fill the object — at step 5.
+
+- Copies the properties of **_User.prototype_** into the new object
+= Wrong. Nothing is copied: the object only gets a reference to **_User.prototype_**.
+
+? Why does **_new parseInt('5')_** end in a **_TypeError_**?
+
++ **_parseInt_** has no internal **_[[Construct]]_** method
+= Correct! **_[[Construct]]_** is what makes a function a constructor. The engine checks for it at step 3 and stops when it is missing.
+
+- **_parseInt_** has no _prototype_ property
+= Wrong. _prototype_ does not make a function a constructor: remember **_Delta_** — with **_Delta.prototype = 42_** the call with **_new_** still worked.
+
+- The argument must be a number, not a string
+= Wrong. The engine evaluates the arguments at step 2 without any trouble and stops at step 3 — the **_[[Construct]]_** check.
+
+- **_parseInt_** is a host function
+= Wrong. **_parseInt_** is a built-in function of the language, described in the ECMAScript specification. It just was never meant to be a constructor.
+
+? What does **_Object.getPrototypeOf(Object) === Function.prototype_** return?
+
+- **_false_**: the prototype of **_Object_** is **_Object.prototype_**
+= Wrong. **_Object.prototype_** is the _prototype_ property of the function **_Object_**: objects inherit from it. The function **_Object_** itself inherits from **_Function.prototype_**.
+
++ **_true_**
+= Correct! **_Object_** is a function, so its _[[Prototype]]_ leads to **_Function.prototype_**. That is step 4 on the ‘which is first’ diagram.
+
+- **_false_**: **_Object_** has no prototype, it is the first ancestor
+= Wrong. Only **_Object.prototype_** is created without a prototype; the function **_Object_** does have one — **_Function.prototype_**.
+
+- **_TypeError_**
+= Wrong. **_Object.getPrototypeOf()_** works with any object, and a function is an object too.
+
+? **_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Why is **_dev.&#95;&#95;proto&#95;&#95;_** **_undefined_**?
+
+- **_dev_** has no prototype
+= Wrong. **_dev_** does have a prototype — **_proto_**: **_Object.getPrototypeOf(dev) === proto_**.
+
++ _&#95;&#95;proto&#95;&#95;_ is a get/set pair from **_Object.prototype_**, which is not in the chain of **_dev_**
+= Correct! The chain **_dev_** → **_proto_** → **_null_** bypasses **_Object.prototype_**, and _&#95;&#95;proto&#95;&#95;_ with it. The reliable way is **_Object.getPrototypeOf(dev)_**.
+
+- **_proto_** is empty, so the reference to it was not kept
+= Wrong. The emptiness of **_proto_** has nothing to do with it: **_dev_** does hold a reference to it.
+
+- _&#95;&#95;proto&#95;&#95;_ has been removed from modern JavaScript
+= Wrong. It is deprecated but works — wherever **_Object.prototype_** is in the chain.
+
+? The function **_Strange_** runs **_this.name = 'lost'_** and returns **_{ name: 'returned' }_**. What is **_new Strange().name_**?
+
+- **_'lost'_**
+= Wrong. The object created at step 4 is lost: the function returned its own object, and that became the value of the expression.
+
+- **_undefined_**
+= Wrong. The value of the expression is the object the function returned, and it does have a **_name_**.
+
+- **_TypeError_**
+= Wrong. A constructor is allowed to return an object — the engine simply takes it instead of the one it created.
+
++ **_'returned'_**
+= Correct! Step 6: if the function returns an object, that object becomes the value of the **_new_** expression. A primitive would have been ignored.
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] Quest⟪Quest⟫
+
+♠♠♠♠ The method **_say_** is created anew for every user. Move it to the prototype so that all instances share one and the same method.
+function User (name) {
+  this.name = name
+  this.say = function () {
+    return 'Hi, I am ' + this.name
+  }
+}
+
+var ann = new User('Ann')
+var bob = new User('Bob')
+???
+? 2 | everyone introduces themselves by their own name
+ann.say() === 'Hi, I am Ann' && bob.say() === 'Hi, I am Bob'
+
+? 4 | there is one method for all
+ann.say === bob.say
+
+? 4 | the method lives in **_User.prototype_**, not in the instance
+Object.hasOwn(User.prototype, 'say') && !Object.hasOwn(ann, 'say')
+♠♠♠♠
+
+♠♠♠♠ Each basket should keep its own purchases, but an item put into one basket shows up in all of them. Find the cause and fix it.
+function Basket () {}
+
+Basket.prototype.items = []
+
+Basket.prototype.add = function (item) {
+  this.items.push(item)
+}
+
+var mine = new Basket()
+var yours = new Basket()
+
+mine.add('apple')
+console.log(yours.items)
+???
+? 3 | the other basket is empty
+yours.items.length === 0
+
+? 3 | my basket holds one apple
+mine.items.length === 1 && mine.items[0] === 'apple'
+
+? 2 | each basket has its own list
+Object.hasOwn(mine, 'items') && Object.hasOwn(yours, 'items')
+
+? 2 | the **_add_** method stayed in the prototype
+Object.hasOwn(Basket.prototype, 'add') && !Object.hasOwn(mine, 'add')
+♠♠♠♠
+
+♠♠♠♠ **_Point_** often gets called without **_new_** — and the coordinates fly off into the global object. Make **_Point(1, 2)_** and **_new Point(1, 2)_** give the same result.
+function Point (x, y) {
+  this.x = x
+  this.y = y
+}
+
+var p = Point(1, 2)
+console.log(p)
+???
+? 3 | **_Point(1, 2)_** returns a point
+const a = Point(1, 2)
+a instanceof Point && a.x === 1 && a.y === 2
+
+? 3 | **_new Point(3, 4)_** still works
+const b = new Point(3, 4)
+b instanceof Point && b.x === 3 && b.y === 4
+
+? 2 | the coordinates do not end up in the global object
+Point(7, 8)
+window.x !== 7 && window.y !== 8
+♠♠♠♠
+
+♠♠♠♠ The check log should get an entry about today’s state of every service, but the code crashes with an error. Fix it.
+var services = { auth: true, search: false, mail: true }
+
+var journal = [
+  { service: 'auth', history: [] },
+  { service: 'search', history: [] },
+  { service: 'mail', history: [] }
+]
+
+var today = new Date().toLocaleDateString()
+
+for (var record in journal) {
+  record.history.push({ date: today, online: services[record.service] })
+}
+
+console.log(journal)
+???
+? 3 | every service has one entry
+journal.every((r) => r.history.length === 1)
+
+? 3 | the entry keeps the state of its own service
+journal.every((r) => r.history[0].online === services[r.service])
+
+? 2 | the entry is marked with today’s date
+journal.every((r) => r.history[0].date === today)
+♠♠♠♠
 
 ___
 

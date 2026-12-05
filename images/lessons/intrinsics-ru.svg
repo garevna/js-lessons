@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="100%" height="100%">
+  <!-- Сгенерировано tools/intrinsics-animation.js — правьте там. -->
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .a { animation-duration: 26s; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+    .engine { animation-name: engine; transform-box: fill-box; transform-origin: 50% 100%; }
+    .eyes { animation-name: eyes; }
+    .pupils { animation-name: pupils; }
+    .dizzy { animation-name: dizzy; }
+    .gear { animation-name: gear; animation-timing-function: linear; transform-box: fill-box; transform-origin: center; }
+    .pop-op, .pop-fp, .pop-f, .pop-o { transform-box: fill-box; transform-origin: center; }
+    .pop-op { animation-name: pop-op; } .pop-fp { animation-name: pop-fp; }
+    .pop-f { animation-name: pop-f; } .pop-o { animation-name: pop-o; }
+    .ring { animation-name: ring; }
+    .cap-0 { animation-name: cap-0; }
+    .cap-1 { animation-name: cap-1; }
+    .cap-2 { animation-name: cap-2; }
+    .cap-3 { animation-name: cap-3; }
+    .cap-done { animation-name: cap-done; }
+
+    @keyframes draw-fp-op {
+      0.00% { opacity: 0; stroke-dashoffset: 430 }
+      23.00% { opacity: 0; stroke-dashoffset: 430 }
+      23.08% { opacity: 1; stroke-dashoffset: 430 }
+      28.46% { opacity: 1; stroke-dashoffset: 0 }
+      93.85% { opacity: 1; stroke-dashoffset: 0 }
+      97.31% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 430 }
+    }
+    @keyframes head-fp-op {
+      0.00% { opacity: 0;  }
+      28.00% { opacity: 0;  }
+      28.46% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    .draw-fp-op { animation-name: draw-fp-op; stroke-dasharray: 430; }
+    .head-fp-op { animation-name: head-fp-op; }
+    @keyframes draw-f-prop {
+      0.00% { opacity: 0; stroke-dashoffset: 292 }
+      39.54% { opacity: 0; stroke-dashoffset: 292 }
+      39.62% { opacity: 1; stroke-dashoffset: 292 }
+      43.46% { opacity: 1; stroke-dashoffset: 0 }
+      93.85% { opacity: 1; stroke-dashoffset: 0 }
+      97.31% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 292 }
+    }
+    @keyframes head-f-prop {
+      0.00% { opacity: 0;  }
+      43.00% { opacity: 0;  }
+      43.46% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    .draw-f-prop { animation-name: draw-f-prop; stroke-dasharray: 292; }
+    .head-f-prop { animation-name: head-f-prop; }
+    @keyframes draw-f-slot {
+      0.00% { opacity: 0; stroke-dashoffset: 297 }
+      43.77% { opacity: 0; stroke-dashoffset: 297 }
+      43.85% { opacity: 1; stroke-dashoffset: 297 }
+      47.69% { opacity: 1; stroke-dashoffset: 0 }
+      93.85% { opacity: 1; stroke-dashoffset: 0 }
+      97.31% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 297 }
+    }
+    @keyframes head-f-slot {
+      0.00% { opacity: 0;  }
+      47.23% { opacity: 0;  }
+      47.69% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    .draw-f-slot { animation-name: draw-f-slot; stroke-dasharray: 297; }
+    .head-f-slot { animation-name: head-f-slot; }
+    @keyframes draw-o-prop {
+      0.00% { opacity: 0; stroke-dashoffset: 292 }
+      56.46% { opacity: 0; stroke-dashoffset: 292 }
+      56.54% { opacity: 1; stroke-dashoffset: 292 }
+      60.38% { opacity: 1; stroke-dashoffset: 0 }
+      93.85% { opacity: 1; stroke-dashoffset: 0 }
+      97.31% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 292 }
+    }
+    @keyframes head-o-prop {
+      0.00% { opacity: 0;  }
+      59.92% { opacity: 0;  }
+      60.38% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    .draw-o-prop { animation-name: draw-o-prop; stroke-dasharray: 292; }
+    .head-o-prop { animation-name: head-o-prop; }
+    @keyframes draw-o-slot {
+      0.00% { opacity: 0; stroke-dashoffset: 362 }
+      60.69% { opacity: 0; stroke-dashoffset: 362 }
+      60.77% { opacity: 1; stroke-dashoffset: 362 }
+      64.62% { opacity: 1; stroke-dashoffset: 0 }
+      93.85% { opacity: 1; stroke-dashoffset: 0 }
+      97.31% { opacity: 0; stroke-dashoffset: 0 }
+      100.00% { opacity: 0; stroke-dashoffset: 362 }
+    }
+    @keyframes head-o-slot {
+      0.00% { opacity: 0;  }
+      64.15% { opacity: 0;  }
+      64.62% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    .draw-o-slot { animation-name: draw-o-slot; stroke-dasharray: 362; }
+    .head-o-slot { animation-name: head-o-slot; }
+    @keyframes pop-op {
+      0.00% { opacity: 0; transform: scale(0.85) }
+      2.31% { opacity: 0; transform: scale(0.85) }
+      3.65% { opacity: 1; transform: scale(1.04) }
+      4.62% { opacity: 1; transform: scale(1) }
+      93.85% { opacity: 1; transform: scale(1) }
+      97.31% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0.85) }
+    }
+    @keyframes pop-fp {
+      0.00% { opacity: 0; transform: scale(0.85) }
+      19.23% { opacity: 0; transform: scale(0.85) }
+      20.58% { opacity: 1; transform: scale(1.04) }
+      21.54% { opacity: 1; transform: scale(1) }
+      93.85% { opacity: 1; transform: scale(1) }
+      97.31% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0.85) }
+    }
+    @keyframes pop-f {
+      0.00% { opacity: 0; transform: scale(0.85) }
+      36.15% { opacity: 0; transform: scale(0.85) }
+      37.50% { opacity: 1; transform: scale(1.04) }
+      38.46% { opacity: 1; transform: scale(1) }
+      93.85% { opacity: 1; transform: scale(1) }
+      97.31% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0.85) }
+    }
+    @keyframes pop-o {
+      0.00% { opacity: 0; transform: scale(0.85) }
+      53.08% { opacity: 0; transform: scale(0.85) }
+      54.42% { opacity: 1; transform: scale(1.04) }
+      55.38% { opacity: 1; transform: scale(1) }
+      93.85% { opacity: 1; transform: scale(1) }
+      97.31% { opacity: 0; transform: scale(1) }
+      100.00% { opacity: 0; transform: scale(0.85) }
+    }
+    @keyframes ring {
+      0.00% { opacity: 0;  }
+      47.69% { opacity: 0;  }
+      49.62% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    @keyframes cap-0 {
+      0.00% { opacity: 0 }
+      2.31% { opacity: 0 }
+      3.46% { opacity: 1 }
+      18.08% { opacity: 1 }
+      19.23% { opacity: 0 }
+      100.00% { opacity: 0 }
+    }
+    @keyframes cap-1 {
+      0.00% { opacity: 0 }
+      19.23% { opacity: 0 }
+      20.38% { opacity: 1 }
+      35.00% { opacity: 1 }
+      36.15% { opacity: 0 }
+      100.00% { opacity: 0 }
+    }
+    @keyframes cap-2 {
+      0.00% { opacity: 0 }
+      36.15% { opacity: 0 }
+      37.31% { opacity: 1 }
+      51.92% { opacity: 1 }
+      53.08% { opacity: 0 }
+      100.00% { opacity: 0 }
+    }
+    @keyframes cap-3 {
+      0.00% { opacity: 0 }
+      53.08% { opacity: 0 }
+      54.23% { opacity: 1 }
+      68.85% { opacity: 1 }
+      70.00% { opacity: 0 }
+      100.00% { opacity: 0 }
+    }
+    @keyframes cap-done {
+      0.00% { opacity: 0;  }
+      70.00% { opacity: 0;  }
+      71.54% { opacity: 1;  }
+      93.85% { opacity: 1;  }
+      97.31% { opacity: 0;  }
+      100.00% { opacity: 0;  }
+    }
+    @keyframes engine {
+      0.00% { transform: translate(0px, 0px) scale(1) }
+      2.12% { transform: translate(0px, 0px) scale(1) }
+      3.08% { transform: translate(0px, -22px) scale(1) }
+      4.04% { transform: translate(0px, 0px) scale(1) }
+      19.04% { transform: translate(0px, 0px) scale(1) }
+      20.00% { transform: translate(0px, -22px) scale(1) }
+      20.96% { transform: translate(0px, 0px) scale(1) }
+      35.96% { transform: translate(0px, 0px) scale(1) }
+      36.92% { transform: translate(0px, -22px) scale(1) }
+      37.88% { transform: translate(0px, 0px) scale(1) }
+      52.88% { transform: translate(0px, 0px) scale(1) }
+      53.85% { transform: translate(0px, -22px) scale(1) }
+      54.81% { transform: translate(0px, 0px) scale(1) }
+      100.00% { transform: translate(0px, 0px) scale(1) }
+    }
+    @keyframes pupils {
+      0.00% { transform: translate(0px, 0px) scale(1) }
+      2.31% { transform: translate(0px, 0px) scale(1) }
+      3.46% { transform: translate(6px, -5px) scale(1) }
+      36.15% { transform: translate(6px, -5px) scale(1) }
+      37.31% { transform: translate(0px, -7px) scale(1) }
+      70.00% { transform: translate(0px, -7px) scale(1) }
+      71.15% { transform: translate(0px, 0px) scale(1) }
+      100.00% { transform: translate(0px, 0px) scale(1) }
+    }
+
+    /* Без движения — финальный кадр: всё уже на месте. */
+    @media (prefers-reduced-motion: reduce) {
+      .a { animation-play-state: paused; animation-delay: -22s; }
+    }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+      <circle cx="0" cy="0" r="1.2" fill="#284b7a" opacity="0.6" />
+    </pattern>
+
+    <!-- Область свечения — с запасом во все стороны: по умолчанию она
+         считается от рамки элемента, и у прямых линий съедает их целиком. -->
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <radialGradient id="engineGrad" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#1d3557" />
+      <stop offset="100%" stop-color="#0b1324" />
+    </radialGradient>
+    <radialGradient id="newGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="65%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#b45309" />
+    </radialGradient>
+    <radialGradient id="fnGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#3b2160" />
+      <stop offset="100%" stop-color="#14112b" />
+    </radialGradient>
+    <radialGradient id="objGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#132f52" />
+      <stop offset="100%" stop-color="#0a1324" />
+    </radialGradient>
+    <linearGradient id="protoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14332a" />
+      <stop offset="100%" stop-color="#0b1b2c" />
+    </linearGradient>
+    <mask id="m-fp-op" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="880">
+      <path class="a draw-fp-op" d="M 1114 690 C 1210 690, 1210 300, 1154 300" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+    <mask id="m-f-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="880">
+      <path class="a draw-f-slot" d="M 394 605 C 560 605, 560 650, 686 650" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+    <mask id="m-o-slot" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="880">
+      <path class="a draw-o-slot" d="M 394 315 C 570 315, 560 500, 686 500" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" />
+    </mask>
+  </defs>
+
+  <rect width="1200" height="880" fill="#070d1b" />
+  <rect width="1200" height="880" fill="url(#grid)" />
+
+  <!-- подпись шага -->
+  <rect x="30" y="20" width="1140" height="110" rx="18" fill="#0b1730" stroke="#1e3a5f" stroke-width="2" />
+  <g class="a cap-0" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="60" y="64" font-size="29" font-weight="800"><tspan fill="#e2e8f0">1. Движок создаёт </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Object.prototype</tspan><tspan fill="#e2e8f0"> — «генофонд» всех объектов</tspan></text>
+    <text x="60" y="106" font-size="24"><tspan fill="#94a3b8">Лепит его из пустоты: </tspan><tspan class="mono" fill="#f0abfc" font-weight="700">[[Prototype]]</tspan><tspan fill="#94a3b8"> → </tspan><tspan class="mono" fill="#fde68a" font-weight="700">null</tspan><tspan fill="#94a3b8">. Кладёт внутрь </tspan><tspan class="mono" fill="#fde68a" font-weight="700">toString</tspan><tspan fill="#94a3b8">, </tspan><tspan class="mono" fill="#fde68a" font-weight="700">valueOf</tspan><tspan fill="#94a3b8"> …</tspan></text>
+  </g>
+  <g class="a cap-1" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="60" y="64" font-size="29" font-weight="800"><tspan fill="#e2e8f0">2. Движок создаёт </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Function.prototype</tspan><tspan fill="#e2e8f0"> — «гараж» для всех функций</tspan></text>
+    <text x="60" y="106" font-size="24"><tspan fill="#94a3b8">Функция-пустышка; её </tspan><tspan class="mono" fill="#f0abfc" font-weight="700">[[Prototype]]</tspan><tspan fill="#94a3b8"> → </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Object.prototype</tspan><tspan fill="#94a3b8">. Внутри — </tspan><tspan class="mono" fill="#fde68a" font-weight="700">call</tspan><tspan fill="#94a3b8">, </tspan><tspan class="mono" fill="#fde68a" font-weight="700">apply</tspan><tspan fill="#94a3b8">, </tspan><tspan class="mono" fill="#fde68a" font-weight="700">bind</tspan><tspan fill="#94a3b8">.</tspan></text>
+  </g>
+  <g class="a cap-2" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="60" y="64" font-size="29" font-weight="800"><tspan fill="#e2e8f0">3. Движок создаёт функцию </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Function</tspan><tspan fill="#e2e8f0"></tspan></text>
+    <text x="60" y="106" font-size="24"><tspan fill="#94a3b8">И </tspan><tspan class="mono" fill="#fbbf24" font-weight="700">.prototype</tspan><tspan fill="#94a3b8">, и </tspan><tspan class="mono" fill="#f0abfc" font-weight="700">[[Prototype]]</tspan><tspan fill="#94a3b8"> ведут в один объект — замкнутое кольцо.</tspan></text>
+  </g>
+  <g class="a cap-3" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="60" y="64" font-size="29" font-weight="800"><tspan fill="#e2e8f0">4. Движок создаёт функцию </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Object</tspan><tspan fill="#e2e8f0"> — она ведь тоже функция!</tspan></text>
+    <text x="60" y="106" font-size="24"><tspan fill="#94a3b8"></tspan><tspan class="mono" fill="#fbbf24" font-weight="700">.prototype</tspan><tspan fill="#94a3b8"> → объект из шага 1, </tspan><tspan class="mono" fill="#f0abfc" font-weight="700">[[Prototype]]</tspan><tspan fill="#94a3b8"> → </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Function.prototype</tspan><tspan fill="#94a3b8"> из шага 2.</tspan></text>
+  </g>
+  <g class="a cap-done" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="60" y="64" font-size="29" font-weight="800"><tspan fill="#e2e8f0">Всё это готово ещё до первой строки вашего кода</tspan></text>
+    <text x="60" y="106" font-size="24"><tspan fill="#94a3b8"></tspan><tspan class="mono" fill="#fde68a" font-weight="700">Object</tspan><tspan fill="#94a3b8"> и </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Function</tspan><tspan fill="#94a3b8"> — функции, поэтому обе наследуют от </tspan><tspan class="mono" fill="#fde68a" font-weight="700">Function.prototype</tspan><tspan fill="#94a3b8">.</tspan></text>
+  </g>
+
+  <!-- связи — под объектами -->
+  <g>
+    <path d="M 1114 690 C 1210 690, 1210 300, 1154 300" fill="none" stroke="#f0abfc" stroke-width="4.5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#m-fp-op)" filter="url(#glow)" />
+    <polygon class="a head-fp-op" points="0,0 -18,-10 -18,10" transform="translate(1140 300) rotate(180.0)" fill="#f0abfc" />
+  </g>
+  <g>
+    <path class="a draw-f-prop" d="M 394 565 L 686 565" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+    <polygon class="a head-f-prop" points="0,0 -18,-10 -18,10" transform="translate(700 565) rotate(0.0)" fill="#fbbf24" />
+  </g>
+  <g>
+    <path d="M 394 605 C 560 605, 560 650, 686 650" fill="none" stroke="#f0abfc" stroke-width="4.5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#m-f-slot)" filter="url(#glow)" />
+    <polygon class="a head-f-slot" points="0,0 -18,-10 -18,10" transform="translate(700 650) rotate(0.0)" fill="#f0abfc" />
+  </g>
+  <g>
+    <path class="a draw-o-prop" d="M 394 275 L 686 275" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" filter="url(#glow)" />
+    <polygon class="a head-o-prop" points="0,0 -18,-10 -18,10" transform="translate(700 275) rotate(0.0)" fill="#fbbf24" />
+  </g>
+  <g>
+    <path d="M 394 315 C 570 315, 560 500, 686 500" fill="none" stroke="#f0abfc" stroke-width="4.5" stroke-dasharray="14 10" stroke-linecap="round" mask="url(#m-o-slot)" filter="url(#glow)" />
+    <polygon class="a head-o-slot" points="0,0 -18,-10 -18,10" transform="translate(700 500) rotate(0.0)" fill="#f0abfc" />
+  </g>
+
+  <g class="a ring">
+    <rect x="503" y="668" width="114" height="34" rx="17" fill="#070d1b" stroke="#f0abfc" stroke-width="2" />
+    <text x="560" y="692" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-style="italic" fill="#f0abfc">кольцо</text>
+  </g>
+
+  <!-- объекты -->
+  <g class="a pop-op">
+    <rect x="700" y="150" width="440" height="255" rx="20" fill="url(#protoGrad)" stroke="#34d399" stroke-width="4" filter="url(#glow)" />
+    <text x="726" y="202" class="mono" font-size="33" font-weight="800" fill="#a7f3d0">Object.prototype</text>
+    <text x="726" y="247" class="mono" font-size="26" fill="#e2e8f0">toString()</text>
+    <text x="726" y="282" class="mono" font-size="26" fill="#e2e8f0">valueOf()</text>
+    <text x="726" y="317" class="mono" font-size="26" fill="#e2e8f0">…</text>
+    <line x1="718" y1="339" x2="1122" y2="339" stroke="#34d399" stroke-opacity="0.35" stroke-width="2" />
+    <text x="726" y="375" class="mono" font-size="26" font-weight="700" fill="#f0abfc">[[Prototype]]<tspan fill="#94a3b8"> → </tspan><tspan fill="#e2e8f0">null</tspan></text>
+    <circle cx="700" cy="150" r="21" fill="#070d1b" stroke="#34d399" stroke-width="4" />
+    <text x="700" y="159" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">1</text>
+  </g>
+  <g class="a pop-fp">
+    <rect x="700" y="440" width="440" height="289" rx="20" fill="url(#protoGrad)" stroke="#34d399" stroke-width="4" filter="url(#glow)" />
+    <text x="726" y="492" class="mono" font-size="33" font-weight="800" fill="#a7f3d0">Function.prototype</text>
+    <circle cx="1096" cy="480" r="22" fill="#e879f9" />
+    <text x="1096" y="491" text-anchor="middle" fill="#1e1035" class="mono" font-size="32" font-weight="800">ƒ</text>
+    <text x="726" y="526" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="23" font-style="italic" fill="#94a3b8">функция-пустышка</text>
+    <text x="726" y="571" class="mono" font-size="26" fill="#e2e8f0">call()</text>
+    <text x="726" y="606" class="mono" font-size="26" fill="#e2e8f0">apply()</text>
+    <text x="726" y="641" class="mono" font-size="26" fill="#e2e8f0">bind()</text>
+    <line x1="718" y1="663" x2="1122" y2="663" stroke="#34d399" stroke-opacity="0.35" stroke-width="2" />
+    <text x="726" y="699" class="mono" font-size="26" font-weight="700" fill="#f0abfc">[[Prototype]]</text>
+    <circle cx="700" cy="440" r="21" fill="#070d1b" stroke="#34d399" stroke-width="4" />
+    <text x="700" y="449" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">2</text>
+  </g>
+  <g class="a pop-f">
+    <rect x="60" y="460" width="360" height="170" rx="20" fill="url(#fnGrad)" stroke="#e879f9" stroke-width="4" filter="url(#glow)" />
+    <text x="86" y="512" class="mono" font-size="36" font-weight="800" fill="#f5d0fe">Function</text>
+    <circle cx="376" cy="500" r="22" fill="#e879f9" />
+    <text x="376" y="511" text-anchor="middle" fill="#1e1035" class="mono" font-size="32" font-weight="800">ƒ</text>
+    <line x1="78" y1="532" x2="402" y2="532" stroke="#e879f9" stroke-opacity="0.35" stroke-width="2" />
+    <text x="86" y="574" class="mono" font-size="27" font-weight="700" fill="#fbbf24">.prototype</text>
+    <text x="86" y="614" class="mono" font-size="27" font-weight="700" fill="#f0abfc">[[Prototype]]</text>
+    <circle cx="60" cy="460" r="21" fill="#070d1b" stroke="#e879f9" stroke-width="4" />
+    <text x="60" y="469" text-anchor="middle" fill="#e879f9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">3</text>
+  </g>
+  <g class="a pop-o">
+    <rect x="60" y="170" width="360" height="170" rx="20" fill="url(#fnGrad)" stroke="#e879f9" stroke-width="4" filter="url(#glow)" />
+    <text x="86" y="222" class="mono" font-size="36" font-weight="800" fill="#f5d0fe">Object</text>
+    <circle cx="376" cy="210" r="22" fill="#e879f9" />
+    <text x="376" y="221" text-anchor="middle" fill="#1e1035" class="mono" font-size="32" font-weight="800">ƒ</text>
+    <line x1="78" y1="242" x2="402" y2="242" stroke="#e879f9" stroke-opacity="0.35" stroke-width="2" />
+    <text x="86" y="284" class="mono" font-size="27" font-weight="700" fill="#fbbf24">.prototype</text>
+    <text x="86" y="324" class="mono" font-size="27" font-weight="700" fill="#f0abfc">[[Prototype]]</text>
+    <circle cx="60" cy="170" r="21" fill="#070d1b" stroke="#e879f9" stroke-width="4" />
+    <text x="60" y="179" text-anchor="middle" fill="#e879f9" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800">4</text>
+  </g>
+  <circle class="a head-fp-op" cx="1114" cy="690" r="9" fill="#f0abfc" stroke="#070d1b" stroke-width="3" />
+  <circle class="a head-f-prop" cx="394" cy="565" r="9" fill="#fbbf24" stroke="#070d1b" stroke-width="3" />
+  <circle class="a head-f-slot" cx="394" cy="605" r="9" fill="#f0abfc" stroke="#070d1b" stroke-width="3" />
+  <circle class="a head-o-prop" cx="394" cy="275" r="9" fill="#fbbf24" stroke="#070d1b" stroke-width="3" />
+  <circle class="a head-o-slot" cx="394" cy="315" r="9" fill="#f0abfc" stroke="#070d1b" stroke-width="3" />
+
+  <!-- движок -->
+  <g transform="translate(130 789) scale(0.5)">
+  <g transform="translate(0, 0)">
+    <g class="a engine">
+      <rect x="-124" y="-4" width="30" height="66" rx="13" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="94" y="-4" width="30" height="66" rx="13" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="-64" y="96" width="46" height="20" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="18" y="96" width="46" height="20" rx="8" fill="#0f1d36" stroke="#38bdf8" stroke-width="4" />
+      <rect x="-96" y="-100" width="192" height="200" rx="36" fill="url(#engineGrad)" stroke="#38bdf8" stroke-width="5" filter="url(#glow)" />
+
+      <g class="a eyes">
+        <circle cx="-38" cy="-42" r="19" fill="#070d1b" stroke="#67e8f9" stroke-width="3" />
+        <circle cx="38" cy="-42" r="19" fill="#070d1b" stroke="#67e8f9" stroke-width="3" />
+        <g class="a pupils">
+          <circle cx="-33" cy="-40" r="8" fill="#fef08a" />
+          <circle cx="43" cy="-40" r="8" fill="#fef08a" />
+        </g>
+      </g>
+
+      <path d="M -26 6 Q 0 26 26 6" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round" />
+      <rect x="-46" y="38" width="92" height="46" rx="10" fill="#fde047" />
+      <text y="72" text-anchor="middle" fill="#1e1b08" class="mono" font-size="31" font-weight="900">V8</text>
+    </g>
+  </g>
+  </g>
+
+  <!-- легенда -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24">
+    <line x1="290" y1="807" x2="350" y2="807" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" />
+    <text x="366" y="815"><tspan fill="#94a3b8">свойство </tspan><tspan class="mono" fill="#fbbf24" font-weight="700">.prototype</tspan><tspan fill="#94a3b8"></tspan></text>
+    <line x1="690" y1="807" x2="750" y2="807" stroke="#f0abfc" stroke-width="4.5" stroke-dasharray="14 10" stroke-linecap="round" />
+    <text x="766" y="815"><tspan fill="#94a3b8">скрытый слот </tspan><tspan class="mono" fill="#f0abfc" font-weight="700">[[Prototype]]</tspan><tspan fill="#94a3b8"></tspan></text>
+  </g>
+</svg>

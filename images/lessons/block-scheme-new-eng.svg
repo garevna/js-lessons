@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2225" width="100%" height="100%">
+  <!-- Сгенерировано tools/block-scheme-new.js — правьте там. -->
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.5" />
+      <circle cx="0" cy="0" r="1.2" fill="#2b4e80" opacity="0.55" />
+    </pattern>
+    <linearGradient id="stepCyan" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0c263d" /><stop offset="100%" stop-color="#113859" /></linearGradient>
+    <linearGradient id="stepBlue" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#112347" /><stop offset="100%" stop-color="#193366" /></linearGradient>
+    <linearGradient id="stepMagenta" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2b123d" /><stop offset="100%" stop-color="#3d1857" /></linearGradient>
+    <linearGradient id="stepGreen" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0d2e24" /><stop offset="100%" stop-color="#144536" /></linearGradient>
+    <linearGradient id="stepYellow" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#2e240c" /><stop offset="100%" stop-color="#453512" /></linearGradient>
+    <linearGradient id="errorGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3b0d19" /><stop offset="100%" stop-color="#571224" /></linearGradient>
+    <filter id="glowSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <marker id="arrow22d3ee" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#22d3ee" />
+    </marker>
+    <marker id="arrow4ade80" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#4ade80" />
+    </marker>
+    <marker id="arrowfb7185" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#fb7185" />
+    </marker>
+    <marker id="arrow38bdf8" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#38bdf8" />
+    </marker>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  </style>
+
+  <rect width="1000" height="2225" fill="url(#bgGrad)" />
+  <rect width="1000" height="2225" fill="url(#gridPattern)" />
+
+  <rect x="190" y="30" width="300" height="60" rx="30" fill="#0e2a44" stroke="#38bdf8" stroke-width="2.6" />
+  <text x="340" y="68" text-anchor="middle" fill="#fde047" class="mono" font-size="26" font-weight="800">new User('Ann')</text>
+  <line x1="340" y1="90" x2="340" y2="150" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrow22d3ee)" />
+  <g transform="translate(70, 154)">
+    <rect width="540" height="151" rx="10" fill="url(#stepCyan)" stroke="#22d3ee" stroke-width="2.6" filter="url(#glowSoft)" />
+    <circle cx="40" cy="41" r="21" fill="#081929" stroke="#22d3ee" stroke-width="2.2" />
+    <text x="40" y="49" text-anchor="middle" fill="#67e8f9" class="mono" font-size="22" font-weight="800">1</text>
+    <text x="78" y="50" fill="#e0f2fe" class="sans" font-size="26" font-weight="700">The engine evaluates <tspan class="mono" fill="#86efac">User</tspan></text>
+    <text x="78" y="91" fill="#bae6fd" class="sans" font-size="23">Looks the name up to find its value —</text>
+    <text x="78" y="122" fill="#bae6fd" class="sans" font-size="23">a function object.</text>
+    <g transform="translate(431, -14)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+    </g>
+  </g>
+  <line x1="340" y1="305" x2="340" y2="365" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrow22d3ee)" />
+  <polygon points="340,369 560,460 340,551 120,460" fill="url(#stepCyan)" stroke="#22d3ee" stroke-width="2.6" stroke-linejoin="round" filter="url(#glowSoft)" />
+  
+  <text x="340" y="453" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">Is the name <tspan class="mono" fill="#86efac">User</tspan></text>
+  <text x="340" y="484" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">found?</text>
+  <g transform="translate(69, 375)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+  </g>
+  <line x1="560" y1="460" x2="636" y2="460" stroke="#fb7185" stroke-width="3" marker-end="url(#arrowfb7185)" />
+  <text x="600" y="448" text-anchor="middle" fill="#fb7185" class="sans" font-size="22" font-weight="800">no</text>
+  <rect x="640" y="406" width="336" height="109" rx="38" fill="url(#errorGrad)" stroke="#fb7185" stroke-width="2.6" />
+  <text x="808" y="445" text-anchor="middle" fill="#fecdd3" class="sans" font-size="23" font-weight="700">No such name</text>
+  <text x="808" y="477" text-anchor="middle" fill="#fda4af" class="mono" font-size="20" font-weight="700">ReferenceError</text>
+  <line x1="340" y1="551" x2="340" y2="611" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow4ade80)" />
+  <text x="354" y="581" fill="#4ade80" class="sans" font-size="22" font-weight="800">yes</text>
+  <g transform="translate(70, 615)">
+    <rect width="540" height="154" rx="10" fill="url(#stepBlue)" stroke="#60a5fa" stroke-width="2.6" filter="url(#glowSoft)" />
+    <circle cx="40" cy="41" r="21" fill="#0d1b38" stroke="#60a5fa" stroke-width="2.2" />
+    <text x="40" y="49" text-anchor="middle" fill="#93c5fd" class="mono" font-size="22" font-weight="800">2</text>
+    <text x="78" y="50" fill="#eff6ff" class="sans" font-size="26" font-weight="700">The engine evaluates the</text>
+    <text x="78" y="84" fill="#eff6ff" class="sans" font-size="26" font-weight="700">arguments</text>
+    <text x="78" y="125" fill="#bfdbfe" class="sans" font-size="23">Left to right: <tspan class="mono" fill="#fde047">'Ann'</tspan>.</text>
+    <g transform="translate(431, -14)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+    </g>
+  </g>
+  <line x1="340" y1="769" x2="340" y2="829" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrow22d3ee)" />
+  <polygon points="340,833 560,939.5 340,1046 120,939.5" fill="url(#stepMagenta)" stroke="#e879f9" stroke-width="2.6" stroke-linejoin="round" filter="url(#glowSoft)" />
+  <circle cx="180" cy="939.5" r="21" fill="#210d30" stroke="#e879f9" stroke-width="2.2" />
+  <text x="180" y="947.5" text-anchor="middle" fill="#f5d0fe" class="mono" font-size="22" font-weight="800">3</text>
+  <text x="340" y="917" text-anchor="middle" fill="#fdf4ff" class="sans" font-size="23" font-weight="700">Does <tspan class="mono" fill="#86efac">User</tspan> have the</text>
+  <text x="340" y="948" text-anchor="middle" fill="#fdf4ff" class="sans" font-size="23" font-weight="700">method</text>
+  <text x="340" y="979" text-anchor="middle" fill="#fdf4ff" class="sans" font-size="23" font-weight="700"><tspan class="mono" fill="#fde047">[[Construct]]</tspan>?</text>
+  <g transform="translate(69, 839)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+  </g>
+  <line x1="560" y1="939.5" x2="636" y2="939.5" stroke="#fb7185" stroke-width="3" marker-end="url(#arrowfb7185)" />
+  <text x="600" y="927.5" text-anchor="middle" fill="#fb7185" class="sans" font-size="22" font-weight="800">no</text>
+  <rect x="640" y="873" width="336" height="134" rx="38" fill="url(#errorGrad)" stroke="#fb7185" stroke-width="2.6" />
+  <text x="808" y="912" text-anchor="middle" fill="#fecdd3" class="sans" font-size="23" font-weight="700">No <tspan class="mono" fill="#fde047">[[Construct]]</tspan></text>
+  <text x="808" y="944" text-anchor="middle" fill="#fda4af" class="mono" font-size="20" font-weight="700">TypeError:</text>
+  <text x="808" y="969" text-anchor="middle" fill="#fda4af" class="mono" font-size="20" font-weight="700">User is not a constructor</text>
+  <line x1="340" y1="1046" x2="340" y2="1106" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow4ade80)" />
+  <text x="354" y="1076" fill="#4ade80" class="sans" font-size="22" font-weight="800">yes</text>
+  <g transform="translate(70, 1110)">
+    <rect width="540" height="335" rx="10" fill="url(#stepGreen)" stroke="#4ade80" stroke-width="2.6" filter="url(#glowSoft)" />
+    <circle cx="40" cy="41" r="21" fill="#09241b" stroke="#4ade80" stroke-width="2.2" />
+    <text x="40" y="49" text-anchor="middle" fill="#86efac" class="mono" font-size="22" font-weight="800">4</text>
+    <text x="78" y="50" fill="#ecfdf5" class="sans" font-size="26" font-weight="700">The engine carries out</text>
+    <text x="78" y="84" fill="#ecfdf5" class="sans" font-size="26" font-weight="700"><tspan class="mono" fill="#fde047">[[Construct]]</tspan></text>
+    <text x="78" y="125" fill="#bbf7d0" class="sans" font-size="23">•</text>
+    <text x="100" y="125" fill="#bbf7d0" class="sans" font-size="23">Makes an empty object <tspan class="mono" fill="#67e8f9">{ }</tspan> whose</text>
+    <text x="100" y="156" fill="#bbf7d0" class="sans" font-size="23"><tspan class="mono" fill="#fde047">[[Prototype]]</tspan> refers to</text>
+    <text x="100" y="187" fill="#bbf7d0" class="sans" font-size="23"><tspan class="mono" fill="#fde047">User.prototype</tspan> from birth.</text>
+    <text x="78" y="221" fill="#bbf7d0" class="sans" font-size="23">•</text>
+    <text x="100" y="221" fill="#bbf7d0" class="sans" font-size="23">No constructor is called: the</text>
+    <text x="100" y="252" fill="#bbf7d0" class="sans" font-size="23">engine makes the object itself.</text>
+    <rect x="78" y="267" width="436" height="42" rx="8" fill="#071a14" stroke="#34d399" stroke-width="1.2" />
+    <text x="296" y="295" text-anchor="middle" fill="#a7f3d0" class="mono" font-size="20" font-weight="600">Object.create(User.prototype)</text>
+    <g transform="translate(431, -14)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+    </g>
+  </g>
+  <line x1="340" y1="1445" x2="340" y2="1505" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrow22d3ee)" />
+  <g transform="translate(70, 1509)">
+    <rect width="540" height="270" rx="10" fill="url(#stepYellow)" stroke="#facc15" stroke-width="2.6" filter="url(#glowSoft)" />
+    <circle cx="40" cy="41" r="21" fill="#261d08" stroke="#facc15" stroke-width="2.2" />
+    <text x="40" y="49" text-anchor="middle" fill="#fef08a" class="mono" font-size="22" font-weight="800">5</text>
+    <text x="78" y="50" fill="#fefce8" class="sans" font-size="26" font-weight="700">The engine calls <tspan class="mono" fill="#86efac">User</tspan>, <tspan class="mono" fill="#67e8f9">this</tspan> is</text>
+    <text x="78" y="84" fill="#fefce8" class="sans" font-size="26" font-weight="700">the new object</text>
+    <text x="78" y="125" fill="#fde68a" class="sans" font-size="23">•</text>
+    <text x="100" y="125" fill="#fde68a" class="sans" font-size="23">Our code works: the function fills</text>
+    <text x="100" y="156" fill="#fde68a" class="sans" font-size="23">the ready-made object with</text>
+    <text x="100" y="187" fill="#fde68a" class="sans" font-size="23">properties.</text>
+    <rect x="78" y="202" width="436" height="42" rx="8" fill="#1c1506" stroke="#facc15" stroke-width="1.2" />
+    <text x="296" y="230" text-anchor="middle" fill="#fef08a" class="mono" font-size="20" font-weight="600">this.name = 'Ann'</text>
+    <g transform="translate(410, -14)">
+    <rect x="0" y="0" width="112" height="28" rx="14" fill="#facc15" />
+    <text x="56" y="20" text-anchor="middle" fill="#1e1b08" class="sans" font-size="17" font-weight="800">our code</text>
+    </g>
+  </g>
+  <line x1="340" y1="1779" x2="340" y2="1839" stroke="#22d3ee" stroke-width="3" marker-end="url(#arrow22d3ee)" />
+  <polygon points="340,1843 560,1934 340,2025 120,1934" fill="url(#stepCyan)" stroke="#22d3ee" stroke-width="2.6" stroke-linejoin="round" filter="url(#glowSoft)" />
+  <circle cx="180" cy="1934" r="21" fill="#081929" stroke="#22d3ee" stroke-width="2.2" />
+  <text x="180" y="1942" text-anchor="middle" fill="#67e8f9" class="mono" font-size="22" font-weight="800">6</text>
+  <text x="340" y="1927" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">Did the function</text>
+  <text x="340" y="1958" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">return an object?</text>
+  <g transform="translate(69, 1849)">
+    <rect x="0" y="0" width="91" height="28" rx="14" fill="#0e2a44" stroke="#38bdf8" stroke-width="1.5" />
+    <text x="45.5" y="20" text-anchor="middle" fill="#7dd3fc" class="sans" font-size="17" font-weight="800">engine</text>
+  </g>
+  <line x1="560" y1="1934" x2="636" y2="1934" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow4ade80)" />
+  <text x="600" y="1922" text-anchor="middle" fill="#4ade80" class="sans" font-size="22" font-weight="800">yes</text>
+  <rect x="640" y="1866" width="336" height="136" rx="38" fill="url(#stepGreen)" stroke="#4ade80" stroke-width="2.6" />
+  <text x="808" y="1905" text-anchor="middle" fill="#bbf7d0" class="sans" font-size="23" font-weight="700">The value of the</text>
+  <text x="808" y="1935" text-anchor="middle" fill="#bbf7d0" class="sans" font-size="23" font-weight="700">expression is that</text>
+  <text x="808" y="1965" text-anchor="middle" fill="#bbf7d0" class="sans" font-size="23" font-weight="700">object</text>
+  <line x1="340" y1="2025" x2="340" y2="2085" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrow38bdf8)" />
+  <text x="354" y="2055" fill="#7dd3fc" class="sans" font-size="22" font-weight="800">no</text>
+  <rect x="70" y="2089" width="540" height="106" rx="38" fill="url(#stepBlue)" stroke="#38bdf8" stroke-width="2.6" />
+  <text x="340" y="2128" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">The value of the expression is the</text>
+  <text x="340" y="2158" text-anchor="middle" fill="#e0f2fe" class="sans" font-size="23" font-weight="700">object from step 4 (<tspan class="mono" fill="#67e8f9">this</tspan>)</text>
+</svg>
