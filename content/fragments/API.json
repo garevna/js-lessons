@@ -31,15 +31,5 @@
   "SOAP",
   "REST",
   "XML",
-  "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/",
-  "https://developer.mozilla.org/en-US/docs/Web/API/",
-  "URL",
-  "Uniform Resource Locator",
-  "URI",
-  "Uniform Resource Identifier",
-  "sounds/ua/api-endpoints.mp3",
-  "icons/swagger.png",
-  "Request",
-  "Response",
-  "icons/postman.svg"
+  "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/"
 ]

@@ -45,6 +45,7 @@
     "bare-fragments": "node tools/bare-fragments.js",
     "keyword-markup": "node tools/keyword-markup.js",
     "sort-messages": "node tools/sort-messages.js",
+    "prune": "node tools/prune.js",
     "rainbow": "node tools/rainbow-patch.js",
     "icon": "node tools/icon-add.js",
     "areas": "node tools/areas.js",

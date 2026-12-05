@@ -200,7 +200,7 @@ console.log(user)
 < true
 ~~~
 
-{{constructor_7}}:
+{{constructor_7}}
 
 ~~~js
 const clone = new user.__proto__.constructor()
@@ -334,11 +334,12 @@ ___
 ^^{{setPrototypeOf_2}}^^
 ^^{{setPrototypeOf_3}}^^
 ^^{{setPrototypeOf_4}}^^
-^^{{setPrototypeOf_5}}^^
 
 ~~~demo
-> dev.__proto__.constructor
-! Uncaught TypeError: Cannot read properties of undefined (reading 'constructor')
+> dev.constructor
+< undefined
+> dev.speciality
+< 'developer'
 ~~~
 
 {{another}}
@@ -474,6 +475,19 @@ ___
 
 {{oloo_11}}
 
+~~~demo
+> user.role = 'admin'
+< 'admin'
+> proto.role
+< 'user'
+> delete user.role
+< true
+> user.role
+< 'user'
+~~~
+
+{{oloo_12}}
+
 ___
 
 ### ![ico-25 warn] {{anti_pattern}}
@@ -490,6 +504,7 @@ Sigma.prototype.say = function () {
 }
 var obj = {}
 obj.__proto__ = Sigma.prototype
+obj.say()
 ~~~
 
 {{anti_pattern_1}}
@@ -542,9 +557,9 @@ Post.prototype.getAuthor = function () {
 > var post2 = new Post('Helen')
 < undefined
 > post1.getAuthor()
-< 'Piter'
+< 'Post author: Piter'
 > post2.getAuthor()
-< 'Helen'
+< 'Post author: Helen'
 ~~~
 
 {{call_context_7}}
@@ -668,8 +683,6 @@ ___
 
 {{built_in_funcs}}
 
-{{built_in_objects}}
-
 ~~~demo
 > new parseInt('5')
 ! Uncaught TypeError: parseInt is not a constructor
@@ -692,7 +705,7 @@ ___
 
 {{new_by_hand}}
 
-◘◘![ico-25 cap] **3**◘◘
+◘◘![ico-25 cap] **9**◘◘
 
 ~~~js
 function User (name) {
@@ -737,7 +750,7 @@ ___
 
 {{constructReturn}}
 
-◘◘![ico-25 cap] **4**◘◘
+◘◘![ico-25 cap] **10**◘◘
 
 ~~~js
 function Strange () {
@@ -764,7 +777,7 @@ ___
 
 {{constructNotPrototype}}
 
-◘◘![ico-25 cap] **5**◘◘
+◘◘![ico-25 cap] **11**◘◘
 
 ~~~js
 function Delta () {
@@ -813,7 +826,7 @@ ___
 > var fake = Object.create(Date.prototype)
 < undefined
 > fake.getFullYear()
-! TypeError: this is not a Date object.
+! Uncaught TypeError: this is not a Date object.
 > fake.toISOString()
 ! Uncaught TypeError: Method Date.prototype.toISOString called on incompatible receiver [object Object]
 > fake.setFullYear(2026)
@@ -829,9 +842,15 @@ ___
 < undefined
 > throw fakeError
 ! Uncaught Error {}
+> fakeError.stack
+< undefined
 > throw new Error('Bug')
 ! Uncaught Error: Bug
 ~~~
+
+{{errorNote}}
+
+{{built_in_objects}}
 
 ___
 
@@ -885,8 +904,6 @@ orphan.name = 'Piter'
 > Object.getOwnPropertyDescriptor(orphan, 'name')
 < ► {value: 'Piter', writable: true, enumerable: true, configurable: true}
 ~~~
-
-{{Object_static_2}}
 
 {{Object_8}}
 {{Object_9}}
@@ -942,6 +959,45 @@ ___
 
 ___
 
+### ![ico-20 icon] {{host_console}}
+
+{{console_1}}
+
+{{console_2}}
+
+~~~js
+for (var prop in console) console.log(prop)
+~~~
+
+{{console_3}}
+
+~~~js
+console['info']('Hi!')
+console['error']('Hi!')
+~~~
+
+{{console_4}}
+
+◘◘![ico-25 cap] **12**◘◘
+
+~~~js
+var services = {
+  auth: true,
+  payments: true,
+  search: false,
+  mail: true,
+  storage: false
+}
+
+for (var service in services) {
+  console[services[service] ? 'info' : 'error'](service)
+}
+~~~
+
+{{console_5}}
+
+___
+
 ### ![ico-20 icon] {{object_and_function}}
 
 {{object_and_function_1}}
@@ -951,7 +1007,7 @@ ___
 < undefined
 > sigma instanceof Function
 < true
-> Sigma instanceof Object
+> sigma instanceof Object
 < true
 ~~~
 
@@ -963,20 +1019,23 @@ ___
 ~~~js
 function getPrototypeChain (obj) {
   var chain = []
-  var proto = obj
+  var proto = Object.getPrototypeOf(obj)
   while (proto !== null) {
+    chain.push(Object.hasOwn(proto, 'constructor')
+      ? proto.constructor.name + '.prototype'
+      : '{ … }')
     proto = Object.getPrototypeOf(proto)
-    chain.push(proto?.constructor.name || 'null')
   }
+  chain.push('null')
   return chain.join(' → ')
 }
 ~~~
 
 ~~~demo
 > getPrototypeChain(Object)
-< 'Function → Object → null'
+< 'Function.prototype → Object.prototype → null'
 > getPrototypeChain(Function)
-< 'Function → Object → null'
+< 'Function.prototype → Object.prototype → null'
 ~~~
 
 {{object_and_function_4}}
@@ -995,157 +1054,209 @@ function getPrototypeChain (obj) {
 
 ___
 
-## ![ico-25 cap] {{common.example}}
+## ![ico-25 hw] {{common.tests}}
 
-{{p143}}
+♣♣♣♣
+? {{test01Question}}
 
-{{p144}}
++ {{test01Variant1}}
+= {{test01Variant1Answer}}
 
-~~~js
-for (var prop in console) console.log(prop)
-~~~
+- {{test01Variant2}}
+= {{test01Variant2Answer}}
 
-{{p145}}
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
 
-~~~js
-console['log']
-console['dir']
-console['info']
-console['warn']
-console['error']
-~~~
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
 
-{{p146}}
+? {{test02Question}}
 
-{{p147}}
+- {{test02Variant1}}
+= {{test02Variant1Answer}}
 
-{{p148}}
++ {{test02Variant2}}
+= {{test02Variant2Answer}}
 
-{{p149}}
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
 
-~~~js
-console['log']('Привет!')
-~~~
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
 
-{{p150}}
+? {{test03Question}}
 
-{{p151}}
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
 
-~~~~js
-var presence = {
-  'Артюх Илья' : true,
-  'Боднарь Михаил' : true,
-  'Гончар Виктор' : true,
-  'Дмитренко Пётр' : true,
-  'Дорошенко Дмитрий' : true,
-  'Калашников Григорий' : true,
-  'Кержакова Марина' : true,
-  'Москаленко Андрей' : true,
-  'Ничипоренко Иван' : true,
-  'Опрышкин Дмитрий' : true,
-  'Подобреева Юлия' : true,
-  'Саратова Ольга' : false,
-  'Алескерова Евгения' : false
-}
-~~~~
+- {{test03Variant2}}
+= {{test03Variant2Answer}}
 
-{{p152}}
++ {{test03Variant3}}
+= {{test03Variant3Answer}}
 
-{{p153}}
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
 
-{{p154}}
+? {{test04Question}}
 
-{{p155}}
++ {{test04Variant1}}
+= {{test04Variant1Answer}}
 
-~~~js
-presence[student] ? 'info' : 'error'
-~~~
+- {{test04Variant2}}
+= {{test04Variant2Answer}}
 
-{{p156}}
+- {{test04Variant3}}
+= {{test04Variant3Answer}}
 
-~~~js
-for (var student in presence) {
-  console[presence[student] ? 'info' : 'error'](student)
-}
-~~~
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
 
-{{p157}}
+? {{test05Question}}
 
-~~~~js
-var group = [
-  {
-    name: 'Артюх Илья',
-    present: []
-  },
-  {
-    name: 'Боднарь Михаил',
-    present: []
-  },
-  {
-    name: 'Гончар Виктор',
-    present: []
-  },
-  {
-    name: 'Дмитренко Пётр',
-    present: []
-  },
-  {
-    name: 'Дорошенко Дмитрий',
-    present: []
-  },
-  {
-    name: 'Калашников Григорий',
-    present: []
-  },
-  {
-    name: 'Кержакова Марина',
-    present: []
-  },
-  {
-    name: 'Москаленко Андрей',
-    present: []
-  },
-  {
-    name: 'Ничипоренко Иван',
-    present: []
-  },
-  {
-    name: 'Опрышкин Дмитрий',
-    present: []
-  },
-  {
-    name: 'Подобреева Юлия',
-    present: []
-  },
-  {
-    name: 'Саратова Ольга',
-    present: []
-  },
-  {
-    name: 'Алескерова Евгения',
-    present: []
-  }
-]
-~~~~
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
 
-{{p158}}
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
 
-~~~js
-var lessonDate = new Date().toLocaleString().split(', ')[0]
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
 
-for (var student of group) {
-  student.present.push({
-    data: lessonDate,
-    name: presence[student.name]
-  })
-}
-~~~
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
 
-{{p159}}
+? {{test06Question}}
+
+- {{test06Variant1}}
+= {{test06Variant1Answer}}
+
++ {{test06Variant2}}
+= {{test06Variant2Answer}}
+
+- {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
+- {{test07Variant2}}
+= {{test07Variant2Answer}}
+
+- {{test07Variant3}}
+= {{test07Variant3Answer}}
+
++ {{test07Variant4}}
+= {{test07Variant4Answer}}
+♣♣♣♣
 
 ___
 
-※※※exercises ⟦f39⟧※※※
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+function User (name) {
+  this.name = name
+  this.say = function () {
+    return 'Hi, I am ' + this.name
+  }
+}
+
+var ann = new User('Ann')
+var bob = new User('Bob')
+???
+? 2 | {{quest01Check1}}
+ann.say() === 'Hi, I am Ann' && bob.say() === 'Hi, I am Bob'
+
+? 4 | {{quest01Check2}}
+ann.say === bob.say
+
+? 4 | {{quest01Check3}}
+Object.hasOwn(User.prototype, 'say') && !Object.hasOwn(ann, 'say')
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+function Basket () {}
+
+Basket.prototype.items = []
+
+Basket.prototype.add = function (item) {
+  this.items.push(item)
+}
+
+var mine = new Basket()
+var yours = new Basket()
+
+mine.add('apple')
+console.log(yours.items)
+???
+? 3 | {{quest02Check1}}
+yours.items.length === 0
+
+? 3 | {{quest02Check2}}
+mine.items.length === 1 && mine.items[0] === 'apple'
+
+? 2 | {{quest02Check3}}
+Object.hasOwn(mine, 'items') && Object.hasOwn(yours, 'items')
+
+? 2 | {{quest02Check4}}
+Object.hasOwn(Basket.prototype, 'add') && !Object.hasOwn(mine, 'add')
+♠♠♠♠
+
+♠♠♠♠ {{quest03Task}}
+function Point (x, y) {
+  this.x = x
+  this.y = y
+}
+
+var p = Point(1, 2)
+console.log(p)
+???
+? 3 | {{quest03Check1}}
+const a = Point(1, 2)
+a instanceof Point && a.x === 1 && a.y === 2
+
+? 3 | {{quest03Check2}}
+const b = new Point(3, 4)
+b instanceof Point && b.x === 3 && b.y === 4
+
+? 2 | {{quest03Check3}}
+Point(7, 8)
+window.x !== 7 && window.y !== 8
+♠♠♠♠
+
+♠♠♠♠ {{quest04Task}}
+var services = { auth: true, search: false, mail: true }
+
+var journal = [
+  { service: 'auth', history: [] },
+  { service: 'search', history: [] },
+  { service: 'mail', history: [] }
+]
+
+var today = new Date().toLocaleDateString()
+
+for (var record in journal) {
+  record.history.push({ date: today, online: services[record.service] })
+}
+
+console.log(journal)
+???
+? 3 | {{quest04Check1}}
+journal.every((r) => r.history.length === 1)
+
+? 3 | {{quest04Check2}}
+journal.every((r) => r.history[0].online === services[r.service])
+
+? 2 | {{quest04Check3}}
+journal.every((r) => r.history[0].date === today)
+♠♠♠♠
 
 ___
 

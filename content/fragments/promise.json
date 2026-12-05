@@ -24,10 +24,5 @@
   "Promise.any",
   "about:blank",
   "Error",
-  "[[[PromiseState]]",
-  "PromiseState",
-  "PromiseResult",
-  "getBattery()",
-  "navigator",
-  "promise"
+  "[[[PromiseState]]"
 ]

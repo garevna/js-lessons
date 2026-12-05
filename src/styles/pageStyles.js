@@ -230,7 +230,7 @@ menu-component {
 
 @media screen and (max-width: 480px), screen and (max-height: 480px) {
   main  {
-    padding: 48px 0px 48px 0px;
+    padding: 24px 0px 24px 0px;
   }
   h1 { font-size: 1.2rem; }
   h2 { font-size: 1.0rem; }
@@ -239,6 +239,9 @@ menu-component {
   .slogan {
     transform: rotate(-15deg) translate(10%, 48px);
     width: 80%;
+  }
+  .black {
+    margin: 0;
   }
 }
 

@@ -38,10 +38,5 @@
   "quiz/arrayIterationMethods",
   "promise",
   "reference",
-  "call context",
-  "arg",
-  "arguments",
-  "some",
-  "({})[([])]",
-  "({(})[([)])]"
+  "call context"
 ]

@@ -114,11 +114,6 @@
     "eng": "temporary dead zone",
     "ua": "тимчасова мертва зона"
   },
-  "p24": {
-    "ru": "Что вернет",
-    "eng": "What does the function return?",
-    "ua": "Що поверне"
-  },
   "p25": {
     "ru": "Массив",
     "eng": "Array",

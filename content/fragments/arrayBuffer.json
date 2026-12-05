@@ -8,6 +8,5 @@
   "Uint32Array",
   "ArrayFrom()",
   "sample",
-  "buffer",
-  "Array.from()"
+  "buffer"
 ]

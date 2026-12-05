@@ -1,9 +1,5 @@
 [
-  "res",
-  "string",
-  "4,8",
   "number",
-  " x",
   "\"\"",
   "[]",
   "\"\" / 5",
@@ -15,10 +11,8 @@
   "===",
   "!==",
   "boolean",
-  "if",
   "&#10072;&#10072;",
   "&&",
   "![]",
-  "||",
-  "https://docs.google.com/forms/d/e/1FAIpQLSdFHuyyukF2rmA04BN1AmS5MCNXWgQmR5t7mmxyTpzdBZVGGw/viewform"
+  "||"
 ]

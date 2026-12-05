@@ -45,13 +45,5 @@
   "Number",
   "typeWritter",
   "showNumber",
-  "() => 'Hello!''",
-  "() => 'async-await'",
-  "reduce",
-  "result",
-  "https://plnkr.co/edit/3JMiqa1CFLK55hgx/",
-  "quiz/async",
-  "function",
-  "message",
-  "users"
+  "function"
 ]

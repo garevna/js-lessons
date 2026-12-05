@@ -49,41 +49,6 @@
     "eng": "| **~⟦f7⟧~**   | ^^readonly^^ | the width of the scrolled part of the element (from the left) |",
     "ua": "| **~⟦f7⟧~**    | ^^readonly^^ | ширина «прокрученої» частини елемента (зліва)                 |"
   },
-  "p11": {
-    "ru": "полная высота элемента",
-    "eng": "the total height of the element",
-    "ua": "повна висота елемента"
-  },
-  "p12": {
-    "ru": "полная ширина элемента",
-    "eng": "the full width of the element",
-    "ua": "повна ширина елемента"
-  },
-  "p13": {
-    "ru": "высота видимой части элемента (за вычетом полосы прокрутки)",
-    "eng": "the height of the visible part of the element (excluding the scrollbar)",
-    "ua": ""
-  },
-  "p14": {
-    "ru": "ширина видимой части элемента (за вычетом полосы прокрутки)",
-    "eng": "width of the visible part of the element (excluding the scrollbar)",
-    "ua": "висота видимої частини елемента (за вирахуванням смуги прокрутки)"
-  },
-  "p15": {
-    "ru": "ширина видимой части элемента (с учетом полосы прокрутки)",
-    "eng": "width of the visible part of the element (including the scrollbar)",
-    "ua": "ширина видимої частини елемента (з урахуванням смуги прокрутки)"
-  },
-  "p16": {
-    "ru": "высота прокрученной части элемента (сверху)",
-    "eng": "height of the scrolled part of the element (from the top)",
-    "ua": "висота прокрученої частини елемента (зверху)"
-  },
-  "p17": {
-    "ru": "ширина прокрученной части элемента (слева)",
-    "eng": "width of the scrolled part of the element (left)",
-    "ua": "ширина прокрученої частини елемента (зліва)"
-  },
   "p18": {
     "ru": "[:::Пример 1:::](⟦f8⟧)",
     "eng": "[:::Example 1:::](⟦f8⟧)",
