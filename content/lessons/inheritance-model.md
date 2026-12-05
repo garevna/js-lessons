@@ -957,16 +957,71 @@ ___
 
 {{host_constructor_prototype}}
 
-___
-
-### ![ico-20 icon] {{host_console}}
-
 {{console_1}}
+
+~~~console
+▼ console
+  ► assert: ƒ assert()
+  ► clear: ƒ clear()
+  ► context: ƒ context()
+  ► count: ƒ count()
+  ► countReset: ƒ countReset()
+  ► createTask: ƒ createTask()
+  ► debug: ƒ debug()
+  ► dir: ƒ dir()
+  ► dirxml: ƒ dirxml()
+  ► error: ƒ error()
+  ► group: ƒ group()
+  ► groupCollapsed: ƒ groupCollapsed()
+  ► groupEnd: ƒ groupEnd()
+  ► info: ƒ info()
+  ► log: ƒ log()
+  ► memory: MemoryInfo {totalJSHeapSize: 10000000, usedJSHeapSize: 10000000, jsHeapSizeLimit: 3760000000}
+  ► profile: ƒ profile()
+  ► profileEnd: ƒ profileEnd()
+  ► table: ƒ table()
+  ► time: ƒ time()
+  ► timeEnd: ƒ timeEnd()
+  ► timeLog: ƒ timeLog()
+  ► timeStamp: ƒ timeStamp()
+  ► trace: ƒ trace()
+  ► warn: ƒ warn()
+    Symbol(Symbol.toStringTag): "console"
+  ► [[Prototype]]: Object
+~~~
 
 {{console_2}}
 
 ~~~js
-for (var prop in console) console.log(prop)
+for (var prop in console) {
+  console.log(typeof console[prop], console[prop])
+}
+~~~
+
+~~~console
+function ƒ debug() { [native code] }
+function ƒ error() { [native code] }
+function ƒ info() { [native code] }
+function ƒ log() { [native code] }
+function ƒ warn() { [native code] }
+function ƒ dir() { [native code] }
+function ƒ dirxml() { [native code] }
+function ƒ table() { [native code] }
+function ƒ group() { [native code] }
+function ƒ groupCollapsed() { [native code] }
+function ƒ groupEnd() { [native code] }
+function ƒ clear() { [native code] }
+function ƒ count() { [native code] }
+function ƒ countReset() { [native code] }
+function ƒ assert() { [native code] }
+function ƒ profile() { [native code] }
+function ƒ profileEnd() { [native code] }
+function ƒ time() { [native code] }
+function ƒ timeLog() { [native code] }
+function ƒ timeEnd() { [native code] }
+function ƒ timeStamp() { [native code] }
+function ƒ context() { [native code] }
+function ƒ createTask() { [native code] }
 ~~~
 
 {{console_3}}
@@ -1073,6 +1128,15 @@ ___
 
 ? {{test02Question}}
 
+~~~js
+function Cup () {}
+Cup.prototype.color = 'white'
+
+var a = new Cup()
+var b = new Cup()
+a.color = 'red'
+~~~
+
 - {{test02Variant1}}
 = {{test02Variant1Answer}}
 
@@ -1115,6 +1179,10 @@ ___
 
 ? {{test05Question}}
 
+~~~js
+Object.getPrototypeOf(Object) === Function.prototype
+~~~
+
 - {{test05Variant1}}
 = {{test05Variant1Answer}}
 
@@ -1129,6 +1197,13 @@ ___
 
 ? {{test06Question}}
 
+~~~js
+var proto = Object.create(null)
+var dev = Object.create(proto)
+
+dev.__proto__
+~~~
+
 - {{test06Variant1}}
 = {{test06Variant1Answer}}
 
@@ -1142,6 +1217,15 @@ ___
 = {{test06Variant4Answer}}
 
 ? {{test07Question}}
+
+~~~js
+function Strange () {
+  this.name = 'lost'
+  return { name: 'returned' }
+}
+
+new Strange()
+~~~
 
 - {{test07Variant1}}
 = {{test07Variant1Answer}}

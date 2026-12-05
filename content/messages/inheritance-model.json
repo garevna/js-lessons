@@ -855,14 +855,14 @@
     "ua": "Хост-конструктори"
   },
   "host_constructor_description": {
-    "ru": "Хост-конструкторы (и хост-объекты в целом) не входят в сам язык JavaScript: их выдаёт ему «в аренду» программа-хозяин (хост), внутри которой этот JavaScript запущен. В браузере хост — сам браузер: от него приходят, например, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. В Node.js хост — сама среда Node.js с её ~Buffer~ и ~process~; движок V8 там только исполняет код.",
-    "eng": "Host constructors (and host objects in general) are not part of the JavaScript language itself: they are ‘lent’ to it by the host program in which this JavaScript is running. In a browser the host is the browser itself: it supplies, for example, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. In Node.js the host is the Node.js runtime with its ~Buffer~ and ~process~; the V8 engine there only executes the code.",
-    "ua": "Хост-конструктори (і хост-об’єкти загалом) не входять до самої мови JavaScript: їх надає їй «в оренду» програма-господар (хост), усередині якої цей JavaScript запущений. У браузері хост — сам браузер: від нього приходять, наприклад, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. У Node.js хост — саме середовище Node.js з його ~Buffer~ і ~process~; движок V8 там лише виконує код."
+    "ru": "Хост-конструкторы (и хост-объекты в целом) не входят в сам язык JavaScript: их выдаёт ему «в аренду» программа-хозяин (хост), внутри которой этот JavaScript запущен. В браузере хост — сам браузер, в Node.js — среда Node.js; движок V8 там только исполняет код. Хост-объекты браузера мы будем изучать позже.",
+    "eng": "Host constructors (and host objects in general) are not part of the JavaScript language itself: they are ‘lent’ to it by the host program in which this JavaScript runs. In the browser the host is the browser itself; in Node.js it is the Node.js runtime, where the V8 engine only executes the code. We will study the browser’s host objects later.",
+    "ua": "Хост-конструктори (і хост-об’єкти загалом) не входять до самої мови JavaScript: їх видає їй «в оренду» програма-господар (хост), усередині якої цей JavaScript запущено. У браузері хост — сам браузер, у Node.js — середовище Node.js; движок V8 там лише виконує код. Хост-об’єкти браузера ми вивчатимемо пізніше."
   },
   "host_constructor_prototype": {
-    "ru": "Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка (Object.prototype).",
-    "eng": "But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation (Object.prototype).",
-    "ua": "Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка (Object.prototype)."
+    "ru": "Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка ({=white.Obj.prototype}).",
+    "eng": "But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation ({=white.Obj.prototype}).",
+    "ua": "Але незалежно від того, хто створив об’єкт — вбудований конструктор чи хост-конструктор — наприкінці ланцюжка прототипів вони все одно сходяться до єдиного фундаменту мови ({=white.Obj.prototype})."
   },
   "object_and_function": {
     "ru": "Конструкторы Object и Function: кто первый?",
@@ -939,11 +939,6 @@
     "eng": "The fake can be thrown, but it has not become a real error: it has neither a message nor a call stack (~stack~) — only the {=white.Error} constructor itself writes them into the object.",
     "ua": "Підробку можна викинути, але справжньою помилкою вона не стала: у ній немає ні повідомлення, ні стеку викликів (~stack~) — їх записує в об’єкт лише сам конструктор {=white.Error}."
   },
-  "host_console": {
-    "ru": "Хост-объект console",
-    "eng": "The console host object",
-    "ua": "Хост-об’єкт console"
-  },
   "console_1": {
     "ru": "С одним хост-объектом вы работаете с самого начала курса — это **~console~**. В спецификации ECMAScript его нет: его даёт хост, браузер или Node.js. У него есть методы ~log~, ~dir~, ~info~, ~warn~, ~error~ и другие.",
     "eng": "You have been working with one host object since the very start of the course — **~console~**. It is not in the ECMAScript specification: the host, a browser or Node.js, provides it. It has the methods ~log~, ~dir~, ~info~, ~warn~, ~error~ and others.",
@@ -1015,9 +1010,9 @@
     "ua": "Неправильно. {=black.constructor} — посилання на саму функцію **_User_**, і лежить воно не в екземплярі, а в **_User.prototype_**."
   },
   "test02Question": {
-    "ru": "Выполнено **_Cup.prototype.color = 'white'_**, экземпляры **_a_** и **_b_** созданы через **_new Cup()_**, затем выполнено **_a.color = 'red'_**. Чему равно **_b.color_**?",
-    "eng": "We ran **_Cup.prototype.color = 'white'_**, created instances **_a_** and **_b_** with **_new Cup()_**, then ran **_a.color = 'red'_**. What is **_b.color_**?",
-    "ua": "Виконано **_Cup.prototype.color = 'white'_**, екземпляри **_a_** і **_b_** створено через **_new Cup()_**, потім виконано **_a.color = 'red'_**. Чому дорівнює **_b.color_**?"
+    "ru": "Чему равно **_b.color_**?",
+    "eng": "What is **_b.color_**?",
+    "ua": "Чому дорівнює **_b.color_**?"
   },
   "test02Variant1": {
     "ru": "**_'red'_**: свойство общее, и **_a_** его изменил",
@@ -1150,9 +1145,9 @@
     "ua": "Неправильно. **_parseInt_** — вбудована функція мови, вона описана в специфікації ECMAScript. Просто конструктором вона не задумана."
   },
   "test05Question": {
-    "ru": "Что вернёт **_Object.getPrototypeOf(Object) === Function.prototype_**?",
-    "eng": "What does **_Object.getPrototypeOf(Object) === Function.prototype_** return?",
-    "ua": "Що поверне **_Object.getPrototypeOf(Object) === Function.prototype_**?"
+    "ru": "Что вернёт это выражение?",
+    "eng": "What does this expression return?",
+    "ua": "Що поверне цей вираз?"
   },
   "test05Variant1": {
     "ru": "**_false_**: прототип {=black.Obj} — это **_Object.prototype_**",
@@ -1195,9 +1190,9 @@
     "ua": "Неправильно. **_Object.getPrototypeOf()_** працює з будь-яким об’єктом, а функція — теж об’єкт."
   },
   "test06Question": {
-    "ru": "**_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Почему **_dev.&#95;&#95;proto&#95;&#95;_** равно **_undefined_**?",
-    "eng": "**_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Why is **_dev.&#95;&#95;proto&#95;&#95;_** **_undefined_**?",
-    "ua": "**_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Чому **_dev.&#95;&#95;proto&#95;&#95;_** дорівнює **_undefined_**?"
+    "ru": "Почему последняя строка даёт **_undefined_**?",
+    "eng": "Why does the last line give **_undefined_**?",
+    "ua": "Чому останній рядок дає **_undefined_**?"
   },
   "test06Variant1": {
     "ru": "У **_dev_** нет прототипа",
@@ -1240,19 +1235,19 @@
     "ua": "Неправильно. Він застарів, але працює — там, де в ланцюжку є **_Object.prototype_**."
   },
   "test07Question": {
-    "ru": "Функция **_Strange_** выполняет **_this.name = 'lost'_** и возвращает **_{ name: 'returned' }_**. Чему равно **_new Strange().name_**?",
-    "eng": "The function **_Strange_** runs **_this.name = 'lost'_** and returns **_{ name: 'returned' }_**. What is **_new Strange().name_**?",
-    "ua": "Функція **_Strange_** виконує **_this.name = 'lost'_** і повертає **_{ name: 'returned' }_**. Чому дорівнює **_new Strange().name_**?"
+    "ru": "Что станет значением выражения **_new Strange()_**?",
+    "eng": "What becomes the value of the expression **_new Strange()_**?",
+    "ua": "Що стане значенням виразу **_new Strange()_**?"
   },
   "test07Variant1": {
-    "ru": "**_'lost'_**",
-    "eng": "**_'lost'_**",
-    "ua": "**_'lost'_**"
+    "ru": "**_Strange {name: 'lost'}_**",
+    "eng": "**_Strange {name: 'lost'}_**",
+    "ua": "**_Strange {name: 'lost'}_**"
   },
   "test07Variant1Answer": {
-    "ru": "Неверно. Объект, созданный на шаге 4, пропал: функция вернула свой объект, и значением выражения стал он.",
-    "eng": "Wrong. The object created at step 4 is lost: the function returned its own object, and that became the value of the expression.",
-    "ua": "Неправильно. Об’єкт, створений на кроці 4, зник: функція повернула свій об’єкт, і значенням виразу став він."
+    "ru": "Неверно. Этот объект движок создал на шаге 4, и наш код записал в него **_name_**. Но функция вернула свой объект — значением выражения стал он.",
+    "eng": "Wrong. The engine created this object at step 4, and our code wrote **_name_** into it. But the function returned an object of its own, and that became the value of the expression.",
+    "ua": "Неправильно. Цей об’єкт движок створив на кроці 4, і наш код записав у нього **_name_**. Але функція повернула свій об’єкт — значенням виразу став він."
   },
   "test07Variant2": {
     "ru": "**_undefined_**",
@@ -1260,9 +1255,9 @@
     "ua": "**_undefined_**"
   },
   "test07Variant2Answer": {
-    "ru": "Неверно. Значением выражения стал объект, который вернула функция, а у него **_name_** есть.",
-    "eng": "Wrong. The value of the expression is the object the function returned, and it does have a **_name_**.",
-    "ua": "Неправильно. Значенням виразу став об’єкт, який повернула функція, а в нього **_name_** є."
+    "ru": "Неверно. Выражение с {=black.new} не даёт **_undefined_**: его значение — либо объект, который вернула функция, либо объект из шага 4.",
+    "eng": "Wrong. An expression with {=black.new} does not give **_undefined_**: its value is either the object the function returned or the object from step 4.",
+    "ua": "Неправильно. Вираз із {=black.new} не дає **_undefined_**: його значення — або об’єкт, який повернула функція, або об’єкт із кроку 4."
   },
   "test07Variant3": {
     "ru": "**_TypeError_**",
@@ -1275,14 +1270,14 @@
     "ua": "Неправильно. Конструкторові дозволено повернути об’єкт — движок просто візьме його замість створеного."
   },
   "test07Variant4": {
-    "ru": "**_'returned'_**",
-    "eng": "**_'returned'_**",
-    "ua": "**_'returned'_**"
+    "ru": "**_{name: 'returned'}_**",
+    "eng": "**_{name: 'returned'}_**",
+    "ua": "**_{name: 'returned'}_**"
   },
   "test07Variant4Answer": {
-    "ru": "Верно! Шаг 6: если функция вернула объект, значением выражения с {=black.new} становится он. Примитив движок бы проигнорировал.",
-    "eng": "Correct! Step 6: if the function returns an object, that object becomes the value of the {=black.new} expression. A primitive would have been ignored.",
-    "ua": "Правильно! Крок 6: якщо функція повернула об’єкт, значенням виразу з {=black.new} стає він. Примітив движок би проігнорував."
+    "ru": "Верно! Шаг 6: если функция вернула объект, значением выражения с {=black.new} становится он, а объект из шага 4 пропадает. Примитив движок бы проигнорировал.",
+    "eng": "Right! Step 6: if the function returned an object, it becomes the value of the expression with {=black.new}, and the object from step 4 is lost. A primitive would have been ignored.",
+    "ua": "Правильно! Крок 6: якщо функція повернула об’єкт, значенням виразу з {=black.new} стає він, а об’єкт із кроку 4 зникає. Примітив движок би проігнорував."
   },
   "quest01Task": {
     "ru": "Метод **_say_** создаётся заново для каждого пользователя. Перенеси его в прототип, чтобы все экземпляры пользовались одним и тем же методом.",

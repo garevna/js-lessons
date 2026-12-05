@@ -954,20 +954,75 @@ ___
 
 ### ![ico-20 icon] Хост-конструктори⟪Host_constructors⟫
 
-Хост-конструктори (і хост-об’єкти загалом) не входять до самої мови JavaScript: їх надає їй «в оренду» програма-господар (хост), усередині якої цей JavaScript запущений. У браузері хост — сам браузер: від нього приходять, наприклад, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. У Node.js хост — саме середовище Node.js з його ~Buffer~ і ~process~; движок V8 там лише виконує код.
+Хост-конструктори (і хост-об’єкти загалом) не входять до самої мови JavaScript: їх видає їй «в оренду» програма-господар (хост), усередині якої цей JavaScript запущено. У браузері хост — сам браузер, у Node.js — середовище Node.js; движок V8 там лише виконує код. Хост-об’єкти браузера ми вивчатимемо пізніше.
 
-Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка (Object.prototype).
-
-___
-
-### ![ico-20 icon] Хост-об’єкт console⟪The_console_host_object⟫
+Але незалежно від того, хто створив об’єкт — вбудований конструктор чи хост-конструктор — наприкінці ланцюжка прототипів вони все одно сходяться до єдиного фундаменту мови (**~Object.prototype~**).
 
 З одним хост-об’єктом ви працюєте від самого початку курсу — це **~console~**. У специфікації ECMAScript його немає: його надає хост, браузер або Node.js. У нього є методи ~log~, ~dir~, ~info~, ~warn~, ~error~ та інші.
+
+~~~console
+▼ console
+  ► assert: ƒ assert()
+  ► clear: ƒ clear()
+  ► context: ƒ context()
+  ► count: ƒ count()
+  ► countReset: ƒ countReset()
+  ► createTask: ƒ createTask()
+  ► debug: ƒ debug()
+  ► dir: ƒ dir()
+  ► dirxml: ƒ dirxml()
+  ► error: ƒ error()
+  ► group: ƒ group()
+  ► groupCollapsed: ƒ groupCollapsed()
+  ► groupEnd: ƒ groupEnd()
+  ► info: ƒ info()
+  ► log: ƒ log()
+  ► memory: MemoryInfo {totalJSHeapSize: 10000000, usedJSHeapSize: 10000000, jsHeapSizeLimit: 3760000000}
+  ► profile: ƒ profile()
+  ► profileEnd: ƒ profileEnd()
+  ► table: ƒ table()
+  ► time: ƒ time()
+  ► timeEnd: ƒ timeEnd()
+  ► timeLog: ƒ timeLog()
+  ► timeStamp: ƒ timeStamp()
+  ► trace: ƒ trace()
+  ► warn: ƒ warn()
+    Symbol(Symbol.toStringTag): "console"
+  ► [[Prototype]]: Object
+~~~
 
 Перебрати перелічувані властивості об’єкта можна циклом **~for...in~**. Зверніть увагу: **~for...in~** обходить не лише власні властивості об’єкта, а й успадковані — по всьому ланцюжку прототипів. Лише перелічувані: тому, наприклад, ~toString~ з **~Object.prototype~** він не покаже.
 
 ~~~js
-for (var prop in console) console.log(prop)
+for (var prop in console) {
+  console.log(typeof console[prop], console[prop])
+}
+~~~
+
+~~~console
+function ƒ debug() { [native code] }
+function ƒ error() { [native code] }
+function ƒ info() { [native code] }
+function ƒ log() { [native code] }
+function ƒ warn() { [native code] }
+function ƒ dir() { [native code] }
+function ƒ dirxml() { [native code] }
+function ƒ table() { [native code] }
+function ƒ group() { [native code] }
+function ƒ groupCollapsed() { [native code] }
+function ƒ groupEnd() { [native code] }
+function ƒ clear() { [native code] }
+function ƒ count() { [native code] }
+function ƒ countReset() { [native code] }
+function ƒ assert() { [native code] }
+function ƒ profile() { [native code] }
+function ƒ profileEnd() { [native code] }
+function ƒ time() { [native code] }
+function ƒ timeLog() { [native code] }
+function ƒ timeEnd() { [native code] }
+function ƒ timeStamp() { [native code] }
+function ƒ context() { [native code] }
+function ƒ createTask() { [native code] }
 ~~~
 
 Метод можна викликати, записавши його ім’я у квадратних дужках, — а отже, ім’я методу можна **обчислити** прямо під час роботи програми:
@@ -1072,7 +1127,16 @@ ___
 - У властивості **_constructor_** екземпляра
 = Неправильно. **_constructor_** — посилання на саму функцію **_User_**, і лежить воно не в екземплярі, а в **_User.prototype_**.
 
-? Виконано **_Cup.prototype.color = 'white'_**, екземпляри **_a_** і **_b_** створено через **_new Cup()_**, потім виконано **_a.color = 'red'_**. Чому дорівнює **_b.color_**?
+? Чому дорівнює **_b.color_**?
+
+~~~js
+function Cup () {}
+Cup.prototype.color = 'white'
+
+var a = new Cup()
+var b = new Cup()
+a.color = 'red'
+~~~
 
 - **_'red'_**: властивість спільна, і **_a_** її змінив
 = Неправильно. Присвоєння через екземпляр не чіпає прототип: воно створює в **_a_** власну властивість **_color_**.
@@ -1114,7 +1178,11 @@ ___
 - **_parseInt_** — хост-функція
 = Неправильно. **_parseInt_** — вбудована функція мови, вона описана в специфікації ECMAScript. Просто конструктором вона не задумана.
 
-? Що поверне **_Object.getPrototypeOf(Object) === Function.prototype_**?
+? Що поверне цей вираз?
+
+~~~js
+Object.getPrototypeOf(Object) === Function.prototype
+~~~
 
 - **_false_**: прототип **_Object_** — це **_Object.prototype_**
 = Неправильно. **_Object.prototype_** — це властивість _prototype_ функції **_Object_**: від неї успадковують об’єкти. А сама функція **_Object_** успадковує від **_Function.prototype_**.
@@ -1128,7 +1196,14 @@ ___
 - **_TypeError_**
 = Неправильно. **_Object.getPrototypeOf()_** працює з будь-яким об’єктом, а функція — теж об’єкт.
 
-? **_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Чому **_dev.&#95;&#95;proto&#95;&#95;_** дорівнює **_undefined_**?
+? Чому останній рядок дає **_undefined_**?
+
+~~~js
+var proto = Object.create(null)
+var dev = Object.create(proto)
+
+dev.__proto__
+~~~
 
 - У **_dev_** немає прототипу
 = Неправильно. Прототип у **_dev_** є — це **_proto_**: **_Object.getPrototypeOf(dev) === proto_**.
@@ -1142,19 +1217,28 @@ ___
 - _&#95;&#95;proto&#95;&#95;_ видалено із сучасного JavaScript
 = Неправильно. Він застарів, але працює — там, де в ланцюжку є **_Object.prototype_**.
 
-? Функція **_Strange_** виконує **_this.name = 'lost'_** і повертає **_{ name: 'returned' }_**. Чому дорівнює **_new Strange().name_**?
+? Що стане значенням виразу **_new Strange()_**?
 
-- **_'lost'_**
-= Неправильно. Об’єкт, створений на кроці 4, зник: функція повернула свій об’єкт, і значенням виразу став він.
+~~~js
+function Strange () {
+  this.name = 'lost'
+  return { name: 'returned' }
+}
+
+new Strange()
+~~~
+
+- **_Strange {name: 'lost'}_**
+= Неправильно. Цей об’єкт движок створив на кроці 4, і наш код записав у нього **_name_**. Але функція повернула свій об’єкт — значенням виразу став він.
 
 - **_undefined_**
-= Неправильно. Значенням виразу став об’єкт, який повернула функція, а в нього **_name_** є.
+= Неправильно. Вираз із **_new_** не дає **_undefined_**: його значення — або об’єкт, який повернула функція, або об’єкт із кроку 4.
 
 - **_TypeError_**
 = Неправильно. Конструкторові дозволено повернути об’єкт — движок просто візьме його замість створеного.
 
-+ **_'returned'_**
-= Правильно! Крок 6: якщо функція повернула об’єкт, значенням виразу з **_new_** стає він. Примітив движок би проігнорував.
++ **_{name: 'returned'}_**
+= Правильно! Крок 6: якщо функція повернула об’єкт, значенням виразу з **_new_** стає він, а об’єкт із кроку 4 зникає. Примітив движок би проігнорував.
 ♣♣♣♣
 
 ___

@@ -954,20 +954,75 @@ ___
 
 ### ![ico-20 icon] Host constructors⟪Host_constructors⟫
 
-Host constructors (and host objects in general) are not part of the JavaScript language itself: they are ‘lent’ to it by the host program in which this JavaScript is running. In a browser the host is the browser itself: it supplies, for example, ~Image~, ~XMLHttpRequest~, ~HTMLElement~. In Node.js the host is the Node.js runtime with its ~Buffer~ and ~process~; the V8 engine there only executes the code.
+Host constructors (and host objects in general) are not part of the JavaScript language itself: they are ‘lent’ to it by the host program in which this JavaScript runs. In the browser the host is the browser itself; in Node.js it is the Node.js runtime, where the V8 engine only executes the code. We will study the browser’s host objects later.
 
-But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation (Object.prototype).
-
-___
-
-### ![ico-20 icon] The console host object⟪The_console_host_object⟫
+But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation (**~Object.prototype~**).
 
 You have been working with one host object since the very start of the course — **~console~**. It is not in the ECMAScript specification: the host, a browser or Node.js, provides it. It has the methods ~log~, ~dir~, ~info~, ~warn~, ~error~ and others.
+
+~~~console
+▼ console
+  ► assert: ƒ assert()
+  ► clear: ƒ clear()
+  ► context: ƒ context()
+  ► count: ƒ count()
+  ► countReset: ƒ countReset()
+  ► createTask: ƒ createTask()
+  ► debug: ƒ debug()
+  ► dir: ƒ dir()
+  ► dirxml: ƒ dirxml()
+  ► error: ƒ error()
+  ► group: ƒ group()
+  ► groupCollapsed: ƒ groupCollapsed()
+  ► groupEnd: ƒ groupEnd()
+  ► info: ƒ info()
+  ► log: ƒ log()
+  ► memory: MemoryInfo {totalJSHeapSize: 10000000, usedJSHeapSize: 10000000, jsHeapSizeLimit: 3760000000}
+  ► profile: ƒ profile()
+  ► profileEnd: ƒ profileEnd()
+  ► table: ƒ table()
+  ► time: ƒ time()
+  ► timeEnd: ƒ timeEnd()
+  ► timeLog: ƒ timeLog()
+  ► timeStamp: ƒ timeStamp()
+  ► trace: ƒ trace()
+  ► warn: ƒ warn()
+    Symbol(Symbol.toStringTag): "console"
+  ► [[Prototype]]: Object
+~~~
 
 You can go over the enumerable properties of an object with a **~for...in~** loop. Note that **~for...in~** visits not only the object’s own properties but also the inherited ones — along the whole prototype chain. Only enumerable ones, though: that is why it will not show, say, ~toString~ from **~Object.prototype~**.
 
 ~~~js
-for (var prop in console) console.log(prop)
+for (var prop in console) {
+  console.log(typeof console[prop], console[prop])
+}
+~~~
+
+~~~console
+function ƒ debug() { [native code] }
+function ƒ error() { [native code] }
+function ƒ info() { [native code] }
+function ƒ log() { [native code] }
+function ƒ warn() { [native code] }
+function ƒ dir() { [native code] }
+function ƒ dirxml() { [native code] }
+function ƒ table() { [native code] }
+function ƒ group() { [native code] }
+function ƒ groupCollapsed() { [native code] }
+function ƒ groupEnd() { [native code] }
+function ƒ clear() { [native code] }
+function ƒ count() { [native code] }
+function ƒ countReset() { [native code] }
+function ƒ assert() { [native code] }
+function ƒ profile() { [native code] }
+function ƒ profileEnd() { [native code] }
+function ƒ time() { [native code] }
+function ƒ timeLog() { [native code] }
+function ƒ timeEnd() { [native code] }
+function ƒ timeStamp() { [native code] }
+function ƒ context() { [native code] }
+function ƒ createTask() { [native code] }
 ~~~
 
 You can call a method by writing its name in square brackets — which means the method name can be **computed** while the program runs:
@@ -1072,7 +1127,16 @@ ___
 - In the **_constructor_** property of the instance
 = Wrong. **_constructor_** is a reference to the function **_User_** itself, and it lives not in the instance but in **_User.prototype_**.
 
-? We ran **_Cup.prototype.color = 'white'_**, created instances **_a_** and **_b_** with **_new Cup()_**, then ran **_a.color = 'red'_**. What is **_b.color_**?
+? What is **_b.color_**?
+
+~~~js
+function Cup () {}
+Cup.prototype.color = 'white'
+
+var a = new Cup()
+var b = new Cup()
+a.color = 'red'
+~~~
 
 - **_'red'_**: the property is shared, and **_a_** changed it
 = Wrong. Assignment through an instance does not touch the prototype: it creates an own **_color_** property on **_a_**.
@@ -1114,7 +1178,11 @@ ___
 - **_parseInt_** is a host function
 = Wrong. **_parseInt_** is a built-in function of the language, described in the ECMAScript specification. It just was never meant to be a constructor.
 
-? What does **_Object.getPrototypeOf(Object) === Function.prototype_** return?
+? What does this expression return?
+
+~~~js
+Object.getPrototypeOf(Object) === Function.prototype
+~~~
 
 - **_false_**: the prototype of **_Object_** is **_Object.prototype_**
 = Wrong. **_Object.prototype_** is the _prototype_ property of the function **_Object_**: objects inherit from it. The function **_Object_** itself inherits from **_Function.prototype_**.
@@ -1128,7 +1196,14 @@ ___
 - **_TypeError_**
 = Wrong. **_Object.getPrototypeOf()_** works with any object, and a function is an object too.
 
-? **_var proto = Object.create(null)_**, **_var dev = Object.create(proto)_**. Why is **_dev.&#95;&#95;proto&#95;&#95;_** **_undefined_**?
+? Why does the last line give **_undefined_**?
+
+~~~js
+var proto = Object.create(null)
+var dev = Object.create(proto)
+
+dev.__proto__
+~~~
 
 - **_dev_** has no prototype
 = Wrong. **_dev_** does have a prototype — **_proto_**: **_Object.getPrototypeOf(dev) === proto_**.
@@ -1142,19 +1217,28 @@ ___
 - _&#95;&#95;proto&#95;&#95;_ has been removed from modern JavaScript
 = Wrong. It is deprecated but works — wherever **_Object.prototype_** is in the chain.
 
-? The function **_Strange_** runs **_this.name = 'lost'_** and returns **_{ name: 'returned' }_**. What is **_new Strange().name_**?
+? What becomes the value of the expression **_new Strange()_**?
 
-- **_'lost'_**
-= Wrong. The object created at step 4 is lost: the function returned its own object, and that became the value of the expression.
+~~~js
+function Strange () {
+  this.name = 'lost'
+  return { name: 'returned' }
+}
+
+new Strange()
+~~~
+
+- **_Strange {name: 'lost'}_**
+= Wrong. The engine created this object at step 4, and our code wrote **_name_** into it. But the function returned an object of its own, and that became the value of the expression.
 
 - **_undefined_**
-= Wrong. The value of the expression is the object the function returned, and it does have a **_name_**.
+= Wrong. An expression with **_new_** does not give **_undefined_**: its value is either the object the function returned or the object from step 4.
 
 - **_TypeError_**
 = Wrong. A constructor is allowed to return an object — the engine simply takes it instead of the one it created.
 
-+ **_'returned'_**
-= Correct! Step 6: if the function returns an object, that object becomes the value of the **_new_** expression. A primitive would have been ignored.
++ **_{name: 'returned'}_**
+= Right! Step 6: if the function returned an object, it becomes the value of the expression with **_new_**, and the object from step 4 is lost. A primitive would have been ignored.
 ♣♣♣♣
 
 ___
