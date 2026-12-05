@@ -95,7 +95,7 @@ const WATCHED = [
   'content/fragments'
 ]
 
-const SINGLE = ['content/phrases.json']
+const SINGLE = ['content/phrases.json', 'content/terms.json']
 
 /** Styles, components and helpers — everything webpack compiles. */
 const SOURCE = 'src'
@@ -237,11 +237,25 @@ for (const dir of WATCHED) {
   })
 }
 
+// The phrase book and the term dictionary are shared, so a change to either
+// can touch any page.
+//
+// The folder is watched, not the file. A watch on the file itself follows
+// that one file on disk, and an editor that saves by writing a new file and
+// renaming it over the old one leaves the watch on a file that no longer
+// exists: the first save rebuilds, every later one is silence. The folder
+// is still there after any kind of save.
+const singleByDir = new Map()
 for (const file of SINGLE) {
-  const full = path.join(root, file)
-  if (!fs.existsSync(full)) continue
-  // The phrase book is shared, so a change to it can touch any page.
-  fs.watch(full, { persistent: true }, () => schedule(null))
+  const dir = path.dirname(path.join(root, file))
+  if (!singleByDir.has(dir)) singleByDir.set(dir, new Set())
+  singleByDir.get(dir).add(path.basename(file))
+}
+for (const [dir, names] of singleByDir) {
+  if (!fs.existsSync(dir)) continue
+  fs.watch(dir, { persistent: true }, (event, file) => {
+    if (file && names.has(path.basename(file))) schedule(null)
+  })
 }
 
 // Recursive watching is supported on Windows and macOS but not on Linux, so

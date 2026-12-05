@@ -33,7 +33,8 @@ const readJson = (file) => {
   }
 }
 
-const placeholders = (s) => (s.match(/⟦f\d+⟧/g) || []).sort().join(' ')
+const { refs } = require('./lib/terms')
+const placeholders = (s) => [...(s.match(/⟦f\d+⟧/g) || []), ...refs(s)].sort().join(' ')
 const icons = (s) => (s.match(/!\[ico-\d+ [\w:-]+\]/g) || []).sort().join(' ')
 const tags = (s) => (s.match(/<\/?[a-zA-Z][^>]*>/g) || []).map((x) => x.toLowerCase()).sort().join(' ')
 const urls = (s) => (s.match(/https?:\/\/[^\s)*_`'"<]+/g) || []).sort().join(' ')

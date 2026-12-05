@@ -60,7 +60,7 @@ const readJson = (file) => {
 // A phrase with no Cyrillic in it has nothing to translate: a bare number, a
 // method name, a table rule. They repeat constantly and would fill the book
 // with entries whose answer is the question.
-const worthTranslating = (s) => /[Ѐ-ӿ]/.test(s.replace(/⟦f\d+⟧/g, '').replace(/&[a-zA-Z]+;|&#\d+;/g, ''))
+const worthTranslating = (s) => /[Ѐ-ӿ]/.test(s.replace(/⟦f\d+⟧/g, '').replace(/\{=[^{}\s]+\}/g, '').replace(/&[a-zA-Z]+;|&#\d+;/g, ''))
 
 // ⟦f5⟧ is an index into the page's own fragment table, and the tables differ
 // from page to page. A phrase carrying one cannot be shared even between two
@@ -71,7 +71,7 @@ const hasCode = (s) => /⟦f\d+⟧/.test(s)
 // Translations scraped off the pages are only as good as the pages, and some
 // of those pages are misaligned: "Результат" is filed with the English for a
 // paragraph two lines further down. Two things rule that out cheaply.
-const placeholders = (s) => (s.match(/⟦f\d+⟧/g) || []).sort().join(' ')
+const placeholders = (s) => (s.match(/⟦f\d+⟧|\{=[^{}\s]+\}/g) || []).sort().join(' ')
 const hasLetters = (s) => /[a-zA-Zа-яА-ЯёЁіїєґІЇЄҐ]/.test(s)
 
 const plausible = (phrase, candidate) =>

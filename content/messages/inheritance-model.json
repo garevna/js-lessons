@@ -25,9 +25,9 @@
     "ua": "Попередником JS у плані прототипної моделі успадкування є мова [<img src=\"images/self-logo.png\" width=\"80\"/>](⟦f0⟧)"
   },
   "p5": {
-    "ru": "Стремление сделать синтаксис Javascript похожим на **Java** принесло в язык ключевое слово **~⟦f1⟧~**, которое создаёт иллюзию наличия классов. Классов при этом нет — есть функции и объекты.\nЧто на самом деле делает **~⟦f1⟧~**, мы разберём в этом уроке.",
-    "eng": "The wish to make JavaScript’s syntax look like **Java**’s brought the keyword **~⟦f1⟧~** into the language, and with it the illusion of classes. There are no classes, though — only functions and objects.\nWhat **~⟦f1⟧~** really does we shall work out in this lesson.",
-    "ua": "Прагнення зробити синтаксис JavaScript схожим на **Java** принесло в мову ключове слово **~⟦f1⟧~**, яке створює ілюзію наявності класів. Класів при цьому немає — є функції та об’єкти.\nЩо насправді робить **~⟦f1⟧~**, ми розберемо в цьому уроці."
+    "ru": "Стремление сделать синтаксис Javascript похожим на **Java** принесло в язык ключевое слово {=white.new}, которое создаёт иллюзию наличия классов. Классов при этом нет — есть функции и объекты.\nЧто на самом деле делает {=white.new}, мы разберём в этом уроке.",
+    "eng": "The wish to make JavaScript’s syntax look like **Java**’s brought the keyword {=white.new} into the language, and with it the illusion of classes. There are no classes, though — only functions and objects.\nWhat {=white.new} really does we shall work out in this lesson.",
+    "ua": "Прагнення зробити синтаксис JavaScript схожим на **Java** принесло в мову ключове слово {=white.new}, яке створює ілюзію наявності класів. Класів при цьому немає — є функції та об’єкти.\nЩо насправді робить {=white.new}, ми розберемо в цьому уроці."
   },
   "p6": {
     "ru": "_Класс_ - это абстракция, _объект_ - это воплощение",
@@ -100,14 +100,14 @@
     "ua": "Щоб створити об’єкт у JS, нам достатньо зробити наступне:"
   },
   "p20": {
-    "ru": "При этом у нашего объекта \"магическим образом\" появляется свойство **_~[[Prototype]]~_**:",
-    "eng": "When we do this, our object ‘magically’ acquires a property called **_~[[Prototype]]~_**:",
-    "ua": "При цьому у нашого об’єкта «чарівним чином» з’являється властивість **_~[[Prototype]]~_**:"
+    "ru": "При этом у нашего объекта \"магическим образом\" появляется свойство {=white.proto}:",
+    "eng": "When we do this, our object ‘magically’ acquires a property called {=white.proto}:",
+    "ua": "При цьому у нашого об’єкта «чарівним чином» з’являється властивість {=white.proto}:"
   },
   "p21": {
-    "ru": "Это свойство является ссылкой на объект **~⟦f3⟧~**, который реально существует внутри встроенного нативного конструктора **~⟦f4⟧~**.",
-    "eng": "This property is a reference to the object **~⟦f3⟧~**, which actually exists within the built-in native constructor **~⟦f4⟧~**.",
-    "ua": "Ця властивість є посиланням на об’єкт **~⟦f3⟧~**, який реально існує всередині вбудованого нативного конструктора **~⟦f4⟧~**."
+    "ru": "Это свойство является ссылкой на объект {=white.prototype}, который реально существует внутри встроенного нативного конструктора {=white.Obj}.",
+    "eng": "This property is a reference to the object {=white.prototype}, which actually exists within the built-in native constructor {=white.Obj}.",
+    "ua": "Ця властивість є посиланням на об’єкт {=white.prototype}, який реально існує всередині вбудованого нативного конструктора {=white.Obj}."
   },
   "p22": {
     "ru": "По сути, это ссылка на \"сундук с наследством\", которое получают все потомки конструктора.",
@@ -130,24 +130,24 @@
     "ua": "Навіть кішці зрозуміло, що лише **конкретний** дідусь може залишити вам спадщину"
   },
   "p26": {
-    "ru": "Таким образом, **~⟦f5⟧~** наследовал от **~⟦f4⟧~**.",
-    "eng": "Thus, **~⟦f5⟧~** inherited from **~⟦f4⟧~**.",
-    "ua": "Таким чином, **~⟦f5⟧~** успадкував від **~⟦f4⟧~**."
+    "ru": "Таким образом, **~⟦f5⟧~** наследовал от {=white.Obj}.",
+    "eng": "Thus, **~⟦f5⟧~** inherited from {=white.Obj}.",
+    "ua": "Таким чином, **~⟦f5⟧~** успадкував від {=white.Obj}."
   },
   "p27": {
-    "ru": "Чтобы посмотреть, что же унаследовал **~⟦f5⟧~** от **~⟦f4⟧~**, давайте развернем его свойство **_~[[Prototype]]~_** в консоли:",
-    "eng": "To see what exactly **~⟦f5⟧~** inherited from **~⟦f4⟧~**, let’s expand its property **_~[[Prototype]]~_** in the console:",
-    "ua": "Щоб подивитися, що ж успадкував **~⟦f5⟧~** від **~⟦f4⟧~**, давайте розгорнемо його властивість **_~[[Prototype]]~_** у консолі:"
+    "ru": "Чтобы посмотреть, что же унаследовал **~⟦f5⟧~** от {=white.Obj}, давайте развернем его свойство {=white.proto} в консоли:",
+    "eng": "To see what exactly **~⟦f5⟧~** inherited from {=white.Obj}, let’s expand its property {=white.proto} in the console:",
+    "ua": "Щоб подивитися, що ж успадкував **~⟦f5⟧~** від {=white.Obj}, давайте розгорнемо його властивість {=white.proto} у консолі:"
   },
   "p28": {
-    "ru": "![ico-20 green-ok] Мы утверждаем, что сундук **_~[[Prototype]]~_** наш экземпляр **~⟦f5⟧~** унаследовал от \"дедушки\" **~⟦f4⟧~**.",
-    "eng": "![ico-20 green-ok] We assert that our instance **~⟦f5⟧~** of the chest **_~[[Prototype]]~_** was inherited from its ‘grandfather’ **~⟦f4⟧~**.",
-    "ua": "![ico-20 green-ok] Ми стверджуємо, що скриня **_~[[Prototype]]~_** — наш екземпляр **~⟦f5⟧~** — успадкувала від «дідуся» **~⟦f4⟧~**."
+    "ru": "![ico-20 green-ok] Мы утверждаем, что сундук {=white.proto} наш экземпляр **~⟦f5⟧~** унаследовал от \"дедушки\" {=white.Obj}.",
+    "eng": "![ico-20 green-ok] We assert that our instance **~⟦f5⟧~** of the chest {=white.proto} was inherited from its ‘grandfather’ {=white.Obj}.",
+    "ua": "![ico-20 green-ok] Ми стверджуємо, що скриня {=white.proto} — наш екземпляр **~⟦f5⟧~** — успадкувала від «дідуся» {=white.Obj}."
   },
   "p29": {
-    "ru": "![ico-20 green-ok] Также мы утверждаем, что наследство \"дедушки\" **~⟦f4⟧~** хранится в его свойстве **~⟦f3⟧~**.",
-    "eng": "![ico-20 green-ok] We also assert that the “grandfather’s” inheritance is stored in its property **~⟦f3⟧~**.",
-    "ua": "![ico-20 green-ok] Ми також стверджуємо, що спадковість «дідуся» **~⟦f4⟧~** зберігається у його властивості **~⟦f3⟧~**."
+    "ru": "![ico-20 green-ok] Также мы утверждаем, что наследство \"дедушки\" {=white.Obj} хранится в его свойстве {=white.prototype}.",
+    "eng": "![ico-20 green-ok] We also assert that the inheritance of “grandfather” {=white.Obj} is stored in its property {=white.prototype}.",
+    "ua": "![ico-20 green-ok] Ми також стверджуємо, що спадковість «дідуся» {=white.Obj} зберігається у його властивості {=white.prototype}."
   },
   "p30": {
     "ru": "Докажем это.",
@@ -155,14 +155,14 @@
     "ua": "Доведемо це."
   },
   "p31": {
-    "ru": "Свойство экземпляра **⟦f5⟧**, которое мы видим в консоли как **_[[Prototype]]_**, доступно из кода как **_⟦f2⟧_**.",
-    "eng": "The property of the instance **⟦f5⟧**, which we see in the console as **_[[Prototype]]_**, is accessible from the code as **_⟦f2⟧_**.",
-    "ua": "Властивість екземпляра **⟦f5⟧**, яку ми бачимо в консолі як **_[[Prototype]]_**, доступна з коду як **_⟦f2⟧_**."
+    "ru": "Свойство экземпляра **⟦f5⟧**, которое мы видим в консоли как {=black.proto}, доступно из кода как {=black.__proto__}.",
+    "eng": "The property of the instance **⟦f5⟧**, which we see in the console as {=black.proto}, is accessible from the code as {=black.__proto__}.",
+    "ua": "Властивість екземпляра **⟦f5⟧**, яку ми бачимо в консолі як {=black.proto}, доступна з коду як {=black.__proto__}."
   },
   "p32": {
-    "ru": "Обратите внимание, что мы сравниваем два объекта. Объекты - это ссылочный тип данных, поэтому сравнение объектов - это сравнение ссылок на них. Т.е. полученное экземпляром наследство является ссылкой на сундук с наследством, который хранится в свойстве **~⟦f3⟧~** \"дедушки\".",
-    "eng": "Please note that we are comparing two objects. Objects are a reference data type, so comparing objects means comparing the references to them. In other words, the inheritance obtained by the instance is a reference to the inheritance chest, which is stored in the **~⟦f3⟧~** property of ‘grandfather’.",
-    "ua": "Зверніть увагу, що ми порівнюємо два об’єкти. Об’єкти — це посилальний тип даних, тому порівняння об’єктів — це порівняння посилань на них. Тобто успадкування, отримане екземпляром, є посиланням на скриню з успадкуванням, яка зберігається у властивості **~⟦f3⟧~** «дідуся»."
+    "ru": "Обратите внимание, что мы сравниваем два объекта. Объекты - это ссылочный тип данных, поэтому сравнение объектов - это сравнение ссылок на них. Т.е. полученное экземпляром наследство является ссылкой на сундук с наследством, который хранится в свойстве {=white.prototype} \"дедушки\".",
+    "eng": "Please note that we are comparing two objects. Objects are a reference data type, so comparing objects means comparing the references to them. In other words, the inheritance obtained by the instance is a reference to the inheritance chest, which is stored in the {=white.prototype} property of ‘grandfather’.",
+    "ua": "Зверніть увагу, що ми порівнюємо два об’єкти. Об’єкти — це посилальний тип даних, тому порівняння об’єктів — це порівняння посилань на них. Тобто успадкування, отримане екземпляром, є посиланням на скриню з успадкуванням, яка зберігається у властивості {=white.prototype} «дідуся»."
   },
   "p33": {
     "ru": "Итак, мы убедились, что 'наследство' благополучно получено, правда, в виде ссылки. ![ico-25 smile]",
@@ -175,14 +175,14 @@
     "ua": "Це посилання отримають усі екземпляри конструктора **~⟦f5⟧~**."
   },
   "p35": {
-    "ru": "Зачем нам вообще нужно ключевое слово **_⟦f1⟧_**?",
-    "eng": "Why do we even need the keyword **_⟦f1⟧_**?",
-    "ua": "Навіщо нам взагалі потрібне ключове слово **_⟦f1⟧_**?"
+    "ru": "Зачем нам вообще нужно ключевое слово {=black.new}?",
+    "eng": "Why do we even need the keyword {=black.new}?",
+    "ua": "Навіщо нам взагалі потрібне ключове слово {=black.new}?"
   },
   "newWhy": {
-    "ru": "Хороший вопрос. Мы только что получили наследника вообще без **_⟦f1⟧_**: написали литерал — и сундук «дедушки» уже наш. В **Java** так не выйдет: там **_⟦f1⟧_** — единственный способ «родить» объект из класса. А в _JS_ **_⟦f1⟧_** — это пиджак на семейном празднике: надели, чтобы быть похожими на **Java**, и смотримся солидно. Класса за ним нет — всё те же объекты и ссылки на сундук. Какую работу **_⟦f1⟧_** всё-таки делает, мы честно разберём ниже, в разделе «Что делает new» ![ico-25 smile]",
-    "eng": "Good question. We have just got an heir with no **_⟦f1⟧_** at all: we wrote a literal, and grandad’s chest is ours already. That would not work in **Java**: there **_⟦f1⟧_** is the only way to ‘give birth’ to an object from a class. In _JS_, **_⟦f1⟧_** is a jacket at a family party: put on to look like **Java**, and very respectable it looks too. There is no class behind it — only the same objects and references to the chest. What work **_⟦f1⟧_** does after all, we shall honestly work out below, in the section ‘What new does’ ![ico-25 smile]",
-    "ua": "Слушне питання. Ми щойно отримали спадкоємця взагалі без **_⟦f1⟧_**: написали літерал — і скриня «дідуся» вже наша. У **Java** так не вийде: там **_⟦f1⟧_** — єдиний спосіб «народити» об’єкт із класу. А в _JS_ **_⟦f1⟧_** — це піджак на родинному святі: вдягли, щоб бути схожими на **Java**, і маємо солідний вигляд. Класу за ним немає — ті самі об’єкти й посилання на скриню. Яку роботу **_⟦f1⟧_** усе ж таки робить, ми чесно розберемо нижче, у розділі «Що робить new» ![ico-25 smile]"
+    "ru": "Хороший вопрос. Мы только что получили наследника вообще без {=black.new}: написали литерал — и сундук «дедушки» уже наш. В **Java** так не выйдет: там {=black.new} — единственный способ «родить» объект из класса. А в _JS_ {=black.new} — это пиджак на семейном празднике: надели, чтобы быть похожими на **Java**, и смотримся солидно. Класса за ним нет — всё те же объекты и ссылки на сундук. Какую работу {=black.new} всё-таки делает, мы честно разберём ниже, в разделе «Что делает new» ![ico-25 smile]",
+    "eng": "Good question. We have just got an heir with no {=black.new} at all: we wrote a literal, and grandad’s chest is ours already. That would not work in **Java**: there {=black.new} is the only way to ‘give birth’ to an object from a class. In _JS_, {=black.new} is a jacket at a family party: put on to look like **Java**, and very respectable it looks too. There is no class behind it — only the same objects and references to the chest. What work {=black.new} does after all, we shall honestly work out below, in the section ‘What new does’ ![ico-25 smile]",
+    "ua": "Слушне питання. Ми щойно отримали спадкоємця взагалі без {=black.new}: написали літерал — і скриня «дідуся» вже наша. У **Java** так не вийде: там {=black.new} — єдиний спосіб «народити» об’єкт із класу. А в _JS_ {=black.new} — це піджак на родинному святі: вдягли, щоб бути схожими на **Java**, і маємо солідний вигляд. Класу за ним немає — ті самі об’єкти й посилання на скриню. Яку роботу {=black.new} усе ж таки робить, ми чесно розберемо нижче, у розділі «Що робить new» ![ico-25 smile]"
   },
   "p36": {
     "ru": "Итак, сделаем выводы:",
@@ -190,49 +190,49 @@
     "ua": "Отже, зробимо висновки:"
   },
   "p37": {
-    "ru": "![ico-20 green-ok] 'наследство' хранится в свойстве **_⟦f3⟧_** 'дедушки';",
-    "eng": "![ico-20 green-ok] ‘inheritance’ is stored in the **_⟦f3⟧_** property of the ‘grandfather’;",
-    "ua": "![ico-20 green-ok] «спадщина» зберігається у властивості **_⟦f3⟧_** «дідуся»;"
+    "ru": "![ico-20 green-ok] 'наследство' хранится в свойстве {=black.prototype} 'дедушки';",
+    "eng": "![ico-20 green-ok] ‘inheritance’ is stored in the {=black.prototype} property of the ‘grandfather’;",
+    "ua": "![ico-20 green-ok] «спадщина» зберігається у властивості {=black.prototype} «дідуся»;"
   },
   "p38": {
-    "ru": "![ico-20 green-ok] 'наследник' получает свойство _⟦f2⟧_ (которое в консоли мы видим как _[[Prototype]]_);",
-    "eng": "![ico-20 green-ok] the ‘heir’ receives the _⟦f2⟧_ property (which appears in the console as _[[Prototype]]_);",
-    "ua": "![ico-20 green-ok] «спадкоємець» отримує властивість _⟦f2⟧_ (яку ми бачимо в консолі як _[[Prototype]]_);"
+    "ru": "![ico-20 green-ok] 'наследник' получает свойство {=black.__proto__} (которое в консоли мы видим как {=black.proto});",
+    "eng": "![ico-20 green-ok] the ‘heir’ receives the {=black.__proto__} property (which appears in the console as {=black.proto});",
+    "ua": "![ico-20 green-ok] «спадкоємець» отримує властивість {=black.__proto__} (яку ми бачимо в консолі як {=black.proto});"
   },
   "p39": {
-    "ru": "![ico-20 green-ok] свойство _⟦f2⟧_ является ссылкой на 'сундук с наследством';",
-    "eng": "![ico-20 green-ok] the property _⟦f2⟧_ is a reference to the ‘inheritance chest’;",
-    "ua": "![ico-20 green-ok] властивість _⟦f2⟧_ є посиланням на 'скриню зі спадщиною';"
+    "ru": "![ico-20 green-ok] свойство {=black.__proto__} является ссылкой на 'сундук с наследством';",
+    "eng": "![ico-20 green-ok] the property {=black.__proto__} is a reference to the ‘inheritance chest’;",
+    "ua": "![ico-20 green-ok] властивість {=black.__proto__} є посиланням на 'скриню зі спадщиною';"
   },
   "p40": {
-    "ru": "![ico-20 green-ok] Объект прототипа является ссылочным типом данных, поэтому как свойство **_⟦f3⟧_** 'дедушки', так и свойство _⟦f2⟧_ всех его 'наследников' являются ссылкой на один и тот же объект ('сундук с наследством').",
-    "eng": "![ico-20 green-ok] The prototype object is a reference data type; therefore, both the **_⟦f3⟧_** property of the ‘grandfather’ and the _⟦f2⟧_ property of all its ‘descendants’ are references to the same object (‘the chest of inheritance’).",
-    "ua": "![ico-20 green-ok] Об’єкт прототипу є посилальним типом даних, тому як властивість **_⟦f3⟧_** «дідуся», так і властивість _⟦f2⟧_ усіх його «спадкоємців» є посиланням на один і той самий об’єкт («скриню зі спадщиною»)."
+    "ru": "![ico-20 green-ok] Объект прототипа является ссылочным типом данных, поэтому как свойство {=black.prototype} 'дедушки', так и свойство {=black.__proto__} всех его 'наследников' являются ссылкой на один и тот же объект ('сундук с наследством').",
+    "eng": "![ico-20 green-ok] The prototype object is a reference data type; therefore, both the {=black.prototype} property of the ‘grandfather’ and the {=black.__proto__} property of all its ‘descendants’ are references to the same object (‘the chest of inheritance’).",
+    "ua": "![ico-20 green-ok] Об’єкт прототипу є посилальним типом даних, тому як властивість {=black.prototype} «дідуся», так і властивість {=black.__proto__} усіх його «спадкоємців» є посиланням на один і той самий об’єкт («скриню зі спадщиною»)."
   },
   "constructor_1": {
-    "ru": "Объявим некую функцию **~User~** и вызовем ее с ключевым словом **~new~**:",
-    "eng": "Let’s declare a function called **~User~** and call it using the keyword **~new~**:",
-    "ua": "Оголосим деяку функцію **~User~** і викличемо її з ключовим словом **~new~**:"
+    "ru": "Объявим некую функцию **~User~** и вызовем ее с ключевым словом {=white.new}:",
+    "eng": "Let’s declare a function called **~User~** and call it using the keyword {=white.new}:",
+    "ua": "Оголосим деяку функцію **~User~** і викличемо її з ключовим словом {=white.new}:"
   },
   "constructor_2": {
-    "ru": "Теперь обратим внимание на первое, что мы видим в объекте ~_⟦f3⟧_~ функции **~User~** и в свойстве _~[[Prototype]]~_ экземпляра **~user~**: это свойство **~⟦f8⟧~**:",
-    "eng": "Now let’s pay attention to the first thing we see in the object ~_⟦f3⟧_~ of the **~User~** function and in the _~[[Prototype]]~_ property of the instance **~user~**: it is the property **~⟦f8⟧~**:",
-    "ua": "Тепер звернемо увагу на перше, що ми бачимо в об’єкті ~_⟦f3⟧_~ функції **~User~** і у властивості _~[[Prototype]]~_ екземпляра **~user~**: це властивість **~⟦f8⟧~**:"
+    "ru": "Теперь обратим внимание на первое, что мы видим в объекте {=white.prototype} функции **~User~** и в свойстве {=white.proto} экземпляра **~user~**: это свойство {=white.constructor}:",
+    "eng": "Now let’s pay attention to the first thing we see in the object {=white.prototype} of the **~User~** function and in the {=white.proto} property of the instance **~user~**: it is the property {=white.constructor}:",
+    "ua": "Тепер звернемо увагу на перше, що ми бачимо в об’єкті {=white.prototype} функції **~User~** і у властивості {=white.proto} екземпляра **~user~**: це властивість {=white.constructor}:"
   },
   "constructor_3": {
-    "ru": "Т.е. функция **~User~** является **~⟦f8⟧~**.",
-    "eng": "That is, the function **~User~** is the **~⟦f8⟧~**.",
-    "ua": "Тобто, функція **~User~** є **~⟦f8⟧~**."
+    "ru": "Т.е. функция **~User~** является {=white.constructor}.",
+    "eng": "That is, the function **~User~** is the {=white.constructor}.",
+    "ua": "Тобто, функція **~User~** є {=white.constructor}."
   },
   "constructor_4": {
-    "ru": "Также мы видим, что у функции есть свойство **~⟦f3⟧~**, и в этом свойстве хранится ссылка на объект **~⟦f8⟧~**, т.е. на саму функцию **~User~**.",
-    "eng": "We also see that the function has a property **~⟦f3⟧~**, and in this property there is a reference to the object **~⟦f8⟧~**, i.e. to the function **~User~** itself.",
-    "ua": "Ми також бачимо, що функція має властивість **~⟦f3⟧~**, і в цій властивості зберігається посилання на об’єкт **~⟦f8⟧~**, тобто на саму функцію **~User~**."
+    "ru": "Также мы видим, что у функции есть свойство {=white.prototype}, и в этом свойстве хранится ссылка на объект {=white.constructor}, т.е. на саму функцию **~User~**.",
+    "eng": "We also see that the function has a property {=white.prototype}, and in this property there is a reference to the object {=white.constructor}, i.e. to the function **~User~** itself.",
+    "ua": "Ми також бачимо, що функція має властивість {=white.prototype}, і в цій властивості зберігається посилання на об’єкт {=white.constructor}, тобто на саму функцію **~User~**."
   },
   "constructor_5": {
-    "ru": "Аналогично, в свойстве _~[[Prototype]]~_ экземпляра **~user~** хранится ссылка на объект **~⟦f8⟧~**, т.е. на функцию **~User~**.",
-    "eng": "Similarly, in the _~[[Prototype]]~_ property of the **~user~** instance there is a reference to the object **~⟦f8⟧~**, i.e. to the function **~User~**.",
-    "ua": "Аналогічно, у властивості _~[[Prototype]]~_ екземпляра **~user~** зберігається посилання на об’єкт **~⟦f8⟧~**, т.е. на функцію **~User~**."
+    "ru": "Аналогично, в свойстве {=white.proto} экземпляра **~user~** хранится ссылка на объект {=white.constructor}, т.е. на функцию **~User~**.",
+    "eng": "Similarly, in the {=white.proto} property of the **~user~** instance there is a reference to the object {=white.constructor}, i.e. to the function **~User~**.",
+    "ua": "Аналогічно, у властивості {=white.proto} екземпляра **~user~** зберігається посилання на об’єкт {=white.constructor}, т.е. на функцію **~User~**."
   },
   "constructor_6": {
     "ru": "Проверим, что обе ссылки указывают на одну и ту же функцию:",
@@ -245,19 +245,19 @@
     "ua": "Отже, екземпляр **~user~** має посилання як на функцію **~User~**, так і на її прототип. Парадокс у тому, що тепер кожен екземпляр може створювати нові екземпляри, використовуючи посилання на функцію-конструктор, яка зберігається в його прототипі."
   },
   "constructor_8": {
-    "ru": "Убедимся в том, что свойство _~[[Prototype]]~_ экземпляра **~clone~** является ссылкой на объект **~⟦f3⟧~** функции **~User~**:",
-    "eng": "Let’s ensure that the _~[[Prototype]]~_ property of the **~clone~** instance is a reference to the **~⟦f3⟧~** object of the **~User~** function:",
-    "ua": "Переконаймося, що властивість _~[[Prototype]]~_ екземпляра **~clone~** є посиланням на об’єкт **~⟦f3⟧~** функції **~User~**:"
+    "ru": "Убедимся в том, что свойство {=white.proto} экземпляра **~clone~** является ссылкой на объект {=white.prototype} функции **~User~**:",
+    "eng": "Let’s ensure that the {=white.proto} property of the **~clone~** instance is a reference to the {=white.prototype} object of the **~User~** function:",
+    "ua": "Переконаймося, що властивість {=white.proto} екземпляра **~clone~** є посиланням на об’єкт {=white.prototype} функції **~User~**:"
   },
   "constructor_9": {
-    "ru": "Таким образом, наш 'дедушка' является **_функцией_**, т.е. действующим актором, а не какой-то там схемой. Кроме того, в 'сундуке с наследством' (объекте **~⟦f3⟧~**) есть ссылка на 'дедушку', от которого наследство получено.",
-    "eng": "Thus, our ‘grandfather’ is a **_function_**, i.e. an acting agent, not some kind of scheme. In addition, in the ‘inheritance chest’ (the **~⟦f3⟧~** object) there is a reference to the ‘grandfather’ from whom the inheritance was obtained.",
-    "ua": "Отже, наш «дідусь» є **_функцією_**, тобто діючим актором, а не якоюсь там схемою. Крім того, у «скрині зі спадщиною» (об’єкті **~⟦f3⟧~**) є посилання на «дідуся», від якого отримано спадщину."
+    "ru": "Таким образом, наш 'дедушка' является **_функцией_**, т.е. действующим актором, а не какой-то там схемой. Кроме того, в 'сундуке с наследством' (объекте {=white.prototype}) есть ссылка на 'дедушку', от которого наследство получено.",
+    "eng": "Thus, our ‘grandfather’ is a **_function_**, i.e. an acting agent, not some kind of scheme. In addition, in the ‘inheritance chest’ (the {=white.prototype} object) there is a reference to the ‘grandfather’ from whom the inheritance was obtained.",
+    "ua": "Отже, наш «дідусь» є **_функцією_**, тобто діючим актором, а не якоюсь там схемою. Крім того, у «скрині зі спадщиною» (об’єкті {=white.prototype}) є посилання на «дідуся», від якого отримано спадщину."
   },
   "constructor_10": {
-    "ru": "Такие ссылки называются **циклическими**, поскольку объект **_⟦f3⟧_** ссылается на объект _⟦f8⟧_, который в свою очередь ссылается на объект **_⟦f3⟧_**.",
-    "eng": "Such references are called **cyclical**, since the **_⟦f3⟧_** object refers to the _⟦f8⟧_ object, which in turn refers back to the **_⟦f3⟧_** object.",
-    "ua": "Такі посилання називаються **циклічними**, оскільки об’єкт **_⟦f3⟧_** посилається на об’єкт _⟦f8⟧_, який, у свою чергу, посилається назад на об’єкт **_⟦f3⟧_**."
+    "ru": "Такие ссылки называются **циклическими**, поскольку объект {=black.prototype} ссылается на объект {=black.constructor}, который в свою очередь ссылается на объект {=black.prototype}.",
+    "eng": "Such references are called **cyclical**, since the {=black.prototype} object refers to the {=black.constructor} object, which in turn refers back to the {=black.prototype} object.",
+    "ua": "Такі посилання називаються **циклічними**, оскільки об’єкт {=black.prototype} посилається на об’єкт {=black.constructor}, який, у свою чергу, посилається назад на об’єкт {=black.prototype}."
   },
   "constructor_11": {
     "ru": "Мы видим, что **_функции являются основой прототипной модели наследования_**.",
@@ -280,9 +280,9 @@
     "ua": "Тіло будь-якої функції містить певний код, який виконується під час виклику функції."
   },
   "constructor_14": {
-    "ru": "Кроме того, мы знаем, что у каждой функции в момент ее вызова появляется ссылка на контекст вызова _this_.",
-    "eng": "Every function has a reference to the call context _this_ at the moment of its call.",
-    "ua": "Крім того, ми знаємо, що у кожної функції в момент її виклику з'являється посилання на контекст виклику _this_."
+    "ru": "Кроме того, мы знаем, что у каждой функции в момент ее вызова появляется ссылка на контекст вызова {=black.this}.",
+    "eng": "Every function has a reference to the call context {=black.this} at the moment of its call.",
+    "ua": "Крім того, ми знаємо, що у кожної функції в момент її виклику з'являється посилання на контекст виклику {=black.this}."
   },
   "constructor_15": {
     "ru": "Когда функция вызывается как конструктор, то контекстом вызова будет создаваемый **экземпляр**.",
@@ -290,9 +290,9 @@
     "ua": "Коли функція викликається як конструктор, то контекстом виклику буде створений **екземпляр**."
   },
   "constructor_16": {
-    "ru": "Что же делает функция-конструктор? Она, используя ссылку _this_, создает **собственные** свойства экземпляра.",
-    "eng": "What does a constructor function do? It creates its **own** properties on the instance it creates using the _this_ reference.",
-    "ua": "Що ж робить функція-конструктор? Вона, використовуючи посилання _this_, створює **власні** властивості екземпляра."
+    "ru": "Что же делает функция-конструктор? Она, используя ссылку {=black.this}, создает **собственные** свойства экземпляра.",
+    "eng": "What does a constructor function do? It creates its **own** properties on the instance it creates using the {=black.this} reference.",
+    "ua": "Що ж робить функція-конструктор? Вона, використовуючи посилання {=black.this}, створює **власні** властивості екземпляра."
   },
   "constructor_17": {
     "ru": "Итак, функция участвует в создании экземпляра двумя способами:",
@@ -320,9 +320,9 @@
     "ua": "![ico-25 warn] Зауважим, що зовні круглих дужок ім’я **~_Sigma_~** не видно. Тобто при створенні наступного екземпляра це була вже нова функція."
   },
   "constructor_22": {
-    "ru": "Оба экземпляра получили свойство **_~⟦f2⟧~_** (~_[[Prototype]]_~), которое является ссылкой на свойство **_~prototype~_** конструктора, т.е. некоей функции, объявленной с помощью функционального выражения **_~(function Sigma () {})~_**.",
-    "eng": "Both instances received the property **_~⟦f2⟧~_** (~_[[Prototype]]_~), which is a reference to the **_~prototype~_** property of the constructor, i.e., a certain function declared using the functional expression **_~(function Sigma () {})~_**.",
-    "ua": "Обидва екземпляри отримали властивість **_~⟦f2⟧~_** (~_[[Prototype]]_~), яка є посиланням на властивість **_~prototype~_** конструктора, тобто деякої функції, оголошеної за допомогою функціонального виразу **_~(function Sigma () {})~_**."
+    "ru": "Оба экземпляра получили свойство {=white.__proto__} ({=white.proto}), которое является ссылкой на свойство {=white.prototype} конструктора, т.е. некоей функции, объявленной с помощью функционального выражения **_~(function Sigma () {})~_**.",
+    "eng": "Both instances received the property {=white.__proto__} ({=white.proto}), which is a reference to the {=white.prototype} property of the constructor, i.e., a certain function declared using the functional expression **_~(function Sigma () {})~_**.",
+    "ua": "Обидва екземпляри отримали властивість {=white.__proto__} ({=white.proto}), яка є посиланням на властивість {=white.prototype} конструктора, тобто деякої функції, оголошеної за допомогою функціонального виразу **_~(function Sigma () {})~_**."
   },
   "constructor_23": {
     "ru": "![ico-25 warn] В результате вычисления двух функциональных выражений, которые были использованы при создании экземпляров **~sigma~** и **~sample~**, были созданы две ссылки на разные функции, и эти ссылки сохранились в свойстве **_~⟦f2⟧.constructor~_** каждого экземпляра.",
@@ -340,14 +340,14 @@
     "ua": "У класовій моделі успадкування об’єкти збираються за «чертежами» класів. Усі їхні властивості та методи заздалегідь жорстко прописані в класі й під час створення просто копіюються в новий об’єкт."
   },
   "delegation_2": {
-    "ru": "В JavaScript всё иначе: здесь мы имеем дело только с объектами, а не с чертежами. Даже функция-конструктор — это объект. У неё есть специальное свойство **~_prototype_~**.",
-    "eng": "In JavaScript, things are different: here we deal only with objects, not blueprints. Even a constructor function is an object. It has a special property called **~_prototype_~**.",
-    "ua": "У JavaScript все інакше: тут ми маємо справу лише з об'єктами, а не з кресленнями. Навіть функція-конструктор — це об'єкт. У неї є спеціальна властивість **~prototype~**."
+    "ru": "В JavaScript всё иначе: здесь мы имеем дело только с объектами, а не с чертежами. Даже функция-конструктор — это объект. У неё есть специальное свойство {=white.prototype}.",
+    "eng": "In JavaScript, things are different: here we deal only with objects, not blueprints. Even a constructor function is an object. It has a special property called {=white.prototype}.",
+    "ua": "У JavaScript все інакше: тут ми маємо справу лише з об'єктами, а не з кресленнями. Навіть функція-конструктор — це об'єкт. У неї є спеціальна властивість {=white.prototype}."
   },
   "delegation_3": {
-    "ru": "Когда создаётся новый экземпляр (через **_new_**), движок создает пустой объект и передаёт ему ссылку на _prototype_ функции-конструктора. Именно благодаря этой ссылке вновь созданный пустой объект становится **экземпляром** функции-конструктора. Именно эта ссылка и есть то, что в консоли мы видим как _[[Prototype]]_.",
-    "eng": "When a new instance is created (via **_new_**), the engine creates an empty object and gives it a reference to the _prototype_ of the constructor function. It is thanks to this reference that the newly created empty object becomes an **instance** of the constructor function. This reference is what we see in the console as _[[Prototype]]_.",
-    "ua": "Коли створюється новий екземпляр (через **_new_**), двигун створює порожній об'єкт і дає йому посилання на _prototype_ функції-конструктора. Саме завдяки цьому посиланню новостворений порожній об'єкт стає **екземпляром** функції-конструктора. Саме це посилання і є те, що ми бачимо в консолі як _[[Prototype]]_."
+    "ru": "Когда создаётся новый экземпляр (через {=black.new}), движок создает пустой объект и передаёт ему ссылку на {=black.prototype} функции-конструктора. Именно благодаря этой ссылке вновь созданный пустой объект становится **экземпляром** функции-конструктора. Именно эта ссылка и есть то, что в консоли мы видим как {=black.proto}.",
+    "eng": "When a new instance is created (via {=black.new}), the engine creates an empty object and gives it a reference to the {=black.prototype} of the constructor function. It is thanks to this reference that the newly created empty object becomes an **instance** of the constructor function. This reference is what we see in the console as {=black.proto}.",
+    "ua": "Коли створюється новий екземпляр (через {=black.new}), двигун створює порожній об'єкт і дає йому посилання на {=black.prototype} функції-конструктора. Саме завдяки цьому посиланню новостворений порожній об'єкт стає **екземпляром** функції-конструктора. Саме це посилання і є те, що ми бачимо в консолі як {=black.proto}."
   },
   "delegation_4": {
     "ru": "Что происходит, когда мы обращаемся к свойству, которого нет в самом экземпляре? Экземпляр не идёт к конструктору — он по своей скрытой ссылке напрямую обращается к прототипу: «У меня этого нет, поищи-ка у себя». ",
@@ -355,9 +355,9 @@
     "ua": "Що відбувається, коли ми звертаємося до властивості, якої немає в самому екземплярі? Екземпляр за посиланням безпосередньо звертається до прототипу: «У мене цього немає, подивись-но у себе». "
   },
   "delegation_5": {
-    "ru": "Если прототип находит свойство — возвращает его значение, если нет — идёт дальше по цепочке прототипов, пока не упрётся в пустоту (~null~), и тогда возвращает ~undefined~.",
-    "eng": "If the prototype finds the property — it returns its value; if not — it continues along the prototype chain until it hits null, and then returns undefined.",
-    "ua": "Якщо прототип знаходить властивість — повертає її значення, якщо ні — йде далі по ланцюгу прототипів, поки не натрапить на порожнечу (~null~), і тоді повертає ~undefined~."
+    "ru": "Если прототип находит свойство — возвращает его значение, если нет — идёт дальше по цепочке прототипов, пока не упрётся в пустоту ({=white.null}), и тогда возвращает {=white.undefined}.",
+    "eng": "If the prototype finds the property — it returns its value; if not — it continues along the prototype chain until it hits emptiness ({=white.null}), and then returns {=white.undefined}.",
+    "ua": "Якщо прототип знаходить властивість — повертає її значення, якщо ні — йде далі по ланцюгу прототипів, поки не натрапить на порожнечу ({=white.null}), і тоді повертає {=white.undefined}."
   },
   "delegation_6": {
     "ru": "Поэтому **делегирование** — гораздо более точное название для этой модели, чем _наследование_: объекты ничего не копируют друг у друга, а просто перепоручают поиск недостающих свойств своему прототипу.",
@@ -365,14 +365,14 @@
     "ua": "Тому **_делегування_** — набагато точніше ім'я для цієї моделі, ніж _спадкування_: об'єкти нічого не копіюють один у одного, а просто перепоручають пошук відсутніх властивостей своєму прототипу."
   },
   "setPrototypeOf_1": {
-    "ru": "С помощью метода **~_Object.setPrototypeOf()_~** можно установить такую связь между объектами без использования ключевого слова **~new~**.",
-    "eng": "With the help of the **~_Object.setPrototypeOf()_~** method, you can establish such a connection between objects without using the **~new~** keyword.",
-    "ua": "За допомогою методу **~_Object.setPrototypeOf()_~** можна встановити такий зв’язок між об’єктами без використання ключового слова **~new~**."
+    "ru": "С помощью метода {=white.Obj.setPrototypeOf()} можно установить такую связь между объектами без использования ключевого слова {=white.new}.",
+    "eng": "With the help of the {=white.Obj.setPrototypeOf()} method, you can establish such a connection between objects without using the {=white.new} keyword.",
+    "ua": "За допомогою методу {=white.Obj.setPrototypeOf()} можна встановити такий зв’язок між об’єктами без використання ключового слова {=white.new}."
   },
   "setPrototypeOf_2": {
-    "ru": "Вывод в консоли имени исходной функции _~Developer {name: 'Piter'}~_ вызывает недоумение: откуда движок берет это имя, если мы полностью заменили ссылку на прототип, и код далее четко показывает, что _~dev.⟦f2⟧~_ у нас _~undefined~_.",
-    "eng": "The console output of the name of the original function _~Developer {name: 'Piter'}~_ is confusing: where does the engine get this name from if we completely replaced the reference to the prototype, and the code further clearly shows that _~dev.⟦f2⟧~_ is _~undefined~_.",
-    "ua": "Вивід у консолі імені вихідної функції _~Developer {name: 'Piter'}~_ викликає здивування: звідки движок бере це ім’я, якщо ми повністю замінили посилання на прототип, і код далі чітко показує, що _~dev.⟦f2⟧~_ у нас _~undefined~_."
+    "ru": "Вывод в консоли имени исходной функции _~Developer {name: 'Piter'}~_ вызывает недоумение: откуда движок берет это имя, если мы полностью заменили ссылку на прототип, и код далее четко показывает, что _~dev.⟦f2⟧~_ у нас {=white.undefined}.",
+    "eng": "The console output of the name of the original function _~Developer {name: 'Piter'}~_ is confusing: where does the engine get this name from if we completely replaced the reference to the prototype, and the code further clearly shows that _~dev.⟦f2⟧~_ is {=white.undefined}.",
+    "ua": "Вивід у консолі імені вихідної функції _~Developer {name: 'Piter'}~_ викликає здивування: звідки движок бере це ім’я, якщо ми повністю замінили посилання на прототип, і код далі чітко показує, що _~dev.⟦f2⟧~_ у нас {=white.undefined}."
   },
   "setPrototypeOf_3": {
     "ru": "Сам объект **~dev~** больше не хранит и не «помнит» имя ~_Developer_~ в языке JavaScript — это информация исключительно из отладочных метаданных движка (например, V8), которую показывает вам консоль браузера или Node.js.",
@@ -390,14 +390,14 @@
     "ua": "Так що не варто розраховувати, що об’єкт **_~dev~_** все ще пам’ятає ім’я функції, яка його створила. Навпаки, об’єкт не пам’ятає цю функцію:"
   },
   "another": {
-    "ru": "Существуют и другие способы создания объектов без конструктора и наследования через его свойство ~_prototype_~. Это и фабричные методы, которые мы рассмотрим позже, и другие подходы.",
-    "eng": "There are also other ways to create objects without a constructor and inheritance through its ~_prototype_~ property. These include factory methods, which we will discuss later, and other approaches.",
-    "ua": "Існують також інші способи створення об’єктів без конструктора та успадкування через його властивість ~_prototype_~. Це й фабричні методи, які ми розглянемо пізніше, та інші підходи."
+    "ru": "Существуют и другие способы создания объектов без конструктора и наследования через его свойство {=white.prototype}. Это и фабричные методы, которые мы рассмотрим позже, и другие подходы.",
+    "eng": "There are also other ways to create objects without a constructor and inheritance through its {=white.prototype} property. These include factory methods, which we will discuss later, and other approaches.",
+    "ua": "Існують також інші способи створення об’єктів без конструктора та успадкування через його властивість {=white.prototype}. Це й фабричні методи, які ми розглянемо пізніше, та інші підходи."
   },
   "oloo_1": {
-    "ru": "В середине 2000-х Дуглас Крокфорд (автор **JavaScript: The Good Parts**) предложил перестать притворяться, что в JS есть классы, и связывать объекты напрямую. Он популяризировал паттерн, который в стандарте ES5 превратился в метод **~_Object.create()_~**:",
-    "eng": "In the middle of the 2000s, Douglas Crockford (author of **JavaScript: The Good Parts**) proposed stopping to pretend that JavaScript has classes and instead linking objects directly. He popularized a pattern that in the ES5 standard became the **~_Object.create()_~** method:",
-    "ua": "У середині 2000-х Дуглас Крокфорд (автор **JavaScript: The Good Parts**) запропонував перестати притворятися, що в JS є класи, і зв’язувати об’єкти безпосередньо. Він популяризував патерн, який у стандарті ES5 перетворився на метод **~_Object.create()_~**:"
+    "ru": "В середине 2000-х Дуглас Крокфорд (автор **JavaScript: The Good Parts**) предложил перестать притворяться, что в JS есть классы, и связывать объекты напрямую. Он популяризировал паттерн, который в стандарте ES5 превратился в метод {=white.Obj.create()}:",
+    "eng": "In the middle of the 2000s, Douglas Crockford (author of **JavaScript: The Good Parts**) proposed stopping to pretend that JavaScript has classes and instead linking objects directly. He popularized a pattern that in the ES5 standard became the {=white.Obj.create()} method:",
+    "ua": "У середині 2000-х Дуглас Крокфорд (автор **JavaScript: The Good Parts**) запропонував перестати притворятися, що в JS є класи, і зв’язувати об’єкти безпосередньо. Він популяризував патерн, який у стандарті ES5 перетворився на метод {=white.Obj.create()}:"
   },
   "oloo_2": {
     "ru": "В серии книг _You Don't Know JS_ Кайл Симпсон развил идею Крокфорда в полноценный архитектурный стиль **OLOO** (_Objects Linked to Other Objects_).",
@@ -410,9 +410,9 @@
     "ua": "Суть OLOO полягає у відмові від ментальної моделі «батько → дитина» на користь делегування поведінки (_Behavior Delegation_) між рівноправними об’єктами."
   },
   "oloo_4": {
-    "ru": "С **OLOO** мы избавляемся от путаницы с **~new~**, потерянным контекстом ~_this_~ при забытом **~new~**, свойствами ~_.prototype_~ и ~_.constructor_~. Цепочка связей максимально прозрачна:",
-    "eng": "With **OLOO**, we eliminate the confusion with **~new~**, the lost context ~_this_~ when forgetting **~new~**, and the properties ~_.prototype_~ and ~_.constructor_~. The chain of connections is maximally transparent:",
-    "ua": "З **OLOO** ми позбавляємося від плутанини з **~new~**, втраченим контекстом ~_this_~ при забутому **~new~**, властивостями ~_.prototype_~ і ~_.constructor_~. Ланцюжок зв’язків максимально прозорий:"
+    "ru": "С **OLOO** мы избавляемся от путаницы с {=white.new}, потерянным контекстом {=white.this} при забытом {=white.new}, свойствами ~_.prototype_~ и ~_.constructor_~. Цепочка связей максимально прозрачна:",
+    "eng": "With **OLOO**, we eliminate the confusion with {=white.new}, the lost context {=white.this} when forgetting {=white.new}, and the properties ~_.prototype_~ and ~_.constructor_~. The chain of connections is maximally transparent:",
+    "ua": "З **OLOO** ми позбавляємося від плутанини з {=white.new}, втраченим контекстом {=white.this} при забутому {=white.new}, властивостями ~_.prototype_~ і ~_.constructor_~. Ланцюжок зв’язків максимально прозорий:"
   },
   "oloo_5": {
     "ru": "И пусть не смущает вас строка в консоли:",
@@ -420,39 +420,44 @@
     "ua": "І нехай вас не турбує рядок у консолі:"
   },
   "oloo_6": {
-    "ru": "потому что на самом деле объект **~user~**, так же, как и объект **~proto~**, не помнит ничего про **~_Object_~**:",
-    "eng": "because in reality, the object **~user~**, just like the object **~proto~**, doesn't remember anything about **~_Object_~**:",
-    "ua": "тому що насправді об’єкт **~user~**, так само, як і об’єкт **~proto~**, не пам’ятає нічого про **~_Object_~**:"
+    "ru": "потому что на самом деле объект **~user~**, так же, как и объект **~proto~**, не помнит ничего про {=white.Obj}:",
+    "eng": "because in reality, the object **~user~**, just like the object **~proto~**, doesn't remember anything about {=white.Obj}:",
+    "ua": "тому що насправді об’єкт **~user~**, так само, як і об’єкт **~proto~**, не пам’ятає нічого про {=white.Obj}:"
   },
   "oloo_7": {
-    "ru": "Как видите, свойства **~_⟦f2⟧_~** нет ни в объекте **~user~**, ни в объекте **~proto~**. Однако наследование происходит, и все свойства и методы, которые будут в объекте **~proto~**, будут доступны объекту **~user~**.",
-    "eng": "As you can see, the property **~_⟦f2⟧_~** is not in either the object **~user~** or the object **~proto~**. However, inheritance occurs, and all properties and methods that are in the object **~proto~** will be available to the object **~user~**.",
-    "ua": "Як видите, властивості **~_⟦f2⟧_~** немає ні в об’єкті **~user~**, ні в об’єкті **~proto~**. Однак успадкування відбувається, і всі властивості та методи, які будуть в об’єкті **~proto~**, будуть доступні об’єкту **~user~**."
+    "ru": "Как видите, свойства {=white.__proto__} нет ни в объекте **~user~**, ни в объекте **~proto~**. Однако наследование происходит, и все свойства и методы, которые будут в объекте **~proto~**, будут доступны объекту **~user~**.",
+    "eng": "As you can see, the property {=white.__proto__} is not in either the object **~user~** or the object **~proto~**. However, inheritance occurs, and all properties and methods that are in the object **~proto~** will be available to the object **~user~**.",
+    "ua": "Як видите, властивості {=white.__proto__} немає ні в об’єкті **~user~**, ні в об’єкті **~proto~**. Однак успадкування відбувається, і всі властивості та методи, які будуть в об’єкті **~proto~**, будуть доступні об’єкту **~user~**."
   },
   "oloo_8": {
-    "ru": "В современном JavaScript свойство _⟦f2⟧_ считается устаревшим: оно зависит от наличия **Object.prototype** в цепочке и может быть легко сломано или перезаписано (например, при парсинге JSON с ключом '_⟦f2⟧_'). Вместо него всегда используют статические методы **_Object.getPrototypeOf()_** и **_Object.setPrototypeOf()_**, которые обращаются к внутреннему слоту _[[Prototype]]_ напрямую в обход цепочки наследования.",
-    "eng": "The property _⟦f2⟧_ is considered deprecated in modern JavaScript: it depends on the presence of **Object.prototype** in the chain and can be easily broken or overwritten (for example, when parsing JSON with the key '_⟦f2⟧_'). Instead, static methods **_Object.getPrototypeOf()_** and **_Object.setPrototypeOf()_** are always used, which directly access the internal slot _[[Prototype]]_ bypassing the inheritance chain.",
-    "ua": "В сучасному JavaScript властивість _⟦f2⟧_ вважається застарілою: вона залежить від наявності **Object.prototype** у ланцюжку і може бути легко зламана або перезаписана (наприклад, при парсингу JSON з ключем '_⟦f2⟧_'). Замість неї завжди використовують статичні методи **_Object.getPrototypeOf()_** і **_Object.setPrototypeOf()_**, які звертаються до внутрішнього слоту _[[Prototype]]_ безпосередньо, обходячи ланцюжок успадкування."
+    "ru": "Свойство **~_name_~** объекта **~user~** является _собственным_ свойством, а свойство **~_role_~** - _унаследованным_, поскольку это свойство принадлежит объекту {=white.proto}, однако мы получаем доступ к этому свойству так же, как и к свойству **~_name_~**.",
+    "eng": "The property **~_name_~** of the object **~user~** is an _own_ property, while the property **~_role_~** is an _inherited_ property, since this property belongs to the object {=white.proto}, but we access this property in the same way as we do with the property **~_name_~**.",
+    "ua": "Свойство **~_name_~** об’єкта **~user~** є _власним_ властивістю, а властивість **~_role_~** - _успадкованою_, оскільки ця властивість належить об’єкту {=white.proto}, однак ми отримуємо доступ до цієї властивості так само, як і до властивості **~_name_~**."
   },
-  "p59": {
+  "add_name": {
+    "ru": "Давайте добавим объекту **~user~** из предыдущего примера свойство **~_name_~**:",
+    "eng": "Let's add the property **~_name_~** to the object **~user~** from the previous example:",
+    "ua": "Додамо об’єкту **~user~** з попереднього прикладу властивість **~_name_~**:"
+  },
+  "proto_depricated": {
+    "ru": "В современном JavaScript свойство {=black.__proto__} считается устаревшим: оно зависит от наличия {=black.Obj.prototype} в цепочке и может быть легко сломано или перезаписано (например, при парсинге JSON с ключом '{=black.__proto__}'). Вместо него всегда используют статические методы **_Object.getPrototypeOf()_** и {=black.Obj.setPrototypeOf()}, которые обращаются к внутреннему слоту {=black.proto} напрямую в обход цепочки наследования.",
+    "eng": "The property {=black.__proto__} is considered deprecated in modern JavaScript: it depends on the presence of {=black.Obj.prototype} in the chain and can be easily broken or overwritten (for example, when parsing JSON with the key '{=black.__proto__}'). Instead, static methods **_Object.getPrototypeOf()_** and {=black.Obj.setPrototypeOf()} are always used, which directly access the internal slot {=black.proto} bypassing the inheritance chain.",
+    "ua": "В сучасному JavaScript властивість {=black.__proto__} вважається застарілою: вона залежить від наявності {=black.Obj.prototype} у ланцюжку і може бути легко зламана або перезаписана (наприклад, при парсингу JSON з ключем '{=black.__proto__}'). Замість неї завжди використовують статичні методи **_Object.getPrototypeOf()_** і {=black.Obj.setPrototypeOf()}, які звертаються до внутрішнього слоту {=black.proto} безпосередньо, обходячи ланцюжок успадкування."
+  },
+  "oloo_9": {
     "ru": "Поскольку прототип является объектом, то через него экземпляры 'наследуют' набор свойств и методов, которые есть в этом объекте. Что это означает: все свойства и методы, которые есть в объекте прототипа, будут доступны каждому экземпляру, и обращаться к ним экземпляр сможет так же, как к собственным свойствам, однако эти свойства и методы не являются собственными свойствами экземпляра. Это _унаследованные_ свойства и методы.",
     "eng": "Since the prototype is an object, instances ‘inherit’ a set of properties and methods from it. What this means is that all properties and methods present in the prototype object will be accessible to every instance, and the instance will be able to access them in the same way as its own properties; however, these properties and methods are not the instance’s own properties. These are _inherited_ properties and methods.",
     "ua": "Оскільки прототип є об’єктом, то через нього екземпляри «успадковують» набір властивостей і методів, які є в цьому об’єкті. Що це означає: усі властивості та методи, які є в об’єкті прототипу, будуть доступні кожному екземпляру, і звертатися до них екземпляр зможе так само, як до власних властивостей; однак ці властивості та методи не є власними властивостями екземпляра. Це _успадковані_ властивості та методи."
   },
-  "p60": {
+  "oloo_10": {
     "ru": "Разница между **собственными** и _унаследованными_ свойствами экземпляров очень существенная: в то время, как собственные свойства у каждого экземпляра имеют уникальные значения, например, цвет или размеры, то унаследованные свойства являются общими для всех экземпляров, и если какой-то экземпляр изменит значение унаследованного свойства, то новое значение появится у всех остальных экземпляров!",
     "eng": "The difference between own and inherited properties of instances is very significant: while own properties have unique values for each instance, such as color or sizes, inherited properties are shared by all instances. If one instance changes the value of an inherited property, the new value will appear in all other instances!",
     "ua": "Різниця між власними та успадкованими властивостями екземплярів дуже суттєва: тоді як власні властивості у кожного екземпляра мають унікальні значення, наприклад, колір або розміри, то успадковані властивості є спільними для всіх екземплярів, і якщо якийсь екземпляр змінить значення успадкованої властивості, то нове значення з’явиться у всіх інших екземплярів!"
   },
-  "p61": {
+  "oloo_11": {
     "ru": "Это очень опасное следствие того факта, что унаследованные свойства передаются экземплярам **_по ссылке_**, даже если не являются данными ссылочного типа.",
     "eng": "This is a very dangerous consequence of the fact that inherited properties are passed to instances **_by reference_**, even if they are not data of a reference type.",
     "ua": "Це дуже небезпечний наслідок того факту, що успадковані властивості передаються екземплярам **_за посиланням_**, навіть якщо вони не є даними посилального типу."
-  },
-  "p62": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
   },
   "anti_pattern": {
     "ru": "Антипаттерн",
@@ -460,14 +465,14 @@
     "ua": "Антипатерн"
   },
   "anti_pattern_0": {
-    "ru": "Антипаттерн наследования без **~⟦f1⟧~**",
-    "eng": "Anti-pattern of inheritance without **~⟦f1⟧~**",
-    "ua": "Антипатерн успадкування без **~⟦f1⟧~**"
+    "ru": "Антипаттерн наследования без {=white.new}",
+    "eng": "Anti-pattern of inheritance without {=white.new}",
+    "ua": "Антипатерн успадкування без {=white.new}"
   },
   "anti_pattern_1": {
-    "ru": "На уровне языка и синтаксиса этот код отработает без ошибок и выведет ~true~, но в современной разработке он считается недопустимым антипаттерном сразу по четырем причинам: производительность движка, пропуск инициализации конструктора, устаревший API и небезопасность.",
-    "eng": "At the language and syntax level, this code will run without errors and output ~true~, but in modern development it is considered an unacceptable anti-pattern for four reasons: engine performance, skipping constructor initialization, deprecated API, and insecurity.",
-    "ua": "На рівні мови та синтаксису цей код відпрацює без помилок і виведе ~true~, але в сучасній розробці він вважається неприпустимим антипатерном одразу з чотирьох причин: продуктивність движка, пропуск ініціалізації конструктора, застарілий API та небезпека."
+    "ru": "На уровне языка и синтаксиса этот код отработает без ошибок и выведет {=white.true}, но в современной разработке он считается недопустимым антипаттерном сразу по четырем причинам: производительность движка, пропуск инициализации конструктора, устаревший API и небезопасность.",
+    "eng": "At the language and syntax level, this code will run without errors and output {=white.true}, but in modern development it is considered an unacceptable anti-pattern for four reasons: engine performance, skipping constructor initialization, deprecated API, and insecurity.",
+    "ua": "На рівні мови та синтаксису цей код відпрацює без помилок і виведе {=white.true}, але в сучасній розробці він вважається неприпустимим антипатерном одразу з чотирьох причин: продуктивність движка, пропуск ініціалізації конструктора, застарілий API та небезпека."
   },
   "anti_pattern_2": {
     "ru": "![ico-20 error] Критический удар по производительности: Изменение прототипа у уже созданного объекта — одна из самых дорогих операций в современных JS-движках;",
@@ -480,69 +485,24 @@
     "ua": "![ico-20 error] Була виконана прив’язка прототипа (методів), але при цьому пропущено етап ініціалізації стану (власних властивостей екземпляра);"
   },
   "anti_pattern_4": {
-    "ru": "![ico-20 error] Использование устаревшего **__proto__** API, которое в современных движках считается небезопасным и может быть удалено в будущем;",
-    "eng": "![ico-20 error] Use of the deprecated **__proto__** API, which is considered unsafe in modern engines and may be removed in the future;",
-    "ua": "![ico-20 error] Використання застарілого **__proto__** API, яке в сучасних движках вважається небезпечним і може бути видалене в майбутньому;"
+    "ru": "![ico-20 error] Использование устаревшего {=black.__proto__} API, которое в современных движках считается небезопасным и может быть удалено в будущем;",
+    "eng": "![ico-20 error] Use of the deprecated {=black.__proto__} API, which is considered unsafe in modern engines and may be removed in the future;",
+    "ua": "![ico-20 error] Використання застарілого {=black.__proto__} API, яке в сучасних движках вважається небезпечним і може бути видалене в майбутньому;"
   },
   "anti_pattern_5": {
-    "ru": "![ico-20 error] Прямая запись в **__proto__** — это классический вектор атаки Prototype Pollution, если ключ или значение приходят из непроверенных данных. Современные линтеры (например, ESLint с правилом no-proto) жестко запрещают такой синтаксис.",
-    "eng": "![ico-20 error] Direct writing to **__proto__** is a classic vector for Prototype Pollution attacks if the key or value comes from untrusted data. Modern linters (e.g., ESLint with the no-proto rule) strictly prohibit such syntax.",
-    "ua": "![ico-20 error] Прямий запис в **__proto__** — це класичний вектор атаки Prototype Pollution, якщо ключ або значення надходять з неперевірених даних. Сучасні лінтери (наприклад, ESLint з правилом no-proto) жорстко забороняють такий синтаксис."
+    "ru": "![ico-20 error] Прямая запись в {=black.__proto__} — это классический вектор атаки Prototype Pollution, если ключ или значение приходят из непроверенных данных. Современные линтеры (например, ESLint с правилом no-proto) жестко запрещают такой синтаксис.",
+    "eng": "![ico-20 error] Direct writing to {=black.__proto__} is a classic vector for Prototype Pollution attacks if the key or value comes from untrusted data. Modern linters (e.g., ESLint with the no-proto rule) strictly prohibit such syntax.",
+    "ua": "![ico-20 error] Прямий запис в {=black.__proto__} — це класичний вектор атаки Prototype Pollution, якщо ключ або значення надходять з неперевірених даних. Сучасні лінтери (наприклад, ESLint з правилом no-proto) жорстко забороняють такий синтаксис."
   },
-  "p70": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p71": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p72": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p73": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p74": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p75": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p76": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p77": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p78": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p79": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
+  "call_context": {
+    "ru": "Ссылка - это отмычка",
+    "eng": "Reference is a lockpick",
+    "ua": "Посилання - це відмичка"
   },
   "call_context_1": {
-    "ru": "Еще раз про контекст вызова функции: при вызове функции она получает ссылку на контекст вызова через Lexical Environment. В теле функции мы обращаемся к этой ссылке через ключевое слово ~_this_~.",
-    "eng": "Once again about the call context of a function: when a function is called, it receives a reference to the call context through the Lexical Environment. Inside the function body, we access this reference through the keyword ~_this_~.",
-    "ua": "Ще раз про контекст виклику функції: під час виклику функція отримує посилання на контекст виклику через Lexical Environment. У тілі функції ми звертаємося до цього посилання через ключове слово ~_this_~."
+    "ru": "Еще раз про контекст вызова функции: при вызове функции она получает ссылку на контекст вызова через Lexical Environment. В теле функции мы обращаемся к этой ссылке через ключевое слово {=white.this}.",
+    "eng": "Once again about the call context of a function: when a function is called, it receives a reference to the call context through the Lexical Environment. Inside the function body, we access this reference through the keyword {=white.this}.",
+    "ua": "Ще раз про контекст виклику функції: під час виклику функція отримує посилання на контекст виклику через Lexical Environment. У тілі функції ми звертаємося до цього посилання через ключове слово {=white.this}."
   },
   "call_context_2": {
     "ru": "Как уже говорилось выше, когда функция вызывается как конструктор, то контекстом вызова будет создаваемый **экземпляр**.",
@@ -550,29 +510,29 @@
     "ua": "Як уже говорилося вище, коли функція викликається як конструктор, то контекстом виклику буде створюваний **екземпляр**."
   },
   "call_context_3": {
-    "ru": "Экземпляр создается движком, когда мы вызываем функцию через ключевое слово **~new~**. Создает он его до того, как выполнится тело функции, и передает ссылку на него в качестве контекста вызова функции-конструктора.",
-    "eng": "The instance is created by the engine when we call the function using the **~new~** keyword. It creates it before the function body is executed and passes a reference to it as the call context of the constructor function.",
-    "ua": "Екземпляр створює движок, коли ми викликаємо функцію через ключове слово **~new~**. Створює він його до того, як виконається тіло функції, і передає посилання на нього як контекст виклику функції-конструктора."
+    "ru": "Экземпляр создается движком, когда мы вызываем функцию через ключевое слово {=white.new}. Создает он его до того, как выполнится тело функции, и передает ссылку на него в качестве контекста вызова функции-конструктора.",
+    "eng": "The instance is created by the engine when we call the function using the {=white.new} keyword. It creates it before the function body is executed and passes a reference to it as the call context of the constructor function.",
+    "ua": "Екземпляр створює движок, коли ми викликаємо функцію через ключове слово {=white.new}. Створює він його до того, як виконається тіло функції, і передає посилання на нього як контекст виклику функції-конструктора."
   },
   "call_context_4": {
-    "ru": "Конструктор создает собственные свойства и методы экземпляра, используя ключевое слово ~_this_~. Т.е. если собственный метод экземпляра обращается к любым свойствам экземпляра (хоть собственным, хоть унаследованным), то он делает это через ключевое слово ~_this_~.",
-    "eng": "The constructor creates the instance's own properties and methods using the ~_this_~ keyword. That is, if an instance's own method accesses any of the instance's properties (whether its own or inherited), it does so through the ~_this_~ keyword.",
-    "ua": "Конструктор створює власні властивості та методи екземпляра, використовуючи ключове слово ~_this_~. Тобто якщо власний метод екземпляра звертається до будь-яких властивостей екземпляра (хоч власних, хоч успадкованих), то він робить це через ключове слово ~_this_~."
+    "ru": "Конструктор создает собственные свойства и методы экземпляра, используя ключевое слово {=white.this}. Т.е. если собственный метод экземпляра обращается к любым свойствам экземпляра (хоть собственным, хоть унаследованным), то он делает это через ключевое слово {=white.this}.",
+    "eng": "The constructor creates the instance's own properties and methods using the {=white.this} keyword. That is, if an instance's own method accesses any of the instance's properties (whether its own or inherited), it does so through the {=white.this} keyword.",
+    "ua": "Конструктор створює власні властивості та методи екземпляра, використовуючи ключове слово {=white.this}. Тобто якщо власний метод екземпляра звертається до будь-яких властивостей екземпляра (хоч власних, хоч успадкованих), то він робить це через ключове слово {=white.this}."
   },
   "call_context_5": {
-    "ru": "Унаследованные методы экземпляра также обращаются к свойствам экземпляра через ключевое слово ~_this_~. Иными словами, унаследованные методы не знают, что они унаследованы. Они просто выполняются в контексте того экземпляра, который их вызовет.",
-    "eng": "Inherited methods of an instance also access the instance's properties through the ~_this_~ keyword. In other words, inherited methods do not know that they are inherited. They simply execute in the context of the instance that calls them.",
-    "ua": "Унаслідовані методи екземпляра також звертаються до властивостей екземпляра через ключове слово ~_this_~. Інакше кажучи, унаслідовані методи не знають, що вони унаслідовані. Вони просто виконуються в контексті того екземпляра, який їх викличе."
+    "ru": "Унаследованные методы экземпляра также обращаются к свойствам экземпляра через ключевое слово {=white.this}. Иными словами, унаследованные методы не знают, что они унаследованы. Они просто выполняются в контексте того экземпляра, который их вызовет.",
+    "eng": "Inherited methods of an instance also access the instance's properties through the {=white.this} keyword. In other words, inherited methods do not know that they are inherited. They simply execute in the context of the instance that calls them.",
+    "ua": "Унаслідовані методи екземпляра також звертаються до властивостей екземпляра через ключове слово {=white.this}. Інакше кажучи, унаслідовані методи не знають, що вони унаслідовані. Вони просто виконуються в контексті того екземпляра, який їх викличе."
   },
   "call_context_6": {
-    "ru": "Т.е. при создании прототипных (или **унаследованных**) методов мы используем ключевое слово ~_this_~, понимая, что это будет ссылка на тот экземпляр, который вызовет метод.",
-    "eng": "That is, when creating prototype (or **inherited**) methods, we use the ~_this_~ keyword, understanding that it will be a reference to the instance that calls the method.",
-    "ua": "Тобто під час створення прототипних (або **унаследованих**) методів ми використовуємо ключове слово ~_this_~, розуміючи, що це буде посилання на той екземпляр, який викличе метод."
+    "ru": "Т.е. при создании прототипных (или **унаследованных**) методов мы используем ключевое слово {=white.this}, понимая, что это будет ссылка на тот экземпляр, который вызовет метод.",
+    "eng": "That is, when creating prototype (or **inherited**) methods, we use the {=white.this} keyword, understanding that it will be a reference to the instance that calls the method.",
+    "ua": "Тобто під час створення прототипних (або **унаследованих**) методів ми використовуємо ключове слово {=white.this}, розуміючи, що це буде посилання на той екземпляр, який викличе метод."
   },
   "call_context_7": {
-    "ru": "В этом примере унаследованный метод **~_getAuthor_~** обращается к собственному свойству экземпляра **_~author~_** через ключевое слово ~_this_~.",
-    "eng": "In this example, the inherited method **~_getAuthor_~** accesses the instance's own property **_~author~_** through the ~_this_~ keyword.",
-    "ua": "У цьому прикладі унаслідований метод **~_getAuthor_~** звертається до власного властивості екземпляра **_~author~_** через ключове слово ~_this_~."
+    "ru": "В этом примере унаследованный метод **~_getAuthor_~** обращается к собственному свойству экземпляра **_~author~_** через ключевое слово {=white.this}.",
+    "eng": "In this example, the inherited method **~_getAuthor_~** accesses the instance's own property **_~author~_** through the {=white.this} keyword.",
+    "ua": "У цьому прикладі унаслідований метод **~_getAuthor_~** звертається до власного властивості екземпляра **_~author~_** через ключове слово {=white.this}."
   },
   "call_context_8": {
     "ru": "Создав два экземпляра **~post1~** и **~post2~**, мы убедились, функция **~Post~** создает собственное свойство экземпляра **_~author~_** с уникальным значением для каждого экземпляра.",
@@ -595,9 +555,9 @@
     "ua": "Зверніть увагу, що для доступу до успадкованої властивості **~_publisher_~** ми використовуємо метод **~Object.getPrototypeOf(this)~** для отримання посилання на прототип."
   },
   "call_context_12": {
-    "ru": "Если бы мы использовали непосредственно **~_this_~**, то мы бы устанавливали значение **^^_собственного_^^**, а не **^^_унаследованного_^^** свойства экземпляра. Тогда бы у каждого экземпляра было свое собственное свойство **~_publisher_~**, а не общее унаследованное.",
-    "eng": "If we had used **~_this_~** directly, we would have set the value of the **^^_own_^^**, not the **^^_inherited_^^** property of the instance. Then each instance would have its own **~_publisher_~** property, rather than a shared inherited one.",
-    "ua": "Якби ми використовували безпосередньо **~_this_~**, то ми б встановлювали значення **^^_власної_^^**, а не **^^_унаследованої_^^** властивості екземпляра. Тоді б у кожного екземпляра було своє власне **~_publisher_~**, а не спільне успадковане."
+    "ru": "Если бы мы использовали непосредственно {=white.this}, то мы бы устанавливали значение **^^_собственного_^^**, а не **^^_унаследованного_^^** свойства экземпляра. Тогда бы у каждого экземпляра было свое собственное свойство **~_publisher_~**, а не общее унаследованное.",
+    "eng": "If we had used {=white.this} directly, we would have set the value of the **^^_own_^^**, not the **^^_inherited_^^** property of the instance. Then each instance would have its own **~_publisher_~** property, rather than a shared inherited one.",
+    "ua": "Якби ми використовували безпосередньо {=white.this}, то ми б встановлювали значення **^^_власної_^^**, а не **^^_унаследованої_^^** властивості екземпляра. Тоді б у кожного екземпляра було своє власне **~_publisher_~**, а не спільне успадковане."
   },
   "prototype_chain": {
     "ru": "Цепочка прототипов",
@@ -610,9 +570,9 @@
     "ua": "Виведемо в консоль екземпляр **_~post2~_** попереднього прикладу 8:"
   },
   "prototype_chain_2": {
-    "ru": "Обратите внимание, что свойство **_~^^[[Prototype]]^^~_** встречается дважды. В первом **_~^^[[Prototype]]^^~_** мы видим ~constructor: ƒ Post(author)~, а во втором — ~constructor: ƒ Object()~.",
-    "eng": "Notice that the property **_~^^[[Prototype]]^^~_** appears twice. In the first **_~^^[[Prototype]]^^~_**, we see ~constructor: ƒ Post(author)~, and in the second — ~constructor: ƒ Object()~.",
-    "ua": "Зверніть увагу, що властивість **_~^^[[Prototype]]^^~_** зустрічається двічі. У першому **_~^^[[Prototype]]^^~_** ми бачимо ~constructor: ƒ Post(author)~, а у другому — ~constructor: ƒ Object()~."
+    "ru": "Обратите внимание, что свойство {=white.proto} встречается дважды. В первом {=white.proto} мы видим ~constructor: ƒ Post(author)~, а во втором — ~constructor: ƒ Object()~.",
+    "eng": "Notice that the property {=white.proto} appears twice. In the first {=white.proto}, we see ~constructor: ƒ Post(author)~, and in the second — ~constructor: ƒ Object()~.",
+    "ua": "Зверніть увагу, що властивість {=white.proto} зустрічається двічі. У першому {=white.proto} ми бачимо ~constructor: ƒ Post(author)~, а у другому — ~constructor: ƒ Object()~."
   },
   "prototype_chain_3": {
     "ru": "Это и есть **_^^цепочка прототипов^^_** экземпляра **_~post2~_**.",
@@ -630,104 +590,39 @@
     "ua": "Кожна властивість і метод у цьому ланцюжку доступні будь-якому екземпляру через посилання на прототип. Незалежно від довжини ланцюжка, екземпляр завжди матиме доступ до всіх властивостей і методів, які є у цьому ланцюжку."
   },
   "prototype_chain_6": {
-    "ru": "Проверим, что экземпляр **_~post2~_** имеет доступ к унаследованным методам из второго **_~^^[[Prototype]]^^~_**, т.е. методам, унаследованным от конструктора **_~Object~_**:",
-    "eng": "Let's check that the instance **_~post2~_** has access to inherited methods from the second **_~^^[[Prototype]]^^~_**, i.e., methods inherited from the **_~Object~_** constructor:",
-    "ua": "Перевіримо, що екземпляр **_~post2~_** має доступ до унаслідованих методів із другого **_~^^[[Prototype]]^^~_**, тобто методів, унаслідованих від конструктора **_~Object~_**:"
+    "ru": "Проверим, что экземпляр **_~post2~_** имеет доступ к унаследованным методам из второго {=white.proto}, т.е. методам, унаследованным от конструктора {=white.Obj}:",
+    "eng": "Let's check that the instance **_~post2~_** has access to inherited methods from the second {=white.proto}, i.e., methods inherited from the {=white.Obj} constructor:",
+    "ua": "Перевіримо, що екземпляр **_~post2~_** має доступ до унаслідованих методів із другого {=white.proto}, тобто методів, унаслідованих від конструктора {=white.Obj}:"
   },
   "prototype_chain_7": {
-    "ru": "Каждый раз, когда мы обращаемся к свойству или методу экземпляра, движок ищет его сначала в самом экземпляре, а затем спускается по цепочке прототипов. Если свойство или метод не найдено в цепочке, то возвращается значение **~undefined~**.",
-    "eng": "Each time we access a property or method of an instance, the engine first looks for it in the instance itself, and then traverses down the prototype chain. If the property or method is not found in the chain, **~undefined~** is returned.",
-    "ua": "Кожен раз, коли ми звертаємось до властивості або методу екземпляра, движок шукає його спочатку в самому екземплярі, а потім спускається по ланцюжку прототипів. Якщо властивість або метод не знайдено в ланцюжку, повертається значення **~undefined~**."
+    "ru": "Каждый раз, когда мы обращаемся к свойству или методу экземпляра, движок ищет его сначала в самом экземпляре, а затем спускается по цепочке прототипов. Если свойство или метод не найдено в цепочке, то возвращается значение {=white.undefined}.",
+    "eng": "Each time we access a property or method of an instance, the engine first looks for it in the instance itself, and then traverses down the prototype chain. If the property or method is not found in the chain, {=white.undefined} is returned.",
+    "ua": "Кожен раз, коли ми звертаємось до властивості або методу екземпляра, движок шукає його спочатку в самому екземплярі, а потім спускається по ланцюжку прототипів. Якщо властивість або метод не знайдено в ланцюжку, повертається значення {=white.undefined}."
   },
   "prototype_chain_8": {
-    "ru": "Обратите внимание, что если собственное свойство **_~author~_** экземпляра **~post2~** является **^^перечислимым^^**, то свойство **_~constructor~_** как в первом, так и во втором **_~^^[[Prototype]]^^~_** уже **^^неперечислимое^^**.",
-    "eng": "Note that if the instance's own property **_~author~_** of **~post2~** is **^^enumerable^^**, then the **_~constructor~_** property in both the first and second **_~^^[[Prototype]]^^~_** is already **^^non-enumerable^^**.",
-    "ua": "Зверніть увагу, що якщо власна властивість **_~author~_** екземпляра **~post2~** є **^^перелічуваною^^**, то властивість **_~constructor~_** як у першому, так і у другому **_~^^[[Prototype]]^^~_** вже є **^^неперелічуваною^^**."
+    "ru": "Обратите внимание, что если собственное свойство **_~author~_** экземпляра **~post2~** является **^^перечислимым^^**, то свойство {=white.constructor} как в первом, так и во втором {=white.proto} уже **^^неперечислимое^^**.",
+    "eng": "Note that if the instance's own property **_~author~_** of **~post2~** is **^^enumerable^^**, then the {=white.constructor} property in both the first and second {=white.proto} is already **^^non-enumerable^^**.",
+    "ua": "Зверніть увагу, що якщо власна властивість **_~author~_** екземпляра **~post2~** є **^^перелічуваною^^**, то властивість {=white.constructor} як у першому, так і у другому {=white.proto} вже є **^^неперелічуваною^^**."
   },
   "prototype_chain_9": {
-    "ru": "![ico-20 warn] Все свойства и методы, которые мы создаем сами без обращения к **~_^^Object.defineProperty()^^_~** или **~_^^Object.defineProperties()^^_~**, будут **^^перечисляемыми^^**. А все свойства и методы, которые создаются движком (например, **_~constructor~_**), будут **^^неперечисляемыми^^**.",
-    "eng": "![ico-20 warn] All properties and methods that we create ourselves without calling **~_^^Object.defineProperty()^^_~** or **~_^^Object.defineProperties()^^_~** will be **^^enumerable^^**. And all properties and methods that are created by the engine (for example, **_~constructor~_**), will be **^^non-enumerable^^**.",
-    "ua": "![ico-20 warn] Всі властивості та методи, які ми створюємо самі без звернення до **~_^^Object.defineProperty()^^_~** або **~_^^Object.defineProperties()^^_~**, будуть **^^перелічуваними^^**. А всі властивості та методи, які створює движок (наприклад, **_~constructor~_**), будуть **^^неперелічуваними^^**."
+    "ru": "Все свойства и методы, которые мы создаем сами без обращения к **_Object.defineProperty()_** или **_Object.defineProperties()_**, будут **перечислимыми**. А все свойства и методы, которые создаются движком (например, {=black.constructor}), будут **неперечислимыми**.",
+    "eng": "All properties and methods that we create ourselves without calling **_Object.defineProperty()_** or **_Object.defineProperties()_** will be **enumerable**. And all properties and methods that are created by the engine (for example, {=black.constructor}), will be **non-enumerable**.",
+    "ua": "Всі властивості та методи, які ми створюємо самі без звернення до **_Object.defineProperty()_** або **_Object.defineProperties()_**, будуть **перелічуваними**. А всі властивості та методи, які створює движок (наприклад, {=black.constructor}), будуть **неперелічуваними**."
   },
   "prototype_chain_10": {
-    "ru": "![ico-20 warn] По умолчанию **^^неперечислимыми^^** являются все встроенные свойства и методы стандарта (и нативных, и хост-объектов) — независимо от того, лежат ли они в прототипе (~Array.prototype.push~), на самом конструкторе (~Object.keys~) или на экземпляре (~arr.length~).",
-    "eng": "![ico-20 warn] By default, all built-in properties and methods of the standard (both native and host objects) are **^^non-enumerable^^** — regardless of whether they are in the prototype (~Array.prototype.push~), on the constructor itself (~Object.keys~), or on the instance (~arr.length~).",
-    "ua": "![ico-20 warn] За замовчуванням **^^неперелічувані^^** є всі вбудовані властивості та методи стандарту (і нативних, і хост-об’єктів) — незалежно від того, чи лежать вони в прототипі (~Array.prototype.push~), на самому конструкторі (~Object.keys~) або на екземплярі (~arr.length~)."
+    "ru": "По умолчанию **неперечислимыми** являются все встроенные свойства и методы нативных и хост-объектов, независимо от того, лежат ли они в прототипе (**_Array.prototype.push_**), в самом конструкторе (**_Object.keys_**) или в экземпляре (_arr.length_).",
+    "eng": "By default, all built-in properties and methods of the standard (both native and host objects) are **non-enumerable** regardless of whether they are in the prototype (**_Array.prototype.push_**), in the constructor itself (**_Object.keys_**), or in the instance (_arr.length_).",
+    "ua": "За замовчуванням **неперелічувані** є всі вбудовані властивості та методи нативних і хост-об’єктів, незалежно від того, чи лежать вони в прототипі (~Array.prototype.push~), у самому конструкторі (~Object.keys~) або в екземплярі (_arr.length_)."
   },
   "prototype_chain_11": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
+    "ru": "![ico-25 pin] Из метода объекта до его прототипа можно дотянуться и напрямую — ключевым словом {=white.super}, без всяких классов:",
+    "eng": "![ico-25 pin] From an object's method to its prototype, you can reach directly — using the {=white.super} keyword, without any classes:",
+    "ua": "![ico-25 pin] З методу об’єкта до його прототипу можна дотягнутися і безпосередньо — ключовим словом {=white.super}, без будь-яких класів:"
   },
   "prototype_chain_12": {
-    "ru": "",
-    "eng": "",
-    "ua": ""
-  },
-  "p113": {
-    "ru": "Конструктор Object",
-    "eng": "The Object constructor",
-    "ua": "Конструктор Object"
-  },
-  "p114": {
-    "ru": "**~⟦f4⟧~** - это \"Адам\" всех объектов в JS",
-    "eng": "**~⟦f4⟧~** is the ‘Adam’ of all objects in JS",
-    "ua": "**~⟦f4⟧~** — це «Адам» усіх об’єктів у JS"
-  },
-  "p115": {
-    "ru": "Корень, от которого все произрастает",
-    "eng": "The root from which everything grows",
-    "ua": "Корінь, з якого все виростає"
-  },
-  "p116": {
-    "ru": "Ссылка на его свойство **_~⟦f3⟧~_** будет последним звеном в любой цепочке прототипов, перед \"жирной точкой\" в конце - **~⟦f19⟧~**",
-    "eng": "A reference to its **_~⟦f3⟧~_** property will be the final link in any prototype chain, before the ‘fat dot’ at the end – **~⟦f19⟧~**",
-    "ua": "Посилання на його властивість **_~⟦f3⟧~_** буде останньою ланкою в будь-якому ланцюжку прототипів, перед «жирною крапкою» в кінці — **~⟦f19⟧~**"
-  },
-  "p117": {
-    "ru": "Однако у вас полная свобода творить",
-    "eng": "However, you have complete freedom to be creative",
-    "ua": "Однак у вас є повна свобода творити"
-  },
-  "p118": {
-    "ru": "Вы можете создать объект без прототипа, например, так:",
-    "eng": "You can create an object without a prototype, for example, like this:",
-    "ua": "Ви можете створити об’єкт без прототипу, наприклад, так:"
-  },
-  "p119": {
-    "ru": "^^(сразу поставили \"жирую точку\")^^",
-    "eng": "^^(we’ve put the ‘dot’ straight away)^^",
-    "ua": "^^(відразу поставили «жирну крапку»)^^"
-  },
-  "p120": {
-    "ru": "Статические свойства Object",
-    "eng": "Static properties of Object",
-    "ua": "Статичні властивості Object"
-  },
-  "p121": {
-    "ru": "**собственные свойства конструктора ~⟦f4⟧~**",
-    "eng": "**constructor’s own properties ~⟦f4⟧~**",
-    "ua": "**власні властивості конструктора ~⟦f4⟧~**"
-  },
-  "p122": {
-    "ru": "Свойства и методы объекта  **Object**, которые не находятся в свойстве  **~⟦f3⟧~**, не наследуются экземплярами, и могут быть вызваны только как свойства и методы объекта  **Object**:",
-    "eng": "Properties and methods of the **Object** object that are not contained within the **~⟦f3⟧~** property are not inherited by instances, and can only be accessed as properties and methods of the **Object** object:",
-    "ua": "Властивості та методи об’єкта  **Object**, які не містяться у властивості  **~⟦f3⟧~**, не успадковуються екземплярами і можуть викликатися лише як властивості та методи об’єкта  **Object**:"
-  },
-  "p123": {
-    "ru": "Поскольку они не передаются экземплярам, их называют **_статическими_**",
-    "eng": "As they are not passed to instances, they are referred to as **_~static~_**",
-    "ua": "Оскільки вони не передаються екземплярам, їх називають **_статичними_**"
-  },
-  "p124": {
-    "ru": "Воспользуемся методом **~⟦f20⟧~** для создания нового экземпляра объекта:",
-    "eng": "Let’s use the method **~⟦f20⟧~** to create a new instance of the object:",
-    "ua": "Скористаємося методом **~⟦f20⟧~** для створення нового екземпляра об’єкта:"
-  },
-  "p125": {
-    "ru": "и выведем его в консоль:",
-    "eng": "and print it to the console:",
-    "ua": "і виведемо його в консоль:"
+    "ru": "{=white.super} в литералах объектов",
+    "eng": "{=white.super} in object literals",
+    "ua": "{=white.super} у літералах об’єктів"
   },
   "p126": {
     "ru": "Как видите, мы опять обошлись без ключевого слова **~⟦f1⟧~**,",
@@ -749,36 +644,6 @@
     "eng": "followed by a reference to the **_~⟦f3⟧~_** property of the **~⟦f4⟧~** constructor",
     "ua": "а далі йде посилання на властивість **_~⟦f3⟧~_** конструктора **~⟦f4⟧~**"
   },
-  "p130": {
-    "ru": "Воспользуемся методом **~⟦f22⟧~**:",
-    "eng": "Let’s use the method **~⟦f22⟧~**:",
-    "ua": "Скористаємося методом **~⟦f22⟧~**:"
-  },
-  "p131": {
-    "ru": "Результат будет абсолютно такой же, как в предыдущем примере, и мы опять обошлись без ключевого слова **~⟦f1⟧~**",
-    "eng": "The result will be exactly the same as in the previous example, and once again we have managed without the keyword **~⟦f1⟧~**",
-    "ua": "Результат буде абсолютно таким самим, як у попередньому прикладі, і ми знову обійшлися без ключового слова **~⟦f1⟧~**"
-  },
-  "p132": {
-    "ru": "\"Похимичим\" далее:",
-    "eng": "Let’s ‘tinker’ a bit further:",
-    "ua": "«Поекспериментуємо» далі:"
-  },
-  "p133": {
-    "ru": "Новый экземпляр ~⟦f23⟧~ наследует от объекта ~⟦f5⟧~ все, включая его цепочку прототипов:",
-    "eng": "The new instance ~⟦f23⟧~ inherits everything from the object ~⟦f5⟧~, including its prototype chain:",
-    "ua": "Новий екземпляр ~⟦f23⟧~ успадковує від об’єкта ~⟦f5⟧~ усе, включаючи його ланцюжок прототипів:"
-  },
-  "p134": {
-    "ru": "Правда, при этом у нас нет имитации классов ( в цепочке прототипов отсутствует свойство **~⟦f8⟧~** ) и оператор **~⟦f13⟧~** становится бесполезен",
-    "eng": "Admittedly, we don’t have any class emulation here (the **~⟦f8⟧~** property is missing from the prototype chain) and the **~⟦f13⟧~** statement becomes useless",
-    "ua": "Правда, при цьому у нас немає імітації класів (у ланцюжку прототипів відсутня властивість **~⟦f8⟧~**) і оператор **~⟦f13⟧~** стає марним"
-  },
-  "p135": {
-    "ru": "Зато все по-честному ![ico-25 smile]",
-    "eng": "But at least it’s all above board ![ico-25 smile]",
-    "ua": "Зате все чесно ![ico-25 smile]"
-  },
   "p136": {
     "ru": "Выведем в консоль свойство **_~⟦f2⟧~_** конструктора **~⟦f4⟧~**",
     "eng": "Let’s print the **_~⟦f2⟧~_** property of the **~⟦f4⟧~** constructor to the console",
@@ -790,19 +655,19 @@
     "ua": "а тепер виведемо в консоль властивість **~⟦f3⟧~** конструктора **Function**"
   },
   "p138": {
-    "ru": "Очевидно, что **~⟦f4⟧~** наследует от **~⟦f24⟧~**, что логично, поскольку **~⟦f4⟧~** - это конструктор, т.е. функция",
-    "eng": "It is clear that **~⟦f4⟧~** inherits from **~⟦f24⟧~**, which makes sense, since **~⟦f4⟧~** is a constructor, i.e. a function",
-    "ua": "Очевидно, що **~⟦f4⟧~** успадковує від **~⟦f24⟧~**, що логічно, оскільки **~⟦f4⟧~** — це конструктор, тобто функція"
+    "ru": "Очевидно, что {=white.Obj} наследует от {=white.Func}, что логично, поскольку {=white.Obj} - это конструктор, т.е. функция",
+    "eng": "It is clear that {=white.Obj} inherits from {=white.Func}, which makes sense, since {=white.Obj} is a constructor, i.e. a function",
+    "ua": "Очевидно, що {=white.Obj} успадковує від {=white.Func}, що логічно, оскільки {=white.Obj} — це конструктор, тобто функція"
   },
   "p139": {
-    "ru": "При этом объект **~⟦f25⟧~** наследует от **~⟦f4⟧~**",
-    "eng": "At the same time, the object **~⟦f25⟧~** inherits from **~⟦f4⟧~**",
-    "ua": "При цьому об’єкт **~⟦f25⟧~** успадковує від **~⟦f4⟧~**"
+    "ru": "При этом объект {=white.Func.prototype} наследует от {=white.Obj}",
+    "eng": "At the same time, the object {=white.Func.prototype} inherits from {=white.Obj}",
+    "ua": "При цьому об’єкт {=white.Func.prototype} успадковує від {=white.Obj}"
   },
   "p140": {
-    "ru": "(свойство **~⟦f26⟧~** является ссылкой на **~⟦f27⟧~**)",
-    "eng": "(the property **~⟦f26⟧~** is a reference to **~⟦f27⟧~**)",
-    "ua": "(властивість **~⟦f26⟧~** є посиланням на **~⟦f27⟧~**)"
+    "ru": "(свойство **~⟦f26⟧~** является ссылкой на {=white.Obj.prototype})",
+    "eng": "(the property **~⟦f26⟧~** is a reference to {=white.Obj.prototype})",
+    "ua": "(властивість **~⟦f26⟧~** є посиланням на {=white.Obj.prototype})"
   },
   "p141": {
     "ru": "Вот такие \"сиамские близнецы\" ![ico-25 smile]",
@@ -830,9 +695,9 @@
     "ua": "Ми можемо звертатися до цих властивостей як до елементів асоціативного масиву:"
   },
   "p146": {
-    "ru": "Перечисленные свойства имеют тип данных  \"**~⟦f34⟧~**\"",
-    "eng": "The listed properties have the data type  ‘**~⟦f34⟧~**’",
-    "ua": "Перелічені властивості мають тип даних  «**~⟦f34⟧~**»"
+    "ru": "Перечисленные свойства имеют тип данных  \"{=white.function}\"",
+    "eng": "The listed properties have the data type  ‘{=white.function}’",
+    "ua": "Перелічені властивості мають тип даних  «{=white.function}»"
   },
   "p147": {
     "ru": "Это означает, что они являются методами объекта  ~⟦f28⟧~",
@@ -865,14 +730,14 @@
     "ua": "Тепер виведемо в консоль імена всіх властивостей об’єкта **presence** таким чином:"
   },
   "p153": {
-    "ru": "• если свойство имеет значение  _~⟦f7⟧~_, то мы выведем имя свойства  в консоль с помощью метода **~⟦f35⟧~**",
-    "eng": "• if a property has the value  _~⟦f7⟧~_, then we’ll print the property name  to the console using the **~⟦f35⟧~** method",
-    "ua": "• якщо властивість має значення  _~⟦f7⟧~_, то ми виведемо ім’я властивості  в консоль за допомогою методу **~⟦f35⟧~**"
+    "ru": "• если свойство имеет значение  {=white.true}, то мы выведем имя свойства  в консоль с помощью метода **~⟦f35⟧~**",
+    "eng": "• if a property has the value  {=white.true}, then we’ll print the property name  to the console using the **~⟦f35⟧~** method",
+    "ua": "• якщо властивість має значення  {=white.true}, то ми виведемо ім’я властивості  в консоль за допомогою методу **~⟦f35⟧~**"
   },
   "p154": {
-    "ru": "• а если свойство имеет значение  _~⟦f36⟧~_, то мы выведем имя свойства  в консоль  с помощью метода **~⟦f37⟧~**",
-    "eng": "• and if a property has the value  _~⟦f36⟧~_, then we’ll print the property’s name  to the console  using the method **~⟦f37⟧~**",
-    "ua": "• а якщо властивість має значення  _~⟦f36⟧~_, то ми виведемо ім’я властивості  у консоль  за допомогою методу **~⟦f37⟧~**"
+    "ru": "• а если свойство имеет значение  {=white.false}, то мы выведем имя свойства  в консоль  с помощью метода **~⟦f37⟧~**",
+    "eng": "• and if a property has the value  {=white.false}, then we’ll print the property’s name  to the console  using the method **~⟦f37⟧~**",
+    "ua": "• а якщо властивість має значення  {=white.false}, то ми виведемо ім’я властивості  у консоль  за допомогою методу **~⟦f37⟧~**"
   },
   "p155": {
     "ru": "Для определения имени метода объекта  ~⟦f28⟧~  используем тернарный оператор:",
@@ -880,9 +745,9 @@
     "ua": "Для визначення імені методу об’єкта  ~⟦f28⟧~  використаємо тернарний оператор:"
   },
   "p156": {
-    "ru": "который вернет значение **\"info\"**, если  ~⟦f38⟧~ будет **~⟦f7⟧~**, или значение **\"error\"**, если  ~⟦f38⟧~ будет **~⟦f36⟧~**",
-    "eng": "which will return the value **‘info’** if  ~⟦f38⟧~ is **~⟦f7⟧~**, or the value **‘error’** if  ~⟦f38⟧~ is **~⟦f36⟧~**",
-    "ua": "який поверне значення **«info»**, якщо  ~⟦f38⟧~ дорівнюватиме **~⟦f7⟧~**, або значення **«error»**, якщо  ~⟦f38⟧~ дорівнюватиме **~⟦f36⟧~**"
+    "ru": "который вернет значение **\"info\"**, если  ~⟦f38⟧~ будет {=white.true}, или значение **\"error\"**, если  ~⟦f38⟧~ будет {=white.false}",
+    "eng": "which will return the value **‘info’** if  ~⟦f38⟧~ is {=white.true}, or the value **‘error’** if  ~⟦f38⟧~ is {=white.false}",
+    "ua": "який поверне значення **«info»**, якщо  ~⟦f38⟧~ дорівнюватиме {=white.true}, або значення **«error»**, якщо  ~⟦f38⟧~ дорівнюватиме {=white.false}"
   },
   "p157": {
     "ru": "Теперь создадим журнал группы:",
@@ -899,55 +764,65 @@
     "eng": "Print the result to the console",
     "ua": "Виведіть результат у консоль"
   },
-  "constructHead": {
+  "new": {
     "ru": "Что делает new",
     "eng": "What new does",
     "ua": "Що робить new"
   },
-  "constructIntro": {
-    "ru": "До сих пор мы получали наследника тремя способами: вызывали функцию с ключевым словом **~⟦f1⟧~**, использовали метод **_~Object.setPrototypeOf()~_** для установки прототипа, или же с помощью метода **_~Object.create()~_**. Результат похож, но **~⟦f1⟧~** делает больше. Разберём, что именно.",
-    "eng": "So far, we have obtained an inheritor in three ways: we called a function with the keyword **~⟦f1⟧~**, used the method **_~Object.setPrototypeOf()~_** to set the prototype, or used the method **_~Object.create()~_**. The result is similar, but **~⟦f1⟧~** does more. Let’s break down what exactly.",
-    "ua": "Дотепер ми отримували нащадка трьома способами: викликали функцію з ключовим словом **~⟦f1⟧~**, використовували метод **_~Object.setPrototypeOf()~_** для встановлення прототипу, або ж за допомогою методу **_~Object.create()~_**. Результат схожий, але **~⟦f1⟧~** робить більше. Розберімо, що саме."
+  "new_intro": {
+    "ru": "До сих пор мы получали наследника тремя способами: вызывали функцию с ключевым словом {=white.new}, использовали метод {=white.Obj.setPrototypeOf()} для установки прототипа, или же с помощью метода {=white.Obj.create()}. Результат похож, но {=white.new} делает больше. Разберём, что именно.",
+    "eng": "So far, we have obtained an inheritor in three ways: we called a function with the keyword {=white.new}, used the method {=white.Obj.setPrototypeOf()} to set the prototype, or used the method {=white.Obj.create()}. The result is similar, but {=white.new} does more. Let’s break down what exactly.",
+    "ua": "Дотепер ми отримували нащадка трьома способами: викликали функцію з ключовим словом {=white.new}, використовували метод {=white.Obj.setPrototypeOf()} для встановлення прототипу, або ж за допомогою методу {=white.Obj.create()}. Результат схожий, але {=white.new} робить більше. Розберімо, що саме."
   },
-  "constructSlot": {
-    "ru": "В консоли вы уже видели запись **~_^^[[Prototype]]^^_~** — в двойных квадратных скобках. Так спецификация языка обозначает **^^внутренние^^** свойства и методы. Работает с ними сам **^^движок JavaScript^^**: они есть у объекта «под капотом», но обратиться к ним из нашего кода по имени нельзя.",
-    "eng": "You have already seen **~_^^[[Prototype]]^^_~** in the console, in double square brackets. That is how the language specification marks **^^internal^^** properties and methods. It is the **^^JavaScript engine^^** itself that works with them: an object has them ‘under the bonnet’, but our code cannot reach them by name.",
-    "ua": "У консолі ви вже бачили запис **~_^^[[Prototype]]^^_~** — у подвійних квадратних дужках. Так специфікація мови позначає **^^внутрішні^^** властивості й методи. Працює з ними сам **^^движок JavaScript^^**: вони є в об’єкта «під капотом», але звернутися до них із нашого коду за ім’ям не можна."
+  "new_slot": {
+    "ru": "В консоли вы уже видели запись {=white.proto} — в двойных квадратных скобках. Так спецификация языка обозначает **^^внутренние^^** свойства и методы. Работает с ними сам **^^движок JavaScript^^**: они есть у объекта «под капотом», но обратиться к ним из нашего кода по имени нельзя.",
+    "eng": "You have already seen {=white.proto} in the console, in double square brackets. That is how the language specification marks **^^internal^^** properties and methods. It is the **^^JavaScript engine^^** itself that works with them: an object has them ‘under the bonnet’, but our code cannot reach them by name.",
+    "ua": "У консолі ви вже бачили запис {=white.proto} — у подвійних квадратних дужках. Так специфікація мови позначає **^^внутрішні^^** властивості й методи. Працює з ними сам **^^движок JavaScript^^**: вони є в об’єкта «під капотом», але звернутися до них із нашого коду за ім’ям не можна."
   },
-  "constructTwo": {
-    "ru": "У функции, объявленной через **_function_**, есть два таких внутренних метода:",
-    "eng": "A function declared with **_function_** has two such internal methods:",
-    "ua": "У функції, оголошеної через **_function_**, є два такі внутрішні методи:"
+  "new_methods": {
+    "ru": "У функции, объявленной через {=black.function}, есть два таких внутренних метода:",
+    "eng": "A function declared with {=black.function} has two such internal methods:",
+    "ua": "У функції, оголошеної через {=black.function}, є два такі внутрішні методи:"
   },
-  "constructCall": {
-    "ru": "![ico-20 pin] **_[[Call]]_** движок выполняет при обычном вызове: _User('Ann')_",
-    "eng": "![ico-20 pin] **_[[Call]]_** — the engine carries it out on an ordinary call: _User('Ann')_",
-    "ua": "![ico-20 pin] **_[[Call]]_** движок виконує під час звичайного виклику: _User('Ann')_"
+  "new_call": {
+    "ru": "![ico-20 pin] {=black.Call} движок выполняет при обычном вызове: _User('Ann')_",
+    "eng": "![ico-20 pin] {=black.Call} — the engine carries it out on an ordinary call: _User('Ann')_",
+    "ua": "![ico-20 pin] {=black.Call} движок виконує під час звичайного виклику: _User('Ann')_"
   },
-  "constructConstruct": {
-    "ru": "![ico-20 pin] **_[[Construct]]_** движок выполняет при вызове с **⟦f1⟧**: _new User('Ann')_",
-    "eng": "![ico-20 pin] **_[[Construct]]_** — the engine carries it out on a call with **⟦f1⟧**: _new User('Ann')_",
-    "ua": "![ico-20 pin] **_[[Construct]]_** движок виконує під час виклику з **⟦f1⟧**: _new User('Ann')_"
+  "new_construct": {
+    "ru": "![ico-20 pin] {=black.Construct} движок выполняет при вызове с {=black.new}: _new User('Ann')_",
+    "eng": "![ico-20 pin] {=black.Construct} — the engine carries it out on a call with {=black.new}: _new User('Ann')_",
+    "ua": "![ico-20 pin] {=black.Construct} движок виконує під час виклику з {=black.new}: _new User('Ann')_"
   },
-  "constructIsWhat": {
-    "ru": "Конструктором функцию делает именно **~_^^[[Construct]]^^_~**: раз он у неё есть, движок разрешит вызвать её с **~⟦f1⟧~**.",
-    "eng": "It is **~_^^[[Construct]]^^_~** that makes a function a constructor: if the function has it, the engine lets it be called with **~⟦f1⟧~**.",
-    "ua": "Конструктором функцію робить саме **~_^^[[Construct]]^^_~**: якщо він у неї є, движок дозволить викликати її з **~⟦f1⟧~**."
+  "new_constructor": {
+    "ru": "Конструктором функцию делает именно {=white.Construct}: раз он у неё есть, движок разрешит вызвать её с {=white.new}.",
+    "eng": "It is {=white.Construct} that makes a function a constructor: if the function has it, the engine lets it be called with {=white.new}.",
+    "ua": "Конструктором функцію робить саме {=white.Construct}: якщо він у неї є, движок дозволить викликати її з {=white.new}."
   },
-  "constructByHand": {
-    "ru": "Повторим шаги 4–6 вручную — теми средствами, которые мы уже знаем. Шаг 5 сделаем так: временно положим функцию в объект и вызовем её как метод, ведь **~⟦f14⟧~** указывает на того, кто вызвал:",
-    "eng": "Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, **~⟦f14⟧~** points at whoever made the call:",
-    "ua": "Повторімо кроки 4–6 вручну — тими засобами, які ми вже знаємо. Крок 5 зробимо так: тимчасово покладемо функцію в об’єкт і викличемо її як метод, адже **~⟦f14⟧~** вказує на того, хто викликав:"
+  "built_in_funcs": {
+    "ru": "![ico-20 warn] а у встроенных **функций**, которые конструкторами не задуманы, — например, **~parseInt~**, — {=white.Construct} нет вовсе. Движок вычислит имя и аргументы и остановится на шаге 3:",
+    "eng": "![ico-20 warn] and built-in **functions** that were never meant to be constructors — **~parseInt~**, for instance — have no {=white.Construct} at all. The engine evaluates the name and the arguments and stops at step 3:",
+    "ua": "![ico-20 warn] а вбудовані **функції**, які конструкторами не задумані, — наприклад, **~parseInt~**, — {=white.Construct} не мають зовсім. движок обчислить ім’я та аргументи й зупиниться на кроці 3:"
   },
-  "constructCompare": {
-    "ru": "А теперь то же самое — одной строкой, с **~⟦f1⟧~**:",
-    "eng": "And now the same thing in one line, with **~⟦f1⟧~**:",
-    "ua": "А тепер те саме — одним рядком, з **~⟦f1⟧~**:"
+  "built_in_objects": {
+    "ru": "Math и JSON — это готовые одиночные объекты (пространства имён / утилиты), у которых вообще нет внутренних методов [[Call]] и [[Construct]].",
+    "eng": "Math and JSON are ready-made singleton objects (namespaces / utilities) that have no internal methods [[Call]] and [[Construct]] at all.",
+    "ua": "Math і JSON — це готові одиночні об'єкти (простори імен / утиліти), у яких взагалі немає внутрішніх методів [[Call]] і [[Construct]]."
+  },
+  "new_by_hand": {
+    "ru": "Повторим шаги 4–6 вручную — теми средствами, которые мы уже знаем. Шаг 5 сделаем так: временно положим функцию в объект и вызовем её как метод, ведь {=white.this} указывает на того, кто вызвал:",
+    "eng": "Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, {=white.this} points at whoever made the call:",
+    "ua": "Повторімо кроки 4–6 вручну — тими засобами, які ми вже знаємо. Крок 5 зробимо так: тимчасово покладемо функцію в об’єкт і викличемо її як метод, адже {=white.this} вказує на того, хто викликав:"
+  },
+  "new_alternative": {
+    "ru": "А теперь то же самое — одной строкой, с {=white.new}:",
+    "eng": "And now the same thing in one line, with {=white.new}:",
+    "ua": "А тепер те саме — одним рядком, з {=white.new}:"
   },
   "constructHandNote": {
-    "ru": "Результат тот же. Разница только в одном: движок передаёт объект функции как **~⟦f14⟧~** напрямую, без временного свойства **~init~**. Но по сути происходит именно это.",
-    "eng": "The result is the same. The only difference: the engine hands the object to the function as **~⟦f14⟧~** directly, without a temporary **~init~** property. In substance, though, this is exactly what happens.",
-    "ua": "Результат той самий. Різниця лише в одному: движок передає об’єкт функції як **~⟦f14⟧~** напряму, без тимчасової властивості **~init~**. Але по суті відбувається саме це."
+    "ru": "Результат тот же. Разница только в одном: движок передаёт объект функции как {=white.this} напрямую, без временного свойства **~init~**. Но по сути происходит именно это.",
+    "eng": "The result is the same. The only difference: the engine hands the object to the function as {=white.this} directly, without a temporary **~init~** property. In substance, though, this is exactly what happens.",
+    "ua": "Результат той самий. Різниця лише в одному: движок передає об’єкт функції як {=white.this} напряму, без тимчасової властивості **~init~**. Але по суті відбувається саме це."
   },
   "constructReturn": {
     "ru": "У шага 6 есть оговорка. Если функция сама вернёт объект, значением выражения станет он, а объект, созданный на шаге 4, пропадёт. Примитив же движок просто не заметит:",
@@ -960,19 +835,19 @@
     "ua": "До цього правила ми ще повернемося — в уроці про фабричні методи."
   },
   "constructNotPrototype": {
-    "ru": "![ico-20 warn] Обратите внимание: конструктором функцию делает **[[Construct]]**, а не свойство **_~⟦f3⟧~_**. **_~⟦f3⟧~_** — это только то, что унаследуют экземпляры. Отнимем его — **~⟦f1⟧~** всё равно сработает, просто экземпляр унаследует от **_~Object.prototype~_**:",
-    "eng": "![ico-20 warn] Note that what makes a function a constructor is **[[Construct]]**, not the **_~⟦f3⟧~_** property. **_~⟦f3⟧~_** is only what the instances inherit. Take it away and **~⟦f1⟧~** still works — the instance simply inherits from **_~Object.prototype~_**:",
-    "ua": "![ico-20 warn] Зверніть увагу: конструктором функцію робить **[[Construct]]**, а не властивість **_~⟦f3⟧~_**. **_~⟦f3⟧~_** — це лише те, що успадкують екземпляри. Відберемо його — **~⟦f1⟧~** однаково спрацює, просто екземпляр успадкує від **_~Object.prototype~_**:"
+    "ru": "![ico-20 warn] Обратите внимание: конструктором функцию делает {=white.Construct}, а не свойство {=white.prototype}. {=white.prototype} — это только то, что унаследуют экземпляры. Отнимем его — {=white.new} всё равно сработает, просто экземпляр унаследует от {=white.Obj.prototype}:",
+    "eng": "![ico-20 warn] Note that what makes a function a constructor is {=white.Construct}, not the {=white.prototype} property. {=white.prototype} is only what the instances inherit. Take it away and {=white.new} still works — the instance simply inherits from {=white.Obj.prototype}:",
+    "ua": "![ico-20 warn] Зверніть увагу: конструктором функцію робить {=white.Construct}, а не властивість {=white.prototype}. {=white.prototype} — це лише те, що успадкують екземпляри. Відберемо його — {=white.new} однаково спрацює, просто екземпляр успадкує від {=white.Obj.prototype}:"
   },
   "constructWithoutNew": {
-    "ru": "А если **~⟦f1⟧~** забыть, движок выполнит **[[Call]]** — обычный вызов. Нового объекта он не создаст, **~⟦f14⟧~** укажет на глобальный объект, и свойство уйдёт туда, а функция вернёт **~undefined~**:",
-    "eng": "And if **~⟦f1⟧~** is forgotten, the engine carries out **[[Call]]** — an ordinary call. It makes no new object, **~⟦f14⟧~** points at the global object, the property goes there, and the function returns **~undefined~**:",
-    "ua": "А якщо **~⟦f1⟧~** забути, движок виконає **[[Call]]** — звичайний виклик. Нового об’єкта він не створить, **~⟦f14⟧~** вкаже на глобальний об’єкт, і властивість піде туди, а функція поверне **~undefined~**:"
+    "ru": "А если {=white.new} забыть, движок выполнит {=white.Call} — обычный вызов. Нового объекта он не создаст, {=white.this} укажет на глобальный объект, и свойство уйдёт туда, а функция вернёт {=white.undefined}:",
+    "eng": "And if {=white.new} is forgotten, the engine carries out {=white.Call} — an ordinary call. It makes no new object, {=white.this} points at the global object, the property goes there, and the function returns {=white.undefined}:",
+    "ua": "А якщо {=white.new} забути, движок виконає {=white.Call} — звичайний виклик. Нового об’єкта він не створить, {=white.this} вкаже на глобальний об’єкт, і властивість піде туди, а функція поверне {=white.undefined}:"
   },
-  "constructLater": {
-    "ru": "Дальше по курсу мы встретим функции, у которых **[[Construct]]** нет: вызвать их с **~⟦f1⟧~** нельзя, это закончится **~TypeError~**. И такие, у которых, наоборот, обычный вызов запрещён: их вызывают только с **~⟦f1⟧~**. О каждой — в своём уроке.",
-    "eng": "Further on in the course we shall meet functions that have no **[[Construct]]**: they cannot be called with **~⟦f1⟧~**, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with **~⟦f1⟧~** only. Each of them in its own lesson.",
-    "ua": "Далі за курсом ми зустрінемо функції, у яких **[[Construct]]** немає: викликати їх з **~⟦f1⟧~** не можна, це закінчиться **~TypeError~**. І такі, у яких, навпаки, звичайний виклик заборонено: їх викликають лише з **~⟦f1⟧~**. Про кожну — у своєму уроці."
+  "see_later": {
+    "ru": "Далее в курсе мы встретим функции, у которых {=white.Construct} нет: вызвать их с {=white.new} нельзя, это закончится **~TypeError~**. И такие, у которых, наоборот, обычный вызов запрещён: их вызывают только с {=white.new}. О каждой — в своём уроке.",
+    "eng": "Further on in the course we shall meet functions that have no {=white.Construct}: they cannot be called with {=white.new}, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with {=white.new} only. Each of them in its own lesson.",
+    "ua": "Далі за курсом ми зустрінемо функції, у яких {=white.Construct} немає: викликати їх з {=white.new} не можна, це закінчиться **~TypeError~**. І такі, у яких, навпаки, звичайний виклик заборонено: їх викликають лише з {=white.new}. Про кожну — у своєму уроці."
   },
   "constructExpression": {
     "ru": "**~new User('Ann')~** — это **выражение**. Чтобы получить его значение, движок выполняет последовательность действий: большую часть — сам, одну — поручает нашей функции:",
@@ -990,19 +865,19 @@
     "ua": "2. движок обчислює аргументи, зліва направо: **_'Ann'_**;"
   },
   "step_3": {
-    "ru": "3. движок проверяет, есть ли у _User_ внутренний метод **_[[Construct]]_**. Нет — вычисление заканчивается **TypeError: User is not a constructor**;",
-    "eng": "3. the engine checks whether _User_ has the internal method **_[[Construct]]_**. If not, evaluation ends in a **TypeError: User is not a constructor**;",
-    "ua": "3. движок перевіряє, чи є в _User_ внутрішній метод **_[[Construct]]_**. Немає — обчислення закінчується **TypeError: User is not a constructor**;"
+    "ru": "3. движок проверяет, есть ли у _User_ внутренний метод {=black.Construct}. Нет — вычисление заканчивается **TypeError: User is not a constructor**;",
+    "eng": "3. the engine checks whether _User_ has the internal method {=black.Construct}. If not, evaluation ends in a **TypeError: User is not a constructor**;",
+    "ua": "3. движок перевіряє, чи є в _User_ внутрішній метод {=black.Construct}. Немає — обчислення закінчується **TypeError: User is not a constructor**;"
   },
   "step_4": {
-    "ru": "4. движок выполняет **_[[Construct]]_**: берёт **_User.prototype_** и создаёт новый пустой объект, у которого внутренний слот **_[[Prototype]]_** с самого рождения содержит ссылку на **_User.prototype_** — как при **_Object.create(User.prototype)_**. Никакой конструктор для этого не вызывается — ни _Object_, ни другой: объект создаёт сам движок;",
-    "eng": "4. the engine carries out **_[[Construct]]_**: it takes **_User.prototype_** and makes a new, empty object whose internal slot **_[[Prototype]]_** holds a reference to **_User.prototype_** from birth — as with **_Object.create(User.prototype)_**. No constructor is called for this — not _Object_, not any other: the engine makes the object itself;",
-    "ua": "4. движок виконує **_[[Construct]]_**: бере **_User.prototype_** і створює новий порожній об’єкт, у якого внутрішній слот **_[[Prototype]]_** від самого народження містить посилання на **_User.prototype_** — як при **_Object.create(User.prototype)_**. Жоден конструктор для цього не викликається — ні _Object_, ні інший: об’єкт створює сам движок;"
+    "ru": "4. движок выполняет {=black.Construct}: берёт **_User.prototype_** и создаёт новый пустой объект, у которого внутренний слот {=black.proto} с самого рождения содержит ссылку на **_User.prototype_** — как при **_Object.create(User.prototype)_**. Никакой конструктор для этого не вызывается — ни {=black.Obj}, ни другой: объект создаёт сам движок;",
+    "eng": "4. the engine carries out {=black.Construct}: it takes **_User.prototype_** and makes a new, empty object whose internal slot {=black.proto} holds a reference to **_User.prototype_** from birth — as with **_Object.create(User.prototype)_**. No constructor is called for this — not {=black.Obj}, not any other: the engine makes the object itself;",
+    "ua": "4. движок виконує {=black.Construct}: бере **_User.prototype_** і створює новий порожній об’єкт, у якого внутрішній слот {=black.proto} від самого народження містить посилання на **_User.prototype_** — як при **_Object.create(User.prototype)_**. Жоден конструктор для цього не викликається — ні {=black.Obj}, ні інший: об’єкт створює сам движок;"
   },
   "step_5": {
-    "ru": "5. движок вызывает _User_ с аргументами, и **_⟦f14⟧_** внутри неё указывает на новый объект. Здесь работает _наш код_: функция заполняет готовый объект свойствами;",
-    "eng": "5. the engine calls _User_ with the arguments, with **_⟦f14⟧_** inside it pointing at the new object. This is where _our code_ works: the function fills the ready-made object with properties;",
-    "ua": "5. движок викликає _User_ з аргументами, і **_⟦f14⟧_** усередині неї вказує на новий об’єкт. Тут працює _наш код_: функція заповнює готовий об’єкт властивостями;"
+    "ru": "5. движок вызывает _User_ с аргументами, и {=black.this} внутри неё указывает на новый объект. Здесь работает _наш код_: функция заполняет готовый объект свойствами;",
+    "eng": "5. the engine calls _User_ with the arguments, with {=black.this} inside it pointing at the new object. This is where _our code_ works: the function fills the ready-made object with properties;",
+    "ua": "5. движок викликає _User_ з аргументами, і {=black.this} усередині неї вказує на новий об’єкт. Тут працює _наш код_: функція заповнює готовий об’єкт властивостями;"
   },
   "step_6": {
     "ru": "6. движок решает, что станет значением выражения: если функция вернула объект — этот объект, иначе — объект, созданный на шаге 4.",
@@ -1012,36 +887,191 @@
   "constructWhoWorks": {
     "ru": "Шаги 1–4 и 6 — работа движка. Наш код работает только на шаге 5.",
     "eng": "Steps 1–4 and 6 are the engine’s work. Our code works in step 5 only.",
-    "ua": "Кроки 1–4 і 6 — робота рушія. Наш код працює лише на кроці 5."
+    "ua": "Кроки 1–4 і 6 — робота движка. Наш код працює лише на кроці 5."
   },
-  "constructWhoElse": {
-    "ru": "А кто выполняет шаги 4 и 5, если после **~⟦f1⟧~** стоит не наша функция?",
-    "eng": "And who performs steps 4 and 5 when what follows **~⟦f1⟧~** is not our function?",
-    "ua": "А хто виконує кроки 4 і 5, якщо після **~⟦f1⟧~** стоїть не наша функція?"
+  "constructors": {
+    "ru": "нативные и хост-конструкторы",
+    "eng": "native and host constructors",
+    "ua": "Нативні та хост-конструктори"
   },
-  "constructBuiltin": {
-    "ru": "![ico-20 green-ok] **встроенный конструктор** — **~Date~**, **~Array~**, **~Error~** — написан внутри самого движка. Шаги 4 и 5 выполняет код движка, и объект получается особый: в нём есть внутренние данные, которые иначе не получить. Одного прототипа для этого мало:",
-    "eng": "![ico-20 green-ok] a **built-in constructor** — **~Date~**, **~Array~**, **~Error~** — is written inside the engine itself. Steps 4 and 5 are performed by the engine’s own code, and the object comes out special: it holds internal data that cannot be had any other way. A prototype alone is not enough for that:",
-    "ua": "![ico-20 green-ok] **вбудований конструктор** — **~Date~**, **~Array~**, **~Error~** — написаний усередині самого рушія. Кроки 4 і 5 виконує код рушія, і об’єкт виходить особливий: у ньому є внутрішні дані, яких інакше не отримати. Одного прототипу для цього замало:"
+  "build_in_constructor": {
+    "ru": "Встроенные конструкторы",
+    "eng": "Built-in constructors",
+    "ua": "Вбудовані конструктори"
   },
-  "constructBuiltinNote": {
-    "ru": "У **~fake~** те же методы, что у даты, — но внутри нет момента времени, который создаёт только сам конструктор **~Date~**.",
-    "eng": "**~fake~** has the same methods as a date — but inside it there is no moment in time, which only the **~Date~** constructor itself creates.",
-    "ua": "У **~fake~** ті самі методи, що й у дати, — але всередині немає моменту часу, який створює лише сам конструктор **~Date~**."
+  "build_in_constructor_0": {
+    "ru": "Нативные / встроенные объекты (Built-in / Native objects) определены самой спецификацией ECMAScript и существуют в любой среде выполнения JavaScript (в браузере, в Node.js, в Deno, во встроенных микроконтроллерах).",
+    "eng": "Built-in / Native objects are defined by the ECMAScript specification and exist in any JavaScript execution environment (in the browser, in Node.js, in Deno, in embedded microcontrollers).",
+    "ua": "Нативні / вбудовані об'єкти (Built-in / Native objects) визначені самою специфікацією ECMAScript і існують у будь-якому середовищі виконання JavaScript (у браузері, у Node.js, у Deno, у вбудованих мікроконтролерах)."
   },
-  "constructHost": {
-    "ru": "![ico-20 green-ok] **хост-конструктор** даёт среда выполнения — браузер (вспомните хост-объекты из урока «Объекты JS»). Например, **~Image~** создаёт картинку. Шаги 1–3 и 6 и здесь выполняет движок, а шаги 4 и 5 он поручает коду браузера. С такими конструкторами мы встретимся в уроках о BOM и DOM;",
-    "eng": "![ico-20 green-ok] a **host constructor** is supplied by the runtime environment — the browser (recall the host objects from the lesson ‘JS objects’). **~Image~**, for instance, makes a picture. Here too the engine performs steps 1–3 and 6, and hands steps 4 and 5 to the browser’s code. We shall meet such constructors in the lessons on BOM and DOM;",
-    "ua": "![ico-20 green-ok] **хост-конструктор** дає середовище виконання — браузер (пригадайте хост-об’єкти з уроку «Об’єкти JS»). Наприклад, **~Image~** створює картинку. Кроки 1–3 і 6 і тут виконує движок, а кроки 4 і 5 доручає коду браузера. З такими конструкторами ми зустрінемося в уроках про BOM і DOM;"
+  "build_in_constructor_1": {
+    "ru": "Встроенные конструкторы — это конструкторы, код которых находится внутри самого движка. Когда мы вызываем их с ключевым словом {=white.new}, движок выполняет все шаги 1–6, и объект получается особый: в нём есть внутренние данные, которые иначе не получить.",
+    "eng": "Built-in constructors are constructors whose code is inside the engine itself. When we call them with the keyword {=white.new}, the engine carries out all steps 1–6, and the object is special: it has internal data that cannot be obtained otherwise.",
+    "ua": "Вбудовані конструктори — це конструктори, код яких знаходиться всередині самого движка. Коли ми викликаємо їх із ключовим словом {=white.new}, движок виконує всі кроки 1–6, і об’єкт виходить особливий: у ньому є внутрішні дані, які інакше не отримати."
   },
-  "constructBuiltinMethods": {
-    "ru": "![ico-20 warn] а у встроенных **функций**, которые конструкторами не задуманы, — например, **~parseInt~**, — **[[Construct]]** нет вовсе. Движок вычислит имя и аргументы и остановится на шаге 3:",
-    "eng": "![ico-20 warn] and built-in **functions** that were never meant to be constructors — **~parseInt~**, for instance — have no **[[Construct]]** at all. The engine evaluates the name and the arguments and stops at step 3:",
-    "ua": "![ico-20 warn] а вбудовані **функції**, які конструкторами не задумані, — наприклад, **~parseInt~**, — **[[Construct]]** не мають зовсім. движок обчислить ім’я та аргументи й зупиниться на кроці 3:"
+  "build_in_constructor_2": {
+    "ru": "К ним относятся {=white.Obj}, {=white.Func}, ~Array~, ~String~, ~Number~, ~Boolean~, ~Symbol~, ~BigInt~, {=white.Date}, ~RegExp~, {=white.Error}, ~Map~, ~Set~, ~Promise~, ~Proxy~, ~Reflect~, ~Math~, ~JSON~ и др.",
+    "eng": "These include {=white.Obj}, {=white.Func}, ~Array~, ~String~, ~Number~, ~Boolean~, ~Symbol~, ~BigInt~, {=white.Date}, ~RegExp~, {=white.Error}, ~Map~, ~Set~, ~Promise~, ~Proxy~, ~Reflect~, ~Math~, ~JSON~ and others.",
+    "ua": "До них належать: {=white.Obj}, {=white.Func}, ~Array~, ~String~, ~Number~, ~Boolean~, ~Symbol~, ~BigInt~, {=white.Date}, ~RegExp~, {=white.Error}, ~Map~, ~Set~, ~Promise~, ~Proxy~, ~Reflect~, ~Math~, ~JSON~ та інші."
+  },
+  "build_in_constructor_3": {
+    "ru": "Именно поэтому экземпляры встроенных конструкторов нельзя создать 'вручную' с помощью методов {=white.Obj.setPrototypeOf()} или {=white.Obj.create()}. Например, у даты есть внутренний момент времени, который создаёт только сам конструктор {=white.Date}. Если мы попытаемся сделать что-то вроде:",
+    "eng": "That is why instances of built-in constructors cannot be created 'manually' using methods {=white.Obj.setPrototypeOf()} or {=white.Obj.create()}. For example, a date has an internal time moment, which only the {=white.Date} constructor itself creates. If we try to do something like:",
+    "ua": "Саме тому екземпляри вбудованих конструкторів не можна створити 'вручну' за допомогою методів {=white.Obj.setPrototypeOf()} або {=white.Obj.create()}. Наприклад, у дати є внутрішній момент часу, який створює лише сам конструктор {=white.Date}. Якщо ми спробуємо зробити щось на кшталт:"
+  },
+  "build_in_constructor_4": {
+    "ru": "Аналогично, мы не можем создать 'вручную' экземпляр встроенного конструктора {=white.Error}:",
+    "eng": "Similarly, we cannot create 'manually' an instance of the built-in constructor {=white.Error}:",
+    "ua": "Аналогічно, ми не можемо створити 'вручну' екземпляр вбудованого конструктора {=white.Error}:"
+  },
+  "Object": {
+    "ru": "Все происходит от Object который есть Адам всего",
+    "eng": "Everything comes from Object which is Adam of all",
+    "ua": "усе походить від Object який є Адамом всього"
+  },
+  "Object_1": {
+    "ru": "Встроенный конструктор {=white.Obj} — это своего рода «Адам» (первопредок) мира JS: почти все стандартные сущности (массивы, функции, даты, обычные объекты) в конечном счёте ведут свою родословную именно от него, а сам он создан движком из пустоты ({=white.null}).",
+    "eng": "The built-in {=white.Obj} constructor is a kind of ‘Adam’ (the first ancestor) of the JS world: almost all standard entities (arrays, functions, dates, ordinary objects) ultimately trace their lineage back to it, and it itself is created by the engine from nothing ({=white.null}).",
+    "ua": "Вбудований конструктор {=white.Obj} — це свого роду «Адам» (першопредок) світу JS: майже всі стандартні сутності (масиви, функції, дати, звичайні об’єкти) в кінцевому підсумку ведуть своє родовід саме від нього, а сам він створений движком з порожнечі ({=white.null})."
+  },
+  "Object_2": {
+    "ru": "Именно он как конструктор порождает объекты и оставляет в генофонде (~_Object.prototype.constructor_~) отметку о своём отцовстве, которую видит каждый потомок.",
+    "eng": "It is he, as a constructor, who generates objects and leaves in the gene pool (~_Object.prototype.constructor_~) a mark of his parentage, which every descendant sees.",
+    "ua": "Саме він як конструктор породжує об'єкти та залишає в геномі (~_Object.prototype.constructor_~) позначку про своє батьківство, яку бачить кожен нащадок."
+  },
+  "Object_3": {
+    "ru": "Правда, в JS при желании можно создать и 'сирот' без предков:",
+    "eng": "However, in JS you can create ‘orphans’ without ancestors:",
+    "ua": "Правда, у JS при бажанні можна створити і 'сирот' без предків:"
+  },
+  "Object_4": {
+    "ru": "{=white.Obj.prototype} — это «генофонд» («ДНК») конструктора {=white.Obj}: пассивный набор базовых черт и навыков (~toString~, ~valueOf~), который передаётся по наследству каждому потомку через невидимую 'пуповину' ({=white.proto}).",
+    "eng": "{=white.Obj.prototype} is the ‘gene pool’ (‘DNA’) of the {=white.Obj} constructor: a passive set of basic traits and skills (~toString~, ~valueOf~) that is passed down to every descendant through an invisible ‘umbilical cord’ ({=white.proto}).",
+    "ua": "{=white.Obj.prototype} — це «генофонд» («ДНК») конструктора {=white.Obj}: пасивний набір базових ознак і навичок (~toString~, ~valueOf~), який передається по спадщині кожному нащадку через невидиму 'пуповину' ({=white.proto})."
+  },
+  "Object_5": {
+    "ru": "Статические методы конструктора {=white.Obj} — это «Инструменты самого Адама»: личные навыки и орудия первопредка, которыми он пользуется сам, но не записывает в общий генофонд для передачи детям.",
+    "eng": "Static methods of the {=white.Obj} constructor are the ‘Tools of Adam himself’: personal skills and implements of the first ancestor, which he uses himself but does not record in the common gene pool for passing on to his children.",
+    "ua": "Статичні методи конструктора {=white.Obj} — це «Інструменти самого Адама»: особисті навички та інструменти першого предка, якими він користується сам, але не записує в загальний генофонд для передачі дітям."
+  },
+  "Object_6": {
+    "ru": "Унаследованные от конструктора {=white.Obj} методы экземпляр вызывает как свои собственные.",
+    "eng": "Methods inherited from the {=white.Obj} constructor are called by the instance as if they were its own.",
+    "ua": "Методи, успадковані від конструктора {=white.Obj}, екземпляр викликає як свої власні."
+  },
+  "Object_7": {
+    "ru": "Статические методы конструктора {=white.Obj} вызываются снаружи экземпляра, а экземпляр передаётся методу как 'пациент'.",
+    "eng": "Static methods of the {=white.Obj} constructor are called from outside the instance, and the instance is passed to the method as a ‘patient’.",
+    "ua": "Статичні методи конструктора {=white.Obj} викликаються зовні екземпляра, а екземпляр передається методу як 'пацієнт'."
+  },
+  "Object_static_1": {
+    "ru": "И главное: статическим методам безразлично, есть ли у объекта «родословная»: даже если вы создали «сироту» без предков, внешние инструменты Object всё равно сработают на нём безотказно:",
+    "eng": "And most importantly: static methods do not care whether the object has a ‘lineage’: even if you create an ‘orphan’ without ancestors, the external Object tools will still work on it flawlessly:",
+    "ua": "І головне: статичним методам байдуже, чи є у об’єкта «родовід»: навіть якщо ви створили «сироту» без предків, зовнішні інструменти Object все одно спрацюють на ньому безвідмовно:"
+  },
+  "Object_8": {
+    "ru": "Переход от унаследованного метода ~_user.hasOwnProperty('name')_~ к статическому ~_Object.hasOwn(user, 'name')_~ появился в стандарте **^^ES2022^^** — это классический пример того, как «хирургический инструмент снаружи» оказался надёжнее и безопаснее «генов, полученных по наследству».",
+    "eng": "The transition from the inherited method ~_user.hasOwnProperty('name')_~ to the static method ~_Object.hasOwn(user, 'name')_~ appeared in the **^^ES2022^^** standard — this is a classic example of how the 'surgical tool from the outside' proved to be more reliable and safer than the 'genes inherited from ancestors'.",
+    "ua": "Перехід від успадкованого методу ~_user.hasOwnProperty('name')_~ до статичного ~_Object.hasOwn(user, 'name')_~ з’явився в стандарті **^^ES2022^^** — це класичний приклад того, як «хірургічний інструмент зовні» виявився надійнішим і безпечнішим, ніж «гени, отримані по спадщині»."
+  },
+  "Object_9": {
+    "ru": "Вызов ~_user.hasOwnProperty('name')_~ ломается в трёх вполне реальных ситуациях, и во всех трёх статический ~_Object.hasOwn()_~ спасает код:",
+    "eng": "Calling ~_user.hasOwnProperty('name')_~ breaks in three quite real situations, and in all three the static ~_Object.hasOwn()_~ saves the code:",
+    "ua": "Виклик ~_user.hasOwnProperty('name')_~ ламається в трьох цілком реальних ситуаціях, і в усіх трьох статичний ~_Object.hasOwn()_~ рятує код:"
+  },
+  "Object_10": {
+    "ru": "![ico-25 warn] Объекты-«сироты» без прототипа: ~_Object.create(null)_~ (такие объекты очень часто создают библиотеки, парсеры URL и шаблонизаторы 'под капотом').",
+    "eng": "![ico-25 warn] ‘Orphan’ objects without a prototype: ~_Object.create(null)_~ (such objects are often created by libraries, URL parsers, and template engines ‘under the hood’).",
+    "ua": "![ico-25 warn] Об’єкти-«сироти» без прототипа: ~_Object.create(null)_~ (такі об’єкти дуже часто створюють бібліотеки, парсери URL і шаблонізатори 'під капотом')."
+  },
+  "Object_11": {
+    "ru": "![ico-25 warn] Случайное затенение (перезапись свойства). Поскольку ~_hasOwnProperty()_~ лежит глубоко в {=white.Obj.prototype}, любое собственное свойство с таким же именем на самом объекте перекроет его (сработает правило затенения):",
+    "eng": "![ico-25 warn] Accidental shadowing (property overwrite). Since ~_hasOwnProperty()_~ lies deep in {=white.Obj.prototype}, any own property with the same name on the object itself will override it (the shadowing rule applies):",
+    "ua": "![ico-25 warn] Випадкове затінення (перезапис властивості). Оскільки ~_hasOwnProperty()_~ знаходиться глибоко в {=white.Obj.prototype}, будь-яка власна властивість з таким самим ім’ям на самому об’єкті перекриє його (застосовується правило затінення):"
+  },
+  "Object_12": {
+    "ru": "![ico-25 warn] Безопасность и защита от **^^Prototype Pollution^^** (подмена прототипа). Представьте, что ваш сервер принимает JSON от пользователя (например, из формы регистрации или API-запроса). Злоумышленник может прислать специально сформированный JSON, который при парсинге или слиянии объектов подменит метод ~_hasOwnProperty_~ на свой вредоносный код или сломает проверку прав доступа:",
+    "eng": "![ico-25 warn] Security and protection against **^^Prototype Pollution^^** (prototype tampering). Imagine that your server accepts JSON from a user (for example, from a registration form or an API request). A malicious actor could send specially crafted JSON that, when parsed or merged with objects, replaces the ~_hasOwnProperty_~ method with their own malicious code or breaks access control checks:",
+    "ua": "![ico-25 warn] Безпека і захист від **^^Prototype Pollution^^** (підміна прототипа). Уявіть, що ваш сервер приймає JSON від користувача (наприклад, з форми реєстрації або API-запиту). Зловживач може надіслати спеціально створений JSON, який при парсингу або об’єднанні об’єктів замінить метод ~_hasOwnProperty_~ на свій шкідливий код або порушить перевірку прав доступу:"
+  },
+  "host_constructor": {
+    "ru": "Хост-конструкторы",
+    "eng": "Host constructors",
+    "ua": "Хост-конструктори"
+  },
+  "host_constructor_description": {
+    "ru": "Хост-конструкторы (и хост-объекты в целом) — это функции-конструкторы, которые не входят в сам язык JavaScript, а выдаются ему «в аренду» той программой-хозяином (хостом), внутри которой этот JavaScript запущен. Например, в браузере хостом является сам браузер, а в Node.js — движок V8 и его API.",
+    "eng": "Host constructors (and host objects in general) are constructor functions that are not part of the JavaScript language itself, but are 'lent' to it by the host program in which this JavaScript is running. For example, in a browser the host is the browser itself, and in Node.js it is the V8 engine and its API.",
+    "ua": "Хост-конструктори (і хост-об’єкти в цілому) — це функції-конструктори, які не входять до самого мови JavaScript, а надаються їй «в оренду» програмою-власником (хостом), всередині якої цей JavaScript запущений. Наприклад, в браузері хостом є сам браузер, а в Node.js — двигун V8 і його API."
+  },
+  "host_constructor_prototype": {
+    "ru": "Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка (Object.prototype).",
+    "eng": "But regardless of who created the object — a native constructor or a host constructor — at the end of the prototype chain they all converge to the single language foundation (Object.prototype).",
+    "ua": "Но независимо от того, кто создал объект — нативный конструктор или хост-конструктор — в конце цепочки прототипов они всё равно сходятся к единому фундаменту языка (Object.prototype)."
+  },
+  "object_and_function": {
+    "ru": "Конструкторы Object и Function: кто первый?",
+    "eng": "Constructors Object and Function: which is first?",
+    "ua": "Конструктори Object і Function: хто перший?"
+  },
+  "object_and_function_1": {
+    "ru": "Функция - это **^^вызываемый объект^^**. Функции, объявленные с помощью ключевого слова {=white.function}, являются экземплярами конструктора {=white.Func}. С другой стороны, функции являются объектами, т.е. экземплярами конструктора {=white.Obj}.",
+    "eng": "A function is a **^^callable object^^**. Functions declared using the {=white.function} keyword are instances of the {=white.Func} constructor. On the other hand, functions are objects, i.e., instances of the {=white.Obj} constructor.",
+    "ua": "Функція - це **^^викликаємий об’єкт^^**. Функції, оголошені за допомогою ключового слова {=white.function}, є екземплярами конструктора {=white.Func}. З іншого боку, функції є об’єктами, тобто екземплярами конструктора {=white.Obj}."
+  },
+  "object_and_function_2": {
+    "ru": "Встроенные конструкторы {=white.Obj} и {=white.Func} — это функции, следовательно, они являются экземплярами конструктора {=white.Func}. С другой стороны, они являются объектами, т.е. экземплярами конструктора {=white.Obj}.",
+    "eng": "The built-in constructors {=white.Obj} and {=white.Func} are functions, hence they are instances of the {=white.Func} constructor. On the other hand, they are objects, i.e., instances of the {=white.Obj} constructor.",
+    "ua": "Вбудовані конструктори {=white.Obj} і {=white.Func} — це функції, отже вони є екземплярами конструктора {=white.Func}. З іншого боку, вони є об’єктами, тобто екземплярами конструктора {=white.Obj}."
+  },
+  "object_and_function_3": {
+    "ru": "Проверим это с помощью функции **_~getPrototypeChain()~_**, которая выводит в консоль цепочку прототипов объекта:",
+    "eng": "Let's check this using the function **_~getPrototypeChain()~_**, which logs the prototype chain of an object to the console:",
+    "ua": "Перевіримо це за допомогою функції **_~getPrototypeChain()~_**, яка виводить у консоль ланцюжок прототипів об’єкта:"
+  },
+  "object_and_function_4": {
+    "ru": "Это один из интереснейших парадоксов JS: конструктор {=white.Func} является собственным экземпляром, как и конструктор {=white.Obj} является экземпляром конструктора {=white.Obj}.",
+    "eng": "This is one of the most interesting paradoxes of JS: the {=white.Func} constructor is its own instance, just as the {=white.Obj} constructor is an instance of the {=white.Obj} constructor.",
+    "ua": "Це один із найцікавіших парадоксів JS: конструктор {=white.Func} є власним екземпляром, так само як конструктор {=white.Obj} є екземпляром конструктора {=white.Obj}."
+  },
+  "object_and_function_5": {
+    "ru": "Если бы они создавались обычным кодом через оператор {=white.new}, возник бы тупик: чтобы создать конструктор {=white.Func}, нужен конструктор {=white.Func}, который ещё не существует. Но поскольку их создаёт не сам JavaScript, а движок на языке **^^C++^^**, он просто выделяет в памяти четыре куска данных и вручную расставляет между ними ссылки.",
+    "eng": "If they were created by ordinary code using the {=white.new} operator, a deadlock would arise: to create the {=white.Func} constructor, you need the {=white.Func} constructor, which does not yet exist. But since they are created not by JavaScript itself, but by the engine in **^^C++^^**, it simply allocates four chunks of data in memory and manually sets up references between them.",
+    "ua": "Якби вони створювалися звичайним кодом через оператор {=white.new}, виник би глухий кут: щоб створити конструктор {=white.Func}, потрібен конструктор {=white.Func}, який ще не існує. Але оскільки їх створює не сам JavaScript, а движок на мові **^^C++^^**, він просто виділяє в пам’яті чотири шматки даних і вручну розставляє між ними посилання."
+  },
+  "object_and_function_6": {
+    "ru": "Еще до запуска вашего кода движок выполняет четыре шага, чтобы создать конструкторы {=black.Obj} и {=black.Func} и связать их между собой:",
+    "eng": "Even before your code runs, the engine performs four steps to create the {=black.Obj} and {=black.Func} constructors and link them together:",
+    "ua": "Ще до запуску вашого коду движок виконує чотири кроки, щоб створити конструктори {=black.Obj} і {=black.Func} та зв’язати їх між собою:"
+  },
+  "object_and_function_7": {
+    "ru": "1. Создаётся {=black.Obj.prototype} (главный «генофонд» всех объектов). Движок 'лепит' его из пустоты ({=black.null}) и кладёт туда базовые методы (**_toString_**, **_valueOf_** ...).",
+    "eng": "1. {=black.Obj.prototype} is created (the main ‘gene pool’ of all objects). The engine ‘molds’ it from nothing ({=black.null}) and puts basic methods (**_toString_**, **_valueOf_** ...) there.",
+    "ua": "1. Створюється {=black.Obj.prototype} (головний «генофонд» усіх об’єктів). Движок 'ліпить' його з порожнечі ({=black.null}) і кладе туди базові методи (**_toString_**, **_valueOf_** ...)."
+  },
+  "object_and_function_8": {
+    "ru": "2. Создаётся {=black.Func.prototype} (общий «гараж» для всех функций). Движок делает его объектом-функцией (но пустышкой, которая ничего не делает при вызове) и записывает в его скрытый слот {=black.proto} ссылку на {=black.Obj.prototype} из шага 1. Сюда кладутся **_.call()_**, **_.apply()_**, **_.bind()_**.",
+    "eng": "2. {=black.Func.prototype} is created (a shared ‘garage’ for all functions). The engine turns it into a function object (but an empty one that does nothing when called) and writes a reference to {=black.Obj.prototype} from step 1 into its hidden slot {=black.proto}. This is where **_.call()_**, **_.apply()_** and **_.bind()_** are placed.",
+    "ua": "2. Створюється {=black.Func.prototype} (загальний «гараж» для всіх функцій). Движок робить його об’єктом-функцією (але порожнім, який нічого не робить при виклику) і записує в його прихований слот {=black.proto} посилання на {=black.Obj.prototype} із кроку 1. Сюди додаються **_.call()_**, **_.apply()_**, **_.bind()_**."
+  },
+  "object_and_function_9": {
+    "ru": "3. Движок создает функцию {=black.Func}, записывает в её свойство {=black.prototype} ссылку на объект {=black.Func.prototype} из шага 2, а в её собственный скрытый слот {=black.proto} вручную записывает ссылку на тот же самый {=black.Func.prototype}. Получается замкнутое кольцо: {=black.Func} и сама является функцией, и сама же хранит чертежи для всех функций.",
+    "eng": "3. The engine creates the function {=black.Func}, writes a reference to the object {=black.Func.prototype} from step 2 into its {=black.prototype} property, and manually writes a reference to that very same {=black.Func.prototype} into its own hidden slot {=black.proto}. This results in a closed loop: {=black.Func} is itself a function, and it also stores the blueprints for all functions.",
+    "ua": "3. Движок створює функцію {=black.Func}, записує в її властивість {=black.prototype} посилання на об’єкт {=black.Func.prototype} із кроку 2, а в її власний прихований слот {=black.proto} вручну записує посилання на той самий {=black.Func.prototype}. Виходить замкнуте коло: {=black.Func} і сама є функцією, і сама ж зберігає креслення для всіх функцій."
+  },
+  "object_and_function_10": {
+    "ru": "4. Движок создает функцию {=black.Obj}, связывает её свойство {=black.Obj.prototype} с объектом из шага 1, а её собственный скрытый прототип {=black.proto} указывает на {=black.Func.prototype} из шага 2 (потому что {=black.Obj} — это тоже функция!).",
+    "eng": "4. The engine creates the function {=black.Obj}, links its property {=black.Obj.prototype} to the object from step 1, and its own hidden prototype {=black.proto} points to {=black.Func.prototype} from step 2 (because {=black.Obj} is also a function!).",
+    "ua": "4. Движок створює функцію {=black.Obj}, пов’язує її властивість {=black.Obj.prototype} з об’єктом із кроку 1, а її власний прихований прототип {=black.proto} вказує на {=black.Func.prototype} із кроку 2 (оскільки {=black.Obj} — це теж функція!)."
   },
   "constructScheme": {
     "ru": "![](illustrations/block-scheme-new-ru.svg)",
     "eng": "![](illustrations/block-scheme-new-eng.svg)",
     "ua": "![](illustrations/block-scheme-new-ua.svg)"
+  },
+  "intrinsicsScheme": {
+    "ru": "![](illustrations/intrinsics-ru.svg)",
+    "eng": "![](illustrations/intrinsics-eng.svg)",
+    "ua": "![](illustrations/intrinsics-ua.svg)"
   }
 }

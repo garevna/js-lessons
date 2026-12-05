@@ -77,7 +77,7 @@ const readJson = (file) => {
 // HTML entities are stripped first — &nbsp; carries letters but a line holding
 // only entities is spacing, not a sentence.
 const needsTranslation = (s) => /[Ѐ-ӿ]/.test(
-  s.replace(/⟦f\d+⟧/g, '').replace(/&[a-zA-Z]+;|&#\d+;/g, '')
+  s.replace(/⟦f\d+⟧/g, '').replace(/\{=[^{}\s]+\}/g, '').replace(/&[a-zA-Z]+;|&#\d+;/g, '')
 )
 
 fs.mkdirSync(OUT, { recursive: true })

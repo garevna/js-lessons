@@ -63,6 +63,7 @@ const groups = [
     ['console-headers', 'подписи над блоками ~~~console: что лишнее  (--write)'],
     ['black-blocks', 'многострочные ••…<br />…•• -> блок ••••  (--write)'],
     ['sort-messages', 'вернуть ключам порядок страницы  (--write)'],
+    ['terms', 'общий словарь терминов content/terms.json: {=имя} в тексте'],
     ['bare-fragments', 'вынести форматирование из таблицы фрагментов  (--write)'],
     ['black-fragments', 'вернуть ключи ⟦fN⟧ в чёрные блоки  (--write)'],
     ['keyword-markup', 'ключевые слова в прозе: **_~this~_**  (--write)'],

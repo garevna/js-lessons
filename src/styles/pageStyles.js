@@ -72,6 +72,8 @@ hr {
   border-top-left-radius:  4px;
   width:  max-content;
   font-size: 0.8rem;
+  display: flex;
+  align-items: center;
 }
 
 .slogan  {

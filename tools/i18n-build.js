@@ -31,6 +31,7 @@ const LESSONS = path.join(root, 'public/lessons')
 const REFERENCE = 'ru'
 const LANGS = ['ru', 'eng', 'ua']
 const { resolve } = require('./lib/phrase-refs')
+const terms = require('./lib/terms')
 const { convertStringForAnchor } = require('../src/configs/convertStringForAnchor')
 
 const HEADING = /^#{1,6}\s+\S/
@@ -69,6 +70,7 @@ const readJson = (file) => {
 }
 
 const book = readJson(path.join(CONTENT, 'phrases.json')) || {}
+const dictionary = terms.load()
 
 const pages = fs.readdirSync(path.join(CONTENT, 'lessons'))
   .filter((f) => f.endsWith('.md'))
@@ -152,6 +154,11 @@ for (const page of pages) {
       // that is meant to be blank — the extractor never makes a key for one.
       return entry[lang] || entry[REFERENCE]
     })
+    // {=name} — the shared term dictionary, the same value in every language.
+    // Expanded after the keys, so it works in a message and in the skeleton.
+    .replace(terms.TERM, (whole) => terms.expand(whole, dictionary, (name) => {
+      if (report) problems.push(`${page}.${lang}: {=${name}} is not in content/terms.json`)
+    }))
     .replace(/⟦f(\d+)⟧/g, (whole, i) => {
       const value = fragments[Number(i)]
       if (value === undefined) {

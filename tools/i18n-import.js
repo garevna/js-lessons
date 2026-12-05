@@ -141,7 +141,8 @@ if (miscounted.length) {
 }
 
 /** Everything that has to come back exactly as it went in. */
-const placeholders = (s) => (s.match(/⟦f\d+⟧/g) || []).sort()
+// {=name} is a term from content/terms.json: code, never translated.
+const placeholders = (s) => [...(s.match(/⟦f\d+⟧/g) || []), ...require('./lib/terms').refs(s)].sort()
 
 // HTML inside prose. Seven segments across the pages exported so far carry a
 // <br> in the middle of a sentence — "он видит пиксели.<br>Эти…" — and a

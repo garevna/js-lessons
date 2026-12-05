@@ -401,7 +401,7 @@ Developer.code = function () {
 ^^{{oloo_4}}^^
 
 •••• none
-_dev_ → **_Developer_** → **_Employee_** → **_Object.prototype_**
+_dev_ → **_Developer_** → **_Employee_** → {=black.Obj.prototype}
 ••••
 
 ___
@@ -409,7 +409,7 @@ ___
 ### ![ico-20 icon] Object.getPrototypeOf()
 
 •••• warn
-{{oloo_8}}
+{{proto_depricated}}
 ••••
 
 {{example}}
@@ -449,7 +449,7 @@ ___
 
 ___
 
-Добавим объекту **~user~** из предыдущего примера свойство **~_name_~**:
+^^{{add_name}}^^
 
 ~~~demo
 > user.name = 'Piter'
@@ -465,15 +465,14 @@ ___
 <        role: "user"
 ~~~
 
-Свойство **~_name_~** объекта **~user~** является _собственным_ свойством, а свойство **~_role_~** - _унаследованным_, поскольку это свойство принадлежит объекту **~[[Prototype]]~**, однако мы получаем доступ к этому свойству так же, как и к свойству **~_name_~**.
+{{oloo_8}}
 
 •••• warn
-{{p59}}
-{{p60}}
-{{p61}}
+{{oloo_9}}
+{{oloo_10}}
 ••••
 
-{{p62}}
+{{oloo_11}}
 
 ___
 
@@ -505,6 +504,8 @@ obj.__proto__ = Sigma.prototype
 ___
 
 ## ![ico-25 icon] this
+
+☼☼☼ {{call_context}} ☼☼☼
 
 ![](illustrations/call-context.svg)
 
@@ -639,35 +640,40 @@ ___
 
 {{prototype_chain_8}}
 
+•••• warn
 {{prototype_chain_9}}
-
 {{prototype_chain_10}}
+••••
 
-{{prototype_chain_11}}
+^^{{prototype_chain_11}}^^
 
-{{prototype_chain_12}}
-
-^^![ico-25 pin] Из метода объекта до его прототипа можно дотянуться и напрямую —
-ключевым словом **~super~**, без всяких классов:^^
-
-[%%%super в литералах объектов%%%](page/super-in-object-literals)
+[%%%{{prototype_chain_12}}%%%](page/super-in-object-literals)
 
 ___
 
-## ![ico-25 icon] {{constructHead}}
+## ![ico-25 icon] {{new}}
 
-{{constructIntro}}
+{{new_intro}}
 
-{{constructSlot}}
+{{new_slot}}
 
 •••• none
-{{constructTwo}}
+{{new_methods}}
 
-{{constructCall}}
-{{constructConstruct}}
+{{new_call}}
+{{new_construct}}
 ••••
 
-{{constructIsWhat}}
+{{new_constructor}}
+
+{{built_in_funcs}}
+
+{{built_in_objects}}
+
+~~~demo
+> new parseInt('5')
+! Uncaught TypeError: parseInt is not a constructor
+~~~
 
 {{constructExpression}}
 
@@ -684,7 +690,7 @@ ___
 
 {{constructWhoWorks}}
 
-{{constructByHand}}
+{{new_by_hand}}
 
 ◘◘![ico-25 cap] **3**◘◘
 
@@ -704,7 +710,7 @@ byHand.init('Ann')                           // 5
 delete byHand.init
 ~~~
 
-{{constructCompare}}
+{{new_alternative}}
 
 ~~~js
 var byNew = new User('Ann')                  // 1–6
@@ -781,249 +787,211 @@ ___
 
 {{constructWithoutNew}}
 
-◘◘![ico-25 cap] **6**◘◘
-
-~~~js
-var ann = User('Ann')
-~~~
-
 ~~~demo
+> var ann = User('Ann')
+< undefined
 > ann
 < undefined
 > window.name
 < 'Ann'
 ~~~
 
+{{see_later}}
+
 ___
 
-{{constructWhoElse}}
+## ![ico-25 icon] {{constructors}}
 
-{{constructBuiltin}}
+### ![ico-20 icon] {{build_in_constructor}}
 
-◘◘![ico-25 cap] **7**◘◘
-
-~~~js
-var date = new Date(2020, 0, 1)
-
-var fake = Object.create(Date.prototype)
-~~~
+{{build_in_constructor_0}}
+{{build_in_constructor_1}}
+{{build_in_constructor_2}}
+{{build_in_constructor_3}}
 
 ~~~demo
-> date.getFullYear()
-< 2020
+> var fake = Object.create(Date.prototype)
+< undefined
 > fake.getFullYear()
 ! TypeError: this is not a Date object.
+> fake.toISOString()
+! Uncaught TypeError: Method Date.prototype.toISOString called on incompatible receiver [object Object]
+> fake.setFullYear(2026)
+! Uncaught TypeError: Method Date.prototype.setFullYear called on incompatible receiver [object Object]
+> fake.valueOf()
+! Uncaught TypeError: this is not a Date object.
 ~~~
 
-{{constructBuiltinNote}}
-
-{{constructHost}}
-
-{{constructBuiltinMethods}}
+{{build_in_constructor_4}}
 
 ~~~demo
-> new parseInt('5')
-! TypeError: parseInt is not a constructor
-~~~
-
-{{constructLater}}
-
-___
-
-## ![ico-25 icon] {{p113}}
-
-{{p114}}
-
-{{p115}}
-
-{{p116}}
-
-{{p117}}
-
-{{p118}}
-
-~~~js
-var obj = Object.create(null)
-~~~
-
-{{p119}}
-
-{{common.or_this}}
-
-~~~js
-var obj = {}
-obj.__proto__ = null
+> var fakeError = Object.create(Error.prototype)
+< undefined
+> throw fakeError
+! Uncaught Error {}
+> throw new Error('Bug')
+! Uncaught Error: Bug
 ~~~
 
 ___
 
-### ![ico-20 icon] {{p120}}
+☼☼☼ {{Object}} ☼☼☼
 
-{{p121}}
+@@@@
+<img src="/images/slogans/object-adam-en.svg" width=340 height=340/>
+{{Object_1}}
+@@@@
 
-{{p122}}
+{{Object_2}}
 
-~~~~console
-▼ Object()
-    arguments: (...)
-  ► assign: ƒ assign()
-    caller: (...)
-  ► create: ƒ create()
-  ► defineProperties: ƒ defineProperties()
-  ► defineProperty: ƒ defineProperty()
-  ► entries: ƒ entries()
-  ► freeze: ƒ freeze()
-  ► fromEntries: ƒ fromEntries()
-  ► getOwnPropertyDescriptor: ƒ getOwnPropertyDescriptor()
-  ► getOwnPropertyDescriptors: ƒ getOwnPropertyDescriptors()
-  ► getOwnPropertyNames: ƒ getOwnPropertyNames()
-  ► getOwnPropertySymbols: ƒ getOwnPropertySymbols()
-  ► getPrototypeOf: ƒ getPrototypeOf()
-  ► is: ƒ is()
-  ► isExtensible: ƒ isExtensible()
-  ► isFrozen: ƒ isFrozen()
-  ► isSealed: ƒ isSealed()
-  ► keys: ƒ keys()
-    length: 1
-    name: "Object"
-  ► preventExtensions: ƒ preventExtensions()
-  ► prototype: {constructor: ƒ, __defineGetter__: ƒ, __defineSetter__: ƒ, hasOwnProperty: ƒ, __lookupGetter__: ƒ, …}
-  ► seal: ƒ seal()
-  ► setPrototypeOf: ƒ setPrototypeOf()
-  ► values: ƒ values()
-  ► [[Prototype]]: ƒ ()
-~~~~
-
-{{p123}}
-
-___
-
-{{p124}}
-
-◘◘![ico-25 cap] **8**◘◘
+{{Object_3}}
 
 ~~~js
-var sample = Object.create({ type: 'figure' })
-sample.name = 'circle'
+var orphan = Object.create(null)
 ~~~
 
-{{p125}}
+{{Object_4}}
 
-~~~console
-▼ { name: "circle" }
-    name: "circle"
-  ▼ [[Prototype]]:
-        type: "figure"
-      ► [[Prototype]]: Object
-~~~
+{{Object_5}}
 
-{{p126}}
-{{p127}}
-{{p128}}
-{{p129}}
-
-___
-
-{{p130}}
-
-◘◘![ico-25 cap] **9**◘◘
+{{Object_6}}
 
 ~~~js
-var sample = {
-  name: 'circle'
+var user = {
+  name: 'Piter'
 }
-var sample = Object.setPrototypeOf(sample, { type: 'figure' })
+user.hasOwnProperty('name')
 ~~~
 
-{{p131}}
-
-{{p132}}
+{{Object_7}}
 
 ~~~js
-var test = Object.create(sample)
-test.draw = function () {
-  console.log(this.name)
+var user = {
+  name: 'Piter'
+}
+Object.hasOwn(user, 'name')
+~~~
+
+{{Object_static_1}}
+
+~~~js
+var orphan = Object.create(null)
+orphan.name = 'Piter'
+~~~
+
+~~~demo
+> Object.keys(orphan)
+< ► ['name']
+> Object.getOwnPropertyDescriptor(orphan, 'name')
+< ► {value: 'Piter', writable: true, enumerable: true, configurable: true}
+~~~
+
+{{Object_static_2}}
+
+{{Object_8}}
+{{Object_9}}
+
+{{Object_10}}
+
+~~~js
+var user = Object.create(null)
+user.name = 'Piter'
+~~~
+
+~~~demo
+> user.hasOwnProperty('name')
+! Uncaught TypeError: user.hasOwnProperty is not a function
+> Object.hasOwn(user, 'name')
+< true
+~~~
+
+{{Object_11}}
+
+~~~js
+var user = {
+  name: 'Piter',
+  hasOwnProperty: 'Nothing here...'
 }
 ~~~
 
-{{p133}}
-
-~~~console
-▼ { draw: ƒ }
-    draw: ƒ ()
-  ▼ [[Prototype]]:
-        name: "circle"
-      ► [[Prototype]]:
-            type: "figure"
-          ► [[Prototype]]: Object
+~~~demo
+> user.hasOwnProperty('name')
+! Uncaught TypeError: user.hasOwnProperty is not a function
+> Object.hasOwn(user, 'name')
+< true
 ~~~
 
-{{p134}}
+{{Object_12}}
 
-{{p135}}
+~~~demo
+> const payload = JSON.parse('{"hasOwnProperty": null, "isAdmin": true}')
+< undefined
+> payload.hasOwnProperty('isAdmin')
+! Uncaught TypeError: payload.hasOwnProperty is not a function
+> Object.hasOwn(payload, 'isAdmin')
+< true
+~~~
 
 ___
 
-### ![ico-20 icon] Object.&#95;&#95;proto&#95;&#95;
+### ![ico-20 icon] {{host_constructor}}
 
-{{p136}}
+{{host_constructor_description}}
 
-~~~~console
-▼ [[Prototype]]: ƒ ()
-    ► apply: ƒ ()
-      arguments: (...)
-    ► bind: ƒ ()
-    ► call: ƒ ()
-      caller: (...)
-    ► constructor: ƒ ()
-      length: 0
-      name: ""
-    ► toString: ƒ ()
-    ► Symbol(Symbol.hasInstance): ƒ ()
-    ► get arguments: ƒ ()
-    ► set arguments: ƒ ()
-    ► get caller: ƒ ()
-    ► set caller: ƒ ()
-    ► [[Prototype]]: Object
-~~~~
+{{host_constructor_prototype}}
 
-{{p137}}
+___
 
-~~~~console
-▼ prototype: ƒ ()
-    ► apply: ƒ ()
-      arguments: (...)
-    ► bind: ƒ ()
-    ► call: ƒ ()
-      caller: (...)
-    ► constructor: ƒ ()
-      length: 0
-      name: ""
-    ► toString: ƒ ()
-    ► Symbol(Symbol.hasInstance): ƒ ()
-    ► get arguments: ƒ ()
-    ► set arguments: ƒ ()
-    ► get caller: ƒ ()
-    ► set caller: ƒ ()
-    ► [[Prototype]]: Object
-~~~~
+### ![ico-20 icon] {{object_and_function}}
 
-{{p138}}
+{{object_and_function_1}}
 
-~~~js
-console.dir( Object.__proto__.constructor.name)
-// Function
+~~~demo
+> function sigma () {}
+< undefined
+> sigma instanceof Function
+< true
+> Sigma instanceof Object
+< true
 ~~~
 
-{{p139}}
+{{object_and_function_2}}
+{{object_and_function_3}}
 
-{{p140}}
+◘◘![ico-25 cap] **_getPrototypeChain()_**◘◘
 
-{{p141}}
+~~~js
+function getPrototypeChain (obj) {
+  var chain = []
+  var proto = obj
+  while (proto !== null) {
+    proto = Object.getPrototypeOf(proto)
+    chain.push(proto?.constructor.name || 'null')
+  }
+  return chain.join(' → ')
+}
+~~~
 
-{{p142}}
-| ~Object.&#95;&#95;proto&#95;&#95;~ | ~Function.prototype~ |
-| ~Function.prototype.&#95;&#95;proto&#95;&#95;~ | ~Object.prototype~ |
+~~~demo
+> getPrototypeChain(Object)
+< 'Function → Object → null'
+> getPrototypeChain(Function)
+< 'Function → Object → null'
+~~~
+
+{{object_and_function_4}}
+{{object_and_function_5}}
+
+•••• none
+{{object_and_function_6}}
+
+{{object_and_function_7}}
+{{object_and_function_8}}
+{{object_and_function_9}}
+{{object_and_function_10}}
+••••
+
+{{intrinsicsScheme}}
 
 ___
 
