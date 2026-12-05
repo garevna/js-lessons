@@ -502,6 +502,7 @@
 		"while"
 	],
 	"maps": [
-		"Classes"
+		"Classes",
+		"inheritance-model"
 	]
 }

@@ -1,0 +1,729 @@
+{
+  "_": [
+    "Карта урока «Модель наследования».",
+    "",
+    "Собрана tools/inheritance-map.js: содержание там, на трёх языках;",
+    "раскладка посчитана по образцу карты «Классов». Переносить узел —",
+    "поменять число здесь или y группы в генераторе (и пересобрать:",
+    "npm run map:inheritance — генератор перезапишет этот файл).",
+    "",
+    "anchor — якорь раздела урока для ссылки «читать в уроке»."
+  ],
+  "viewBox": "0 0 1600 1060",
+  "center": {
+    "x": 800,
+    "y": 530,
+    "title": {
+      "ru": "Прототипы",
+      "ua": "Прототипи",
+      "eng": "Prototypes"
+    }
+  },
+  "branches": [
+    {
+      "id": "b1",
+      "title": {
+        "ru": "1. Прототип",
+        "ua": "1. Прототип",
+        "eng": "1. Prototype"
+      },
+      "x": 560,
+      "y": 290,
+      "w": 145,
+      "path": "M 730 465 C 680 370, 640 290, 560 290",
+      "colour": "#EA580C",
+      "tint": "#FFF7ED",
+      "line": "#FDBA74",
+      "groups": [
+        {
+          "id": "b1-1",
+          "title": {
+            "ru": "Три ссылки",
+            "ua": "Три посилання",
+            "eng": "Three links"
+          },
+          "x": 385,
+          "y": 150,
+          "w": 135,
+          "path": "M 488 290 C 468 290, 476 150, 453 150",
+          "items": [
+            {
+              "title": {
+                "ru": "[[Prototype]]",
+                "ua": "[[Prototype]]",
+                "eng": "[[Prototype]]"
+              },
+              "x": 183,
+              "y": 96,
+              "w": 120,
+              "path": "M 318 150 C 290 150, 290 96, 243 96",
+              "code": "var cup = {}\nObject.getPrototypeOf(cup) === Object.prototype // true",
+              "desc": {
+                "ru": "Скрытый слот каждого объекта: ссылка на объект, от которого он наследует. Движок заполняет его, когда объект рождается.",
+                "ua": "Прихований слот кожного об’єкта: посилання на об’єкт, від якого він успадковує. Движок заповнює його, коли об’єкт народжується.",
+                "eng": "The hidden slot of every object: a reference to the object it inherits from. The engine fills it in when the object is born."
+              },
+              "anchor": "The_JS_inheritance_model"
+            },
+            {
+              "title": {
+                "ru": "prototype",
+                "ua": "prototype",
+                "eng": "prototype"
+              },
+              "x": 195,
+              "y": 150,
+              "w": 95,
+              "path": "M 318 150 L 243 150",
+              "code": "function User (name) {\n  this.name = name\n}\nvar ann = new User('Ann')\nObject.getPrototypeOf(ann) === User.prototype // true",
+              "desc": {
+                "ru": "Обычное свойство функции-конструктора, «сундук с наследством». Экземпляр, созданный через new, получает ссылку на этот объект в свой слот [[Prototype]].",
+                "ua": "Звичайна властивість функції-конструктора, «скриня зі спадщиною». Екземпляр, створений через new, отримує посилання на цей об’єкт у свій слот [[Prototype]].",
+                "eng": "An ordinary property of a constructor function, the ‘inheritance chest’. An instance created with new gets a reference to this object in its [[Prototype]] slot."
+              },
+              "anchor": "prototype"
+            },
+            {
+              "title": {
+                "ru": "constructor",
+                "ua": "constructor",
+                "eng": "constructor"
+              },
+              "x": 188,
+              "y": 204,
+              "w": 110,
+              "path": "M 318 150 C 290 150, 290 204, 243 204",
+              "code": "User.prototype.constructor === User // true\nann.constructor === User // true\nObject.hasOwn(ann, 'constructor') // false",
+              "desc": {
+                "ru": "Ссылка из сундука обратно на функцию-«дедушку». У экземпляра своей нет: он видит её через [[Prototype]].",
+                "ua": "Посилання зі скрині назад на функцію-«дідуся». В екземпляра власного немає: він бачить його через [[Prototype]].",
+                "eng": "A reference from the chest back to the ‘grandfather’ function. The instance has none of its own: it sees this one through [[Prototype]]."
+              },
+              "anchor": "constructor"
+            }
+          ]
+        },
+        {
+          "id": "b1-2",
+          "title": {
+            "ru": "Поиск свойства",
+            "ua": "Пошук властивості",
+            "eng": "Property lookup"
+          },
+          "x": 370,
+          "y": 390,
+          "w": 165,
+          "path": "M 488 290 C 468 290, 476 390, 453 390",
+          "items": [
+            {
+              "title": {
+                "ru": "Цепочка прототипов",
+                "ua": "Ланцюжок прототипів",
+                "eng": "The prototype chain"
+              },
+              "x": 160,
+              "y": 336,
+              "w": 165,
+              "path": "M 288 390 C 265 390, 265 336, 243 336",
+              "code": "// ann → User.prototype → Object.prototype → null\nann.toString === Object.prototype.toString // true\nann.nothing // undefined",
+              "desc": {
+                "ru": "Не найдя свойство у объекта, движок идёт по ссылке [[Prototype]] к следующему объекту, и так до null. Не нашёл нигде — значение undefined.",
+                "ua": "Не знайшовши властивість в об’єкта, движок іде за посиланням [[Prototype]] до наступного об’єкта, і так до null. Не знайшов ніде — значення undefined.",
+                "eng": "When the object does not have the property, the engine follows the [[Prototype]] link to the next object, and so on down to null. Found nowhere, the value is undefined."
+              },
+              "anchor": "The_prototype_chain"
+            },
+            {
+              "title": {
+                "ru": "Затенение",
+                "ua": "Затінення",
+                "eng": "Shadowing"
+              },
+              "x": 195,
+              "y": 390,
+              "w": 95,
+              "path": "M 288 390 L 243 390",
+              "code": "user.role = 'admin'\nproto.role // 'user'\ndelete user.role\nuser.role // 'user'",
+              "desc": {
+                "ru": "Присваивание через экземпляр прототип не трогает: у экземпляра появляется собственное свойство, которое заслоняет унаследованное.",
+                "ua": "Присвоєння через екземпляр прототип не чіпає: в екземпляра з’являється власна властивість, яка заслоняє успадковану.",
+                "eng": "Assigning through an instance leaves the prototype alone: the instance gets a property of its own that shadows the inherited one."
+              },
+              "anchor": "OLOO"
+            },
+            {
+              "title": {
+                "ru": "this в методе",
+                "ua": "this у методі",
+                "eng": "this in a method"
+              },
+              "x": 170,
+              "y": 444,
+              "w": 145,
+              "path": "M 288 390 C 265 390, 265 444, 243 444",
+              "code": "User.prototype.say = function () {\n  return 'Hi, I am ' + this.name\n}\nann.say() // 'Hi, I am Ann'",
+              "desc": {
+                "ru": "Метод в прототипе один на всех, а this в нём — тот объект, через который метод вызвали.",
+                "ua": "Метод у прототипі один на всіх, а this у ньому — той об’єкт, через який метод викликали.",
+                "eng": "A method in the prototype is shared by all, and this inside it is the object the method was called on."
+              },
+              "anchor": "this"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": {
+        "ru": "2. Делегирование",
+        "ua": "2. Делегування",
+        "eng": "2. Delegation"
+      },
+      "x": 1040,
+      "y": 290,
+      "w": 180,
+      "path": "M 870 465 C 920 370, 960 290, 1040 290",
+      "colour": "#0D9488",
+      "tint": "#F0FDFA",
+      "line": "#5EEAD4",
+      "groups": [
+        {
+          "id": "b2-1",
+          "title": {
+            "ru": "Задать прототип",
+            "ua": "Задати прототип",
+            "eng": "Set the prototype"
+          },
+          "x": 1248,
+          "y": 110,
+          "w": 165,
+          "path": "M 1130 290 C 1150 290, 1142 110, 1165 110",
+          "items": [
+            {
+              "title": {
+                "ru": "Object.setPrototypeOf()",
+                "ua": "Object.setPrototypeOf()",
+                "eng": "Object.setPrototypeOf()"
+              },
+              "x": 1475,
+              "y": 83,
+              "w": 190,
+              "path": "M 1330 110 C 1355 110, 1355 83, 1380 83",
+              "code": "var user = { role: 'user' }\nvar dev = { speciality: 'developer' }\nObject.setPrototypeOf(dev, user)\ndev.role // 'user'",
+              "desc": {
+                "ru": "Записывает в слот [[Prototype]] готового объекта ссылку на другой объект.",
+                "ua": "Записує у слот [[Prototype]] готового об’єкта посилання на інший об’єкт.",
+                "eng": "Writes a reference to another object into the [[Prototype]] slot of an existing object."
+              },
+              "anchor": "Object.setPrototypeOf"
+            },
+            {
+              "title": {
+                "ru": "Object.create()",
+                "ua": "Object.create()",
+                "eng": "Object.create()"
+              },
+              "x": 1448,
+              "y": 137,
+              "w": 135,
+              "path": "M 1330 110 C 1355 110, 1355 137, 1380 137",
+              "code": "var proto = { role: 'user' }\nvar user = Object.create(proto)\nuser.role // 'user'",
+              "desc": {
+                "ru": "Создаёт объект, у которого [[Prototype]] с рождения ссылается на переданный объект. Object.create(null) даёт «сироту» без предков.",
+                "ua": "Створює об’єкт, у якого [[Prototype]] з народження посилається на переданий об’єкт. Object.create(null) дає «сироту» без предків.",
+                "eng": "Creates an object whose [[Prototype]] refers to the given object from birth. Object.create(null) gives an ‘orphan’ with no ancestors."
+              },
+              "anchor": "OLOO"
+            }
+          ]
+        },
+        {
+          "id": "b2-2",
+          "title": {
+            "ru": "Узнать прототип",
+            "ua": "Дізнатися прототип",
+            "eng": "Read the prototype"
+          },
+          "x": 1250,
+          "y": 250,
+          "w": 170,
+          "path": "M 1130 290 C 1150 290, 1142 250, 1165 250",
+          "items": [
+            {
+              "title": {
+                "ru": "Object.getPrototypeOf()",
+                "ua": "Object.getPrototypeOf()",
+                "eng": "Object.getPrototypeOf()"
+              },
+              "x": 1475,
+              "y": 223,
+              "w": 190,
+              "path": "M 1335 250 C 1358 250, 1358 223, 1380 223",
+              "code": "Object.getPrototypeOf([]) === Array.prototype // true",
+              "desc": {
+                "ru": "Надёжный способ прочитать [[Prototype]]: работает с любым объектом, даже с «сиротой».",
+                "ua": "Надійний спосіб прочитати [[Prototype]]: працює з будь-яким об’єктом, навіть із «сиротою».",
+                "eng": "The reliable way to read [[Prototype]]: it works with any object, even an ‘orphan’."
+              },
+              "anchor": "Object.getPrototypeOf"
+            },
+            {
+              "title": {
+                "ru": "__proto__",
+                "ua": "__proto__",
+                "eng": "__proto__"
+              },
+              "x": 1428,
+              "y": 277,
+              "w": 95,
+              "path": "M 1335 250 C 1358 250, 1358 277, 1380 277",
+              "code": "var proto = { role: 'user' }\nvar dev = {}\nObject.setPrototypeOf(proto, null)\nObject.setPrototypeOf(dev, proto)\ndev.__proto__ // undefined",
+              "desc": {
+                "ru": "Не собственное свойство объекта, а пара get/set на Object.prototype. Устарел и не работает, если Object.prototype нет в цепочке. Присваивать его — антипаттерн.",
+                "ua": "Не власна властивість об’єкта, а пара get/set на Object.prototype. Застарів і не працює, якщо Object.prototype немає в ланцюжку. Присвоювати його — антипатерн.",
+                "eng": "Not an own property of the object but a get/set pair on Object.prototype. Outdated, and it does not work when Object.prototype is not in the chain. Assigning to it is an anti-pattern."
+              },
+              "anchor": "Object.setPrototypeOf"
+            }
+          ]
+        },
+        {
+          "id": "b2-3",
+          "title": {
+            "ru": "OLOO",
+            "ua": "OLOO",
+            "eng": "OLOO"
+          },
+          "x": 1210,
+          "y": 400,
+          "w": 90,
+          "path": "M 1130 290 C 1150 290, 1142 400, 1165 400",
+          "items": [
+            {
+              "title": {
+                "ru": "Объекты-делегаты",
+                "ua": "Об’єкти-делегати",
+                "eng": "Delegate objects"
+              },
+              "x": 1453,
+              "y": 373,
+              "w": 145,
+              "path": "M 1255 400 C 1283 400, 1283 373, 1380 373",
+              "code": "var proto = {\n  hello () { return 'Hi, ' + this.name }\n}\nvar ann = Object.create(proto)\nann.name = 'Ann'\nann.hello() // 'Hi, Ann'",
+              "desc": {
+                "ru": "Objects Linked to Other Objects: без конструкторов и new — равноправные объекты, связанные через Object.create().",
+                "ua": "Objects Linked to Other Objects: без конструкторів і new — рівноправні об’єкти, пов’язані через Object.create().",
+                "eng": "Objects Linked to Other Objects: no constructors and no new — equal objects linked with Object.create()."
+              },
+              "anchor": "OLOO"
+            },
+            {
+              "title": {
+                "ru": "Общий массив — ловушка",
+                "ua": "Спільний масив — пастка",
+                "eng": "A shared array is a trap"
+              },
+              "x": 1480,
+              "y": 427,
+              "w": 200,
+              "path": "M 1255 400 C 1283 400, 1283 427, 1380 427",
+              "code": "var proto = { items: [] }\nvar ann = Object.create(proto)\nvar bob = Object.create(proto)\nann.items.push('book')\nbob.items // ['book']",
+              "desc": {
+                "ru": "Изменяемые данные в прототипе общие для всех: элемент, добавленный через один объект, виден во всех. Свои данные нужны каждому объекту собственные.",
+                "ua": "Змінювані дані в прототипі спільні для всіх: елемент, доданий через один об’єкт, видно в усіх. Свої дані кожному об’єкту потрібні власні.",
+                "eng": "Mutable data in the prototype is shared by all: an element added through one object shows up in every one. Each object needs data of its own."
+              },
+              "anchor": "OLOO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": {
+        "ru": "3. Что делает new",
+        "ua": "3. Що робить new",
+        "eng": "3. What new does"
+      },
+      "x": 1040,
+      "y": 740,
+      "w": 190,
+      "path": "M 870 595 C 920 690, 960 740, 1040 740",
+      "colour": "#7C3AED",
+      "tint": "#F5F3FF",
+      "line": "#C4B5FD",
+      "groups": [
+        {
+          "id": "b3-1",
+          "title": {
+            "ru": "Конструктор",
+            "ua": "Конструктор",
+            "eng": "Constructor"
+          },
+          "x": 1228,
+          "y": 620,
+          "w": 115,
+          "path": "M 1135 740 C 1155 740, 1147 620, 1170 620",
+          "items": [
+            {
+              "title": {
+                "ru": "[[Call]] и [[Construct]]",
+                "ua": "[[Call]] і [[Construct]]",
+                "eng": "[[Call]] and [[Construct]]"
+              },
+              "x": 1435,
+              "y": 593,
+              "w": 210,
+              "path": "M 1285 620 C 1308 620, 1308 593, 1330 593",
+              "code": "User('Ann')     // [[Call]]\nnew User('Ann') // [[Construct]]",
+              "desc": {
+                "ru": "Внутренние методы функции: [[Call]] движок выполняет при обычном вызове, [[Construct]] — при вызове с new. Конструктором функцию делает [[Construct]].",
+                "ua": "Внутрішні методи функції: [[Call]] движок виконує під час звичайного виклику, [[Construct]] — під час виклику з new. Конструктором функцію робить [[Construct]].",
+                "eng": "Internal methods of a function: the engine runs [[Call]] on an ordinary call and [[Construct]] on a call with new. [[Construct]] is what makes a function a constructor."
+              },
+              "anchor": "What_new_does"
+            },
+            {
+              "title": {
+                "ru": "Нет [[Construct]]",
+                "ua": "Немає [[Construct]]",
+                "eng": "No [[Construct]]"
+              },
+              "x": 1413,
+              "y": 647,
+              "w": 165,
+              "path": "M 1285 620 C 1308 620, 1308 647, 1330 647",
+              "code": "new parseInt('5')\n// TypeError: parseInt is not a constructor",
+              "desc": {
+                "ru": "У функций, которые конструкторами не задуманы, [[Construct]] нет: вызов с new заканчивается TypeError.",
+                "ua": "У функцій, які конструкторами не задумані, [[Construct]] немає: виклик із new закінчується TypeError.",
+                "eng": "Functions not meant as constructors have no [[Construct]]: a call with new ends in a TypeError."
+              },
+              "anchor": "What_new_does"
+            }
+          ]
+        },
+        {
+          "id": "b3-2",
+          "title": {
+            "ru": "Шаги 4–6",
+            "ua": "Кроки 4–6",
+            "eng": "Steps 4–6"
+          },
+          "x": 1220,
+          "y": 770,
+          "w": 100,
+          "path": "M 1135 740 C 1155 740, 1147 770, 1170 770",
+          "items": [
+            {
+              "title": {
+                "ru": "4. Объект с [[Prototype]]",
+                "ua": "4. Об’єкт із [[Prototype]]",
+                "eng": "4. An object with [[Prototype]]"
+              },
+              "x": 1453,
+              "y": 716,
+              "w": 245,
+              "path": "M 1270 770 C 1298 770, 1298 716, 1330 716",
+              "code": "var byHand = Object.create(User.prototype) // 4",
+              "desc": {
+                "ru": "Движок создаёт пустой объект, чей [[Prototype]] с рождения ссылается на User.prototype — как при Object.create(User.prototype).",
+                "ua": "Движок створює порожній об’єкт, чий [[Prototype]] з народження посилається на User.prototype — як при Object.create(User.prototype).",
+                "eng": "The engine creates an empty object whose [[Prototype]] refers to User.prototype from birth — as with Object.create(User.prototype)."
+              },
+              "anchor": "What_new_does"
+            },
+            {
+              "title": {
+                "ru": "5. Наш код: this",
+                "ua": "5. Наш код: this",
+                "eng": "5. Our code: this"
+              },
+              "x": 1405,
+              "y": 770,
+              "w": 150,
+              "path": "M 1270 770 L 1330 770",
+              "code": "function User (name) {\n  this.name = name // 5\n}",
+              "desc": {
+                "ru": "Движок вызывает функцию, и this в ней — новый объект. Это единственный шаг, на котором работает наш код.",
+                "ua": "Движок викликає функцію, і this у ній — новий об’єкт. Це єдиний крок, на якому працює наш код.",
+                "eng": "The engine calls the function, and this inside it is the new object. This is the only step where our code works."
+              },
+              "anchor": "What_new_does"
+            },
+            {
+              "title": {
+                "ru": "6. Значение выражения",
+                "ua": "6. Значення виразу",
+                "eng": "6. The value"
+              },
+              "x": 1418,
+              "y": 824,
+              "w": 175,
+              "path": "M 1270 770 C 1298 770, 1298 824, 1330 824",
+              "code": "function Strange () {\n  this.name = 'lost'\n  return { name: 'returned' }\n}\nnew Strange().name // 'returned'",
+              "desc": {
+                "ru": "Если функция вернула объект, значением выражения становится он; иначе — объект из шага 4. Примитив движок игнорирует.",
+                "ua": "Якщо функція повернула об’єкт, значенням виразу стає він; інакше — об’єкт із кроку 4. Примітив движок ігнорує.",
+                "eng": "If the function returned an object, that object is the value of the expression; otherwise it is the object from step 4. A primitive is ignored."
+              },
+              "anchor": "What_new_does"
+            }
+          ]
+        },
+        {
+          "id": "b3-3",
+          "title": {
+            "ru": "Без new",
+            "ua": "Без new",
+            "eng": "Without new"
+          },
+          "x": 1228,
+          "y": 920,
+          "w": 115,
+          "path": "M 1135 740 C 1155 740, 1147 920, 1170 920",
+          "items": [
+            {
+              "title": {
+                "ru": "Забыли new",
+                "ua": "Забули new",
+                "eng": "Forgot new"
+              },
+              "x": 1380,
+              "y": 893,
+              "w": 100,
+              "path": "M 1285 920 C 1308 920, 1308 893, 1330 893",
+              "code": "function Point (x, y) {\n  this.x = x\n  this.y = y\n}\nvar p = Point(1, 2)\np // undefined",
+              "desc": {
+                "ru": "Движок выполнит обычный [[Call]]: новый объект не создаётся, this указывает на глобальный объект, функция возвращает undefined.",
+                "ua": "Движок виконає звичайний [[Call]]: новий об’єкт не створюється, this вказує на глобальний об’єкт, функція повертає undefined.",
+                "eng": "The engine runs an ordinary [[Call]]: no new object is created, this points to the global object, and the function returns undefined."
+              },
+              "anchor": "What_new_does"
+            },
+            {
+              "title": {
+                "ru": "Литерал объекта",
+                "ua": "Літерал об’єкта",
+                "eng": "Object literal"
+              },
+              "x": 1398,
+              "y": 947,
+              "w": 135,
+              "path": "M 1285 920 C 1308 920, 1308 947, 1330 947",
+              "code": "var cup = {}\nObject.getPrototypeOf(cup) === Object.prototype // true",
+              "desc": {
+                "ru": "Наследник и без new: объект, записанный литералом, с рождения наследует от Object.prototype.",
+                "ua": "Спадкоємець і без new: об’єкт, записаний літералом, із народження успадковує від Object.prototype.",
+                "eng": "An heir without new: an object written as a literal inherits from Object.prototype from birth."
+              },
+              "anchor": "prototype"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "title": {
+        "ru": "4. Встроенные и хост",
+        "ua": "4. Вбудовані та хост",
+        "eng": "4. Built-in and host"
+      },
+      "x": 560,
+      "y": 740,
+      "w": 220,
+      "path": "M 730 595 C 680 690, 640 740, 560 740",
+      "colour": "#0284C7",
+      "tint": "#F0F9FF",
+      "line": "#7DD3FC",
+      "groups": [
+        {
+          "id": "b4-1",
+          "title": {
+            "ru": "Встроенные",
+            "ua": "Вбудовані",
+            "eng": "Built-in"
+          },
+          "x": 360,
+          "y": 600,
+          "w": 110,
+          "path": "M 450 740 C 430 740, 438 600, 415 600",
+          "items": [
+            {
+              "title": {
+                "ru": "Array, Date, Error…",
+                "ua": "Array, Date, Error…",
+                "eng": "Array, Date, Error…"
+              },
+              "x": 118,
+              "y": 573,
+              "w": 165,
+              "path": "M 305 600 C 277 600, 277 573, 200 573",
+              "code": "Object.getPrototypeOf(new Date()) === Date.prototype // true",
+              "desc": {
+                "ru": "Конструкторы из спецификации ECMAScript: они есть в любом движке. Их экземпляры наследуют от Array.prototype, Date.prototype и так далее.",
+                "ua": "Конструктори зі специфікації ECMAScript: вони є в будь-якому движку. Їхні екземпляри успадковують від Array.prototype, Date.prototype і так далі.",
+                "eng": "Constructors from the ECMAScript specification: every engine has them. Their instances inherit from Array.prototype, Date.prototype and so on."
+              },
+              "anchor": "Built-in_constructors"
+            },
+            {
+              "title": {
+                "ru": "Math, JSON — не функции",
+                "ua": "Math, JSON — не функції",
+                "eng": "Math, JSON: not functions"
+              },
+              "x": 98,
+              "y": 627,
+              "w": 205,
+              "path": "M 305 600 C 277 600, 277 627, 200 627",
+              "code": "typeof Math // 'object'\nnew Math()\n// TypeError: Math is not a constructor",
+              "desc": {
+                "ru": "Math, JSON и Reflect — встроенные объекты, а не функции: их не вызывают и не создают через new.",
+                "ua": "Math, JSON і Reflect — вбудовані об’єкти, а не функції: їх не викликають і не створюють через new.",
+                "eng": "Math, JSON and Reflect are built-in objects, not functions: they are neither called nor created with new."
+              },
+              "anchor": "Built-in_constructors"
+            }
+          ]
+        },
+        {
+          "id": "b4-2",
+          "title": {
+            "ru": "Object — «Адам»",
+            "ua": "Object — «Адам»",
+            "eng": "Object, the ‘Adam’"
+          },
+          "x": 330,
+          "y": 740,
+          "w": 170,
+          "path": "M 450 740 C 430 740, 438 740, 415 740",
+          "items": [
+            {
+              "title": {
+                "ru": "Конец цепочки",
+                "ua": "Кінець ланцюжка",
+                "eng": "The end of the chain"
+              },
+              "x": 115,
+              "y": 713,
+              "w": 170,
+              "path": "M 245 740 C 223 740, 223 713, 200 713",
+              "code": "Object.getPrototypeOf(Object.prototype) // null\nObject.prototype.constructor === Object // true",
+              "desc": {
+                "ru": "Сундук Object.prototype замыкает цепочку почти любого объекта, его [[Prototype]] — null. Сам «дедушка» Object в цепочке не стоит: до него ведёт ссылка constructor из сундука.",
+                "ua": "Скриня Object.prototype замикає ланцюжок майже будь-якого об’єкта, її [[Prototype]] — null. Сам «дідусь» Object у ланцюжку не стоїть: до нього веде посилання constructor зі скрині.",
+                "eng": "The Object.prototype chest closes the chain of almost every object; its [[Prototype]] is null. The ‘grandfather’ Object himself is not in the chain: the constructor reference in the chest leads to him."
+              },
+              "anchor": "Built-in_constructors"
+            },
+            {
+              "title": {
+                "ru": "Статические методы",
+                "ua": "Статичні методи",
+                "eng": "Static methods"
+              },
+              "x": 123,
+              "y": 767,
+              "w": 155,
+              "path": "M 245 740 C 223 740, 223 767, 200 767",
+              "code": "var orphan = Object.create(null)\norphan.name = 'Piter'\nObject.hasOwn(orphan, 'name') // true",
+              "desc": {
+                "ru": "Инструменты самого Object, а не сундука: работают снаружи с любым объектом, даже с «сиротой». Object.hasOwn() надёжнее унаследованного hasOwnProperty().",
+                "ua": "Інструменти самого Object, а не скрині: працюють ззовні з будь-яким об’єктом, навіть із «сиротою». Object.hasOwn() надійніший за успадкований hasOwnProperty().",
+                "eng": "Tools of Object himself, not of the chest: they work from outside on any object, even an ‘orphan’. Object.hasOwn() is safer than the inherited hasOwnProperty()."
+              },
+              "anchor": "Built-in_constructors"
+            }
+          ]
+        },
+        {
+          "id": "b4-3",
+          "title": {
+            "ru": "Хост",
+            "ua": "Хост",
+            "eng": "Host"
+          },
+          "x": 370,
+          "y": 880,
+          "w": 90,
+          "path": "M 450 740 C 430 740, 438 880, 415 880",
+          "items": [
+            {
+              "title": {
+                "ru": "Браузер и Node.js",
+                "ua": "Браузер і Node.js",
+                "eng": "Browser and Node.js"
+              },
+              "x": 118,
+              "y": 853,
+              "w": 165,
+              "path": "M 325 880 C 297 880, 297 853, 200 853",
+              "code": "",
+              "desc": {
+                "ru": "Хост-конструкторы и хост-объекты даёт не язык, а программа-хозяин, в которой запущен JavaScript: браузер или Node.js. Но и их цепочки прототипов сходятся к Object.prototype.",
+                "ua": "Хост-конструктори та хост-об’єкти дає не мова, а програма-господар, у якій запущено JavaScript: браузер або Node.js. Але і їхні ланцюжки прототипів сходяться до Object.prototype.",
+                "eng": "Host constructors and host objects come not from the language but from the host program JavaScript runs in: the browser or Node.js. Their prototype chains still meet at Object.prototype."
+              },
+              "anchor": "Host_constructors"
+            },
+            {
+              "title": {
+                "ru": "console",
+                "ua": "console",
+                "eng": "console"
+              },
+              "x": 155,
+              "y": 907,
+              "w": 90,
+              "path": "M 325 880 C 297 880, 297 907, 200 907",
+              "code": "var ok = false\nconsole[ok ? 'info' : 'error']('mail')",
+              "desc": {
+                "ru": "Хост-объект, с которым мы работаем с начала курса. Его методы можно перебрать через for...in и вызвать по имени в квадратных скобках — имя можно вычислить.",
+                "ua": "Хост-об’єкт, з яким ми працюємо від початку курсу. Його методи можна перебрати через for...in і викликати за ім’ям у квадратних дужках — ім’я можна обчислити.",
+                "eng": "The host object we have used since the start of the course. Its methods can be listed with for...in and called by name in square brackets, so the name can be computed."
+              },
+              "anchor": "Host_constructors"
+            }
+          ]
+        },
+        {
+          "id": "b4-4",
+          "title": {
+            "ru": "Кто первый?",
+            "ua": "Хто перший?",
+            "eng": "Which is first?"
+          },
+          "x": 340,
+          "y": 1020,
+          "w": 150,
+          "path": "M 450 740 C 430 740, 438 1020, 415 1020",
+          "items": [
+            {
+              "title": {
+                "ru": "Object и Function",
+                "ua": "Object і Function",
+                "eng": "Object and Function"
+              },
+              "x": 118,
+              "y": 1020,
+              "w": 165,
+              "path": "M 265 1020 L 200 1020",
+              "code": "getPrototypeChain(Object)\n// 'Function.prototype → Object.prototype → null'",
+              "desc": {
+                "ru": "Движок создаёт Object.prototype, потом Function.prototype, потом сами функции Function и Object. Object — функция, поэтому наследует от Function.prototype.",
+                "ua": "Движок створює Object.prototype, потім Function.prototype, потім самі функції Function і Object. Object — функція, тому успадковує від Function.prototype.",
+                "eng": "The engine creates Object.prototype, then Function.prototype, then the functions Function and Object. Object is a function, so it inherits from Function.prototype."
+              },
+              "anchor": "Constructors_Object_and_Function:_which_is_first?"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "links": []
+}
