@@ -1,6 +1,7 @@
 const section = document.body
 
-fetch('http://api.ipstack.com/134.201.250.155?access_key=e3f9d2a948e477f33986eb0ad4bf0815')
+// ключ доступа — свой, со страницы ipstack.com/dashboard; в код, который видят другие, его не кладут
+fetch('https://api.ipstack.com/134.201.250.155?access_key=YOUR_ACCESS_KEY')
   .then(response => response.json())
   .then(response => Object.keys(response).forEach(prop => {
     console.log(prop)
