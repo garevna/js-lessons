@@ -68,7 +68,7 @@ _________________
 {{p19}}
 
 ~~~html
-<script src="https://cdn.rawgit.com/chrisveness/crypto/4e93a4d/sha256.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/chrisveness/crypto@4e93a4d/sha256.js"></script>
 ~~~
 
 {{p20}}

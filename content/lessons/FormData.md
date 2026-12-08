@@ -48,7 +48,7 @@ _____________________________________
 
 ~~~~html
 <head>
-  <script src="https://cdn.rawgit.com/chrisveness/crypto/4e93a4d/sha256.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/chrisveness/crypto@4e93a4d/sha256.js"></script>
 </head>
 <body>
   <section id="registration-section">
