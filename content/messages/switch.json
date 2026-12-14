@@ -1,12 +1,397 @@
 {
   "p1": {
     "ru": "Оператор  **switch** предназначен для ветвления кода на несколько веток в зависимости от значения _выражения_, передаваемого ему в качестве операнда",
-    "eng": "",
-    "ua": ""
+    "eng": "The **switch** operator is used to branch code into several paths depending on the value of the _expression_ passed to it as an operand",
+    "ua": "Оператор **switch** призначений для розгалуження коду на кілька гілок залежно від значення _виразу_, що передається йому як операнд"
   },
-  "p2": {
-    "ru": "[![ico-25 cap] Пример в песочнице](https://jsfiddle.net/garevna/g4roemnL/27/)",
-    "eng": "",
-    "ua": ""
+  "winter": {
+    "ru": "Зима",
+    "eng": "Winter",
+    "ua": "Зима"
+  },
+  "spring": {
+    "ru": "Весна",
+    "eng": "Spring",
+    "ua": "Весна"
+  },
+  "summer": {
+    "ru": "Лето",
+    "eng": "Summer",
+    "ua": "Літо"
+  },
+  "autumn": {
+    "ru": "Осень",
+    "eng": "Autumn",
+    "ua": "Осінь"
+  },
+  "winter_words": {
+    "ru": "'снег', 'елка', 'каток', 'шуба'",
+    "eng": "'snow', 'Christmas tree', 'ice rink', 'fur coat'",
+    "ua": "'сніг', 'ялинка', 'ковзанка', 'шуба'"
+  },
+  "spring_words": {
+    "ru": "'капель', 'ласточки', 'подснежники', 'цветение'",
+    "eng": "'drops of rain', 'swallows', 'snowdrops', 'blooming'",
+    "ua": "'краплі', 'ластівки', 'проліски', 'цвітіння'"
+  },
+  "summer_words": {
+    "ru": "'жара', 'речка', 'отпуск', 'каникулы'",
+    "eng": "'heat', 'river', 'holiday', 'summer holidays'",
+    "ua": "'спека', 'річка', 'відпустка', 'канікули'"
+  },
+  "autumn_words": {
+    "ru": "'школа', 'листопад', 'урожай', 'дождь'",
+    "eng": "'school', 'falling leaves', 'harvest', 'rain'",
+    "ua": "'школа', 'опадання листя', 'урожай', 'дощ'"
+  },
+  "howTitle": {
+    "ru": "Как движок выполняет switch",
+    "eng": "How the engine executes switch",
+    "ua": "Як рушій виконує switch"
+  },
+  "howIntro": {
+    "ru": "Встретив **~switch~**, движок делает следующее:",
+    "eng": "When the engine meets **~switch~**, it does the following:",
+    "ua": "Зустрівши **~switch~**, рушій робить таке:"
+  },
+  "how1": {
+    "ru": "1. Вычисляет значение _выражения_ в круглых скобках. Это происходит один раз.",
+    "eng": "1. It evaluates the _expression_ in the parentheses. This happens once.",
+    "ua": "1. Обчислює значення _виразу_ в круглих дужках. Це відбувається один раз."
+  },
+  "how2": {
+    "ru": "2. Идёт по меткам **case** сверху вниз и сравнивает полученное значение со значением каждой метки — так же, как оператор **===**.",
+    "eng": "2. It goes down the **case** labels from top to bottom and compares that value with the value of each label, the same way the **===** operator does.",
+    "ua": "2. Іде мітками **case** згори вниз і порівнює отримане значення зі значенням кожної мітки — так само, як оператор **===**."
+  },
+  "how3": {
+    "ru": "3. Найдя совпадение, перестаёт сравнивать и выполняет код от этой метки вниз, строка за строкой.",
+    "eng": "3. Having found a match, it stops comparing and executes the code from that label down, line by line.",
+    "ua": "3. Знайшовши збіг, перестає порівнювати й виконує код від цієї мітки вниз, рядок за рядком."
+  },
+  "how4": {
+    "ru": "4. Встретив **break**, выходит из **switch**.",
+    "eng": "4. Having met **break**, it leaves the **switch**.",
+    "ua": "4. Зустрівши **break**, виходить зі **switch**."
+  },
+  "how5": {
+    "ru": "5. Если не совпала ни одна метка, переходит к **default**. Если и его нет, движок просто выходит из **switch**.",
+    "eng": "5. If no label has matched, it goes to **default**. If there is no **default** either, the engine simply leaves the **switch**.",
+    "ua": "5. Якщо не збіглася жодна мітка, переходить до **default**. Якщо і його немає, рушій просто виходить зі **switch**."
+  },
+  "strict": {
+    "ru": "![ico-25 warn] Сравнение строгое: движок не приводит типы. Для него строка **~'2'~** и число **~2~** — разные значения:",
+    "eng": "![ico-25 warn] The comparison is strict: the engine does not convert types. To it, the string **~'2'~** and the number **~2~** are different values:",
+    "ua": "![ico-25 warn] Порівняння суворе: рушій не приводить типи. Для нього рядок **~'2'~** і число **~2~** — різні значення:"
+  },
+  "groupTitle": {
+    "ru": "Несколько меток подряд",
+    "eng": "Several labels in a row",
+    "ua": "Кілька міток поспіль"
+  },
+  "group": {
+    "ru": "Если для нескольких значений нужно сделать одно и то же, метки **~case~** ставят одну за другой:",
+    "eng": "When several values call for the same action, the **~case~** labels are put one after another:",
+    "ua": "Якщо для кількох значень потрібно зробити те саме, мітки **~case~** ставлять одну за одною:"
+  },
+  "groupNote": {
+    "ru": "Совпала, например, метка **~case 12~**. Движок начинает выполнять код от неё вниз и доходит до присваивания. Метки **~case 1~** и **~case 2~**, которые стоят на пути, он уже не сравнивает.",
+    "eng": "Suppose **~case 12~** has matched. The engine starts executing the code from there down and reaches the assignment. The labels **~case 1~** and **~case 2~** stand in its way, but it no longer compares them.",
+    "ua": "Збіглася, наприклад, мітка **~case 12~**. Рушій починає виконувати код від неї вниз і доходить до присвоєння. Мітки **~case 1~** і **~case 2~**, що стоять на шляху, він уже не порівнює."
+  },
+  "breakTitle": {
+    "ru": "Зачем нужен break",
+    "eng": "What break is for",
+    "ua": "Навіщо потрібен break"
+  },
+  "break1": {
+    "ru": "Метка **~case~** показывает движку только место, с которого начать. Где закончить, говорит **~break~**. Если его нет, движок «проваливается» в код следующей ветки и выполняет его тоже.",
+    "eng": "A **~case~** label only shows the engine where to start. Where to stop is said by **~break~**. Without it the engine \"falls through\" into the code of the next branch and executes that as well.",
+    "ua": "Мітка **~case~** показує рушію лише місце, з якого почати. Де закінчити, каже **~break~**. Якщо його немає, рушій «провалюється» в код наступної гілки й виконує його теж."
+  },
+  "break2": {
+    "ru": "Чаще всего пропущенный **~break~** — это ошибка. Но иногда «проваливание» — именно то, что нужно. Вот программа кофейного автомата. Эспрессо — это кофе, латте — кофе с молоком, а капучино — кофе с молоком и пенкой:",
+    "eng": "Most often a missing **~break~** is a mistake. But sometimes falling through is exactly what is needed. Here is the program of a coffee machine. An espresso is coffee, a latte is coffee with milk, and a cappuccino is coffee with milk and foam:",
+    "ua": "Найчастіше пропущений **~break~** — це помилка. Але іноді «провалювання» — саме те, що потрібно. Ось програма кавового автомата. Еспресо — це кава, лате — кава з молоком, а капучино — кава з молоком і пінкою:"
+  },
+  "break3": {
+    "ru": "Автомат работает неправильно: вместо капучино наливает одну пенку. Запусти его, посмотри, как движок идёт по коду, и убери лишние **~break~**:",
+    "eng": "The machine works incorrectly: instead of a cappuccino it pours foam alone. Run it, watch how the engine goes through the code, and take out the needless **~break~**s:",
+    "ua": "Автомат працює неправильно: замість капучино наливає саму пінку. Запусти його, подивися, як рушій іде кодом, і прибери зайві **~break~**:"
+  },
+  "break4": {
+    "ru": "![ico-25 warn] Если **~break~** пропущен намеренно, оставь на его месте комментарий. Иначе тот, кто будет читать код после тебя, решит, что это ошибка, и «починит» её.",
+    "eng": "![ico-25 warn] If a **~break~** is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and \"fix\" it.",
+    "ua": "![ico-25 warn] Якщо **~break~** пропущено навмисно, залиш на його місці коментар. Інакше той, хто читатиме код після тебе, вирішить, що це помилка, і «полагодить» її."
+  },
+  "test01Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test01Variant1": {
+    "ru": "A",
+    "eng": "A",
+    "ua": "A"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Так было бы при сравнении с приведением типов, как у **==**. Но **switch** сравнивает строго: **5 === '5'** — это **false**.",
+    "eng": "Incorrect. That is what a comparison with type conversion would give, as with **==**. But **switch** compares strictly: **5 === '5'** is **false**.",
+    "ua": "Неправильно. Так було б за порівняння з приведенням типів, як у **==**. Але **switch** порівнює суворо: **5 === '5'** — це **false**."
+  },
+  "test01Variant2": {
+    "ru": "B",
+    "eng": "B",
+    "ua": "B"
+  },
+  "test01Variant2Answer": {
+    "ru": "Верно! Число **5** движок пропускает: типы разные. Совпадает вторая метка, строка **'5'**.",
+    "eng": "That’s right! The engine passes the number **5** by: the types differ. The second label matches, the string **'5'**.",
+    "ua": "Правильно! Число **5** рушій пропускає: типи різні. Збігається друга мітка, рядок **'5'**."
+  },
+  "test01Variant3": {
+    "ru": "A, B",
+    "eng": "A, B",
+    "ua": "A, B"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. Движок находит одно совпадение. К тому же в каждой ветке стоит **break**, и из первой ветки во вторую движок не попал бы.",
+    "eng": "Incorrect. The engine finds one match. Besides, every branch has a **break**, so it could not get from the first branch into the second.",
+    "ua": "Неправильно. Рушій знаходить один збіг. До того ж у кожній гілці стоїть **break**, і з першої гілки до другої рушій не потрапив би."
+  },
+  "test01Variant4": {
+    "ru": "C",
+    "eng": "C",
+    "ua": "C"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. К **default** движок переходит, только если не совпала ни одна метка. Здесь есть **case '5'**.",
+    "eng": "Incorrect. The engine goes to **default** only if no label has matched. Here there is **case '5'**.",
+    "ua": "Неправильно. До **default** рушій переходить, лише якщо не збіглася жодна мітка. Тут є **case '5'**."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "B",
+    "eng": "B",
+    "ua": "B"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. Так было бы, если бы после **console.log('B')** стоял **break**. Его нет, и движок идёт дальше.",
+    "eng": "Incorrect. That would be so if **console.log('B')** were followed by **break**. It is not, and the engine goes on.",
+    "ua": "Неправильно. Так було б, якби після **console.log('B')** стояв **break**. Його немає, і рушій іде далі."
+  },
+  "test02Variant2": {
+    "ru": "A, B, C",
+    "eng": "A, B, C",
+    "ua": "A, B, C"
+  },
+  "test02Variant2Answer": {
+    "ru": "Неверно. Метка **case 1** не совпала, и её код движок пропускает. Выполнение начинается с **case 2**.",
+    "eng": "Incorrect. The label **case 1** did not match, so the engine skips its code. Execution starts at **case 2**.",
+    "ua": "Неправильно. Мітка **case 1** не збіглася, і її код рушій пропускає. Виконання починається з **case 2**."
+  },
+  "test02Variant3": {
+    "ru": "B, C",
+    "eng": "B, C",
+    "ua": "B, C"
+  },
+  "test02Variant3Answer": {
+    "ru": "Верно! Движок входит в **case 2**, не встречает **break** и «проваливается» в код **case 3**. Там стоит **break**, и движок выходит из **switch**.",
+    "eng": "That’s right! The engine enters at **case 2**, meets no **break** and falls through into the code of **case 3**. There is a **break** there, and the engine leaves the **switch**.",
+    "ua": "Правильно! Рушій входить у **case 2**, не зустрічає **break** і «провалюється» в код **case 3**. Там стоїть **break**, і рушій виходить зі **switch**."
+  },
+  "test02Variant4": {
+    "ru": "B, C, D",
+    "eng": "B, C, D",
+    "ua": "B, C, D"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. До **default** движок не дойдёт: его остановит **break** в ветке **case 3**.",
+    "eng": "Incorrect. The engine will not get as far as **default**: the **break** in the **case 3** branch stops it.",
+    "ua": "Неправильно. До **default** рушій не дійде: його зупинить **break** у гілці **case 3**."
+  },
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "A",
+    "eng": "A",
+    "ua": "A"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. С **default** движок действительно начнёт, но **break** там нет, и он пойдёт дальше вниз.",
+    "eng": "Incorrect. The engine does start from **default**, but there is no **break** there, and it goes on down.",
+    "ua": "Неправильно. З **default** рушій справді почне, але **break** там немає, і він піде далі вниз."
+  },
+  "test03Variant2": {
+    "ru": "A, B",
+    "eng": "A, B",
+    "ua": "A, B"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! Движок проверил все метки, совпадения не нашёл и перешёл к **default**, где бы тот ни стоял. Отсюда он идёт вниз, как от любой метки, до первого **break**.",
+    "eng": "That’s right! The engine checked all the labels, found no match and went to **default**, wherever it stands. From there it goes down, as from any label, to the first **break**.",
+    "ua": "Правильно! Рушій перевірив усі мітки, збігу не знайшов і перейшов до **default**, де б той не стояв. Звідси він іде вниз, як від будь-якої мітки, до першого **break**."
+  },
+  "test03Variant3": {
+    "ru": "A, B, C",
+    "eng": "A, B, C",
+    "ua": "A, B, C"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Сначала движок встретит **break** в ветке **case 'coffee'** и выйдет из **switch**.",
+    "eng": "Incorrect. Before that the engine meets the **break** in the **case 'coffee'** branch and leaves the **switch**.",
+    "ua": "Неправильно. Спершу рушій зустріне **break** у гілці **case 'coffee'** і вийде зі **switch**."
+  },
+  "test03Variant4": {
+    "ru": "Ничего: **default** должен стоять последним",
+    "eng": "Nothing: **default** has to come last",
+    "ua": "Нічого: **default** має стояти останнім"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. **default** может стоять где угодно. Последним его пишут по привычке: так понятнее тому, кто читает код.",
+    "eng": "Incorrect. **default** may stand anywhere. It is written last out of habit: that is clearer to whoever reads the code.",
+    "ua": "Неправильно. **default** може стояти будь-де. Останнім його пишуть за звичкою: так зрозуміліше тому, хто читає код."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "A",
+    "eng": "A",
+    "ua": "A"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. **NaN === NaN** — это **false**: **NaN** не равен ничему, даже самому себе. Метка **case NaN** не совпадёт никогда.",
+    "eng": "Incorrect. **NaN === NaN** is **false**: **NaN** equals nothing, not even itself. The label **case NaN** never matches.",
+    "ua": "Неправильно. **NaN === NaN** — це **false**: **NaN** не дорівнює нічому, навіть самому собі. Мітка **case NaN** не збіжиться ніколи."
+  },
+  "test04Variant2": {
+    "ru": "B",
+    "eng": "B",
+    "ua": "B"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Движок сравнивает строго, а **NaN === NaN** — это **false**. Метка не совпала, и движок перешёл к **default**.",
+    "eng": "That’s right! The engine compares strictly, and **NaN === NaN** is **false**. The label did not match, and the engine went to **default**.",
+    "ua": "Правильно! Рушій порівнює суворо, а **NaN === NaN** — це **false**. Мітка не збіглася, і рушій перейшов до **default**."
+  },
+  "test04Variant3": {
+    "ru": "A, B",
+    "eng": "A, B",
+    "ua": "A, B"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Даже если бы первая метка совпала, движок остановил бы **break**.",
+    "eng": "Incorrect. Even if the first label had matched, the **break** would have stopped the engine.",
+    "ua": "Неправильно. Навіть якби перша мітка збіглася, рушій зупинив би **break**."
+  },
+  "test04Variant4": {
+    "ru": "Ошибка: **NaN** нельзя писать в **case**",
+    "eng": "An error: **NaN** cannot be written in **case**",
+    "ua": "Помилка: **NaN** не можна писати в **case**"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Писать можно, ошибки не будет. Просто такая метка бесполезна: она никогда не совпадёт.",
+    "eng": "Incorrect. It can, and there will be no error. Such a label is merely useless: it never matches.",
+    "ua": "Неправильно. Писати можна, помилки не буде. Просто така мітка марна: вона ніколи не збіжиться."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "A",
+    "eng": "A",
+    "ua": "A"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. В **if** число **15** сработало бы как **true**, но здесь движок сравнивает строго: **true === 15** — это **false**.",
+    "eng": "Incorrect. In an **if** the number **15** would work as **true**, but here the engine compares strictly: **true === 15** is **false**.",
+    "ua": "Неправильно. В **if** число **15** спрацювало б як **true**, але тут рушій порівнює суворо: **true === 15** — це **false**."
+  },
+  "test05Variant2": {
+    "ru": "B",
+    "eng": "B",
+    "ua": "B"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! После **case** может стоять любое выражение. Движок вычисляет **age < 18**, получает **true**, и **true === true**.",
+    "eng": "That’s right! Any expression may follow **case**. The engine evaluates **age < 18**, gets **true**, and **true === true**.",
+    "ua": "Правильно! Після **case** може стояти будь-який вираз. Рушій обчислює **age < 18**, отримує **true**, і **true === true**."
+  },
+  "test05Variant3": {
+    "ru": "C",
+    "eng": "C",
+    "ua": "C"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Метка **age < 18** совпадает: её значение — **true**, такое же, как в круглых скобках.",
+    "eng": "Incorrect. The label **age < 18** matches: its value is **true**, the same as in the parentheses.",
+    "ua": "Неправильно. Мітка **age < 18** збігається: її значення — **true**, таке саме, як у круглих дужках."
+  },
+  "test05Variant4": {
+    "ru": "Ошибка: в **case** может быть только число или строка",
+    "eng": "An error: **case** takes only a number or a string",
+    "ua": "Помилка: у **case** може бути лише число або рядок"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. После **case** может стоять любое выражение, движок вычислит его значение.",
+    "eng": "Incorrect. Any expression may follow **case**; the engine evaluates it.",
+    "ua": "Неправильно. Після **case** може стояти будь-який вираз, рушій обчислить його значення."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "10",
+    "eng": "10",
+    "ua": "10"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. Ветка **case 'apple'** не выполнялась: **'kiwi' === 'apple'** — это **false**.",
+    "eng": "Incorrect. The **case 'apple'** branch was not executed: **'kiwi' === 'apple'** is **false**.",
+    "ua": "Неправильно. Гілка **case 'apple'** не виконувалася: **'kiwi' === 'apple'** — це **false**."
+  },
+  "test06Variant2": {
+    "ru": "20",
+    "eng": "20",
+    "ua": "20"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Последняя ветка — это не запасной вариант. Для него нужна метка **default**, а её здесь нет.",
+    "eng": "Incorrect. The last branch is not a fallback. That takes a **default** label, and there is none here.",
+    "ua": "Неправильно. Остання гілка — це не запасний варіант. Для нього потрібна мітка **default**, а її тут немає."
+  },
+  "test06Variant3": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test06Variant3Answer": {
+    "ru": "Верно! Ни одна метка не совпала, **default** нет, и движок вышел из **switch**, ничего не выполнив. Значение переменной **price** никто не присвоил.",
+    "eng": "That’s right! No label matched, there is no **default**, and the engine left the **switch** without executing anything. Nothing was assigned to **price**.",
+    "ua": "Правильно! Жодна мітка не збіглася, **default** немає, і рушій вийшов зі **switch**, нічого не виконавши. Змінній **price** ніхто нічого не присвоїв."
+  },
+  "test06Variant4": {
+    "ru": "Ошибка: нет **default**",
+    "eng": "An error: there is no **default**",
+    "ua": "Помилка: немає **default**"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Ветка **default** необязательна. Без неё движок просто выйдет из **switch**.",
+    "eng": "Incorrect. The **default** branch is optional. Without it the engine simply leaves the **switch**.",
+    "ua": "Неправильно. Гілка **default** необов’язкова. Без неї рушій просто вийде зі **switch**."
   }
 }

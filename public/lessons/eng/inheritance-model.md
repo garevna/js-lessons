@@ -301,7 +301,7 @@ When a new instance is created (via **_new_**), the engine creates an empty obje
 ••••
 
 What happens when we access a property that doesn't exist in the instance itself? The instance doesn't go to the constructor — it directly accesses the prototype via its hidden reference: 'I don't have this, check your own.'
-If the prototype finds the property — it returns its value; if not — it continues along the prototype chain until it hits emptiness (~null~), and then returns ~undefined~.
+If the prototype finds the property — it returns its value; if not — it continues along the prototype chain until it hits emptiness (~_null_~), and then returns ~_undefined_~.
 
 ••••
 Therefore, **delegation** is a much more accurate name for this model than _inheritance_: objects don't copy anything from each other, but simply delegate the search for missing properties to their prototype.
@@ -332,7 +332,7 @@ With the help of the **~_Object.setPrototypeOf()_~** method, you can establish s
 < undefined
 ~~~
 
-^^There are two oddities here. The first: _~dev.&#95;&#95;proto&#95;&#95;~_ returned ~undefined~, although **~dev~** does have a prototype — **~proto~**. The thing is, **_~&#95;&#95;proto&#95;&#95;~_** is not an own property of an object but the get/set pair we saw in the console inside **~Object.prototype~**. We cut the chain: **~proto~** no longer has a prototype (~null~), so **~Object.prototype~** is gone from the chain of **~dev~** — and that pair went with it.^^
+^^There are two oddities here. The first: _~dev.&#95;&#95;proto&#95;&#95;~_ returned ~_undefined_~, although **~dev~** does have a prototype — **~proto~**. The thing is, **_~&#95;&#95;proto&#95;&#95;~_** is not an own property of an object but the get/set pair we saw in the console inside **~Object.prototype~**. We cut the chain: **~proto~** no longer has a prototype (~_null_~), so **~Object.prototype~** is gone from the chain of **~dev~** — and that pair went with it.^^
 ^^The second: the console still prints _~Developer {name: 'Piter'}~_. This name comes not from the JavaScript language but from the engine's internal data (V8, for example), which the browser console or Node.js displays. JS code cannot reach it.^^
 ^^The object **~dev~** itself no longer remembers the function ~_Developer_~: there is no **~_constructor_~** property either in it or in **~proto~**, and the chain ends there. Delegation still works, though — everything in **~proto~** is available to **~dev~**:^^
 
@@ -445,7 +445,7 @@ Let's consider such an example:
     ▼ [[Prototype]]: Object
 ~~~
 
-^^The console labels this way any object it found no other name for. In fact, neither **~user~** nor **~proto~** is connected to **~Object~**: their chain is **~user~** → **~proto~** → ~null~.^^
+^^The console labels this way any object it found no other name for. In fact, neither **~user~** nor **~proto~** is connected to **~Object~**: their chain is **~user~** → **~proto~** → ~_null_~.^^
 
 ^^That is why they have no **_~&#95;&#95;proto&#95;&#95;~_** either: this get/set pair lives in **~Object.prototype~**, which is not in their chain. Inheritance still works, though: everything in the object **~proto~** is available to the object **~user~**.^^
 
@@ -508,7 +508,7 @@ obj.__proto__ = Sigma.prototype
 obj.say()
 ~~~
 
-At the language and syntax level, this code will run without errors and output **~true~**, but in modern development it is considered an unacceptable anti-pattern for four reasons: engine performance, skipping constructor initialization, deprecated API, and insecurity.
+At the language and syntax level, this code will run without errors and output **_~true~_**, but in modern development it is considered an unacceptable anti-pattern for four reasons: engine performance, skipping constructor initialization, deprecated API, and insecurity.
 
 •••• error
 ![ico-20 error] Critical hit to performance: Changing the prototype of an already created object is one of the most expensive operations in modern JS engines;
@@ -652,7 +652,7 @@ Let's check that the instance **_~post2~_** has access to inherited methods from
 < false
 ~~~
 
-Each time we access a property or method of an instance, the engine first looks for it in the instance itself, and then traverses down the prototype chain. If the property or method is not found in the chain, ~undefined~ is returned.
+Each time we access a property or method of an instance, the engine first looks for it in the instance itself, and then traverses down the prototype chain. If the property or method is not found in the chain, ~_undefined_~ is returned.
 
 Note that if the instance's own property **_~author~_** of **~post2~** is **^^enumerable^^**, then the **~_constructor_~** property in both the first and second _~^^[[Prototype]]^^~_ is already **^^non-enumerable^^**.
 
@@ -799,7 +799,7 @@ Delta.prototype = 42
 
 ___
 
-And if **~_new_~** is forgotten, the engine carries out **~_[[Call]]_~** — an ordinary call. It makes no new object, ~_this_~ points at the global object, the property goes there, and the function returns ~undefined~:
+And if **~_new_~** is forgotten, the engine carries out **~_[[Call]]_~** — an ordinary call. It makes no new object, ~_this_~ points at the global object, the property goes there, and the function returns ~_undefined_~:
 
 ~~~demo
 > var ann = User('Ann')
@@ -859,7 +859,7 @@ ___
 
 @@@@
 <img src="/images/slogans/object-adam-en.svg" width=340 height=340/>
-The built-in **~Object~** constructor is a kind of ‘Adam’, the eldest ‘grandfather’ of the JS world. His ‘inheritance chest’, **~Object.prototype~**, closes the prototype chain of almost every standard entity: arrays, functions, dates, ordinary objects. The _~^^[[Prototype]]^^~_ slot of the chest itself is empty (~null~): there is no one older in the chain.
+The built-in **~Object~** constructor is a kind of ‘Adam’, the eldest ‘grandfather’ of the JS world. His ‘inheritance chest’, **~Object.prototype~**, closes the prototype chain of almost every standard entity: arrays, functions, dates, ordinary objects. The _~^^[[Prototype]]^^~_ slot of the chest itself is empty (~_null_~): there is no one older in the chain.
 @@@@
 
 The ‘grandfather’ himself is not in the chain — his chest is. But the chest holds a reference to the ‘grandfather’: ~_Object.prototype.constructor_~ is **~Object~**. Through it, any ordinary object finds the one who left it the inheritance. For an array or a date, a closer reference of its own shadows this one: ~_Array.prototype.constructor_~, ~_Date.prototype.constructor_~.
@@ -1032,7 +1032,7 @@ console['info']('Hi!')
 console['error']('Hi!')
 ~~~
 
-Let’s put this to use. Suppose we have a status summary of services: **~true~** means the service is up, **~false~** means it is down. We print the names of working services with **~console.info~** and the names of failed ones with **~console.error~**, so they catch the eye at once. The ternary operator picks the method name:
+Let’s put this to use. Suppose we have a status summary of services: **_~true~_** means the service is up, **_~false~_** means it is down. We print the names of working services with **~console.info~** and the names of failed ones with **~console.error~**, so they catch the eye at once. The ternary operator picks the method name:
 
 ◘◘![ico-25 cap] **12**◘◘
 
