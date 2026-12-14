@@ -225,7 +225,9 @@ button.next:hover { background: #09b; }
 @media (max-width: 600px) {
   fieldset.quiz { padding: 12px; }
   .question { padding-right: 14px; }
-  #result { position: static; margin: 10px 0 0 auto; }
+  /* No room for the verdict square here: it took a row of its own, and the
+     chosen option already says the same with its colour and its reason. */
+  #result { display: none; }
   .listing pre { padding: 8px 10px; }
   .listing code { font-size: 13px; }
 }
