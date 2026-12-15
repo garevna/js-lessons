@@ -16,7 +16,7 @@ switch (season) {
     words = ['snow', 'Christmas tree', 'ice rink', 'fur coat']
     break
   case 'Spring':
-    words = ['drops of rain', 'swallows', 'snowdrops', 'blooming']
+    words = ['dripping icicles', 'swallows', 'snowdrops', 'blooming']
     break
   case 'Summer':
     words = ['heat', 'river', 'holiday', 'summer holidays']
