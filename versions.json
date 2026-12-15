@@ -73,7 +73,7 @@
 	"eng/slots.md": "66fe7800d60d",
 	"eng/start-page.md": "b5d9fb5405ed",
 	"eng/strict-mode.md": "ee7224d83bc0",
-	"eng/switch.md": "f29e6680ec3a",
+	"eng/switch.md": "5893aeac1e38",
 	"eng/template.md": "6a6a51817262",
 	"eng/throttling-and-debouncing.md": "6ac31631a4c2",
 	"eng/typeof.md": "098b5f52737f",
@@ -465,10 +465,10 @@
 	"ua/web-workers.md": "54375be1f878",
 	"ua/webpack.md": "00285c92f3e5",
 	"ua/while.md": "a01e5531d883",
-	"index.js": "40cbc2c2404a",
+	"index.js": "98e919d530c9",
 	"content.worker.js": "aedf0017cb5b",
 	"icons.worker.js": "d4a4f4dfd9fa",
-	"main-menu.js": "109a6cbadcd5",
+	"main-menu.js": "61929f1ad417",
 	"donate.js": "66ce787810e8",
 	"registerServiceWorker.js": "ed71cdcea03a"
 }
