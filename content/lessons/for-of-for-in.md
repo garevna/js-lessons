@@ -31,6 +31,8 @@ ___
 
 {{p12}}
 
+{{p12_more}}
+
 ___
 
 ## ![ico-25 icon] for...of
@@ -128,18 +130,18 @@ function testBrackets (string) {
     '(': ')'
   }
 
-  var stack = [], result = ''
+  var stack = []
 
   for (var symbol of string) {
-    if (!brackets[symbol] && stack.length === 0) return false
-
-    brackets[symbol]
-      ? stack.push(symbol)
-      : symbol = brackets[stack.pop()]
-
-    result += symbol
+    if (brackets[symbol]) {
+      stack.push(symbol)
+    } else {
+      var last = stack.pop()
+      if (brackets[last] !== symbol) return false
+    }
   }
-  return result === string && stack.length === 0
+
+  return stack.length === 0
 }
 ~~~
 
@@ -149,6 +151,20 @@ function testBrackets (string) {
 > testBrackets('[({)}]{}')
 < false
 ~~~
+
+{{brackets_idea}}
+
+{{brackets_steps}}
+
+| {{bt_symbol}} | {{bt_action}} | {{bt_stack}} |
+| ~'['~ | {{bt_1}} | ~['[']~ |
+| ~'('~ | {{bt_2}} | ~['[', '(']~ |
+| ~')'~ | {{bt_3}} | ~['[']~ |
+| ~']'~ | {{bt_4}} | ~[]~ |
+
+{{brackets_after}}
+
+{{brackets_wrong}}
 
 ___
 
@@ -191,6 +207,8 @@ for (var number of numbers) {
   numbers.push(newNumber)
 }
 ~~~
+
+{{break_2}}
 
 ___
 
@@ -257,6 +275,8 @@ ___
 
 {{p32}}
 
+{{inherited_note}}
+
 {{p33}}
 
 ___
@@ -264,13 +284,13 @@ ___
 ◘◘ ![ico-25 cap] **9** ◘◘
 
 ~~~js
-var iterated = {
+var begemot = {
   name: 'Begemot',
   animal: true,
   age: 3
 }
 
-for (var propName in iterated) {
+for (var propName in begemot) {
   console.log(propName)
 }
 ~~~
@@ -286,8 +306,8 @@ age
 {{p35}}
 
 ~~~js
-for (var propName in iterated) {
-  console.log(iterated[propName])
+for (var propName in begemot) {
+  console.log(begemot[propName])
 }
 ~~~
 
@@ -302,8 +322,8 @@ true
 {{p37}}
 
 ~~~js
-for (var propName in iterated) {
-  console.log(propName, ' : ',  iterated[propName])
+for (var propName in begemot) {
+  console.log(propName, ':', begemot[propName])
 }
 ~~~
 
@@ -385,7 +405,6 @@ ___
 
 | {{key_order_21}} | {{key_order_22}} |
 | {{key_order_31}} | {{key_order_32}} |
-| {{key_order_41}} | {{key_order_42}} |
 
 ◘◘ ![ico-25 cap] **12** ◘◘
 
@@ -448,23 +467,25 @@ ___
 ◘◘ ![ico-25 cap] **14** ◘◘
 
 ~~~js
-var obj = {
-  '11': 'Canvas',
-  '01': 'How to save images from your canvas',
-  '05': false
+var article = {
+  title: 'Canvas',
+  draft: true,
+  text: 'How to save images from your canvas',
+  likes: 0
 }
 
-for (var prop in obj) {
-  if (prop == 1) continue
+for (var prop in article) {
+  if (prop === 'draft') continue
   console.log(prop)
 }
 ~~~
 
 {{at_console}}
 
-~~~js
-11
-05
+~~~console
+title
+text
+likes
 ~~~
 
 {{p52}}
@@ -478,8 +499,8 @@ ___
 ◘◘ ![ico-25 cap] **15** ◘◘
 
 ~~~js
-for (var prop in obj) {
-  if (prop == 1) break
+for (var prop in article) {
+  if (prop === 'draft') break
   console.log(prop)
 }
 ~~~
@@ -643,6 +664,17 @@ for (var key in cities) {
 > cities['whereYouLive']
 < '{{where_you_live}}'
 ~~~
+
+___
+
+## ![ico-25 icon] {{summary}}
+
+| {{sum_head_0}} | **~for...of~** | **~for...in~** | **~for (;;)~** |
+| {{sum_row_var}} | {{sum_of_var}} | {{sum_in_var}} | {{sum_for_var}} |
+| {{sum_row_arr}} | ✓ | {{sum_in_arr}} | {{sum_for_arr}} |
+| {{sum_row_str}} | ✓ | {{sum_in_str}} | ✓ |
+| {{sum_row_obj}} | TypeError | ✓ | — |
+| {{sum_row_extra}} | {{sum_no}} | {{sum_yes}} | {{sum_no}} |
 
 ___
 
