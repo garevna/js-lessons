@@ -31,6 +31,8 @@ For a data structure to be iterable, it must define:
 
 ^^The **iterator** will return the next element of the iterated set at each iteration, in accordance with the **_iteration protocol_** established for that set^^
 
+How an iterator works and how to write one of your own is the subject of the lesson [“Generators and iterators”](page/generators).
+
 ___
 
 ## ![ico-25 icon] for...of⟪for...of⟫
@@ -63,7 +65,7 @@ will result in an exception
 
 However, there are also iterable objects.
 
-An example of an iterable (array-like) object is the object ~arguments~.
+An example of an iterable (array-like) object is the object ~arguments~ (running ahead here: it is covered in detail in the lesson [“Function as an object”](page/function-object)).
 
 ___
 
@@ -81,6 +83,7 @@ for (var num of iteratedArray) {
 ~~~
 
 ^^At each iteration, the value of the next element in the array ~iteratedArray~, divided by 10, is printed to the console.^^
+^^The array itself does not change: the engine puts the value of the element into the variable ~num~, and it is that value we divide.^^
 
 ~~~console
 1
@@ -117,7 +120,7 @@ ___
 
 Task: check that the brackets in a string are paired and placed correctly
 ^^(To simplify the task, we will assume that the string under test contains only brackets)^^
-^^The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of it. More on them in the lesson “Methods of arrays”.^^
+^^The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^
 
 ◘◘ ![ico-25 cap] **4** ◘◘
 
@@ -129,18 +132,18 @@ function testBrackets (string) {
     '(': ')'
   }
 
-  var stack = [], result = ''
+  var stack = []
 
   for (var symbol of string) {
-    if (!brackets[symbol] && stack.length === 0) return false
-
-    brackets[symbol]
-      ? stack.push(symbol)
-      : symbol = brackets[stack.pop()]
-
-    result += symbol
+    if (brackets[symbol]) {
+      stack.push(symbol)
+    } else {
+      var last = stack.pop()
+      if (brackets[last] !== symbol) return false
+    }
   }
-  return result === string && stack.length === 0
+
+  return stack.length === 0
 }
 ~~~
 
@@ -150,6 +153,20 @@ function testBrackets (string) {
 > testBrackets('[({)}]{}')
 < false
 ~~~
+
+The idea is this: the engine puts every opening bracket into the array **~stack~**. Every closing bracket must close the bracket opened last, that is, the last element of **~stack~**. The object **~brackets~** tells which closing bracket each opening one needs.
+
+Let’s go through the string **~'[()]'~** together with the engine:
+
+| **~symbol~** | **what the engine does** | **~stack~** after the step |
+| ~'['~ | **~brackets~** has the key **~'['~**, so the bracket is an opening one: it goes into **~stack~** | ~['[']~ |
+| ~'('~ | an opening one too: into **~stack~** | ~['[', '(']~ |
+| ~')'~ | **~brackets~** has no key **~')'~**, so it is a closing one. **~pop~** takes out **~'('~**; **~brackets['(']~** is **~')'~** — a match | ~['[']~ |
+| ~']'~ | a closing one. **~pop~** takes out **~'['~**; **~brackets['[']~** is **~']'~** — a match | ~[]~ |
+
+The string is over and **~stack~** is empty: every opened bracket has been closed, so the function returns **~true~**.
+
+In the string **~'[(])'~**, at the third step **~pop~** takes out **~'('~**, but **~']'~** has arrived — no match, and the function returns **~false~** at once. If a closing bracket arrives while **~stack~** is empty, **~pop~** returns **~undefined~**, **~brackets[undefined]~** is **~undefined~** too, and the result is **~false~** again. And if something is left in **~stack~** after the loop, some bracket was never closed.
 
 ___
 
@@ -192,6 +209,8 @@ for (var number of numbers) {
   numbers.push(newNumber)
 }
 ~~~
+
+^^Note that **~for...of~** also sees the elements added to the array while it is being iterated. Each time the engine takes the next element, it checks the current length of the array. That is why without **~break~** the loop would never end. And how many iterations there will actually be cannot be told in advance: **~Math.random()~** decides that.^^
 
 ___
 
@@ -258,6 +277,8 @@ This statement, however, does precisely what the **~for...of~** statement does n
 
 It iterates over objects (_more precisely, the enumerable properties of objects_)
 
+^^![ico-20 warn] Besides the object’s own properties, **~for...in~** also goes through the enumerable properties inherited from its prototype. What that means is covered in the lesson [“JS inheritance model”](page/inheritance-model).^^
+
 Let’s return to the example that ended in an error, but this time, instead of the **~for...of~** operator, we’ll use the **~for...in~** operator
 
 ___
@@ -265,13 +286,13 @@ ___
 ◘◘ ![ico-25 cap] **9** ◘◘
 
 ~~~js
-var iterated = {
+var begemot = {
   name: 'Begemot',
   animal: true,
   age: 3
 }
 
-for (var propName in iterated) {
+for (var propName in begemot) {
   console.log(propName)
 }
 ~~~
@@ -287,12 +308,12 @@ age
 If we tweak the code inside the loop slightly:
 
 ~~~js
-for (var propName in iterated) {
-  console.log(iterated[propName])
+for (var propName in begemot) {
+  console.log(begemot[propName])
 }
 ~~~
 
-then we’ll see the values of the **_~iterated~_**’s properties in the console:
+then we’ll see the values of the **_~begemot~_**’s properties in the console:
 
 ~~~console
 Begemot
@@ -303,8 +324,8 @@ true
 Let’s print both the property name and its value to the console:
 
 ~~~js
-for (var propName in iterated) {
-  console.log(propName, ' : ',  iterated[propName])
+for (var propName in begemot) {
+  console.log(propName, ':', begemot[propName])
 }
 ~~~
 
@@ -381,12 +402,11 @@ ___
 ### ![ico-20 icon] Order of output for object keys⟪Order_of_output_for_object_keys⟫
 
 •••• warn
-The **_for...in_** loop (like **_Object.keys()_**) does not iterate over an object’s keys in exactly the order in which you wrote them. In the _ECMAScript_ standard (from **ES6/ES2015** onwards, and for **_for...in_** strictly defined in **ES2020**), a strict key sorting algorithm called _OrdinaryOwnPropertyKeys_ applies.
+The **_for...in_** loop does not iterate over an object’s keys in exactly the order in which you wrote them. In the _ECMAScript_ standard (from **ES6/ES2015** onwards, and for **_for...in_** strictly defined in **ES2020**), a strict key sorting algorithm called _OrdinaryOwnPropertyKeys_ applies.
 ••••
 
 | Integer keys (Array Indexes) — strings which, when converted to a non-negative integer and back to a string, produce the exact same string (~'0'~, ~'1'~, ~'42'~, ~'100'~). | they always appear at the very top and are sorted in ascending order, regardless of where you’ve entered them |
 | All other string keys are ordinary names (~'name'~, ~'age'~), negative numbers (~'-1'~), decimal numbers (~'1.5'~) and numbers with leading zeros (~'01'~) | strictly in the order in which they are added to the object |
-| Symbol | **~for...in~** ignores them |
 
 ◘◘ ![ico-25 cap] **12** ◘◘
 
@@ -449,26 +469,28 @@ Let’s see how the ~continue~ statement works with the ~for...in~ loop
 ◘◘ ![ico-25 cap] **14** ◘◘
 
 ~~~js
-var obj = {
-  '11': 'Canvas',
-  '01': 'How to save images from your canvas',
-  '05': false
+var article = {
+  title: 'Canvas',
+  draft: true,
+  text: 'How to save images from your canvas',
+  likes: 0
 }
 
-for (var prop in obj) {
-  if (prop == 1) continue
+for (var prop in article) {
+  if (prop === 'draft') continue
   console.log(prop)
 }
 ~~~
 
 The following will be displayed in the console:
 
-~~~js
-11
-05
+~~~console
+title
+text
+likes
 ~~~
 
-~continue~ only interrupts the current iteration of the loop
+**~continue~** skipped only the property **~draft~**, and the iteration went on
 
 ___
 
@@ -479,21 +501,22 @@ When using the ~break~ operator, however,
 ◘◘ ![ico-25 cap] **15** ◘◘
 
 ~~~js
-for (var prop in obj) {
-  if (prop == 1) break
+for (var prop in article) {
+  if (prop === 'draft') break
   console.log(prop)
 }
 ~~~
 
-only ~11~ will appear in the console
+only **~title~** will appear in the console,
 
-i.e. ~break~ terminates the loop as soon as it reaches ~prop == 1~ (which is ‘01’)
+i.e. **~break~** ends the loop as soon as the engine reaches the property **~draft~**
 
 ___
 
 ## ![ico-25 icon] The ‘sparse array’ paradox⟪The_‘sparse_array’_paradox⟫
 
 Let’s create an array of length 4, containing only two elements: the first and the last, and see how the **~for...of~** and **~for...in~** loops behave when iterating over such an array.
+^^(**~console.group~** and **~console.groupEnd~** simply gather the output lines into a named group, so that the console shows which loop printed what.)^^
 
 ◘◘ ![ico-25 cap] **16** ◘◘
 
@@ -644,6 +667,17 @@ Using the element’s index, we can only retrieve one of the eight elements in t
 > cities['whereYouLive']
 < 'Paris'
 ~~~
+
+___
+
+## ![ico-25 icon] Which one to choose⟪Which_one_to_choose⟫
+
+|   | **~for...of~** | **~for...in~** | **~for (;;)~** |
+| what goes into the variable | the value of an element | a property name (a string) | a counter we control ourselves |
+| array | ✓ | not recommended | ✓ when the index is needed |
+| string | ✓ | indexes of the characters | ✓ |
+| ordinary object | TypeError | ✓ | — |
+| properties added to an array | does not see them | sees them | does not see them |
 
 ___
 
