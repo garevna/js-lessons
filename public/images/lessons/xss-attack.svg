@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" role="img" aria-labelledby="title">
+  <title id="title">How an XSS attack steals a cookie: a comment with an img tag, innerHTML, onerror, document.cookie sent to the hacker</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="520" fill="url(#bg)" />
+  <rect width="1200" height="520" fill="url(#grid)" />
+  <rect x="32" y="40" width="352" height="148" rx="8" fill="#0f1d36" stroke="#fb7185" stroke-width="3" />
+  <circle cx="68" cy="80" r="20" fill="#fb7185" />
+  <text x="68" y="89" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">1</text>
+  <text x="100" y="89" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">The hacker’s comment</text>
+  <text x="208.0" y="148" class="mono" text-anchor="middle" style="font-size:22px;fill:#fda4af">&lt;img src=x onerror=…&gt;</text>
+  <rect x="424" y="40" width="352" height="148" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <circle cx="460" cy="80" r="20" fill="#67e8f9" />
+  <text x="460" y="89" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">2</text>
+  <text x="492" y="89" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">The site shows it</text>
+  <text x="600.0" y="148" class="mono" text-anchor="middle" style="font-size:22px;fill:#e2e8f0">post.innerHTML = comment</text>
+  <rect x="816" y="40" width="352" height="148" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <circle cx="852" cy="80" r="20" fill="#67e8f9" />
+  <text x="852" y="89" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">3</text>
+  <text x="884" y="89" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">You open the page</text>
+  <text x="992.0" y="148" class="mono" text-anchor="middle" style="font-size:22px;fill:#e2e8f0"></text>
+  <text x="992.0" y="148" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8">the comment is part of it now</text>
+  <rect x="32" y="300" width="352" height="148" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <circle cx="68" cy="340" r="20" fill="#facc15" />
+  <text x="68" y="349" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">4</text>
+  <text x="100" y="349" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">The picture fails to load</text>
+  <text x="208.0" y="408" class="mono" text-anchor="middle" style="font-size:22px;fill:#e2e8f0">src="x" → onerror</text>
+  <rect x="424" y="300" width="352" height="148" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <circle cx="460" cy="340" r="20" fill="#facc15" />
+  <text x="460" y="349" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">5</text>
+  <text x="492" y="349" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">Its code runs</text>
+  <text x="600.0" y="408" class="mono" text-anchor="middle" style="font-size:22px;fill:#e2e8f0">document.cookie</text>
+  <rect x="816" y="300" width="352" height="148" rx="8" fill="#0f1d36" stroke="#fb7185" stroke-width="3" />
+  <circle cx="852" cy="340" r="20" fill="#fb7185" />
+  <text x="852" y="349" class="sans" text-anchor="middle" style="font-size:24px;fill:#060b17;font-weight:700">6</text>
+  <text x="884" y="349" class="sans" text-anchor="start" style="font-size:24px;fill:#e2e8f0;font-weight:600">Your cookie goes away</text>
+  <text x="992.0" y="408" class="mono" text-anchor="middle" style="font-size:22px;fill:#fda4af">hacker.example/?…</text>
+  <path d="M 388 114.0 L 418 114.0" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 388 374.0 L 418 374.0" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 780 114.0 L 810 114.0" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 780 374.0 L 810 374.0" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 992.0 192 L 992.0 244.0 L 208.0 244.0 L 208.0 294" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="600" y="494" class="sans" text-anchor="middle" style="font-size:26px;fill:#cbd5e1">With your session cookie, the hacker’s site is logged in as you.</text>
+</svg>

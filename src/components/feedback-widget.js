@@ -73,7 +73,7 @@ class FeedbackWidget extends HTMLElement {
     createElem('style', this.shadow).textContent = feedbackStyles
 
     this.shadow.innerHTML += `
-      <button class="open" type="button" title="${this.words.open}" aria-label="${this.words.open}">
+      <button class="open" type="button" data-title="open" title="${this.words.open}" aria-label="${this.words.open}">
         ${SEND_ICON}<span class="badge">0</span>
       </button>
 
@@ -89,39 +89,39 @@ class FeedbackWidget extends HTMLElement {
         first to the second, which is where the answer will appear.
       -->
       <section class="panel" role="dialog" aria-label="${this.words.title}">
-        <button class="close" type="button" title="${this.words.close}" aria-label="${this.words.close}">×</button>
+        <button class="close" type="button" data-title="close" title="${this.words.close}" aria-label="${this.words.close}">×</button>
         <h3></h3>
 
         <div class="body">
           <div class="view write">
-            <label for="who">${this.words.name}</label>
-            <input id="who" type="text" maxlength="60" placeholder="${this.words.namePlaceholder}">
+            <label for="who" data-text="name">${this.words.name}</label>
+            <input id="who" type="text" maxlength="60" data-placeholder="namePlaceholder" placeholder="${this.words.namePlaceholder}">
 
             <!-- A handle is not a word. The keyboard on a phone capitalises
                  the first letter of a field and corrects what it does not
                  know, so "garevna" is offered back as "Garevna" or as
                  something else entirely - and the answer then goes to a nick
                  that does not exist. All three have to be refused by name. -->
-            <label for="tg">${this.words.telegram}</label>
-            <input id="tg" type="text" maxlength="40" placeholder="${this.words.telegramPlaceholder}"
+            <label for="tg" data-text="telegram">${this.words.telegram}</label>
+            <input id="tg" type="text" maxlength="40" data-placeholder="telegramPlaceholder" placeholder="${this.words.telegramPlaceholder}"
                    autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false">
 
-            <label for="ask">${this.words.text}</label>
-            <textarea id="ask" maxlength="4000" placeholder="${this.words.textPlaceholder}"></textarea>
+            <label for="ask" data-text="text">${this.words.text}</label>
+            <textarea id="ask" maxlength="4000" data-placeholder="textPlaceholder" placeholder="${this.words.textPlaceholder}"></textarea>
 
-            <button class="send" type="button">${this.words.send}</button>
+            <button class="send" type="button" data-text="send">${this.words.send}</button>
             <p class="status"></p>
 
             <!-- Said before writing rather than after: a reader who comes
                  back on the twentieth day to an empty form deserves to have
                  been told, and there is no account here to recover it from. -->
-            <p class="kept">${this.words.kept}</p>
+            <p class="kept" data-text="kept">${this.words.kept}</p>
           </div>
 
           <div class="view history">
             <div class="thread"></div>
-            <p class="nothing">${this.words.historyEmpty}</p>
-            <button class="again" type="button">${this.words.writeMore}</button>
+            <p class="nothing" data-text="historyEmpty">${this.words.historyEmpty}</p>
+            <button class="again" type="button" data-text="writeMore">${this.words.writeMore}</button>
           </div>
         </div>
       </section>
@@ -171,6 +171,11 @@ class FeedbackWidget extends HTMLElement {
 
     this.show('write')
 
+    // The language can change without a reload: the switcher says so, and
+    // the panel puts its words in the new one.
+    this.relabel = () => this.translate()
+    window.addEventListener('lang-change', this.relabel)
+
     // The badge is why the thread is read on load rather than on open: a
     // reader who was answered while away should see that from the page.
     //
@@ -183,6 +188,35 @@ class FeedbackWidget extends HTMLElement {
   disconnectedCallback () {
     clearInterval(this.timer)
     this.watchKeyboard(false)
+    window.removeEventListener('lang-change', this.relabel)
+  }
+
+  /**
+   * The words again, in the language chosen now.
+   *
+   * They were read once, in the constructor, and the panel kept speaking the
+   * language the page was opened in after the switcher had changed it. The
+   * elements that carry a word say which one in a data attribute, so this is
+   * one pass over them rather than the template written out a second time.
+   */
+  translate () {
+    this.words = labels[lang()] || labels.eng
+
+    this.shadow.querySelectorAll('[data-text]').forEach(element => {
+      element.textContent = this.words[element.dataset.text]
+    })
+    this.shadow.querySelectorAll('[data-title]').forEach(element => {
+      element.title = this.words[element.dataset.title]
+      element.setAttribute('aria-label', element.title)
+    })
+    this.shadow.querySelectorAll('[data-placeholder]').forEach(element => {
+      element.placeholder = this.words[element.dataset.placeholder]
+    })
+
+    const history = this.view === 'history'
+    this.heading.textContent = history ? this.words.history : this.words.title
+    this.panel.setAttribute('aria-label', this.heading.textContent)
+    if (history) this.drawThread()
   }
 
   /**

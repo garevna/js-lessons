@@ -39,6 +39,21 @@ const TITLE = {
   eng: 'The author'
 }
 
+/** Everything the menu says, in the language the reader has chosen. */
+const words = () => {
+  const said = feedbackConfig.labels[lang()] || feedbackConfig.labels.eng
+
+  return {
+    message: said.open,
+    history: said.history,
+    // Why the conversation is not clickable yet; the same sentence the
+    // empty conversation would have shown.
+    empty: said.historyEmpty,
+    donate: SUPPORT[lang()] || SUPPORT.eng,
+    title: TITLE[lang()] || TITLE.eng
+  }
+}
+
 /** mdi-message-arrow-right, mdi-heart, mdi-forum. Drawn here for the same
  *  reason the send mark in the message panel is: these belong to the
  *  interface, not to a lesson, and the icon worker serves lessons. */
@@ -157,16 +172,7 @@ class AuthorWidget extends HTMLElement {
 
     this.shadow = this.attachShadow({ mode: 'closed' })
 
-    const said = feedbackConfig.labels[lang()] || feedbackConfig.labels.eng
-    this.words = {
-      message: said.open,
-      history: said.history,
-      // Why the conversation is not clickable yet; the same sentence the
-      // empty conversation would have shown.
-      empty: said.historyEmpty,
-      donate: SUPPORT[lang()] || SUPPORT.eng,
-      title: TITLE[lang()] || TITLE.eng
-    }
+    this.words = words()
 
     createElem('style', this.shadow).textContent = styles
 
@@ -175,7 +181,7 @@ class AuthorWidget extends HTMLElement {
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
           <path d="${ICONS[kind]}"/>
         </svg>
-        <span>${label}</span>
+        <span data-word="${kind}">${label}</span>
       </button>
     `
 
@@ -272,6 +278,11 @@ class AuthorWidget extends HTMLElement {
     })
     this.addEventListener('main-menu-close', () => { this.style.display = 'block' })
 
+    // The menu was written once, in the language the page was opened in, and
+    // stayed in it after the switcher had changed the rest of the page.
+    this.relabel = () => this.translate()
+    window.addEventListener('lang-change', this.relabel)
+
     // Nothing written yet, so nothing to read: the item stays where it is
     // and stops answering. Sending the first message turns it on, without a
     // reload - the widget says so the moment it has a thread.
@@ -289,6 +300,20 @@ class AuthorWidget extends HTMLElement {
 
   disconnectedCallback () {
     this.show(false)
+    window.removeEventListener('lang-change', this.relabel)
+  }
+
+  /** The three lines, the tooltip and the button's name in the language
+   *  chosen now. */
+  translate () {
+    this.words = words()
+
+    this.shadow.querySelectorAll('[data-word]').forEach(span => {
+      span.textContent = this.words[span.dataset.word]
+    })
+    this.trigger.title = this.words.title
+    this.trigger.setAttribute('aria-label', this.words.title)
+    if (this.historyItem.disabled) this.historyItem.title = this.words.empty
   }
 
   show (open) {

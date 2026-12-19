@@ -1,122 +1,512 @@
 {
-  "p1": {
-    "ru": "XSS (Cross-Site Scripting — «межсайтовый скриптинг») — атака на веб-систему путем инъекции вредоносного кода",
-    "eng": "",
-    "ua": ""
+  "intro_1": {
+    "ru": "**XSS** (Cross-Site Scripting, межсайтовый скриптинг) — атака, при которой хакер подсовывает сайту свой код, а сайт сам вставляет его на страницу. Код выполняется в браузере посетителя — с его cookie, его сессией и его доступами.",
+    "eng": "**XSS** (Cross-Site Scripting) is an attack in which a hacker slips their own code to a site, and the site itself puts it on the page. The code runs in the visitor’s browser — with their cookies, their session and their access.",
+    "ua": "**XSS** (Cross-Site Scripting, міжсайтовий скриптинг) — атака, за якої хакер підсовує сайту свій код, а сайт сам вставляє його на сторінку. Код виконується в браузері відвідувача — з його cookie, його сесією і його доступами."
   },
-  "p2": {
-    "ru": "^^(вместо \"C\" используется \"X\", чтобы не было путаницы с CSS)^^",
-    "eng": "",
-    "ua": ""
+  "intro_2": {
+    "ru": "^^Почему X, а не C? Аббревиатура CSS уже занята стилями, а путаница в безопасности — последнее, что нам нужно.^^",
+    "eng": "^^Why X and not C? The abbreviation CSS is already taken by styles, and confusion is the last thing security needs.^^",
+    "ua": "^^Чому X, а не C? Абревіатуру CSS уже зайняли стилі, а плутанина в безпеці — останнє, що нам треба.^^"
   },
-  "p3": {
-    "ru": "Внедренный код будет выполняться на компьютере пользователя.",
-    "eng": "",
-    "ua": ""
+  "intro_3": {
+    "ru": "В этой практике разберём простую атаку, защитимся от неё методами строк и заодно потренируемся работать с отладчиком.",
+    "eng": "In this practice we’ll take apart a simple attack, defend against it with string methods, and get some practice with the debugger along the way.",
+    "ua": "У цій практиці розберемо просту атаку, захистимося від неї методами рядків і заразом потренуємося працювати з налагоджувачем."
   },
-  "p4": {
-    "ru": "Код может пересылать конфиденциальные данные  пользователя  веб-серверу хакера.",
-    "eng": "",
-    "ua": ""
+  "g_how": {
+    "ru": "Как устроена атака",
+    "eng": "How the attack works",
+    "ua": "Як влаштована атака"
   },
-  "p5": {
-    "ru": "Разновидностей XSS-атак очень много.",
-    "eng": "",
-    "ua": ""
+  "how_1": {
+    "ru": "Представьте гостевую книгу: посетитель пишет комментарий, сайт показывает его всем. Чтобы вставить текст на страницу, сайт присваивает строку свойству **~innerHTML~** элемента страницы. Это свойство не просто показывает строку: браузер читает её как HTML-разметку и создаёт из неё элементы. Об элементах и их свойствах подробно поговорим в уроке [Элементы DOM](DOM-elements), а пока хватит и этого.",
+    "eng": "Picture a guestbook: a visitor writes a comment, and the site shows it to everyone. To put the text on the page, the site assigns the string to the **~innerHTML~** property of a page element. This property doesn’t just show the string: the browser reads it as HTML markup and creates elements from it. We’ll talk about elements and their properties in detail in the lesson [DOM elements](DOM-elements); for now this is enough.",
+    "ua": "Уявіть гостьову книгу: відвідувач пише коментар, сайт показує його всім. Щоб вставити текст на сторінку, сайт присвоює рядок властивості **~innerHTML~** елемента сторінки. Ця властивість не просто показує рядок: браузер читає його як HTML-розмітку і створює з нього елементи. Про елементи та їхні властивості детально поговоримо в уроці [Елементи DOM](DOM-elements), а поки вистачить і цього."
   },
-  "p6": {
-    "ru": "Частично они отражаются на уровне браузера.",
-    "eng": "",
-    "ua": ""
+  "how_2": {
+    "ru": "А теперь хакер пишет вместо комментария вот это:",
+    "eng": "And now, instead of a comment, the hacker writes this:",
+    "ua": "А тепер хакер пише замість коментаря ось це:"
   },
-  "p7": {
-    "ru": "В данном примере мы  будем внедрять код при вводе пользовательских данных",
-    "eng": "",
-    "ua": ""
+  "how_3": {
+    "ru": "Браузер видит тег **~img~** и создаёт картинку. Картинки по адресу **~x~** нет, она не загружается — и браузер запускает код из атрибута **~onerror~** («при ошибке»). Здесь код безобидный: **~String.fromCharCode(88, 83, 83)~** — это строка **~'XSS'~** (помните [String.fromCharCode()](String-fromCharCode)?), а **~document.body.innerHTML~** заменяет этой строкой всё содержимое страницы. Но на месте этого кода мог оказаться любой другой.",
+    "eng": "The browser sees the tag **~img~** and creates a picture. There is no picture at the address **~x~**, it fails to load — and the browser runs the code from the attribute **~onerror~** (“on error”). The code here is harmless: **~String.fromCharCode(88, 83, 83)~** is the string **~'XSS'~** (remember [String.fromCharCode()](String-fromCharCode)?), and **~document.body.innerHTML~** replaces everything on the page with that string. But any other code could be in its place.",
+    "ua": "Браузер бачить тег **~img~** і створює картинку. Картинки за адресою **~x~** немає, вона не завантажується — і браузер запускає код з атрибута **~onerror~** («у разі помилки»). Тут код нешкідливий: **~String.fromCharCode(88, 83, 83)~** — це рядок **~'XSS'~** (пам’ятаєте [String.fromCharCode()](String-fromCharCode)?), а **~document.body.innerHTML~** замінює цим рядком увесь вміст сторінки. Але на місці цього коду міг опинитися будь-який інший."
   },
-  "p8": {
-    "ru": "и использовать обработчиков событий элементов для запуска внедренного кода.",
-    "eng": "",
-    "ua": ""
+  "how_4": {
+    "ru": "^^Почему не просто **~&lt;script>~**? Потому что **~innerHTML~** вставленные теги **~script~** не запускает. А вот атрибуты-обработчики вроде **~onerror~** или **~onmouseover~** — запускает. Хакеры в курсе.^^",
+    "eng": "^^Why not just **~&lt;script>~**? Because **~innerHTML~** does not run the **~script~** tags it inserts. But handler attributes like **~onerror~** or **~onmouseover~** it does run. Hackers know.^^",
+    "ua": "^^Чому не просто **~&lt;script>~**? Бо **~innerHTML~** вставлені теги **~script~** не запускає. А от атрибути-обробники на кшталт **~onerror~** чи **~onmouseover~** — запускає. Хакери в курсі.^^"
   },
-  "p9": {
-    "ru": "[![ico-20 link] Перейдите по ссылке](⟦f0⟧).",
-    "eng": "",
-    "ua": ""
+  "how_5": {
+    "ru": "Настоящая атака не пишет «XSS», а уносит cookie. **cookie** — небольшие строки, которые сайт хранит в браузере, и часто среди них есть «пропуск» пользователя — идентификатор сессии. Получив его, хакер заходит на сайт под вашим именем, без всякого пароля. Подробнее — в уроке [cookie](cookie).",
+    "eng": "A real attack doesn’t write “XSS”; it walks off with the cookies. **cookies** are small strings a site keeps in the browser, and among them there is often the user’s “pass” — the session identifier. With it, the hacker logs in to the site as you, no password needed. More in the lesson [cookie](cookie).",
+    "ua": "Справжня атака не пише «XSS», а забирає cookie. **cookie** — невеликі рядки, які сайт зберігає в браузері, і часто серед них є «перепустка» користувача — ідентифікатор сесії. Отримавши її, хакер заходить на сайт під вашим іменем, без жодного пароля. Докладніше — в уроці [cookie](cookie)."
   },
-  "p10": {
-    "ru": "Откройте **~⟦f1⟧~**.",
-    "eng": "",
-    "ua": ""
+  "how_6": {
+    "ru": "Вот такая атака: стоит навести курсор на фрейм, как страница уходит на сайт хакера, а cookie едут прямо в адресе.",
+    "eng": "Here is such an attack: as soon as you hover over the frame, the page goes off to the hacker’s site, and the cookies travel right in the address.",
+    "ua": "Ось така атака: варто навести курсор на фрейм, як сторінка йде на сайт хакера, а cookie їдуть просто в адресі."
   },
-  "p11": {
-    "ru": "Установите точки останова (~⟦f2⟧~) для того, чтобы пошагово отслеживать выполнение кода и вносить изменения в код.",
-    "eng": "",
-    "ua": ""
+  "how_7": {
+    "ru": "^^Учебная «страница хакера» просто показывает, что ей передали. Настоящая молча сохранила бы и ничего не сказала.^^",
+    "eng": "^^The training “hacker’s page” just shows what it was given. A real one would quietly save it and say nothing.^^",
+    "ua": "^^Навчальна «сторінка хакера» просто показує, що їй передали. Справжня мовчки зберегла б і нічого не сказала.^^"
   },
-  "p12": {
-    "ru": "1. Скопируйте код ниже и вставьте его в поле ввода элемента ~⟦f3⟧~:",
-    "eng": "",
-    "ua": ""
+  "g_try": {
+    "ru": "Попробуйте сами",
+    "eng": "Try it yourself",
+    "ua": "Спробуйте самі"
   },
-  "p13": {
-    "ru": "это довольно безобидная \"атака\", которая просто перезапишет содержимое ~⟦f4⟧~",
-    "eng": "",
-    "ua": ""
+  "try_1": {
+    "ru": "Ниже — гостевая книга в песочнице: страница сайта работает во фрейме, отрезанном от урока, так что ломайте смело. Опубликуйте комментарий как есть, потом перезагрузите страницу и опубликуйте тот же комментарий через **~escapeHtml~** — функцию из следующего раздела.",
+    "eng": "Below is a guestbook in a sandbox: the site’s page runs in a frame cut off from the lesson, so break it boldly. Post a comment as it is, then reload the page and post the same comment through **~escapeHtml~** — the function from the next section.",
+    "ua": "Нижче — гостьова книга в пісочниці: сторінка сайту працює у фреймі, відрізаному від уроку, тож ламайте сміливо. Опублікуйте коментар як є, потім перезавантажте сторінку й опублікуйте той самий коментар через **~escapeHtml~** — функцію з наступного розділу."
   },
-  "p14": {
-    "ru": "2. Посмотрите на содержимое куки страницы до вставки вредоносного кода в поле input:",
-    "eng": "",
-    "ua": ""
+  "g_defence": {
+    "ru": "Защита методами строк",
+    "eng": "Defending with string methods",
+    "ua": "Захист методами рядків"
   },
-  "p15": {
-    "ru": "Скопируйте код ниже и вставьте его в поле ввода элемента ~⟦f3⟧~:",
-    "eng": "",
-    "ua": ""
+  "filter_title": {
+    "ru": "Распознать",
+    "eng": "Spotting it",
+    "ua": "Розпізнати"
   },
-  "p16": {
-    "ru": "На страницу будет вставлен фрейм, в котором будет открыта страница хакера, которой будут переданы данные, хранящиеся в cookie.",
-    "eng": "",
-    "ua": ""
+  "filter_1": {
+    "ru": "Первая мысль — поискать в комментарии опасный кусок и не пустить его. Поиск в строке у нас есть: **~includes~**.",
+    "eng": "The first idea is to look for a dangerous piece in the comment and not let it through. We have a way to search a string: **~includes~**.",
+    "ua": "Перша думка — пошукати в коментарі небезпечний шматок і не пустити його. Пошук у рядку в нас є: **~includes~**."
   },
-  "p17": {
-    "ru": "При наведении курсора на этот фрейм будет происходить переход на страницу хакера.",
-    "eng": "",
-    "ua": ""
+  "filter_2": {
+    "ru": "Регистр хакеру не помеха: браузеру всё равно, **~IMG~** или **~img~**, а **~includes~** — нет. Поэтому сначала **~toLowerCase~**, потом поиск.",
+    "eng": "Case is no obstacle for a hacker: the browser doesn’t care whether it is **~IMG~** or **~img~**, but **~includes~** does. So first **~toLowerCase~**, then the search.",
+    "ua": "Регістр хакерові не завада: браузеру байдуже, **~IMG~** чи **~img~**, а **~includes~** — ні. Тому спершу **~toLowerCase~**, потім пошук."
   },
-  "p18": {
-    "ru": "^^с помощью такой строки можно украсть cookie с компьютера пользователя, где хранится конфиденциальная информация о нем.^^",
-    "eng": "",
-    "ua": ""
+  "filter_3": {
+    "ru": "![ico-20 warn] Но фильтр по списку «плохих» тегов — вечные догонялки: сегодня вы запретили **~&lt;img~**, завтра придёт **~&lt;svg onload=…>~** или **~&lt;iframe~**. Надёжнее не угадывать, какие теги опасны, а не дать строке стать разметкой вообще. Самый грубый способ — не пускать ничего, где есть знак **~&lt;~**: без него тег не начнётся. Так и поступим в первом задании, хотя невинное **~2 &lt; 3~** тоже попадёт под раздачу.",
+    "eng": "![ico-20 warn] But a filter based on a list of “bad” tags is an endless game of catch-up: today you ban **~&lt;img~**, tomorrow **~&lt;svg onload=…>~** or **~&lt;iframe~** shows up. It’s more reliable not to guess which tags are dangerous, but to stop the string from becoming markup at all. The bluntest way is to let nothing through that has the sign **~&lt;~**: without it, no tag can start. That’s what we’ll do in the first task, even though an innocent **~2 &lt; 3~** gets caught in the crossfire too.",
+    "ua": "![ico-20 warn] Але фільтр за списком «поганих» тегів — вічні наздоганялки: сьогодні ви заборонили **~&lt;img~**, завтра прийде **~&lt;svg onload=…>~** чи **~&lt;iframe~**. Надійніше не вгадувати, які теги небезпечні, а не дати рядку стати розміткою взагалі. Найгрубіший спосіб — не пускати нічого, де є знак **~&lt;~**: без нього тег не почнеться. Так і зробимо в першому завданні, хоча невинне **~2 &lt; 3~** теж потрапить під роздачу."
   },
-  "p19": {
-    "ru": "В панели навигации откройте файл **~⟦f5⟧~**.",
-    "eng": "",
-    "ua": ""
+  "escape_title": {
+    "ru": "Обезвредить",
+    "eng": "Defusing it",
+    "ua": "Знешкодити"
   },
-  "p20": {
-    "ru": "Установите breakpoints.",
-    "eng": "",
-    "ua": ""
+  "escape_1": {
+    "ru": "У особых знаков HTML есть «коды» — **сущности** (entities). Браузер рисует их как обычные знаки, но разметку с них не начинает. Если заменить в комментарии все опасные знаки сущностями, строка так и останется строкой. Это называется **экранирование**.",
+    "eng": "HTML’s special characters have “codes” — **entities**. The browser draws them as ordinary characters but never starts markup with them. Replace all the dangerous characters in a comment with entities, and the string stays a string. This is called **escaping**.",
+    "ua": "Особливі знаки HTML мають «коди» — **сутності** (entities). Браузер малює їх як звичайні знаки, але розмітку з них не починає. Якщо замінити в коментарі всі небезпечні знаки сутностями, рядок так і залишиться рядком. Це називається **екранування**."
   },
-  "p21": {
-    "ru": "Измените по своему усмотрению содержимое куки.",
-    "eng": "",
-    "ua": ""
+  "escape_2": {
+    "ru": "Пять замен — пять вызовов **~replaceAll~** цепочкой:",
+    "eng": "Five replacements — five calls of **~replaceAll~** in a chain:",
+    "ua": "П’ять замін — п’ять викликів **~replaceAll~** ланцюжком:"
   },
-  "p22": {
-    "ru": "Измените код функции валидации ввода пользователя (**~⟦f6⟧~**).",
-    "eng": "",
-    "ua": ""
+  "escape_3": {
+    "ru": "![ico-20 warn] Амперсанд меняем первым. Иначе движок сначала превратит **~&lt;~** в **~&amp;lt;~**, потом заменит амперсанд в этом самом **~&amp;lt;~** — и выйдет **~&amp;amp;lt;~**. На экране так и будет написано, вместо знака.",
+    "eng": "![ico-20 warn] The ampersand goes first. Otherwise the engine first turns **~&lt;~** into **~&amp;lt;~**, then replaces the ampersand in that very **~&amp;lt;~** — and you get **~&amp;amp;lt;~**. That is exactly what will be written on the screen instead of the sign.",
+    "ua": "![ico-20 warn] Амперсанд міняємо першим. Інакше рушій спершу перетворить **~&lt;~** на **~&amp;lt;~**, потім замінить амперсанд у цьому самому **~&amp;lt;~** — і вийде **~&amp;amp;lt;~**. На екрані так і буде написано замість знака."
   },
-  "p23": {
-    "ru": "В случае XSS атаки функция должна заменить текст, введенный пользователем, на сообщение: \"_XSS атака отражена_\" с указанием текущей даты и времени.",
-    "eng": "",
-    "ua": ""
+  "escape_4": {
+    "ru": "Забегая вперёд: у элементов страницы есть свойство **~textContent~** — оно вставляет строку только как текст, и экранировать ничего не нужно ([Элементы DOM](DOM-elements)). А сервер может пометить cookie флагом **~HttpOnly~**, и тогда **~document.cookie~** их просто не увидит ([cookie](cookie)). Но сегодня наше оружие — методы строк.",
+    "eng": "Looking ahead: page elements have a property **~textContent~** — it puts a string in as text only, so there is nothing to escape ([DOM elements](DOM-elements)). And a server can mark a cookie with the flag **~HttpOnly~**, and then **~document.cookie~** simply won’t see it ([cookie](cookie)). But today our weapon is string methods.",
+    "ua": "Забігаючи наперед: елементи сторінки мають властивість **~textContent~** — вона вставляє рядок лише як текст, і екранувати нічого не треба ([Елементи DOM](DOM-elements)). А сервер може позначити cookie прапорцем **~HttpOnly~**, і тоді **~document.cookie~** їх просто не побачить ([cookie](cookie)). Але сьогодні наша зброя — методи рядків."
   },
-  "p24": {
-    "ru": "Сохраните изменения и продолжите выполение кода.",
-    "eng": "",
-    "ua": ""
+  "g_debug": {
+    "ru": "Практика: отладчик",
+    "eng": "Practice: the debugger",
+    "ua": "Практика: налагоджувач"
+  },
+  "debug_1": {
+    "ru": "Теперь та же атака на настоящей странице, и смотреть на неё будем изнутри, через отладчик. Как устроена панель **~Sources~**, мы разбирали в уроке [Chrome DevTools](Chrome-dev-tools).",
+    "eng": "Now the same attack on a real page, and we’ll watch it from the inside, through the debugger. We went over the **~Sources~** panel in the lesson [Chrome DevTools](Chrome-dev-tools).",
+    "ua": "Тепер та сама атака на справжній сторінці, і дивитися на неї будемо зсередини, через налагоджувач. Як влаштована панель **~Sources~**, ми розбирали в уроці [Chrome DevTools](Chrome-dev-tools)."
+  },
+  "step_1": {
+    "ru": "[![ico-20 link] Откройте учебную страницу](⟦f0⟧) и DevTools (**~F12~**).",
+    "eng": "[![ico-20 link] Open the training page](⟦f0⟧) and DevTools (**~F12~**).",
+    "ua": "[![ico-20 link] Відкрийте навчальну сторінку](⟦f0⟧) і DevTools (**~F12~**)."
+  },
+  "step_2": {
+    "ru": "На вкладке **~Sources~** откройте файл **~js/index03.js~**. Функция **~testUserText~** должна проверять текст пользователя, но пока возвращает его как есть.",
+    "eng": "On the **~Sources~** tab, open the file **~js/index03.js~**. The function **~testUserText~** is supposed to check the user’s text, but for now it returns it as it is.",
+    "ua": "На вкладці **~Sources~** відкрийте файл **~js/index03.js~**. Функція **~testUserText~** має перевіряти текст користувача, але поки повертає його як є."
+  },
+  "step_3": {
+    "ru": "Кликните по номеру строки с **~return userText~** — появится синяя метка, точка останова (breakpoint).",
+    "eng": "Click the line number of **~return userText~** — a blue mark appears: a breakpoint.",
+    "ua": "Клацніть по номеру рядка з **~return userText~** — з’явиться синя мітка, точка зупинки (breakpoint)."
+  },
+  "step_4": {
+    "ru": "Скопируйте первую атаку из этого урока, вставьте её в поле ввода на странице и нажмите **~Enter~**. Движок дойдёт до точки останова и замрёт **перед** этой строкой.",
+    "eng": "Copy the first attack from this lesson, paste it into the input field on the page and press **~Enter~**. The engine reaches the breakpoint and freezes **before** that line.",
+    "ua": "Скопіюйте першу атаку з цього уроку, вставте її в поле введення на сторінці й натисніть **~Enter~**. Рушій дійде до точки зупинки й завмре **перед** цим рядком."
+  },
+  "step_5": {
+    "ru": "Загляните в **~Scope~**: там значение **~userText~** — строка хакера целиком. То же покажет подсказка, если навести курсор на **~userText~** в коде.",
+    "eng": "Look at **~Scope~**: there is the value of **~userText~** — the hacker’s whole string. The tooltip shows the same if you hover over **~userText~** in the code.",
+    "ua": "Загляньте в **~Scope~**: там значення **~userText~** — рядок хакера цілком. Те саме покаже підказка, якщо навести курсор на **~userText~** у коді."
+  },
+  "step_6": {
+    "ru": "Нажмите **~F8~** (продолжить) и посмотрите, как страница превращается в «XSS». Перезагрузите её.",
+    "eng": "Press **~F8~** (resume) and watch the page turn into “XSS”. Reload it.",
+    "ua": "Натисніть **~F8~** (продовжити) і подивіться, як сторінка перетворюється на «XSS». Перезавантажте її."
+  },
+  "step_7": {
+    "ru": "На вкладке **~Application~** → **~Cookies~** посмотрите, какие cookie хранит страница, и поменяйте любое значение двойным кликом. Потом вставьте вторую атаку, наведите курсор на фрейм — и найдите своё значение на «странице хакера».",
+    "eng": "On the **~Application~** → **~Cookies~** tab, see which cookies the page keeps, and change any value with a double click. Then paste the second attack, hover over the frame — and find your value on the “hacker’s page”.",
+    "ua": "На вкладці **~Application~** → **~Cookies~** подивіться, які cookie зберігає сторінка, і змініть будь-яке значення подвійним клацанням. Потім вставте другу атаку, наведіть курсор на фрейм — і знайдіть своє значення на «сторінці хакера»."
+  },
+  "step_8": {
+    "ru": "Теперь защита. Поставьте точку останова снова, вставьте атаку и, пока движок стоит, перепишите **~testUserText~** прямо в **~Sources~**: если в тексте есть **~&lt;~**, функция должна вернуть сообщение **~'XSS attack repelled'~** с текущей датой и временем. Сохраните (**~Ctrl+S~**) и продолжите (**~F8~**).",
+    "eng": "Now the defence. Set the breakpoint again, paste the attack and, while the engine is paused, rewrite **~testUserText~** right in **~Sources~**: if the text has **~&lt;~** in it, the function should return the message **~'XSS attack repelled'~** with the current date and time. Save (**~Ctrl+S~**) and resume (**~F8~**).",
+    "ua": "Тепер захист. Поставте точку зупинки знову, вставте атаку і, поки рушій стоїть, перепишіть **~testUserText~** просто в **~Sources~**: якщо в тексті є **~&lt;~**, функція має повернути повідомлення **~'XSS attack repelled'~** з поточними датою й часом. Збережіть (**~Ctrl+S~**) і продовжте (**~F8~**)."
+  },
+  "debug_2": {
+    "ru": "^^Правка в **~Sources~** живёт до перезагрузки страницы: сам файл на сервере не меняется. Свою функцию можно проверить в первом задании ниже.^^",
+    "eng": "^^An edit in **~Sources~** lives until the page is reloaded: the file on the server doesn’t change. You can check your function in the first task below.^^",
+    "ua": "^^Правка в **~Sources~** живе до перезавантаження сторінки: сам файл на сервері не змінюється. Свою функцію можна перевірити в першому завданні нижче.^^"
+  },
+  "test01Question": {
+    "ru": "Что такое XSS?",
+    "eng": "What is XSS?",
+    "ua": "Що таке XSS?"
+  },
+  "test01Variant1": {
+    "ru": "Подбор пароля к серверу",
+    "eng": "Guessing a server’s password",
+    "ua": "Підбір пароля до сервера"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Это другая атака. При XSS сервер вообще не взламывают.",
+    "eng": "Incorrect. That’s a different attack. In XSS, nobody breaks into the server at all.",
+    "ua": "Неправильно. Це інша атака. За XSS сервер узагалі не зламують."
+  },
+  "test01Variant2": {
+    "ru": "Чужой код, который сайт сам вставил на свою страницу",
+    "eng": "Someone else’s code that the site itself put on its page",
+    "ua": "Чужий код, який сайт сам вставив на свою сторінку"
+  },
+  "test01Variant2Answer": {
+    "ru": "Верно! Хакер только подсовывает строку, а вставляет её на страницу и запускает сам сайт.",
+    "eng": "That’s right! The hacker only slips in a string; the site itself puts it on the page and runs it.",
+    "ua": "Правильно! Хакер лише підсовує рядок, а вставляє його на сторінку й запускає сам сайт."
+  },
+  "test01Variant3": {
+    "ru": "Ошибка в стилях CSS",
+    "eng": "A bug in CSS styles",
+    "ua": "Помилка в стилях CSS"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. X в названии как раз для того, чтобы не путать со стилями.",
+    "eng": "Incorrect. The X in the name is there precisely so it isn’t confused with styles.",
+    "ua": "Неправильно. X у назві саме для того, щоб не плутати зі стилями."
+  },
+  "test01Variant4": {
+    "ru": "Вирус на компьютере пользователя",
+    "eng": "A virus on the user’s computer",
+    "ua": "Вірус на комп’ютері користувача"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. Ничего не устанавливается: код живёт только на странице сайта.",
+    "eng": "Incorrect. Nothing gets installed: the code lives only on the site’s page.",
+    "ua": "Неправильно. Нічого не встановлюється: код живе лише на сторінці сайту."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "true",
+    "eng": "true",
+    "ua": "true"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. **~includes~** различает регистр: **~IMG~** и **~img~** для него разные.",
+    "eng": "Incorrect. **~includes~** is case-sensitive: **~IMG~** and **~img~** differ for it.",
+    "ua": "Неправильно. **~includes~** розрізняє регістр: **~IMG~** і **~img~** для нього різні."
+  },
+  "test02Variant2": {
+    "ru": "false",
+    "eng": "false",
+    "ua": "false"
+  },
+  "test02Variant2Answer": {
+    "ru": "Верно! Ищем **~img~** маленькими буквами, а в строке — большими. Поэтому сначала **~toLowerCase~**.",
+    "eng": "That’s right! We look for **~img~** in small letters, and the string has capitals. That’s why **~toLowerCase~** comes first.",
+    "ua": "Правильно! Шукаємо **~img~** малими літерами, а в рядку — великими. Тому спершу **~toLowerCase~**."
+  },
+  "test02Variant3": {
+    "ru": "-1",
+    "eng": "-1",
+    "ua": "-1"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. **~-1~** вернул бы **~indexOf~**. **~includes~** отвечает **~true~** или **~false~**.",
+    "eng": "Incorrect. **~indexOf~** would return **~-1~**. **~includes~** answers **~true~** or **~false~**.",
+    "ua": "Неправильно. **~-1~** повернув би **~indexOf~**. **~includes~** відповідає **~true~** або **~false~**."
+  },
+  "test02Variant4": {
+    "ru": "0",
+    "eng": "0",
+    "ua": "0"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, а **~includes~** отвечает **~true~** или **~false~**.",
+    "eng": "Incorrect. **~indexOf~** would return an index; **~includes~** answers **~true~** or **~false~**.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, а **~includes~** відповідає **~true~** або **~false~**."
+  },
+  "test03Question": {
+    "ru": "Почему в атаке тег **~img~** с **~onerror~**, а не **~&lt;script>~**?",
+    "eng": "Why does the attack use an **~img~** tag with **~onerror~** rather than **~&lt;script>~**?",
+    "ua": "Чому в атаці тег **~img~** з **~onerror~**, а не **~&lt;script>~**?"
+  },
+  "test03Variant1": {
+    "ru": "**~innerHTML~** не запускает вставленный **~script~**, а обработчики запускает",
+    "eng": "**~innerHTML~** doesn’t run an inserted **~script~**, but it does run handlers",
+    "ua": "**~innerHTML~** не запускає вставлений **~script~**, а обробники запускає"
+  },
+  "test03Variant1Answer": {
+    "ru": "Верно! Тег **~script~** через **~innerHTML~** ляжет мёртвым грузом, а **~onerror~** сработает.",
+    "eng": "That’s right! A **~script~** tag inserted with **~innerHTML~** just lies there, while **~onerror~** fires.",
+    "ua": "Правильно! Тег **~script~** через **~innerHTML~** ляже мертвим вантажем, а **~onerror~** спрацює."
+  },
+  "test03Variant2": {
+    "ru": "**~onerror~** работает быстрее",
+    "eng": "**~onerror~** works faster",
+    "ua": "**~onerror~** працює швидше"
+  },
+  "test03Variant2Answer": {
+    "ru": "Неверно. Скорость тут ни при чём: **~script~** через **~innerHTML~** не запустится вовсе.",
+    "eng": "Incorrect. Speed has nothing to do with it: a **~script~** inserted with **~innerHTML~** won’t run at all.",
+    "ua": "Неправильно. Швидкість тут ні до чого: **~script~** через **~innerHTML~** не запуститься взагалі."
+  },
+  "test03Variant3": {
+    "ru": "Тег **~script~** запрещён во всех браузерах",
+    "eng": "The **~script~** tag is banned in all browsers",
+    "ua": "Тег **~script~** заборонено в усіх браузерах"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Не запрещён: на каждой странице его полно. Не работает он именно через **~innerHTML~**.",
+    "eng": "Incorrect. It isn’t banned: every page is full of them. It just doesn’t work through **~innerHTML~**.",
+    "ua": "Неправильно. Не заборонено: на кожній сторінці його повно. Не працює він саме через **~innerHTML~**."
+  },
+  "test03Variant4": {
+    "ru": "У **~img~** короче код",
+    "eng": "An **~img~** makes the code shorter",
+    "ua": "В **~img~** коротший код"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Длина ни при чём, дело в том, что **~innerHTML~** запускает, а что нет.",
+    "eng": "Incorrect. Length has nothing to do with it; it’s about what **~innerHTML~** runs and what it doesn’t.",
+    "ua": "Неправильно. Довжина ні до чого, річ у тому, що **~innerHTML~** запускає, а що ні."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "&amp;lt;b>",
+    "eng": "&amp;lt;b>",
+    "ua": "&amp;lt;b>"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. Так выглядит строка, если **~&~** заменить первым. Здесь порядок обратный.",
+    "eng": "Incorrect. That’s what the string looks like if **~&~** is replaced first. Here the order is the other way round.",
+    "ua": "Неправильно. Так виглядає рядок, якщо **~&~** замінити першим. Тут порядок зворотний."
+  },
+  "test04Variant2": {
+    "ru": "&amp;amp;lt;b>",
+    "eng": "&amp;amp;lt;b>",
+    "ua": "&amp;amp;lt;b>"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Сначала **~<~** стал **~&amp;lt;~**, потом амперсанд в нём стал **~&amp;amp;~**. Поэтому **~&~** меняют первым.",
+    "eng": "That’s right! First **~<~** became **~&amp;lt;~**, then the ampersand in it became **~&amp;amp;~**. That’s why **~&~** is replaced first.",
+    "ua": "Правильно! Спершу **~<~** став **~&amp;lt;~**, потім амперсанд у ньому став **~&amp;amp;~**. Тому **~&~** міняють першим."
+  },
+  "test04Variant3": {
+    "ru": "&lt;b>",
+    "eng": "&lt;b>",
+    "ua": "&lt;b>"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Строка, а не браузер: консоль не превращает сущности в знаки.",
+    "eng": "Incorrect. It’s a string, not a browser: the console doesn’t turn entities into characters.",
+    "ua": "Неправильно. Це рядок, а не браузер: консоль не перетворює сутності на знаки."
+  },
+  "test04Variant4": {
+    "ru": "&amp;amp;b>",
+    "eng": "&amp;amp;b>",
+    "ua": "&amp;amp;b>"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. **~<~** не пропадает, а заменяется целиком на **~&amp;lt;~**.",
+    "eng": "Incorrect. **~<~** doesn’t vanish; it is replaced whole by **~&amp;lt;~**.",
+    "ua": "Неправильно. **~<~** не зникає, а замінюється цілком на **~&amp;lt;~**."
+  },
+  "test05Question": {
+    "ru": "Что браузер делает с **~&amp;lt;~** в строке, присвоенной **~innerHTML~**?",
+    "eng": "What does the browser do with **~&amp;lt;~** in a string assigned to **~innerHTML~**?",
+    "ua": "Що браузер робить з **~&amp;lt;~** у рядку, присвоєному **~innerHTML~**?"
+  },
+  "test05Variant1": {
+    "ru": "Рисует знак **~&lt;~**, но тег с него не начинает",
+    "eng": "Draws the sign **~&lt;~** but starts no tag with it",
+    "ua": "Малює знак **~&lt;~**, але тег із нього не починає"
+  },
+  "test05Variant1Answer": {
+    "ru": "Верно! Для того сущности и нужны: знак виден, а разметки нет.",
+    "eng": "That’s right! That’s what entities are for: the sign is visible, but there is no markup.",
+    "ua": "Правильно! Для того сутності й потрібні: знак видно, а розмітки немає."
+  },
+  "test05Variant2": {
+    "ru": "Показывает буквы **~&amp;lt;~**",
+    "eng": "Shows the letters **~&amp;lt;~**",
+    "ua": "Показує літери **~&amp;lt;~**"
+  },
+  "test05Variant2Answer": {
+    "ru": "Неверно. Буквами они остались бы при двойном экранировании. Одна сущность рисуется как знак.",
+    "eng": "Incorrect. They would stay letters with double escaping. A single entity is drawn as the sign.",
+    "ua": "Неправильно. Літерами вони лишилися б за подвійного екранування. Одна сутність малюється як знак."
+  },
+  "test05Variant3": {
+    "ru": "Удаляет его",
+    "eng": "Deletes it",
+    "ua": "Видаляє її"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Ничего не пропадает: сущность превращается в знак.",
+    "eng": "Incorrect. Nothing disappears: the entity turns into the sign.",
+    "ua": "Неправильно. Нічого не зникає: сутність перетворюється на знак."
+  },
+  "test05Variant4": {
+    "ru": "Начинает с него тег",
+    "eng": "Starts a tag with it",
+    "ua": "Починає з неї тег"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Как раз нет: в этом весь смысл экранирования.",
+    "eng": "Incorrect. Just the opposite: that is the whole point of escaping.",
+    "ua": "Неправильно. Якраз ні: у цьому весь сенс екранування."
+  },
+  "test06Question": {
+    "ru": "Почему фильтр по списку «плохих» тегов ненадёжен?",
+    "eng": "Why is a filter based on a list of “bad” tags unreliable?",
+    "ua": "Чому фільтр за списком «поганих» тегів ненадійний?"
+  },
+  "test06Variant1": {
+    "ru": "Всегда найдётся тег или атрибут, которого нет в списке",
+    "eng": "There will always be a tag or attribute that isn’t on the list",
+    "ua": "Завжди знайдеться тег чи атрибут, якого немає в списку"
+  },
+  "test06Variant1Answer": {
+    "ru": "Верно! Хакеру достаточно одной дыры, а вам надо предусмотреть все. Экранирование закрывает их разом.",
+    "eng": "That’s right! A hacker needs only one hole, while you have to foresee them all. Escaping closes them all at once.",
+    "ua": "Правильно! Хакерові досить однієї діри, а вам треба передбачити всі. Екранування закриває їх разом."
+  },
+  "test06Variant2": {
+    "ru": "**~includes~** работает слишком медленно",
+    "eng": "**~includes~** is too slow",
+    "ua": "**~includes~** працює надто повільно"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Скорость тут ни при чём, проблема в неполноте списка.",
+    "eng": "Incorrect. Speed has nothing to do with it; the problem is that the list is never complete.",
+    "ua": "Неправильно. Швидкість тут ні до чого, проблема в неповноті списку."
+  },
+  "test06Variant3": {
+    "ru": "Браузеры не дают проверять строки",
+    "eng": "Browsers don’t let you check strings",
+    "ua": "Браузери не дають перевіряти рядки"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. Проверять строки можно сколько угодно.",
+    "eng": "Incorrect. You can check strings as much as you like.",
+    "ua": "Неправильно. Перевіряти рядки можна скільки завгодно."
+  },
+  "test06Variant4": {
+    "ru": "Список нельзя хранить в массиве",
+    "eng": "A list can’t be kept in an array",
+    "ua": "Список не можна зберігати в масиві"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Можно, только он всё равно будет неполным.",
+    "eng": "Incorrect. It can, it just will never be complete.",
+    "ua": "Неправильно. Можна, тільки він однаково буде неповним."
+  },
+  "quest01Task": {
+    "ru": "Функция **~testUserText~** из практики: если в тексте есть знак **~&lt;~**, она должна вернуть **~'XSS attack repelled: '~** с текущими датой и временем, иначе — сам текст. Сейчас она ловит только **~&lt;script~** маленькими буквами и без даты.",
+    "eng": "The function **~testUserText~** from the practice: if the text has the sign **~&lt;~** in it, it should return **~'XSS attack repelled: '~** with the current date and time, and otherwise the text itself. Right now it catches only **~&lt;script~** in small letters, and without a date.",
+    "ua": "Функція **~testUserText~** із практики: якщо в тексті є знак **~&lt;~**, вона має повернути **~'XSS attack repelled: '~** з поточними датою й часом, інакше — сам текст. Зараз вона ловить лише **~&lt;script~** малими літерами і без дати."
+  },
+  "quest01Check1": {
+    "ru": "атака с img отражена",
+    "eng": "the img attack is repelled",
+    "ua": "атаку з img відбито"
+  },
+  "quest01Check2": {
+    "ru": "большие буквы тоже не проходят",
+    "eng": "capital letters don’t get through either",
+    "ua": "великі літери теж не проходять"
+  },
+  "quest01Check3": {
+    "ru": "в сообщении есть текущая дата",
+    "eng": "the message has the current date",
+    "ua": "у повідомленні є поточна дата"
+  },
+  "quest01Check4": {
+    "ru": "обычный текст не трогаем",
+    "eng": "ordinary text is left alone",
+    "ua": "звичайний текст не чіпаємо"
+  },
+  "quest02Task": {
+    "ru": "Функция **~escapeHtml~** должна заменить **~&~**, **~&lt;~**, **~>~**, **~\"~** и **~'~** их сущностями. Сейчас она портит уже готовые сущности и забыла про апостроф.",
+    "eng": "The function **~escapeHtml~** should replace **~&~**, **~&lt;~**, **~>~**, **~\"~** and **~'~** with their entities. Right now it spoils the entities it has just made and forgets the apostrophe.",
+    "ua": "Функція **~escapeHtml~** має замінити **~&~**, **~&lt;~**, **~>~**, **~\"~** і **~'~** їхніми сутностями. Зараз вона псує щойно зроблені сутності й забула про апостроф."
+  },
+  "quest02Check1": {
+    "ru": "теги превращаются в текст",
+    "eng": "tags turn into text",
+    "ua": "теги перетворюються на текст"
+  },
+  "quest02Check2": {
+    "ru": "амперсанд заменяется",
+    "eng": "the ampersand is replaced",
+    "ua": "амперсанд замінюється"
+  },
+  "quest02Check3": {
+    "ru": "кавычки заменяются",
+    "eng": "double quotes are replaced",
+    "ua": "лапки замінюються"
+  },
+  "quest02Check4": {
+    "ru": "апостроф заменяется",
+    "eng": "the apostrophe is replaced",
+    "ua": "апостроф замінюється"
+  },
+  "quest03Task": {
+    "ru": "Имя гостя показывают в приветствии. Функция **~safeName~** должна убрать пробелы по краям, обрезать имя до 20 символов и заменить **~&lt;~** и **~>~** сущностями. Сейчас пробелы остаются, **~>~** не заменяется, а обрезка после замены может разрезать сущность пополам.",
+    "eng": "A guest’s name is shown in a greeting. The function **~safeName~** should remove the spaces at the edges, cut the name to 20 characters and replace **~&lt;~** and **~>~** with entities. Right now the spaces stay, **~>~** is not replaced, and cutting after replacing can slice an entity in half.",
+    "ua": "Ім’я гостя показують у привітанні. Функція **~safeName~** має прибрати пробіли по краях, обрізати ім’я до 20 символів і замінити **~&lt;~** і **~>~** сутностями. Зараз пробіли лишаються, **~>~** не замінюється, а обрізання після заміни може розрізати сутність навпіл."
+  },
+  "quest03Check1": {
+    "ru": "пробелы по краям убраны",
+    "eng": "the spaces at the edges are gone",
+    "ua": "пробіли по краях прибрано"
+  },
+  "quest03Check2": {
+    "ru": "оба знака тега заменены",
+    "eng": "both tag signs are replaced",
+    "ua": "обидва знаки тегу замінено"
+  },
+  "quest03Check3": {
+    "ru": "сущность не разрезана",
+    "eng": "no entity is sliced",
+    "ua": "сутність не розрізано"
   }
 }

@@ -58,6 +58,11 @@ class LangSwitcher extends HTMLElement {
     localStorage.setItem('lang', this.currentLang)
     this.worker.postMessage({ route: 'lang', param: this.currentLang })
     this.setText()
+
+    // The worker redraws the lesson and the menu; the parts of the interface
+    // that hold their own words - the author menu, the message panel - learn
+    // of the change from this.
+    window.dispatchEvent(new CustomEvent('lang-change', { detail: this.currentLang }))
   }
 }
 
