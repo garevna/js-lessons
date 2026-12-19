@@ -168,7 +168,7 @@ ___
 
 ### ![ico-20 icon] includes
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 {{includes_1}}
 {{includes_2}}
@@ -188,7 +188,7 @@ ___
 
 ### ![ico-20 icon] startsWith • endsWith
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 {{startsWith_1}}
 
@@ -356,7 +356,7 @@ ___
 
 ### ![ico-20 icon] padStart • padEnd
 
-**^^ES8 (2017)^^**
+◇◇ES8 (2017)◇◇
 
 {{pad_1}}
 
@@ -437,7 +437,7 @@ ___
 
 ### ![ico-20 icon] repeat
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 {{repeat_1}}
 

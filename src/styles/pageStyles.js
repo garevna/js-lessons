@@ -76,6 +76,32 @@ hr {
   align-items: center;
 }
 
+.chip {
+  display: inline-block;
+  border-radius: 28px;
+  padding: 4px 12px;
+  margin: 0 4px 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.chip.spec {
+  background: #970;
+  color: #fff;
+}
+
+.chip.pure {
+  background: #09b;
+  color: #fff;
+}
+
+.chip.mutates {
+  background: #fa0;
+  color: #000;
+}
+
 .slogan  {
   display:  inline-block;
   transform:  rotate(-15deg) translate(50%, 48px);

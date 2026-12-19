@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="100%" role="img" aria-labelledby="title">
+  <title id="title">reverse turns the original array around; toReversed leaves the original as it was and returns a reversed copy</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="540" fill="url(#bg)" />
+  <rect width="1200" height="540" fill="url(#grid)" />
+  <style>
+    .add { fill: #0d2a1c; stroke: #4ade80; stroke-width: 3; stroke-dasharray: 8 6; }
+    .gone { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .word { font-size: 28px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+  </style>
+
+  <line x1="600" y1="40" x2="600" y2="520" stroke="#334a6e" stroke-width="2" stroke-dasharray="6 8" />
+  <text x="277" y="70" class="mono" text-anchor="middle" style="font-size:30px;fill:#e2e8f0">levels.reverse()</text>
+  <text x="877" y="70" class="mono" text-anchor="middle" style="font-size:30px;fill:#e2e8f0">levels.toReversed()</text>
+  <text x="40" y="140" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8">levels before</text>
+  <rect x="40" y="156" width="150" height="70" rx="8" class="cell" />
+  <text x="115.0" y="191.0" class="mono mid word" style="font-size:24px">'easy'</text>
+  <rect x="202" y="156" width="150" height="70" rx="8" class="cell" />
+  <text x="277.0" y="191.0" class="mono mid word" style="font-size:24px">'normal'</text>
+  <rect x="364" y="156" width="150" height="70" rx="8" class="cell" />
+  <text x="439.0" y="191.0" class="mono mid word" style="font-size:24px">'hard'</text>
+  <path d="M 277 246 L 277 296" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="40" y="330" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8">levels after</text>
+  <rect x="40" y="346" width="150" height="70" rx="8" class="gone" />
+  <text x="115.0" y="381.0" class="mono mid word" style="font-size:24px">'hard'</text>
+  <rect x="202" y="346" width="150" height="70" rx="8" class="gone" />
+  <text x="277.0" y="381.0" class="mono mid word" style="font-size:24px">'normal'</text>
+  <rect x="364" y="346" width="150" height="70" rx="8" class="gone" />
+  <text x="439.0" y="381.0" class="mono mid word" style="font-size:24px">'easy'</text>
+  <text x="277" y="470" class="sans" text-anchor="middle" style="font-size:26px;fill:#fb7185">the original is changed</text>
+  <text x="640" y="140" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8">levels</text>
+  <rect x="640" y="156" width="150" height="70" rx="8" class="take" />
+  <text x="715.0" y="191.0" class="mono mid word" style="font-size:24px">'easy'</text>
+  <rect x="802" y="156" width="150" height="70" rx="8" class="take" />
+  <text x="877.0" y="191.0" class="mono mid word" style="font-size:24px">'normal'</text>
+  <rect x="964" y="156" width="150" height="70" rx="8" class="take" />
+  <text x="1039.0" y="191.0" class="mono mid word" style="font-size:24px">'hard'</text>
+  <text x="877" y="266" class="sans" text-anchor="middle" style="font-size:24px;fill:#facc15">stays as it was</text>
+  <text x="640" y="330" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8">a new array</text>
+  <rect x="640" y="346" width="150" height="70" rx="8" class="add" />
+  <text x="715.0" y="381.0" class="mono mid word" style="font-size:24px">'hard'</text>
+  <rect x="802" y="346" width="150" height="70" rx="8" class="add" />
+  <text x="877.0" y="381.0" class="mono mid word" style="font-size:24px">'normal'</text>
+  <rect x="964" y="346" width="150" height="70" rx="8" class="add" />
+  <text x="1039.0" y="381.0" class="mono mid word" style="font-size:24px">'easy'</text>
+  <text x="877" y="470" class="sans" text-anchor="middle" style="font-size:26px;fill:#4ade80">the copy is reversed</text>
+</svg>

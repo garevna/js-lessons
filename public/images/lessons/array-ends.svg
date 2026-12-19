@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" role="img" aria-labelledby="title">
+  <title id="title">unshift adds at the start and shift takes the first element; push adds at the end and pop takes the last one</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="520" fill="url(#bg)" />
+  <rect width="1200" height="520" fill="url(#grid)" />
+  <style>
+    .add { fill: #0d2a1c; stroke: #4ade80; stroke-width: 3; stroke-dasharray: 8 6; }
+    .gone { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .word { font-size: 28px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+  </style>
+
+  <rect x="450" y="200" width="96" height="96" rx="8" class="take" />
+  <text x="498.0" y="248.0" class="mono mid word">'b'</text>
+  <text x="498.0" y="182" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">0</text>
+  <rect x="558" y="200" width="96" height="96" rx="8" class="take" />
+  <text x="606.0" y="248.0" class="mono mid word">'c'</text>
+  <text x="606.0" y="182" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">1</text>
+  <rect x="666" y="200" width="96" height="96" rx="8" class="take" />
+  <text x="714.0" y="248.0" class="mono mid word">'d'</text>
+  <text x="714.0" y="182" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">2</text>
+  <rect x="150" y="130" width="84" height="84" rx="8" class="add" />
+  <text x="192.0" y="172.0" class="mono mid word">'a'</text>
+  <text x="192" y="110" class="mono" text-anchor="middle" style="font-size:28px;fill:#4ade80">unshift(<tspan class="str">'a'</tspan>)</text>
+  <path d="M 250 172 L 436 226" stroke="#4ade80" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 436 272 L 250 332" stroke="#fb7185" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="150" y="312" width="84" height="84" rx="8" class="gone" />
+  <text x="192.0" y="354.0" class="mono mid word">'b'</text>
+  <text x="192" y="436" class="mono" text-anchor="middle" style="font-size:28px;fill:#fb7185">shift()</text>
+  <rect x="966" y="130" width="84" height="84" rx="8" class="add" />
+  <text x="1008.0" y="172.0" class="mono mid word">'e'</text>
+  <text x="1008" y="110" class="mono" text-anchor="middle" style="font-size:28px;fill:#4ade80">push(<tspan class="str">'e'</tspan>)</text>
+  <path d="M 950 172 L 776 226" stroke="#4ade80" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 776 272 L 950 332" stroke="#fb7185" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="966" y="312" width="84" height="84" rx="8" class="gone" />
+  <text x="1008.0" y="354.0" class="mono mid word">'d'</text>
+  <text x="1008" y="436" class="mono" text-anchor="middle" style="font-size:28px;fill:#fb7185">pop()</text>
+  <text x="192" y="476" class="sans" text-anchor="middle" style="font-size:24px;fill:#cbd5e1">every index moves</text>
+  <text x="1008" y="476" class="sans" text-anchor="middle" style="font-size:24px;fill:#cbd5e1">the indexes stay put</text>
+  <text x="600" y="60" class="sans" text-anchor="middle" style="font-size:26px;fill:#94a3b8">green adds, red takes away</text>
+</svg>

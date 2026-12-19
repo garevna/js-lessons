@@ -9,6 +9,23 @@ export const pageSymbols = [
     reg: '◘◘',
     tag: ['<figure class="bordered">', '</figure>']
   },
+  // Chips: a version of the standard, and whether a method changes what it
+  // is called on. ◇◇ES2023◇◇, ▲▲changes the array▲▲, △△leaves it alone△△.
+  {
+    symb: '◇◇',
+    reg: '◇◇',
+    tag: ['<span class="chip spec">', '</span>']
+  },
+  {
+    symb: '▲▲',
+    reg: '▲▲',
+    tag: ['<span class="chip mutates">', '</span>']
+  },
+  {
+    symb: '△△',
+    reg: '△△',
+    tag: ['<span class="chip pure">', '</span>']
+  },
   {
     symb: '**',
     reg: '\\*\\*',

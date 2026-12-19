@@ -168,7 +168,7 @@ ___
 
 ### ![ico-20 icon] includes⟪includes⟫
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **~true~** or **~false~**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.
 As with **~indexOf~**, case matters.
@@ -188,7 +188,7 @@ ___
 
 ### ![ico-20 icon] startsWith • endsWith⟪startsWith_•_endsWith⟫
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 They check what a string starts and ends with. The answer is **~true~** or **~false~**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”
 
@@ -211,7 +211,7 @@ ___
 
 **~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give **~undefined~**, and **~charAt~** gives an empty string.
 
-**~at~** is the new kid (**^^ES2022^^**) and does what brackets can’t: negative indexes. **~at(-1)~** is the last character. Farewell, **~str[str.length - 1]~**, you stayed with us too long.
+**~at~** is the new kid ◇◇ES2022◇◇ and does what brackets can’t: negative indexes. **~at(-1)~** is the last character. Farewell, **~str[str.length - 1]~**, you stayed with us too long.
 
 ~~~demo
 > var word = 'vibe'
@@ -335,7 +335,7 @@ ___
 
 ### ![ico-20 icon] trim • trimStart • trimEnd⟪trim_•_trimStart_•_trimEnd⟫
 
-**~trim~** cuts off spaces (and tabs and line breaks too) from both ends of a string. **~trimStart~** does only the start, **~trimEnd~** only the end (both are **^^ES2019^^**). Spaces inside the string are left alone. A lifesaver when a user accidentally types a space after their email and then writes to support that “your site is broken”.
+**~trim~** cuts off spaces (and tabs and line breaks too) from both ends of a string. **~trimStart~** does only the start, **~trimEnd~** only the end (both are ◇◇ES2019◇◇). Spaces inside the string are left alone. A lifesaver when a user accidentally types a space after their email and then writes to support that “your site is broken”.
 
 ~~~demo
 > var email = '  user@mail.com  '
@@ -356,7 +356,7 @@ ___
 
 ### ![ico-20 icon] padStart • padEnd⟪padStart_•_padEnd⟫
 
-**^^ES8 (2017)^^**
+◇◇ES8 (2017)◇◇
 
 They pad a string to the length you need: **~padStart~** on the left, **~padEnd~** on the right. The first argument is the length the string should reach, the second is what to pad it with (a space by default). If the filler is longer than needed, the engine trims it; if the string is already longer, it comes back as it is.
 
@@ -417,7 +417,7 @@ ___
 
 ### ![ico-20 icon] replace • replaceAll⟪replace_•_replaceAll⟫
 
-**~replace~** finds a substring and swaps it for another. But only the first occurrence! To replace them all, there is **~replaceAll~** (**^^ES2021^^**). Both return a new string — the original, as usual, stays the same.
+**~replace~** finds a substring and swaps it for another. But only the first occurrence! To replace them all, there is **~replaceAll~** ◇◇ES2021◇◇. Both return a new string — the original, as usual, stays the same.
 
 ~~~demo
 > var report = 'bug, bug, bug'
@@ -437,7 +437,7 @@ ___
 
 ### ![ico-20 icon] repeat⟪repeat⟫
 
-**^^ES6 (2015)^^**
+◇◇ES6 (2015)◇◇
 
 Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a **~RangeError~**.
 

@@ -1,362 +1,599 @@
 # ![ico-30 study] {{p1}}
 
-______________________________________________________
+{{intro_1}}
+{{intro_2}}
 
-### push
+___
 
-{{p2}}
-{{p3}}
-{{p4}}
+## ![ico-25 icon] {{g_ends}}
 
-^^^[push()]
+![](illustrations/array-ends.svg)
 
-![ico-25 cap] ** 1**
+### ![ico-20 icon] push • pop
 
-~~~js
-var array = ['Nail', 'Bicycle', 'Processor', 'Disk']
-var length = array.push('Program')
+{{mut}}
+
+{{push_1}}
+
+~~~demo
+> var playlist = ['Intro', 'Hit']
+< undefined
+> playlist.push('Banger', 'Outro')
+< 4
+> playlist
+< (4) ['Intro', 'Hit', 'Banger', 'Outro']
+> playlist.pop()
+< 'Outro'
+> playlist
+< (3) ['Intro', 'Hit', 'Banger']
 ~~~
 
-{{p5}}
+___
 
-••['Nail', 'Bicycle', 'Processor', 'Disk', 'Program']••
+### ![ico-20 icon] unshift • shift
 
+{{mut}}
 
-{{p6}}
+{{shift_1}}
+{{shift_2}}
 
-^^^
-
-____________________________________________________________________
-
-### pop
-
-^^^[pop()]
-
-{{p7}}
-
-{{p8}}
-
-![ico-25 cap] ** 1**
-
-~~~js
-var array = ['Nail', 'Bicycle', 'Processor', 'Disk', 'Program']
-var elem = array.pop()
+~~~demo
+> var queue = ['Ann', 'Bob']
+< undefined
+> queue.push('Kate')
+< 3
+> queue.shift()
+< 'Ann'
+> queue.unshift('VIP')
+< 3
+> queue
+< (3) ['VIP', 'Bob', 'Kate']
 ~~~
 
-{{p9}}
+___
 
-••['Nail', 'Bicycle', 'Processor', 'Disk']••
+## ![ico-25 icon] {{g_cut}}
 
-{{p10}}
-^^^
+### ![ico-20 icon] splice
 
-_________________________________________________________________________
+{{mut}}
 
-### shift
+{{splice_1}}
 
-{{p11}}
-{{p12}}
+![](illustrations/array-splice.svg)
 
-^^^[shift()]
-
-![ico-25 cap] ** 1**
-
-^^{{common.after_example}}^^
-
-~~~js
-var arrayOfThings = ['Nail', 'Bicycle', 'Processor', 'Disk', 'Program']
-console.log(arrayOfThings.shift())
+~~~demo
+> var todo = ['wake up', 'code', 'scroll memes', 'sleep']
+< undefined
+> todo.splice(2, 1, 'refactor', 'deploy')
+< ['scroll memes']
+> todo
+< (5) ['wake up', 'code', 'refactor', 'deploy', 'sleep']
+> todo.splice(1, 0, 'coffee')
+< []
+> todo
+< (6) ['wake up', 'coffee', 'code', 'refactor', 'deploy', 'sleep']
+> todo.splice(-1)
+< ['sleep']
 ~~~
 
-{{p13}}
+{{splice_2}}
 
-{{p14}}
+___
 
-••['Bicycle', 'Processor', 'Disk', 'Program']••
+### ![ico-20 icon] slice
 
-^^^
+{{pure}}
 
-______________________________________________________
+{{slice_1}}
 
-### unshift
-
-{{p15}}
-{{p16}}
-
-^^^[unshift()]
-
-![ico-25 cap] ** 1**
-
-~~~js
-var drinks = ['coffee', 'tea', 'juice', 'water', 'milk']
-var len = drinks.unshift('beer')
+~~~demo
+> var days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
+< undefined
+> days.slice(1, 3)
+< (2) ['Tue', 'Wed']
+> days.slice(-2)
+< (2) ['Thu', 'Fri']
+> days.slice(4, 3)
+< []
+> var copy = days.slice()
+< undefined
+> copy === days
+< false
+> days
+< (5) ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 ~~~
 
-{{p17}}
+{{slice_2}}
 
-••['beer', 'coffee', 'tea', 'juice', 'water', 'milk']••
+___
 
-{{p18}}
-^^^
+## ![ico-25 icon] {{g_find}}
 
-___________________________________________________________________
+### ![ico-20 icon] indexOf • lastIndexOf
 
-### splice
+{{pure}}
 
-{{p19}}
-{{p20}}
-{{p21}}
-{{p22}}
+{{indexOf_1}}
 
-^^^[splice()]
-
-{{p23}}
-
-![ico-25 cap] ** 1**
-
-~~~js
-var myArray = [1, 2, 3, 4, 5]
-console.log(myArray.splice(2, 1, '*'))
+~~~demo
+> var scores = [10, 20, 10, 30]
+< undefined
+> scores.indexOf(10)
+< 0
+> scores.lastIndexOf(10)
+< 2
+> scores.indexOf('10')
+< -1
+> scores.indexOf(99)
+< -1
 ~~~
 
-{{p24}}
+___
 
-••[1, 2, '*', 4, 5]••
+### ![ico-20 icon] includes
 
-{{p25}}
-{{p26}}
+{{pure}} ◇◇ES2016◇◇
 
-_____________________________________
+{{includes_1}}
 
-![ico-25 cap] ** 2**
-
-~~~js
-var myArray = [1, 2, 3, 4, 5]
-console.log(myArray.splice(2, 2, '*', '#', '$', '%'))
+~~~demo
+> var stack = ['html', 'css', 'js']
+< undefined
+> stack.includes('js')
+< true
+> stack.includes('JS')
+< false
+> [NaN].includes(NaN)
+< true
+> [NaN].indexOf(NaN)
+< -1
 ~~~
 
-{{p27}}
+{{includes_2}}
 
-
-••[1, 2, '*', '#', '$', '%', 5]••
-
-
-{{p28}}
-{{p29}}
-
-______________________________________
-
-![ico-25 cap] ** 3**
-
-~~~js
-var myArray = [1, 2, 3, 4, 5]
-console.log(myArray.splice(2, 2, [7, 8, 9]))
+~~~demo
+> var points = [[100, 20], [200, 150]]
+< undefined
+> points.includes([100, 20])
+< false
+> var first = points[0]
+< undefined
+> points.includes(first)
+< true
 ~~~
 
-{{p30}}
+___
 
-••[1, 2, Array(3), 5]••
+### ![ico-20 icon] at
 
+{{pure}} ◇◇ES2022◇◇
 
-{{p31}}
+{{at_1}}
 
-{{p32}}
-
-__________________________________________________
-
-![ico-25 cap] ** 4**
-
-~~~js
-var myArray = [1, 2, 3, 4, 5]
-console.log(myArray.splice(2, 0, 'Новый элемент'))
+~~~demo
+> var versions = ['v1', 'v2', 'v3']
+< undefined
+> versions.at(-1)
+< 'v3'
+> versions.at(0)
+< 'v1'
+> versions[-1]
+< undefined
 ~~~
 
-{{p33}}
+___
 
-{{p34}}
+## ![ico-25 icon] {{g_join}}
 
-{{p35}}
+### ![ico-20 icon] concat
 
-{{p36}}
+{{pure}}
 
-^^^
+{{concat_1}}
 
-____________________________________________________________________
-
-### slice
-
-{{p37}}
-{{p38}}
-{{p39}}
-{{p40}}
-{{p41}}
-{{p42}}
-
-^^^[slice()]
-
-![ico-25 cap] ** 1**
-
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(1, 2) // ['two']
+~~~demo
+> var frontend = ['html', 'css']
+< undefined
+> var backend = ['node', 'sql']
+< undefined
+> frontend.concat(backend, 'git')
+< (5) ['html', 'css', 'node', 'sql', 'git']
+> frontend
+< (2) ['html', 'css']
+> [1].concat([2, [3]])
+< (3) [1, 2, Array(1)]
 ~~~
 
-![ico-25 cap] ** 2**
+___
 
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(1, -2) // ['two', 'three']
+### ![ico-20 icon] join
+
+{{pure}}
+
+{{join_1}}
+
+~~~demo
+> var tags = ['js', 'css', 'html']
+< undefined
+> tags.join(' | ')
+< 'js | css | html'
+> tags.join()
+< 'js,css,html'
+> tags.join('')
+< 'jscsshtml'
+> 'a-b-c'.split('-').join('+')
+< 'a+b+c'
 ~~~
 
-![ico-25 cap] ** 3**
+___
 
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(-2) // ['four', 'five']
+### ![ico-20 icon] flat
+
+{{pure}} ◇◇ES2019◇◇
+
+{{flat_1}}
+
+~~~demo
+> var nested = [1, [2, [3, [4]]]]
+< undefined
+> nested.flat()
+< (3) [1, 2, Array(2)]
+> nested.flat(2)
+< (4) [1, 2, 3, Array(1)]
+> nested.flat(Infinity)
+< (4) [1, 2, 3, 4]
 ~~~
 
-![ico-25 cap] ** 4**
+___
 
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(-4, -2) // ['two', 'three']
+## ![ico-25 icon] {{g_change}}
+
+### ![ico-20 icon] reverse
+
+{{mut}}
+
+{{reverse_1}}
+
+~~~demo
+> var countdown = [1, 2, 3]
+< undefined
+> countdown.reverse()
+< (3) [3, 2, 1]
+> countdown
+< (3) [3, 2, 1]
+> 'hello'.split('').reverse().join('')
+< 'olleh'
 ~~~
 
-![ico-25 cap] ** 5**
+___
 
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(-8, 25) // ['one', 'two', 'three', 'four', 'five']
+### ![ico-20 icon] fill
+
+{{mut}} ◇◇ES6 (2015)◇◇
+
+{{fill_1}}
+
+~~~demo
+> var seats = ['free', 'free', 'free', 'free']
+< undefined
+> seats.fill('taken', 1, 3)
+< (4) ['free', 'taken', 'taken', 'free']
+> [1, 2, 3].fill(0)
+< (3) [0, 0, 0]
 ~~~
 
-![ico-25 cap] ** 6**
+___
 
-~~~js
-var array = ['one', 'two', 'three', 'four', 'five']
-var result = array.slice(4, 3) // []
+## ![ico-25 icon] {{g_copy}}
+
+### ![ico-20 icon] toReversed • toSpliced • with
+
+{{pure}} ◇◇ES2023◇◇
+
+{{copy_1}}
+
+![](illustrations/array-mutate.svg)
+
+~~~demo
+> var levels = ['easy', 'normal', 'hard']
+< undefined
+> levels.toReversed()
+< (3) ['hard', 'normal', 'easy']
+> levels.with(1, 'nightmare')
+< (3) ['easy', 'nightmare', 'hard']
+> levels.toSpliced(0, 1)
+< (2) ['normal', 'hard']
+> levels
+< (3) ['easy', 'normal', 'hard']
 ~~~
 
-^^^
+___
 
-_____________________________________________________________________
+## ![ico-25 icon] Array.isArray
 
-### concat
+{{isArray_1}}
 
-{{p43}}
-{{p44}}
-{{p45}}
-
-^^^[concat()]
-
-![ico-25 cap] ** 1**
-
-~~~js
-var first = ['one', 'two', 'three']
-var second = ['four', 'five']
-var result = first.concat(second)
+~~~demo
+> typeof [1, 2, 3]
+< 'object'
+> Array.isArray([1, 2, 3])
+< true
+> Array.isArray('not an array')
+< false
 ~~~
 
-^^**result**:^^
-••['one', 'two', 'three', 'four', 'five']••
+___
 
-![ico-25 cap] ** 1**
+## ![ico-25 icon] {{sheet}}
 
-~~~js
-var numbers = [1, 2, 3, 4]
-var additional = [7, 8, 9]
-var result = [11, 0, 5]
+| {{mut}} | **~push~** **~pop~** **~unshift~** **~shift~** **~splice~** **~reverse~** **~fill~** |
+| {{pure}} | **~slice~** **~concat~** **~join~** **~flat~** **~indexOf~** **~lastIndexOf~** **~includes~** **~at~** **~toReversed~** **~toSpliced~** **~with~** |
 
-result = result.concat(numbers, additional)
-~~~
+___
 
-^^**result**:^^
-••► (10) [11, 0, 5, 1, 2, 3, 4, 7, 8, 9]••
+## ![ico-25 hw] {{common.tests}}
 
-^^^
-
-____________________________________________________________________________
-
-### join
-
-{{p46}}
-{{p47}}
-
-^^^[join()]
-
-![ico-25 cap] ** 1**
+♣♣♣♣
+? {{test01Question}}
 
 ~~~js
-var drinks = ['coffee', 'tea', 'juice', 'water', 'milk']
-var menu = drinks.join(' | ')
+var numbers = [1, 2, 3]
+var result = numbers.push(4)
+
+console.log(result)
 ~~~
 
-^^**menu**:^^
+- {{test01Variant1}}
+= {{test01Variant1Answer}}
 
-••'coffee | tea | juice | water | milk'••
++ {{test01Variant2}}
+= {{test01Variant2Answer}}
 
-^^^
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
 
-_____________________________________________________________
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
 
-### includes
-
-**ES 2016**
-
-{{p48}}
-
-^^^[includes()]
-
-![ico-25 cap] ** 1**
+? {{test02Question}}
 
 ~~~js
-var users = ['Ivan', 'George', 'Stephan']
+var letters = ['a', 'b', 'c', 'd']
+letters.splice(1, 2)
 
-users.includes('Stephan')  // true
-users.includes('Mary')     // false
+console.log(letters)
 ~~~
 
-_______________________________________________________________
+- {{test02Variant1}}
+= {{test02Variant1Answer}}
 
-![ico-25 cap] ** 2**
++ {{test02Variant2}}
+= {{test02Variant2Answer}}
 
-{{p49}}
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+
+? {{test03Question}}
 
 ~~~js
-var users = [
-  {
-    name: 'Ivan',
-    email: 'ivan78@gmail.com'
-  },
-  {
-    name: 'Georg',
-    email: 'georg.klep@gmail.com'
-  },
-  {
-    name: 'Stephan',
-    email: 'stephan.borg@gmail.com'
-  }
-]
+var numbers = [1, 2, 3, 4, 5]
+numbers.slice(1, 3)
 
-users.includes({
-  name: 'Stephan',
-  email: 'stephan.borg@gmail.com'
-})
-
-//  false
+console.log(numbers.length)
 ~~~
 
-______________________________________________________________
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
 
-![ico-25 cap] ** 3**
+- {{test03Variant2}}
+= {{test03Variant2Answer}}
+
++ {{test03Variant3}}
+= {{test03Variant3Answer}}
+
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
+
+? {{test04Question}}
 
 ~~~js
-var points = [[100, 20], [200, 150], [120, 50]]
-
-points.includes([100, 20])   // false
+console.log([1, 2, 3].includes('2'))
 ~~~
 
-^^^
+- {{test04Variant1}}
+= {{test04Variant1Answer}}
 
-_____________________________________________________________________
++ {{test04Variant2}}
+= {{test04Variant2Answer}}
+
+- {{test04Variant3}}
+= {{test04Variant3Answer}}
+
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
+
+? {{test05Question}}
+
+~~~js
+var nums = [3, 1, 2]
+nums.reverse()
+
+console.log(nums)
+~~~
+
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
+
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
+
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
+
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
+
+? {{test06Question}}
+
+~~~js
+console.log(['a', 'b'].join())
+~~~
+
++ {{test06Variant1}}
+= {{test06Variant1Answer}}
+
+- {{test06Variant2}}
+= {{test06Variant2Answer}}
+
+- {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+~~~js
+var x = [1, 2, 3]
+
+console.log(x.at(-1) + x[-1])
+~~~
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
+- {{test07Variant2}}
+= {{test07Variant2Answer}}
+
++ {{test07Variant3}}
+= {{test07Variant3Answer}}
+
+- {{test07Variant4}}
+= {{test07Variant4Answer}}
+
+? {{test08Question}}
+
+~~~js
+console.log([1, [2, [3]]].flat().length)
+~~~
+
+- {{test08Variant1}}
+= {{test08Variant1Answer}}
+
++ {{test08Variant2}}
+= {{test08Variant2Answer}}
+
+- {{test08Variant3}}
+= {{test08Variant3Answer}}
+
+- {{test08Variant4}}
+= {{test08Variant4Answer}}
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+var notifications = ['like', 'comment', 'follow', 'like', 'repost']
+
+function lastThree (list) {
+  return list.splice(-3)
+}
+
+console.log(lastThree(notifications))
+console.log(notifications)
+???
+? 3 | {{quest01Check1}}
+lastThree(['a', 'b', 'c', 'd']).join() === 'b,c,d'
+
+? 4 | {{quest01Check2}}
+var list = ['a', 'b', 'c', 'd']
+lastThree(list)
+list.join() === 'a,b,c,d'
+
+? 1 | {{quest01Check3}}
+lastThree(['x']).join() === 'x'
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+function addToQueue (line, name) {
+  line.unshift(name)
+}
+
+function addVip (line, name) {
+  line.push(name)
+}
+
+function serveNext (line) {
+  return line.pop()
+}
+
+var queue = []
+addToQueue(queue, 'Ann')
+addToQueue(queue, 'Bob')
+addVip(queue, 'Star')
+console.log(queue)
+console.log(serveNext(queue))
+???
+? 3 | {{quest02Check1}}
+var line = []
+addToQueue(line, 'a')
+addToQueue(line, 'b')
+line.join() === 'a,b'
+
+? 2 | {{quest02Check2}}
+var line = ['a', 'b']
+addVip(line, 'v')
+line.join() === 'v,a,b'
+
+? 3 | {{quest02Check3}}
+var line = ['v', 'a', 'b']
+serveNext(line) === 'v' && line.join() === 'a,b'
+♠♠♠♠
+
+♠♠♠♠ {{quest03Task}}
+function removeItem (list, item) {
+  var index = list.indexOf(item)
+  list.splice(index)
+  return list
+}
+
+console.log(removeItem(['milk', 'bread', 'eggs', 'cheese'], 'bread'))
+???
+? 4 | {{quest03Check1}}
+removeItem(['milk', 'bread', 'eggs', 'cheese'], 'bread').join() === 'milk,eggs,cheese'
+
+? 3 | {{quest03Check2}}
+removeItem(['a', 'b'], 'zzz').join() === 'a,b'
+
+? 1 | {{quest03Check3}}
+var list = ['a', 'b']
+removeItem(list, 'a')
+list.join() === 'b'
+♠♠♠♠
+
+♠♠♠♠ {{quest04Task}}
+function isPalindrome (word) {
+  return word === word.split('').reverse()
+}
+
+console.log(isPalindrome('Level'))
+???
+? 3 | {{quest04Check1}}
+isPalindrome('racecar') === true
+
+? 3 | {{quest04Check2}}
+isPalindrome('Level') === true
+
+? 2 | {{quest04Check3}}
+isPalindrome('hello') === false
+♠♠♠♠
+
+___
 
 ※※※tests ⟦f10⟧※※※

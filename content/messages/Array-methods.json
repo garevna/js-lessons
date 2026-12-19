@@ -4,244 +4,589 @@
     "eng": "Array methods",
     "ua": "Методи масивів"
   },
-  "p2": {
-    "ru": "Этот метод добавляет новый элемент в конец массива.",
-    "eng": "This method adds a new element to the end of the array.",
-    "ua": "Цей метод додає новий елемент до кінця масиву."
+  "mut": {
+    "ru": "▲▲меняет массив▲▲",
+    "eng": "▲▲changes the array▲▲",
+    "ua": "▲▲змінює масив▲▲"
   },
-  "p3": {
-    "ru": "Аргументом, который получает метод при вызове, является добавляемый элемент.",
-    "eng": "The argument passed to the method when it is called is the element to be added.",
-    "ua": "Аргументом, який отримує метод під час виклику, є додаваний елемент."
+  "pure": {
+    "ru": "△△не меняет массив△△",
+    "eng": "△△leaves the array alone△△",
+    "ua": "△△не змінює масив△△"
   },
-  "p4": {
-    "ru": "Метод возвращает новую длину массива.",
-    "eng": "The method returns the new length of the array.",
-    "ua": "Метод повертає нову довжину масиву."
+  "intro_1": {
+    "ru": "Методов у массива больше, чем у строки, и есть одно важное отличие: строка неизменяема, а массив — очень даже изменяем. Одни методы меняют сам массив (говорят, **мутируют** его), другие возвращают новый массив или значение и оригинал не трогают.",
+    "eng": "An array has more methods than a string, and there is one important difference: a string is immutable, while an array very much is not. Some methods change the array itself (they **mutate** it, as people say); others return a new array or a value and leave the original alone.",
+    "ua": "Методів у масиву більше, ніж у рядка, і є одна важлива відмінність: рядок незмінний, а масив — ще й який змінний. Одні методи змінюють сам масив (кажуть, **мутують** його), інші повертають новий масив чи значення і оригінал не чіпають."
   },
-  "p5": {
-    "ru": "^^После выполнения этого кода в массиве **array** будут элементы:^^",
-    "eng": "^^After executing this code, the **array** will contain the following elements:^^",
-    "ua": "^^Після виконання цього коду в масиві **array** будуть елементи:^^"
+  "intro_2": {
+    "ru": "Знать, кто из них кто, — половина успеха. Не знать — половина багов. Поэтому у каждого метода ниже стоит метка: ▲▲меняет массив▲▲ или △△не меняет массив△△.",
+    "eng": "Knowing which is which is half the battle. Not knowing is half the bugs. So every method below carries a label: ▲▲changes the array▲▲ or △△leaves the array alone△△.",
+    "ua": "Знати, хто з них хто, — половина успіху. Не знати — половина багів. Тому в кожного методу нижче стоїть позначка: ▲▲змінює масив▲▲ або △△не змінює масив△△."
   },
-  "p6": {
-    "ru": "^^а значение переменной **~⟦f0⟧~** будет 5^^",
-    "eng": "^^and the value of the variable **~⟦f0⟧~** will be 5^^",
-    "ua": "^^а значення змінної **~⟦f0⟧~** дорівнюватиме 5^^"
+  "g_ends": {
+    "ru": "Добавить и убрать с краю",
+    "eng": "Adding and removing at the ends",
+    "ua": "Додати й прибрати з краю"
   },
-  "p7": {
-    "ru": "Этот метод удаляет последний элемент массива и возвращает удаленный элемент",
-    "eng": "This method removes the last element of the array and returns the removed element",
-    "ua": "Цей метод видаляє останній елемент масиву та повертає видалений елемент"
+  "push_1": {
+    "ru": "**~push~** добавляет элементы в конец массива и возвращает его **новую длину** — не сам массив, на этом спотыкаются все. **~pop~** снимает последний элемент и возвращает его. Работают как стопка тарелок: кладём сверху, берём сверху.",
+    "eng": "**~push~** adds elements to the end of an array and returns its **new length** — not the array itself, everyone trips over this. **~pop~** takes off the last element and returns it. They work like a stack of plates: put on top, take from the top.",
+    "ua": "**~push~** додає елементи в кінець масиву і повертає його **нову довжину** — не сам масив, на цьому спотикаються всі. **~pop~** знімає останній елемент і повертає його. Працюють як стос тарілок: кладемо зверху, беремо зверху."
   },
-  "p8": {
-    "ru": "У метода нет параметров (аргументов)",
-    "eng": "The method has no parameters (arguments).",
-    "ua": "У методу немає параметрів (аргументів)"
+  "shift_1": {
+    "ru": "То же самое, только с начала массива: **~unshift~** добавляет элементы в начало и возвращает новую длину, **~shift~** забирает первый элемент. Как очередь в кофейне: кто пришёл первым, того **~shift~** первым и обслужит.",
+    "eng": "The same thing, only at the start of the array: **~unshift~** adds elements to the start and returns the new length, **~shift~** takes the first element. Like a queue in a coffee shop: whoever came first gets served first by **~shift~**.",
+    "ua": "Те саме, тільки з початку масиву: **~unshift~** додає елементи на початок і повертає нову довжину, **~shift~** забирає перший елемент. Як черга в кав’ярні: хто прийшов першим, того **~shift~** першим і обслужить."
   },
-  "p9": {
-    "ru": "^^После выполнения этого кода в массиве **array** останутся:^^",
-    "eng": "^^After executing this code, the **array** will contain:^^",
-    "ua": "^^Після виконання цього коду в масиві **array** залишаться:^^"
+  "shift_2": {
+    "ru": "^^После этих методов движок перенумеровывает все остальные элементы, так что на огромных массивах они медленнее, чем **~push~** и **~pop~**.^^",
+    "eng": "^^After these methods the engine renumbers all the other elements, so on huge arrays they are slower than **~push~** and **~pop~**.^^",
+    "ua": "^^Після цих методів рушій перенумеровує всі інші елементи, тож на величезних масивах вони повільніші за **~push~** і **~pop~**.^^"
   },
-  "p10": {
-    "ru": "^^а значение переменной  ~⟦f1⟧~  будет  'Program'^^",
-    "eng": "^^and the value of the variable  ~⟦f1⟧~  will be  “Program”^^",
-    "ua": "^^а значення змінної  ~⟦f1⟧~  буде  “Program”^^"
+  "g_cut": {
+    "ru": "Вырезать и вставить",
+    "eng": "Cutting and inserting",
+    "ua": "Вирізати й вставити"
   },
-  "p11": {
-    "ru": "Этот метод удаляет первый элемент из массива.",
-    "eng": "This method removes the first element from the array.",
-    "ua": "Цей метод видаляє перший елемент із масиву."
+  "splice_1": {
+    "ru": "Швейцарский нож среди методов: удаляет, вставляет и заменяет — всё одним вызовом. **~splice(start, deleteCount, ...items)~** означает: начиная с индекса **~start~**, удалить **~deleteCount~** элементов и вставить на их место **~items~**. Возвращает массив удалённых элементов, а сам массив меняет.",
+    "eng": "The Swiss army knife among methods: it removes, inserts and replaces — all in one call. **~splice(start, deleteCount, ...items)~** means: starting at index **~start~**, remove **~deleteCount~** elements and insert **~items~** in their place. It returns an array of the removed elements and changes the array itself.",
+    "ua": "Швейцарський ніж серед методів: видаляє, вставляє і замінює — усе одним викликом. **~splice(start, deleteCount, ...items)~** означає: починаючи з індексу **~start~**, видалити **~deleteCount~** елементів і вставити на їхнє місце **~items~**. Повертає масив видалених елементів, а сам масив змінює."
   },
-  "p12": {
-    "ru": "Возвращаемое значение - удаленный элемент.",
-    "eng": "The return value is the removed element.",
-    "ua": "Повернуте значення — видалений елемент."
+  "splice_2": {
+    "ru": "Без элементов для вставки **~splice~** только удаляет, с нулём во втором аргументе — только вставляет. Отрицательный **~start~** считается с конца, а если **~deleteCount~** не указать, удалится всё до конца массива. Да, сон удалён. Дедлайн же.",
+    "eng": "With nothing to insert, **~splice~** only removes; with zero as the second argument, it only inserts. A negative **~start~** counts from the end, and if you leave out **~deleteCount~**, everything to the end of the array is removed. Yes, sleep has been removed. Deadline, you know.",
+    "ua": "Без елементів для вставки **~splice~** лише видаляє, з нулем у другому аргументі — лише вставляє. Від’ємний **~start~** рахується з кінця, а якщо **~deleteCount~** не вказати, видалиться все до кінця масиву. Так, сон видалено. Дедлайн же."
   },
-  "p13": {
-    "ru": "^^в консоли будет:  _Nail_^^",
-    "eng": "^^The console will display:  _Nail_^^",
-    "ua": "^^у консолі буде:  _Nail_^^"
+  "slice_1": {
+    "ru": "Тот самый **~slice~**, что и у строк: копирует кусок от **~start~** до **~end~** (сам **~end~** не входит) в новый массив. Отрицательные индексы считаются с конца. Без аргументов делает копию всего массива — пригодится, когда хочется поэкспериментировать, не испортив оригинал.",
+    "eng": "The very same **~slice~** as strings have: it copies a piece from **~start~** to **~end~** (**~end~** itself not included) into a new array. Negative indexes count from the end. With no arguments it copies the whole array — handy when you want to experiment without ruining the original.",
+    "ua": "Той самий **~slice~**, що й у рядків: копіює шматок від **~start~** до **~end~** (сам **~end~** не входить) у новий масив. Від’ємні індекси рахуються з кінця. Без аргументів робить копію всього масиву — знадобиться, коли хочеться поекспериментувати, не зіпсувавши оригінал."
   },
-  "p14": {
-    "ru": "^^а массив **arrayOfThings** будет содержать значения:^^",
-    "eng": "^^and the array **arrayOfThings** will contain the following values:^^",
-    "ua": "^^а масив **arrayOfThings** міститиме такі значення:^^"
+  "slice_2": {
+    "ru": "![ico-20 warn] Не путайте **~slice~** и **~splice~**: разница в одну букву, а последствия — как у «копировать» и «вырезать».",
+    "eng": "![ico-20 warn] Don’t mix up **~slice~** and **~splice~**: one letter apart, and the consequences differ like “copy” and “cut”.",
+    "ua": "![ico-20 warn] Не плутайте **~slice~** і **~splice~**: різниця в одну літеру, а наслідки — як у «копіювати» і «вирізати»."
   },
-  "p15": {
-    "ru": "Метод добавляет новый элемент в начало массива.",
-    "eng": "This method adds a new element to the beginning of the array.",
-    "ua": "Цей метод додає новий елемент на початок масиву."
+  "g_find": {
+    "ru": "Найти",
+    "eng": "Finding",
+    "ua": "Знайти"
   },
-  "p16": {
-    "ru": "Возвращаемое значение - новая длина массива (число).",
-    "eng": "The return value is the new length of the array.",
-    "ua": "Повернуте значення — нова довжина масиву (число)."
+  "indexOf_1": {
+    "ru": "Как у строк: ищут элемент и возвращают его индекс, а не нашли — **~-1~**. **~lastIndexOf~** ищет с конца. Сравнивают строго, как **~===~**: строка **~'10'~** — это не число **~10~**.",
+    "eng": "Just like with strings: they look for an element and return its index, or **~-1~** if it isn’t there. **~lastIndexOf~** searches from the end. They compare strictly, like **~===~**: the string **~'10'~** is not the number **~10~**.",
+    "ua": "Як у рядків: шукають елемент і повертають його індекс, а не знайшли — **~-1~**. **~lastIndexOf~** шукає з кінця. Порівнюють строго, як **~===~**: рядок **~'10'~** — це не число **~10~**."
   },
-  "p17": {
-    "ru": "^^В результате массив **drinks** будет содержать элементы:^^",
-    "eng": "^^As a result, the array **drinks** will contain the following elements:^^",
-    "ua": "^^В результаті масив **drinks** міститиме такі елементи:^^"
+  "includes_1": {
+    "ru": "Ответ «есть или нет» без возни с **~-1~**. Сравнивает почти как **~===~**, с одним исключением: **~NaN~** он находит, а **~indexOf~** — нет (ведь **~NaN === NaN~** — это **~false~**, помните?).",
+    "eng": "An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds **~NaN~**, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **~false~**, remember?).",
+    "ua": "Відповідь «є чи немає» без мороки з **~-1~**. Порівнює майже як **~===~**, з одним винятком: **~NaN~** він знаходить, а **~indexOf~** — ні (адже **~NaN === NaN~** — це **~false~**, пам’ятаєте?)."
   },
-  "p18": {
-    "ru": "^^а переменная ~⟦f2⟧~ примет значение 6^^",
-    "eng": "^^and the variable ~⟦f2⟧~ will take the value 6^^",
-    "ua": "^^а змінна ~⟦f2⟧~ прийме значення 6^^"
+  "includes_2": {
+    "ru": "![ico-20 warn] Если элементы массива — объекты или массивы, **~includes~** и **~indexOf~** сравнивают не содержимое, а ссылки. Два одинаковых на вид массива — это два разных массива в памяти, поэтому «такой же» не найдётся. Найдётся только тот самый, на который у вас есть ссылка.",
+    "eng": "![ico-20 warn] If the elements of an array are objects or arrays, **~includes~** and **~indexOf~** compare references, not contents. Two arrays that look the same are two different arrays in memory, so “the same one” won’t be found. Only the very one you hold a reference to will.",
+    "ua": "![ico-20 warn] Якщо елементи масиву — об’єкти чи масиви, **~includes~** і **~indexOf~** порівнюють не вміст, а посилання. Два однакові на вигляд масиви — це два різні масиви в пам’яті, тому «такий самий» не знайдеться. Знайдеться лише той самий, на який у вас є посилання."
   },
-  "p19": {
-    "ru": "Первый аргумент (число) определяет положение (индекс), куда будут вставлены новые элементы.",
-    "eng": "The first argument (a number) specifies the position (index) where the new elements will be inserted.",
-    "ua": "Перший аргумент (число) визначає позицію (індекс), куди будуть вставлені нові елементи."
+  "at_1": {
+    "ru": "Как у строк: принимает отрицательные индексы, и **~at(-1)~** — это последний элемент, без всяких **~arr[arr.length - 1]~**. А квадратные скобки с **~-1~** вернут **~undefined~**: для них **~-1~** — просто имя свойства, которого нет.",
+    "eng": "Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give **~undefined~**: to them, **~-1~** is just the name of a property that doesn’t exist.",
+    "ua": "Як у рядків: приймає від’ємні індекси, і **~at(-1)~** — це останній елемент, без жодних **~arr[arr.length - 1]~**. А квадратні дужки з **~-1~** повернуть **~undefined~**: для них **~-1~** — просто ім’я властивості, якої немає."
   },
-  "p20": {
-    "ru": "Второй аргумент (число) определяет, сколько элементов (начиная с позиции вставки) должно быть удалено из массива.",
-    "eng": "The second argument (a number) specifies how many elements (starting from the insertion position) should be removed from the array.",
-    "ua": "Другий аргумент (число) визначає, скільки елементів (починаючи з позиції вставки) має бути видалено з масиву."
+  "g_join": {
+    "ru": "Склеить и разгладить",
+    "eng": "Joining and flattening",
+    "ua": "Склеїти й розгладити"
   },
-  "p21": {
-    "ru": "Третий (четвертый, пятый ...) аргументы - это элементы, которые нужно вставить в массив.",
-    "eng": "The third (fourth, fifth, etc.) arguments are the elements to be inserted into the array.",
-    "ua": "Третій (четвертий, п’ятий ...) аргументи — це елементи, які потрібно вставити в масив."
+  "concat_1": {
+    "ru": "Склеивает массивы (и отдельные значения) в новый массив, исходные не трогает. Массив, переданный аргументом, он раскладывает на элементы, но только на один уровень: массив внутри массива так и останется массивом.",
+    "eng": "It glues arrays (and single values) into a new array and leaves the originals alone. An array passed as an argument is spread into its elements, but only one level deep: an array inside an array stays an array.",
+    "ua": "Склеює масиви (і окремі значення) в новий масив, вихідні не чіпає. Масив, переданий аргументом, він розкладає на елементи, але лише на один рівень: масив усередині масиву так і лишиться масивом."
   },
-  "p22": {
-    "ru": "Метод возвращает удаленные элементы массива (массив).",
-    "eng": "The method returns the removed elements of the array (an array).",
-    "ua": "Метод повертає видалені елементи масиву (масив)."
+  "join_1": {
+    "ru": "Склеивает элементы массива в одну строку через разделитель (по умолчанию — запятая). Это близнец строкового **~split~**: **~split~** режет строку в массив, **~join~** склеивает обратно.",
+    "eng": "It glues the elements of an array into one string with a separator (a comma by default). It is the twin of the string method **~split~**: **~split~** cuts a string into an array, **~join~** glues it back.",
+    "ua": "Склеює елементи масиву в один рядок через роздільник (за замовчуванням — кома). Це близнюк рядкового **~split~**: **~split~** ріже рядок у масив, **~join~** склеює назад."
   },
-  "p23": {
-    "ru": "С помощью метода ~⟦f3⟧~ можно заменить элементы в массиве:",
-    "eng": "Using the ~⟦f3⟧~ method, you can replace elements in the array:",
-    "ua": "За допомогою методу ~⟦f3⟧~ можна замінити елементи в масиві:"
+  "flat_1": {
+    "ru": "Разглаживает вложенные массивы. По умолчанию — на один уровень, глубину можно передать аргументом, а **~Infinity~** разгладит всё, как утюг на максимуме.",
+    "eng": "It flattens nested arrays. One level by default; you can pass the depth as an argument, and **~Infinity~** flattens everything, like an iron on full power.",
+    "ua": "Розгладжує вкладені масиви. За замовчуванням — на один рівень, глибину можна передати аргументом, а **~Infinity~** розгладить усе, як праска на максимумі."
   },
-  "p24": {
-    "ru": "^^В результате массив **myArray** будет:^^",
-    "eng": "^^As a result, the **myArray** array will be:^^",
-    "ua": "^^У результаті масив **myArray** буде:^^"
+  "g_change": {
+    "ru": "Перевернуть и заполнить",
+    "eng": "Reversing and filling",
+    "ua": "Перевернути й заповнити"
   },
-  "p25": {
-    "ru": "^^а в консоль будет выведено: ~⟦f4⟧~^^",
-    "eng": "^^and the following will be printed to the console: ~⟦f4⟧~^^",
-    "ua": "^^а в консоль буде виведено: ~⟦f4⟧~^^"
+  "reverse_1": {
+    "ru": "Переворачивает массив задом наперёд — прямо на месте, то есть меняет сам массив и его же возвращает. У строк **~reverse~** нет, но есть известный трюк: разрезать, перевернуть, склеить.",
+    "eng": "It turns an array back to front — right in place, which means it changes the array itself and returns that same array. Strings have no **~reverse~**, but there is a well-known trick: cut, reverse, glue.",
+    "ua": "Перевертає масив задом наперед — просто на місці, тобто змінює сам масив і його ж повертає. У рядків **~reverse~** немає, але є відомий трюк: розрізати, перевернути, склеїти."
   },
-  "p26": {
-    "ru": "^^(массив элементов, которые были заменены на '*')^^",
-    "eng": "^^(an array of elements that have been replaced with “*”)^^",
-    "ua": "^^(масив елементів, які були замінені на “*”)^^"
+  "fill_1": {
+    "ru": "Заливает массив одним значением — целиком или от **~start~** до **~end~** (не включая **~end~**, как обычно).",
+    "eng": "It floods an array with one value — the whole of it, or from **~start~** to **~end~** (**~end~** not included, as usual).",
+    "ua": "Заливає масив одним значенням — повністю або від **~start~** до **~end~** (не включаючи **~end~**, як завжди)."
   },
-  "p27": {
-    "ru": "^^В результате массив **myArray** будет:^^",
-    "eng": "^^As a result, the array **myArray** will be:^^",
-    "ua": "^^У результаті масив **myArray** буде таким:^^"
+  "g_copy": {
+    "ru": "Копии вместо мутаций",
+    "eng": "Copies instead of mutations",
+    "ua": "Копії замість мутацій"
   },
-  "p28": {
-    "ru": "^^а в консоль будет выведено: ~⟦f5⟧~^^",
-    "eng": "^^and the following will be printed to the console: ~⟦f5⟧~^^",
-    "ua": "^^а в консоль буде виведено: ~⟦f5⟧~^^"
+  "copy_1": {
+    "ru": "Мутирующие методы удобны ровно до момента, когда выясняется, что этот же массив нужен кому-то ещё в исходном виде. Поэтому у них появились «вежливые» двойники: **~toReversed~** и **~toSpliced~** делают то же, что **~reverse~** и **~splice~**, но возвращают новый массив, а **~with(index, value)~** — это **~arr[index] = value~**, только в копии.",
+    "eng": "Mutating methods are handy right up to the moment it turns out someone else needs the same array as it was. So they got “polite” twins: **~toReversed~** and **~toSpliced~** do the same as **~reverse~** and **~splice~** but return a new array, and **~with(index, value)~** is **~arr[index] = value~**, only in a copy.",
+    "ua": "Мутуючі методи зручні рівно до моменту, коли з’ясовується, що цей самий масив потрібен комусь іще у вихідному вигляді. Тому в них з’явилися «ввічливі» двійники: **~toReversed~** і **~toSpliced~** роблять те саме, що **~reverse~** і **~splice~**, але повертають новий масив, а **~with(index, value)~** — це **~arr[index] = value~**, тільки в копії."
   },
-  "p29": {
-    "ru": "^^(элементы, которые были заменены элементами '*', '#', '$', '%')^^",
-    "eng": "^^(elements that have been replaced with “*”, “#”, “$”, “%”)^^",
-    "ua": "^^(елементи, які були замінені елементами “*”, “#”, “$”, “%”)^^"
+  "isArray_1": {
+    "ru": "Это метод не массива, а самого конструктора **~Array~**. Нужен он потому, что **~typeof~** на вопрос о массиве честно отвечает **~'object'~** — и толку от такого ответа немного.",
+    "eng": "This is a method of the **~Array~** constructor itself, not of an array. You need it because **~typeof~**, asked about an array, honestly answers **~'object'~** — which doesn’t help much.",
+    "ua": "Це метод не масиву, а самого конструктора **~Array~**. Потрібен він тому, що **~typeof~** на питання про масив чесно відповідає **~'object'~** — і користі з такої відповіді небагато."
   },
-  "p30": {
-    "ru": "^^В результате массив **myArray** будет состоять из четырех элементов:^^",
-    "eng": "^^As a result, the array **myArray** will consist of four elements:^^",
-    "ua": "^^У результаті масив **myArray** складатиметься з чотирьох елементів:^^"
+  "sheet": {
+    "ru": "Шпаргалка",
+    "eng": "Cheat sheet",
+    "ua": "Шпаргалка"
   },
-  "p31": {
-    "ru": "^^а в консоль будет выведено: ~⟦f5⟧~^^",
-    "eng": "^^and the following will be printed to the console: ~⟦f5⟧~^^",
-    "ua": "^^а в консоль буде виведено: ~⟦f5⟧~^^"
+  "test01Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
   },
-  "p32": {
-    "ru": "^^(элементы, которые были заменены массивом [7, 8, 9])^^",
-    "eng": "^^(elements that have been replaced by the array [7, 8, 9])^^",
-    "ua": "^^(елементи, які були замінені масивом [7, 8, 9])^^"
+  "test01Variant1": {
+    "ru": "[1, 2, 3, 4]",
+    "eng": "[1, 2, 3, 4]",
+    "ua": "[1, 2, 3, 4]"
   },
-  "p33": {
-    "ru": "^^В результате массив **myArray** будет состоять из четырех элементов:^^",
-    "eng": "^^As a result, the array **myArray** will consist of four elements:^^",
-    "ua": "^^У результаті масив **myArray** складатиметься з чотирьох елементів:^^"
+  "test01Variant1Answer": {
+    "ru": "Неверно. Так выглядит сам массив **~numbers~**. А **~push~** возвращает его новую длину.",
+    "eng": "Incorrect. That is what the array **~numbers~** itself looks like. But **~push~** returns its new length.",
+    "ua": "Неправильно. Так виглядає сам масив **~numbers~**. А **~push~** повертає його нову довжину."
   },
-  "p34": {
-    "ru": "••[1, 2, 'Новый элемент', 3, 4, 5]••",
-    "eng": "••[1, 2, 'Новый элемент', 3, 4, 5]••",
-    "ua": "••[1, 2, 'Новый элемент', 3, 4, 5]••"
+  "test01Variant2": {
+    "ru": "4",
+    "eng": "4",
+    "ua": "4"
   },
-  "p35": {
-    "ru": "^^а в консоль будет выведен пустой массив: ~⟦f6⟧~^^",
-    "eng": "^^and an empty array will be printed to the console: ~⟦f6⟧~^^",
-    "ua": "^^а в консоль буде виведено порожній масив: ~⟦f6⟧~^^"
+  "test01Variant2Answer": {
+    "ru": "Верно! Движок добавил **~4~** в конец, и массив стал длиной 4. Эту длину **~push~** и вернул.",
+    "eng": "That’s right! The engine added **~4~** to the end, and the array’s length became 4. That length is what **~push~** returned.",
+    "ua": "Правильно! Рушій додав **~4~** у кінець, і масив став довжиною 4. Цю довжину **~push~** і повернув."
   },
-  "p36": {
-    "ru": "^^(ни одного элемента не было удалено из массива, поскольку второй аргумент метода равен нулю)^^",
-    "eng": "^^(no elements were removed from the array, as the second argument of the method is zero)^^",
-    "ua": "^^(жодного елемента не було видалено з масиву, оскільки другий аргумент методу дорівнює нулю)^^"
+  "test01Variant3": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
   },
-  "p37": {
-    "ru": "Метод создает новый массив, содержащий фрагмент исходного массива.",
-    "eng": "The method creates a new array containing a substring of the original array.",
-    "ua": "Метод створює новий масив, що містить фрагмент вихідного масиву."
+  "test01Variant3Answer": {
+    "ru": "Неверно. **~push~** возвращает значение — новую длину массива.",
+    "eng": "Incorrect. **~push~** does return a value — the new length of the array.",
+    "ua": "Неправильно. **~push~** повертає значення — нову довжину масиву."
   },
-  "p38": {
-    "ru": "При этом исходный массив не изменяется.",
-    "eng": "The original array remains unchanged.",
-    "ua": "При цьому вихідний масив не змінюється."
+  "test01Variant4": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
   },
-  "p39": {
-    "ru": "Возвращаемое значение - новый массив, являющийся фрагментом исходного массива.",
-    "eng": "The return value is the new array, which is a segment of the original array.",
-    "ua": "Повернуте значення — новий масив, що є фрагментом вихідного масиву."
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~3~** — длина до вызова. **~push~** возвращает длину после.",
+    "eng": "Incorrect. **~3~** is the length before the call. **~push~** returns the length after it.",
+    "ua": "Неправильно. **~3~** — довжина до виклику. **~push~** повертає довжину після."
   },
-  "p40": {
-    "ru": "Первый аргумент (число) - индекс элемента исходного массива, с которого начинается фрагмент.",
-    "eng": "The first argument (a number) is the index of the element in the original array at which the segment begins.",
-    "ua": "Перший аргумент (число) — індекс елемента вихідного масиву, з якого починається фрагмент."
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
   },
-  "p41": {
-    "ru": "Второй аргумент (число) - индекс элемента исходного массива, до которого продолжается фрагмент.",
-    "eng": "The second argument (a number) is the index of the element in the source array up to which the fragment extends.",
-    "ua": "Другий аргумент (число) — індекс елемента вихідного масиву, до якого продовжується фрагмент."
+  "test02Variant1": {
+    "ru": "['b', 'c']",
+    "eng": "['b', 'c']",
+    "ua": "['b', 'c']"
   },
-  "p42": {
-    "ru": "Если опустить второй аргумент, то фрагмент будет взят до конца исходного массива.",
-    "eng": "If the second argument is omitted, the segment will extend to the end of the source array.",
-    "ua": "Якщо пропустити другий аргумент, то фрагмент буде взятий до кінця вихідного масиву."
+  "test02Variant1Answer": {
+    "ru": "Неверно. **~['b', 'c']~** — это то, что **~splice~** вернул. А в самом массиве остались другие элементы.",
+    "eng": "Incorrect. **~['b', 'c']~** is what **~splice~** returned. Different elements are left in the array itself.",
+    "ua": "Неправильно. **~['b', 'c']~** — це те, що **~splice~** повернув. А в самому масиві лишилися інші елементи."
   },
-  "p43": {
-    "ru": "Метод объединяет два или более массива в один массив.",
-    "eng": "The method merges two or more arrays into a single array.",
-    "ua": "Метод об’єднує два або більше масивів у один масив."
+  "test02Variant2": {
+    "ru": "['a', 'd']",
+    "eng": "['a', 'd']",
+    "ua": "['a', 'd']"
   },
-  "p44": {
-    "ru": "Возвращаемое значение - новый массив.",
-    "eng": "The return value is a new array.",
-    "ua": "Повернуте значення — новий масив."
+  "test02Variant2Answer": {
+    "ru": "Верно! С индекса 1 движок удалил два элемента, **~b~** и **~c~**. В массиве остались **~a~** и **~d~**.",
+    "eng": "That’s right! Starting at index 1, the engine removed two elements, **~b~** and **~c~**. **~a~** and **~d~** are left in the array.",
+    "ua": "Правильно! З індексу 1 рушій видалив два елементи, **~b~** і **~c~**. У масиві лишилися **~a~** і **~d~**."
   },
-  "p45": {
-    "ru": "Исходные массивы не изменятся.",
-    "eng": "The source arrays remain unchanged.",
-    "ua": "Вихідні масиви не зміняться."
+  "test02Variant3": {
+    "ru": "['a', 'b', 'c', 'd']",
+    "eng": "['a', 'b', 'c', 'd']",
+    "ua": "['a', 'b', 'c', 'd']"
   },
-  "p46": {
-    "ru": "Объединяет все элементы массива в строку ('string').",
-    "eng": "Concatenates all elements of the array into a string.",
-    "ua": "Об’єднує всі елементи масиву в рядок ('string')."
+  "test02Variant3Answer": {
+    "ru": "Неверно. Это был бы **~slice~**. **~splice~** меняет массив.",
+    "eng": "Incorrect. That would be **~slice~**. **~splice~** changes the array.",
+    "ua": "Неправильно. Це був би **~slice~**. **~splice~** змінює масив."
   },
-  "p47": {
-    "ru": "Аргумент - символ-разделитель.",
-    "eng": "The argument is the delimiter character.",
-    "ua": "Аргумент — символ-роздільник."
+  "test02Variant4": {
+    "ru": "['a', 'c', 'd']",
+    "eng": "['a', 'c', 'd']",
+    "ua": "['a', 'c', 'd']"
   },
-  "p48": {
-    "ru": "Метод **~⟦f7⟧~** возвращает ~⟦f8⟧~, когда значение, переданное аргументом, содержится в массиве, или ~⟦f9⟧~ в противном случае.",
-    "eng": "The method **~⟦f7⟧~** returns ~⟦f8⟧~ if the value passed as an argument is contained in the array, or ~⟦f9⟧~ otherwise.",
-    "ua": "Метод **~⟦f7⟧~** повертає ~⟦f8⟧~, коли значення, передане аргументом, міститься в масиві, або ~⟦f9⟧~ в іншому випадку."
+  "test02Variant4Answer": {
+    "ru": "Неверно. Второй аргумент — сколько удалить, а не до какого индекса. Удалено два элемента.",
+    "eng": "Incorrect. The second argument is how many to remove, not up to which index. Two elements were removed.",
+    "ua": "Неправильно. Другий аргумент — скільки видалити, а не до якого індексу. Видалено два елементи."
   },
-  "p49": {
-    "ru": "![ico-20 warn] Если элементами массива являются объекты, то метод не будет работать, поскольку массивы и объекты - это ссылочные типы данных.",
-    "eng": "![ico-20 warn] If the array elements are objects, the method will not work, as arrays and objects are reference data types.",
-    "ua": "![ico-20 warn] Якщо елементами масиву є об’єкти, то метод не працюватиме, оскільки масиви й об’єкти — це типи даних, що посилаються."
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "2",
+    "eng": "2",
+    "ua": "2"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. **~2~** — длина куска, который вернул **~slice~**. Но его никуда не сохранили, а сам массив не менялся.",
+    "eng": "Incorrect. **~2~** is the length of the piece **~slice~** returned. But nobody kept it, and the array itself did not change.",
+    "ua": "Неправильно. **~2~** — довжина шматка, який повернув **~slice~**. Але його нікуди не зберегли, а сам масив не змінювався."
+  },
+  "test03Variant2": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
+  },
+  "test03Variant2Answer": {
+    "ru": "Неверно. Так было бы, если бы движок вырезал два элемента из массива. **~slice~** только копирует.",
+    "eng": "Incorrect. That would be so if the engine cut two elements out of the array. **~slice~** only copies.",
+    "ua": "Неправильно. Так було б, якби рушій вирізав два елементи з масиву. **~slice~** лише копіює."
+  },
+  "test03Variant3": {
+    "ru": "5",
+    "eng": "5",
+    "ua": "5"
+  },
+  "test03Variant3Answer": {
+    "ru": "Верно! **~slice~** не меняет массив: он вернул копию куска, а в **~numbers~** по-прежнему пять элементов.",
+    "eng": "That’s right! **~slice~** does not change the array: it returned a copy of a piece, and **~numbers~** still has five elements.",
+    "ua": "Правильно! **~slice~** не змінює масив: він повернув копію шматка, а в **~numbers~** і далі п’ять елементів."
+  },
+  "test03Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. У массива всегда есть **~length~**.",
+    "eng": "Incorrect. An array always has a **~length~**.",
+    "ua": "Неправильно. Масив завжди має **~length~**."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "true",
+    "eng": "true",
+    "ua": "true"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. В массиве число **~2~**, а ищем строку **~'2'~**. **~includes~** типы не приводит.",
+    "eng": "Incorrect. The array holds the number **~2~**, and we look for the string **~'2'~**. **~includes~** does not convert types.",
+    "ua": "Неправильно. У масиві число **~2~**, а шукаємо рядок **~'2'~**. **~includes~** типи не зводить."
+  },
+  "test04Variant2": {
+    "ru": "false",
+    "eng": "false",
+    "ua": "false"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Сравнение строгое: строка **~'2'~** не равна числу **~2~**.",
+    "eng": "That’s right! The comparison is strict: the string **~'2'~** is not equal to the number **~2~**.",
+    "ua": "Правильно! Порівняння строге: рядок **~'2'~** не дорівнює числу **~2~**."
+  },
+  "test04Variant3": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. **~includes~** отвечает **~true~** или **~false~**.",
+    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** answers **~true~** or **~false~**.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. **~includes~** відповідає **~true~** або **~false~**."
+  },
+  "test04Variant4": {
+    "ru": "-1",
+    "eng": "-1",
+    "ua": "-1"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. **~-1~** — это ответ **~indexOf~**.",
+    "eng": "Incorrect. **~-1~** is what **~indexOf~** answers.",
+    "ua": "Неправильно. **~-1~** — це відповідь **~indexOf~**."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "[3, 1, 2]",
+    "eng": "[3, 1, 2]",
+    "ua": "[3, 1, 2]"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. **~reverse~** меняет сам массив, даже если результат никуда не сохраняли.",
+    "eng": "Incorrect. **~reverse~** changes the array itself, even if the result was not saved anywhere.",
+    "ua": "Неправильно. **~reverse~** змінює сам масив, навіть якщо результат нікуди не зберігали."
+  },
+  "test05Variant2": {
+    "ru": "[2, 1, 3]",
+    "eng": "[2, 1, 3]",
+    "ua": "[2, 1, 3]"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! Движок перевернул массив на месте: последний стал первым.",
+    "eng": "That’s right! The engine reversed the array in place: the last became the first.",
+    "ua": "Правильно! Рушій перевернув масив на місці: останній став першим."
+  },
+  "test05Variant3": {
+    "ru": "[1, 2, 3]",
+    "eng": "[1, 2, 3]",
+    "ua": "[1, 2, 3]"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. **~reverse~** не сортирует, он только переворачивает порядок.",
+    "eng": "Incorrect. **~reverse~** does not sort, it only reverses the order.",
+    "ua": "Неправильно. **~reverse~** не сортує, він лише перевертає порядок."
+  },
+  "test05Variant4": {
+    "ru": "[3, 2, 1]",
+    "eng": "[3, 2, 1]",
+    "ua": "[3, 2, 1]"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Это отсортированный по убыванию массив. **~reverse~** просто читает его задом наперёд: **~2, 1, 3~**.",
+    "eng": "Incorrect. That is the array sorted in descending order. **~reverse~** just reads it back to front: **~2, 1, 3~**.",
+    "ua": "Неправильно. Це масив, відсортований за спаданням. **~reverse~** просто читає його задом наперед: **~2, 1, 3~**."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "a,b",
+    "eng": "a,b",
+    "ua": "a,b"
+  },
+  "test06Variant1Answer": {
+    "ru": "Верно! Без аргумента **~join~** ставит между элементами запятую.",
+    "eng": "That’s right! With no argument, **~join~** puts a comma between the elements.",
+    "ua": "Правильно! Без аргументу **~join~** ставить між елементами кому."
+  },
+  "test06Variant2": {
+    "ru": "a b",
+    "eng": "a b",
+    "ua": "a b"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Пробел появился бы с **~join(' ')~**. По умолчанию — запятая.",
+    "eng": "Incorrect. A space would appear with **~join(' ')~**. The default is a comma.",
+    "ua": "Неправильно. Пробіл з’явився б із **~join(' ')~**. За замовчуванням — кома."
+  },
+  "test06Variant3": {
+    "ru": "ab",
+    "eng": "ab",
+    "ua": "ab"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. Так склеивает **~join('')~** с пустой строкой.",
+    "eng": "Incorrect. That is how **~join('')~** with an empty string glues.",
+    "ua": "Неправильно. Так склеює **~join('')~** з порожнім рядком."
+  },
+  "test06Variant4": {
+    "ru": "['a', 'b']",
+    "eng": "['a', 'b']",
+    "ua": "['a', 'b']"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. **~join~** всегда возвращает строку, а не массив.",
+    "eng": "Incorrect. **~join~** always returns a string, not an array.",
+    "ua": "Неправильно. **~join~** завжди повертає рядок, а не масив."
+  },
+  "test07Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test07Variant1": {
+    "ru": "6",
+    "eng": "6",
+    "ua": "6"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. **~x[-1]~** — не последний элемент, а несуществующее свойство с именем **~-1~**.",
+    "eng": "Incorrect. **~x[-1]~** is not the last element but a non-existent property named **~-1~**.",
+    "ua": "Неправильно. **~x[-1]~** — не останній елемент, а неіснуюча властивість з іменем **~-1~**."
+  },
+  "test07Variant2": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. **~x.at(-1)~** действительно **~3~**, но к нему прибавляется **~undefined~**.",
+    "eng": "Incorrect. **~x.at(-1)~** is indeed **~3~**, but **~undefined~** gets added to it.",
+    "ua": "Неправильно. **~x.at(-1)~** справді **~3~**, але до нього додається **~undefined~**."
+  },
+  "test07Variant3": {
+    "ru": "NaN",
+    "eng": "NaN",
+    "ua": "NaN"
+  },
+  "test07Variant3Answer": {
+    "ru": "Верно! **~at(-1)~** даёт **~3~**, а **~x[-1]~** — **~undefined~**. Число плюс **~undefined~** — это **~NaN~**.",
+    "eng": "That’s right! **~at(-1)~** gives **~3~**, and **~x[-1]~** gives **~undefined~**. A number plus **~undefined~** is **~NaN~**.",
+    "ua": "Правильно! **~at(-1)~** дає **~3~**, а **~x[-1]~** — **~undefined~**. Число плюс **~undefined~** — це **~NaN~**."
+  },
+  "test07Variant4": {
+    "ru": "TypeError",
+    "eng": "TypeError",
+    "ua": "TypeError"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. Обращение к несуществующему свойству — не ошибка, а **~undefined~**.",
+    "eng": "Incorrect. Reading a property that doesn’t exist is not an error; it gives **~undefined~**.",
+    "ua": "Неправильно. Звернення до неіснуючої властивості — не помилка, а **~undefined~**."
+  },
+  "test08Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test08Variant1": {
+    "ru": "2",
+    "eng": "2",
+    "ua": "2"
+  },
+  "test08Variant1Answer": {
+    "ru": "Неверно. Это длина до **~flat~**. После него внешний уровень разглажен.",
+    "eng": "Incorrect. That is the length before **~flat~**. After it, the outer level is flattened.",
+    "ua": "Неправильно. Це довжина до **~flat~**. Після нього зовнішній рівень розгладжено."
+  },
+  "test08Variant2": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
+  },
+  "test08Variant2Answer": {
+    "ru": "Верно! **~flat()~** разглаживает один уровень: **~[1, 2, [3]]~**. Три элемента.",
+    "eng": "That’s right! **~flat()~** flattens one level: **~[1, 2, [3]]~**. Three elements.",
+    "ua": "Правильно! **~flat()~** розгладжує один рівень: **~[1, 2, [3]]~**. Три елементи."
+  },
+  "test08Variant3": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
+  },
+  "test08Variant3Answer": {
+    "ru": "Неверно. **~flat~** не склеивает элементы в один, он раскладывает вложенные массивы.",
+    "eng": "Incorrect. **~flat~** does not merge the elements into one; it unpacks the nested arrays.",
+    "ua": "Неправильно. **~flat~** не склеює елементи в один, він розкладає вкладені масиви."
+  },
+  "test08Variant4": {
+    "ru": "4",
+    "eng": "4",
+    "ua": "4"
+  },
+  "test08Variant4Answer": {
+    "ru": "Неверно. Четырёх элементов здесь нет вовсе, а **~[3]~** без аргумента останется массивом.",
+    "eng": "Incorrect. There are no four elements here at all, and without an argument **~[3]~** stays an array.",
+    "ua": "Неправильно. Чотирьох елементів тут немає взагалі, а **~[3]~** без аргументу лишиться масивом."
+  },
+  "quest01Task": {
+    "ru": "Функция **~lastThree~** должна вернуть три последних уведомления, не трогая сам список. Сейчас она возвращает правильные элементы, но после неё в списке **~notifications~** остаётся только два.",
+    "eng": "The function **~lastThree~** should return the last three notifications without touching the list itself. Right now it returns the right elements, but afterwards only two are left in **~notifications~**.",
+    "ua": "Функція **~lastThree~** має повернути три останні сповіщення, не чіпаючи сам список. Зараз вона повертає правильні елементи, але після неї в списку **~notifications~** лишається тільки два."
+  },
+  "quest01Check1": {
+    "ru": "возвращает три последних элемента",
+    "eng": "returns the last three elements",
+    "ua": "повертає три останні елементи"
+  },
+  "quest01Check2": {
+    "ru": "исходный список не меняется",
+    "eng": "the original list does not change",
+    "ua": "вихідний список не змінюється"
+  },
+  "quest01Check3": {
+    "ru": "короткий список возвращается целиком",
+    "eng": "a short list comes back whole",
+    "ua": "короткий список повертається цілим"
+  },
+  "quest02Task": {
+    "ru": "Очередь в кофейню: **~addToQueue~** ставит человека в конец очереди, **~addVip~** — в самое начало, **~serveNext~** обслуживает того, кто стоит первым, и возвращает его имя. Сейчас все три функции перепутали концы массива.",
+    "eng": "A coffee shop queue: **~addToQueue~** puts a person at the end of the queue, **~addVip~** at the very front, and **~serveNext~** serves whoever is first and returns their name. Right now all three functions have mixed up the ends of the array.",
+    "ua": "Черга до кав’ярні: **~addToQueue~** ставить людину в кінець черги, **~addVip~** — на самий початок, **~serveNext~** обслуговує того, хто стоїть першим, і повертає його ім’я. Зараз усі три функції переплутали кінці масиву."
+  },
+  "quest02Check1": {
+    "ru": "обычные гости встают в конец по порядку",
+    "eng": "regular guests line up at the end in order",
+    "ua": "звичайні гості стають у кінець по черзі"
+  },
+  "quest02Check2": {
+    "ru": "VIP оказывается первым",
+    "eng": "the VIP ends up first",
+    "ua": "VIP опиняється першим"
+  },
+  "quest02Check3": {
+    "ru": "обслуживают того, кто стоит первым",
+    "eng": "whoever is first gets served",
+    "ua": "обслуговують того, хто стоїть першим"
+  },
+  "quest03Task": {
+    "ru": "Функция **~removeItem~** должна удалить из списка покупок один указанный товар и вернуть список. Сейчас она удаляет лишнее, а если товара в списке нет, вычёркивает последний.",
+    "eng": "The function **~removeItem~** should remove one given item from the shopping list and return the list. Right now it removes too much, and if the item isn’t on the list, it crosses out the last one.",
+    "ua": "Функція **~removeItem~** має видалити зі списку покупок один зазначений товар і повернути список. Зараз вона видаляє зайве, а якщо товару в списку немає, викреслює останній."
+  },
+  "quest03Check1": {
+    "ru": "удаляется только указанный товар",
+    "eng": "only the given item is removed",
+    "ua": "видаляється лише зазначений товар"
+  },
+  "quest03Check2": {
+    "ru": "если товара нет, список не меняется",
+    "eng": "if the item is not there, the list stays the same",
+    "ua": "якщо товару немає, список не змінюється"
+  },
+  "quest03Check3": {
+    "ru": "меняется тот самый список, который передали",
+    "eng": "it is the very list passed in that changes",
+    "ua": "змінюється той самий список, який передали"
+  },
+  "quest04Task": {
+    "ru": "Функция **~isPalindrome~** должна отвечать, читается ли слово одинаково в обе стороны, причём регистр не важен: **~'Level'~** — палиндром. Сейчас она всегда отвечает **~false~**.",
+    "eng": "The function **~isPalindrome~** should say whether a word reads the same both ways, regardless of case: **~'Level'~** is a palindrome. Right now it always answers **~false~**.",
+    "ua": "Функція **~isPalindrome~** має відповідати, чи читається слово однаково в обидва боки, причому регістр не важливий: **~'Level'~** — паліндром. Зараз вона завжди відповідає **~false~**."
+  },
+  "quest04Check1": {
+    "ru": "racecar — палиндром",
+    "eng": "racecar is a palindrome",
+    "ua": "racecar — паліндром"
+  },
+  "quest04Check2": {
+    "ru": "регистр не мешает: Level — палиндром",
+    "eng": "case does not matter: Level is a palindrome",
+    "ua": "регістр не заважає: Level — паліндром"
+  },
+  "quest04Check3": {
+    "ru": "hello — не палиндром",
+    "eng": "hello is not a palindrome",
+    "ua": "hello — не паліндром"
   }
 }
