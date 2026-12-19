@@ -130,9 +130,9 @@
     "ua": "Завдання: перевірити парність і правильність розміщення дужок у рядку"
   },
   "p22": {
-    "ru": "^^(для упрощения задачи будем считать, что в тестируемой строке только скобки)^^\n^^Метод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт **~undefined~**. Подробнее о них — в уроке [«Методы массивов»](page/Array-methods).^^",
-    "eng": "^^(To simplify the task, we will assume that the string under test contains only brackets)^^\n^^The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^",
-    "ua": "^^(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)^^\n^^Метод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне **~undefined~**. Докладніше про них — в уроці [«Методи масивів»](page/Array-methods).^^"
+    "ru": "(для упрощения задачи будем считать, что в тестируемой строке только скобки)\nМетод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт **~undefined~**. Подробнее о них — в уроке [«Методы массивов»](page/Array-methods).",
+    "eng": "(To simplify the task, we will assume that the string under test contains only brackets)\nThe method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).",
+    "ua": "(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)\nМетод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне **~undefined~**. Докладніше про них — в уроці [«Методи масивів»](page/Array-methods)."
   },
   "p23": {
     "ru": "^^На каждой итерации в консоль выводится очередной элемент итерабельного объекта ~⟦f1⟧~^^",

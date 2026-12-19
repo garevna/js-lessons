@@ -1,327 +1,652 @@
 {
   "p1": {
-    "ru": "Переменные строчного типа являются, по сути, структурой данных - это упорядоченный набор символов",
-    "eng": "",
-    "ua": ""
+    "ru": "Переменные строчного типа являются, по сути, структурой данных - это упорядоченный набор символов.",
+    "eng": "String variables are, in essence, a data structure – an ordered sequence of characters.",
+    "ua": "Змінні рядкового типу є, по суті, структурою даних — це впорядкований набір символів."
   },
   "p2": {
-    "ru": "Каждый символ в строке имеет порядковый номер (начиная с 0)",
-    "eng": "",
-    "ua": ""
+    "ru": "Каждый символ в строке имеет порядковый номер (начиная с 0).",
+    "eng": "Each character in the string has a sequence number (starting from 0).",
+    "ua": "Кожен символ у рядку має порядковий номер (починаючи з 0)."
   },
   "p3": {
-    "ru": "Каждый символ имеет числовой код",
-    "eng": "",
-    "ua": ""
+    "ru": "Каждый символ имеет числовой код.",
+    "eng": "Each symbol has a numerical code.",
+    "ua": "Кожен символ має числовий код."
   },
-  "p4": {
+  "string_operations": {
     "ru": "Операции со строками",
-    "eng": "",
-    "ua": ""
+    "eng": "String operations",
+    "ua": "Операції з рядками"
   },
   "p5": {
-    "ru": "Можно получить символ строки по его порядковому номеру",
-    "eng": "",
-    "ua": ""
-  },
-  "p6": {
-    "ru": "(в этом строки подобны массиву):",
-    "eng": "",
-    "ua": ""
+    "ru": "Можно получить символ строки по его порядковому номеру (в этом строки подобны массиву):",
+    "eng": "You can retrieve a character from a string by its index (in this respect, strings are similar to arrays):",
+    "ua": "Можна отримати символ рядка за його порядковим номером (у цьому рядки подібні до масиву):"
   },
   "p7": {
-    "ru": "Переменные строчного типа можно объединять в одну строку с помощью операции ** + **",
-    "eng": "",
-    "ua": ""
+    "ru": "Переменные строчного типа можно объединять в одну строку с помощью операции **^^конкатенации^^** строк (**~+~**):",
+    "eng": "String variables can be combined into a single string using the **^^concatenation^^** of strings (**~+~**):",
+    "ua": "Змінні рядкового типу можна об’єднати в один рядок за допомогою операції **^^конкатенації^^** рядків (**~+~**):"
   },
   "p8": {
-    "ru": "Это называется **_конкатенация_** строк",
-    "eng": "",
-    "ua": ""
+    "ru": "По этой причине мы не можем считать оператор **~+~** чисто арифметическим оператором, поскольку он выполняет различную роль в зависимости от контекста.",
+    "eng": "For this reason, we cannot regard the operator **~+~** as a purely arithmetic operator, as it plays a different role depending on the context.",
+    "ua": "З цієї причини ми не можемо вважати оператор **~+~** суто арифметичним оператором, оскільки він виконує різні функції залежно від контексту."
   },
-  "p9": {
-    "ru": "^^в консоли будет:^^ ••Привет, студент••",
-    "eng": "",
-    "ua": ""
+  "morse": {
+    "ru": "Рассмотрим пример, когда с помощью конкатенации строк можно составить сообщение на языке азбуки Морзе. В этой азбуке каждый символ представляется сочетанием точек и тире:",
+    "eng": "Let’s look at an example where we can use string concatenation to create a message in Morse code. In this code, each character is represented by a combination of dots and dashes:",
+    "ua": "Розглянемо приклад, коли за допомогою конкатенації рядків можна скласти повідомлення мовою азбуки Морзе. У цій азбуці кожен символ позначається поєднанням крапок і тире:"
   },
-  "p10": {
+  "morse_1": {
+    "ru": "Создадим объект, в котором ключами будут символы латинского алфавита, а значениями - коды из азбуки Морзе:",
+    "eng": "Let’s create an object where the keys are characters from the Latin alphabet and the values are Morse code:",
+    "ua": "Створимо об’єкт, у якому ключами будуть символи латинського алфавіту, а значеннями — коди з азбуки Морзе:"
+  },
+  "string_methods": {
     "ru": "Методы работы со строками",
-    "eng": "",
-    "ua": ""
+    "eng": "Methods for working with strings",
+    "ua": "Методи роботи з рядками"
   },
   "p11": {
-    "ru": "Тот факт, что переменные строчного типа не являются примитивами, доказывает не только наличие у них свойства ~⟦f0⟧~, но также методы, которые они наследуют от своего конструктора **~⟦f1⟧~**",
-    "eng": "",
-    "ua": ""
+    "ru": "Строки — примитивы. Но у них есть свойство ~⟦f0⟧~ и целая куча методов. Как так? Когда вы пишете **~'hello'.toUpperCase()~**, движок на мгновение заворачивает строку в объект-обёртку **~⟦f1⟧~**, вызывает у этого объекта метод и тут же выбрасывает обёртку. Так что все методы строк берутся у **~⟦f1⟧~**.",
+    "eng": "Strings are primitives. Yet they have the property ~⟦f0⟧~ and a whole bunch of methods. How come? When you write **~'hello'.toUpperCase()~**, the engine wraps the string in a **~⟦f1⟧~** wrapper object for a moment, calls the method on that object and throws the wrapper away straight after. So all string methods come from **~⟦f1⟧~**.",
+    "ua": "Рядки — примітиви. Але в них є властивість ~⟦f0⟧~ і ціла купа методів. Як так? Коли ви пишете **~'hello'.toUpperCase()~**, рушій на мить загортає рядок в об’єкт-обгортку **~⟦f1⟧~**, викликає в цього об’єкта метод і одразу викидає обгортку. Тож усі методи рядків беруться в **~⟦f1⟧~**."
   },
   "p12": {
     "ru": "Этот метод позволяет найти подстроку в строке.",
-    "eng": "",
-    "ua": ""
+    "eng": "This method allows you to find a substring within a string.",
+    "ua": "Цей метод дозволяє знайти підрядок у рядку."
   },
   "p13": {
     "ru": "Он вернет индекс элемента, с которого начинается подстрока в строке.",
-    "eng": "",
-    "ua": ""
+    "eng": "It returns the index of the character at which the substring begins in the string.",
+    "ua": "Він поверне індекс елемента, з якого починається підрядок у рядку."
   },
   "p14": {
     "ru": "![ico-20 warn] Если указанная подстрока не будет найдена в текущей строке, то метод ~⟦f2⟧~ вернет значение **-1**",
-    "eng": "",
-    "ua": ""
+    "eng": "![ico-20 warn] If the specified substring is not found in the current string, the ~⟦f2⟧~ method will return **-1**",
+    "ua": "![ico-20 warn] Якщо вказаний підрядок не буде знайдено в поточному рядку, то метод ~⟦f2⟧~ поверне значення **-1**"
   },
-  "p15": {
-    "ru": "^^Например, после выполнения кода:^^",
-    "eng": "",
-    "ua": ""
+  "immutable": {
+    "ru": "![ico-20 warn] И главное правило этого урока: строки **неизменяемы** (immutable). Ни один метод не меняет исходную строку — каждый возвращает новую. Хотите сохранить результат — положите его в переменную.",
+    "eng": "![ico-20 warn] And the main rule of this lesson: strings are **immutable**. No method changes the original string — each one returns a new string. If you want to keep the result, put it in a variable.",
+    "ua": "![ico-20 warn] І головне правило цього уроку: рядки **незмінні** (immutable). Жоден метод не змінює вихідний рядок — кожен повертає новий. Хочете зберегти результат — покладіть його в змінну."
   },
-  "p16": {
-    "ru": "^^в консоли будет 3 (нумерация символов в строке начинается с 0)^^",
-    "eng": "",
-    "ua": ""
+  "immutable_2": {
+    "ru": "Присваивание **~hero[0] = 'C'~** движок молча проигнорирует, а **~toUpperCase~** вернёт новую строку, не тронув старую. Catman не случится.",
+    "eng": "The engine silently ignores the assignment **~hero[0] = 'C'~**, and **~toUpperCase~** returns a new string without touching the old one. Catman is not happening.",
+    "ua": "Присвоєння **~hero[0] = 'C'~** рушій мовчки проігнорує, а **~toUpperCase~** поверне новий рядок, не зачепивши старий. Catman не станеться."
   },
-  "p17": {
-    "ru": "^^в консоли будет 5^^",
-    "eng": "",
-    "ua": ""
+  "indexOf_more": {
+    "ru": "Вторым аргументом можно сказать, с какого индекса начинать поиск. И да, **~indexOf~** чувствителен к регистру: для него **~'Things'~** и **~'things'~** — две разные строки.",
+    "eng": "The second argument tells it which index to start searching from. And yes, **~indexOf~** is case-sensitive: to it, **~'Things'~** and **~'things'~** are two different strings.",
+    "ua": "Другим аргументом можна сказати, з якого індексу починати пошук. І так, **~indexOf~** чутливий до регістру: для нього **~'Things'~** і **~'things'~** — два різні рядки."
   },
-  "p18": {
-    "ru": "Этот метод извлекает часть строки и возвращает извлеченную часть.",
-    "eng": "",
-    "ua": ""
+  "lastIndexOf_1": {
+    "ru": "Тот же **~indexOf~**, только ищет с конца строки. Нужен, когда интересует последнее вхождение, — например, точка перед расширением в имени файла вида **~final.final.v2.psd~** (у всех был такой файл, не отрицайте).",
+    "eng": "The same **~indexOf~**, only it searches from the end of the string. You need it when the last occurrence is what matters — say, the dot before the extension in a file name like **~final.final.v2.psd~** (everyone has had a file like that, don’t deny it).",
+    "ua": "Той самий **~indexOf~**, тільки шукає з кінця рядка. Потрібен, коли цікавить останнє входження, — наприклад, крапка перед розширенням в імені файлу на кшталт **~final.final.v2.psd~** (у всіх був такий файл, не заперечуйте)."
   },
-  "p19": {
-    "ru": "Исходная строка не меняется.",
-    "eng": "",
-    "ua": ""
+  "includes_1": {
+    "ru": "Когда индекс не нужен, а нужен честный ответ «есть или нет», берите **~includes~**. Он возвращает **~true~** или **~false~**. Раньше то же самое писали как **~str.indexOf('x') !== -1~** — работает, но читается как заклинание.",
+    "eng": "When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **~true~** or **~false~**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.",
+    "ua": "Коли індекс не потрібен, а потрібна чесна відповідь «є чи немає», беріть **~includes~**. Він повертає **~true~** або **~false~**. Раніше те саме писали як **~str.indexOf('x') !== -1~** — працює, але читається як заклинання."
   },
-  "p20": {
-    "ru": "Метод принимает 2 числовых параметра:",
-    "eng": "",
-    "ua": ""
+  "includes_2": {
+    "ru": "Регистр, как и у **~indexOf~**, имеет значение.",
+    "eng": "As with **~indexOf~**, case matters.",
+    "ua": "Регістр, як і в **~indexOf~**, має значення."
   },
-  "p21": {
-    "ru": "1. индекс символа в строке, с которого начинать извлечение подстроки",
-    "eng": "",
-    "ua": ""
+  "startsWith_1": {
+    "ru": "Проверяют, с чего строка начинается и чем заканчивается. Ответ — **~true~** или **~false~**. Идеальны для проверок «это вообще ссылка?» или «это точно картинка, а не очередной **~.exe~**?».",
+    "eng": "They check what a string starts and ends with. The answer is **~true~** or **~false~**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”",
+    "ua": "Перевіряють, з чого рядок починається і чим закінчується. Відповідь — **~true~** або **~false~**. Ідеальні для перевірок «це взагалі посилання?» чи «це точно картинка, а не черговий **~.exe~**?»."
   },
-  "p22": {
-    "ru": "2. индекс символа в строке, до которого продолжать извлечение",
-    "eng": "",
-    "ua": ""
+  "charAt_1": {
+    "ru": "**~charAt~** возвращает символ по индексу — то же самое, что квадратные скобки. Разница только за границами строки: скобки вернут **~undefined~**, а **~charAt~** — пустую строку.",
+    "eng": "**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give **~undefined~**, and **~charAt~** gives an empty string.",
+    "ua": "**~charAt~** повертає символ за індексом — те саме, що квадратні дужки. Різниця лише за межами рядка: дужки повернуть **~undefined~**, а **~charAt~** — порожній рядок."
   },
-  "p23": {
-    "ru": "![ico-20 warn] \"до которого\" означает, что этот символ не будет включен в извлекаемую подстроку.",
-    "eng": "",
-    "ua": ""
+  "at_1": {
+    "ru": "**~at~** — новенький (**^^ES2022^^**) и умеет то, чего не умеют скобки: отрицательные индексы. **~at(-1)~** — последний символ. Прощай, **~str[str.length - 1]~**, ты был с нами слишком долго.",
+    "eng": "**~at~** is the new kid (**^^ES2022^^**) and does what brackets can’t: negative indexes. **~at(-1)~** is the last character. Farewell, **~str[str.length - 1]~**, you stayed with us too long.",
+    "ua": "**~at~** — новенький (**^^ES2022^^**) і вміє те, чого не вміють дужки: від’ємні індекси. **~at(-1)~** — останній символ. Прощавай, **~str[str.length - 1]~**, ти був із нами надто довго."
   },
-  "p24": {
-    "ru": "^^в консоли будет:^^   ••Мария••",
-    "eng": "",
-    "ua": ""
+  "charCodeAt_1": {
+    "ru": "Помните, что у каждого символа есть числовой код? **~charCodeAt~** его и возвращает. Обратите внимание: цифра **~'5'~** в строке — это символ с кодом 53, а вовсе не число 5. Как из кода получить символ обратно, разберём в уроке [«String.fromCharCode()»](page/String-fromCharCode).",
+    "eng": "Remember that every character has a numeric code? **~charCodeAt~** returns it. Note: the digit **~'5'~** in a string is a character with the code 53, not the number 5 at all. How to turn a code back into a character is covered in the lesson [“String.fromCharCode()”](page/String-fromCharCode).",
+    "ua": "Пам’ятаєте, що кожен символ має числовий код? **~charCodeAt~** його й повертає. Зверніть увагу: цифра **~'5'~** у рядку — це символ із кодом 53, а зовсім не число 5. Як із коду отримати символ назад, розберемо в уроці [«String.fromCharCode()»](page/String-fromCharCode)."
   },
-  "p25": {
-    "ru": "| ^^ М ^^ | ^^ е ^^ | ^^ н ^^ | ^^ я ^^ | ^^   ^^ | ^^ з ^^ | ^^ о ^^ | ^^ в ^^ | ^^ у ^^ | ^^ т ^^ | ^^   ^^ | ^^ М ^^ | ^^ а ^^ | ^^ р ^^ | ^^ и ^^ | ^^ я ^^ |",
-    "eng": "",
-    "ua": ""
+  "slice_1": {
+    "ru": "Нарезка строки. **~slice(start, end)~** вырезает кусок от индекса **~start~** до индекса **~end~**, причём символ с индексом **~end~** в кусок не входит. Исходная строка остаётся как была: **~slice~** возвращает новую.",
+    "eng": "Slicing a string. **~slice(start, end)~** cuts out a piece from index **~start~** to index **~end~**, and the character at **~end~** is not included. The original string stays as it was: **~slice~** returns a new one.",
+    "ua": "Нарізка рядка. **~slice(start, end)~** вирізає шматок від індексу **~start~** до індексу **~end~**, причому символ з індексом **~end~** до шматка не входить. Вихідний рядок лишається як був: **~slice~** повертає новий."
   },
-  "p26": {
-    "ru": "^^Аналогичный результат мы получим в результате выполнения кода:^^",
-    "eng": "",
-    "ua": ""
+  "slice_2": {
+    "ru": "Отрицательные индексы считаются с конца: **~-1~** — последний символ. А если второй аргумент не писать, кусок пойдёт до самого конца строки.",
+    "eng": "Negative indexes count from the end: **~-1~** is the last character. And if you leave out the second argument, the piece goes all the way to the end of the string.",
+    "ua": "Від’ємні індекси рахуються з кінця: **~-1~** — останній символ. А якщо другий аргумент не писати, шматок піде до самого кінця рядка."
   },
-  "p27": {
-    "ru": "где ~⟦f3⟧~ - длина строки, которая на единицу больше индекса последнего символа в строке ( потому что нумерация символов начинается с нуля )",
-    "eng": "",
-    "ua": ""
+  "slice_3": {
+    "ru": "Теперь достанем расширение из того самого **~final.final.v2.psd~**: всё, что после последней точки.",
+    "eng": "Now let’s get the extension out of that very **~final.final.v2.psd~**: everything after the last dot.",
+    "ua": "Тепер дістанемо розширення з того самого **~final.final.v2.psd~**: усе, що після останньої крапки."
   },
-  "p28": {
-    "ru": "Таким образом, если мы хотим извлечь фрагмент строки с какой-то позиции и до самого конца, то этот вариант будет наиболее подходящим",
-    "eng": "",
-    "ua": ""
+  "substring_1": {
+    "ru": "Почти **~slice~**, но с причудами. Отрицательные индексы он превращает в **~0~**, а если **~start~** больше **~end~**, молча меняет их местами. Звучит заботливо, но такие сюрпризы прячут баги, поэтому в новом коде обычно берут **~slice~**.",
+    "eng": "Almost **~slice~**, but with quirks. It turns negative indexes into **~0~**, and if **~start~** is greater than **~end~**, it quietly swaps them. Sounds caring, but surprises like that hide bugs, so new code usually goes with **~slice~**.",
+    "ua": "Майже **~slice~**, але з примхами. Від’ємні індекси він перетворює на **~0~**, а якщо **~start~** більший за **~end~**, мовчки міняє їх місцями. Звучить турботливо, але такі сюрпризи ховають баги, тому в новому коді зазвичай беруть **~slice~**."
   },
-  "p29": {
-    "ru": "Если методу передать в качестве параметров отрицательные числа, то отсчет будет вестись от конца строки",
-    "eng": "",
-    "ua": ""
+  "substr_1": {
+    "ru": "![ico-20 warn] Метод-пенсионер: он устарел (deprecated) и живёт в языке только ради старого кода. Второй аргумент у него — не индекс конца, а длина куска. Встретите в чужом коде — узнаете, а в своём пишите **~slice~**.",
+    "eng": "![ico-20 warn] A retired method: it is deprecated and stays in the language only for the sake of old code. Its second argument is not the end index but the length of the piece. You’ll recognise it in someone else’s code; in your own, write **~slice~**.",
+    "ua": "![ico-20 warn] Метод-пенсіонер: він застарів (deprecated) і живе в мові лише заради старого коду. Другий аргумент у нього — не індекс кінця, а довжина шматка. Зустрінете в чужому коді — впізнаєте, а у своєму пишіть **~slice~**."
   },
-  "p30": {
-    "ru": "| ^^ М ^^ | ^^ е ^^ | ^^ н ^^ | ^^ я ^^ | ^^   ^^ | ^^ з ^^ | ^^ о ^^ | ^^ в ^^ | ^^ у ^^ | ^^ т ^^ | ^^   ^^ | ^^ М ^^ | ^^ а ^^ | ^^ р ^^ | ^^ и ^^ | ^^ я ^^ |",
-    "eng": "",
-    "ua": ""
+  "case_1": {
+    "ru": "Переводят все буквы строки в верхний или нижний регистр. Главный лайфхак: чтобы сравнить ввод пользователя без учёта регистра, приведите обе стороны к одному регистру. Пользователь пишет «YeS», а вы всё равно понимаете, что это «yes».",
+    "eng": "They turn all the letters of a string to upper or lower case. The main life hack: to compare what a user typed regardless of case, bring both sides to the same case. The user types “YeS”, and you still get that it’s “yes”.",
+    "ua": "Переводять усі літери рядка у верхній чи нижній регістр. Головний лайфхак: щоб порівняти введення користувача без урахування регістру, зведіть обидві сторони до одного регістру. Користувач пише «YeS», а ви все одно розумієте, що це «yes»."
   },
-  "p31": {
-    "ru": "Можно опустить второй аргумент:",
-    "eng": "",
-    "ua": ""
+  "trim_1": {
+    "ru": "**~trim~** срезает пробелы (а заодно табуляции и переводы строк) с обоих концов строки. **~trimStart~** — только в начале, **~trimEnd~** — только в конце (оба — **^^ES2019^^**). Пробелы внутри строки никто не трогает. Спасение, когда пользователь случайно ставит пробел после email, а потом пишет в поддержку, что «ваш сайт не работает».",
+    "eng": "**~trim~** cuts off spaces (and tabs and line breaks too) from both ends of a string. **~trimStart~** does only the start, **~trimEnd~** only the end (both are **^^ES2019^^**). Spaces inside the string are left alone. A lifesaver when a user accidentally types a space after their email and then writes to support that “your site is broken”.",
+    "ua": "**~trim~** зрізає пробіли (а заразом табуляції й переведення рядків) з обох кінців рядка. **~trimStart~** — лише на початку, **~trimEnd~** — лише в кінці (обидва — **^^ES2019^^**). Пробіли всередині рядка ніхто не чіпає. Порятунок, коли користувач випадково ставить пробіл після email, а потім пише в підтримку, що «ваш сайт не працює»."
   },
-  "p32": {
-    "ru": "Извлекает подстроку из строки.",
-    "eng": "",
-    "ua": ""
+  "pad_1": {
+    "ru": "Дополняют строку до нужной длины: **~padStart~** — слева, **~padEnd~** — справа. Первый аргумент — какой длины должна стать строка, второй — чем дополнять (по умолчанию пробелом). Если заполнитель длиннее, чем нужно, движок его обрежет, а если строка и так длиннее — вернёт её как есть.",
+    "eng": "They pad a string to the length you need: **~padStart~** on the left, **~padEnd~** on the right. The first argument is the length the string should reach, the second is what to pad it with (a space by default). If the filler is longer than needed, the engine trims it; if the string is already longer, it comes back as it is.",
+    "ua": "Доповнюють рядок до потрібної довжини: **~padStart~** — зліва, **~padEnd~** — справа. Перший аргумент — якої довжини має стати рядок, другий — чим доповнювати (за замовчуванням пробілом). Якщо заповнювач довший, ніж треба, рушій його обріже, а якщо рядок і так довший — поверне його як є."
   },
-  "p33": {
-    "ru": "Исходная строка не меняется.",
-    "eng": "",
-    "ua": ""
+  "pad_2": {
+    "ru": "А вот где они реально выручают — ровные колонки в консоли. Меню кофейни:",
+    "eng": "And here is where they really come in handy — neat columns in the console. A coffee shop menu:",
+    "ua": "А ось де вони справді рятують — рівні колонки в консолі. Меню кав’ярні:"
   },
-  "p34": {
-    "ru": "Этот метод похож на ~⟦f4⟧~, но не допускает отрицательных значений аргументов.",
-    "eng": "",
-    "ua": ""
+  "split_1": {
+    "ru": "Режет строку на кусочки по разделителю и возвращает массив. Сам разделитель в результат не попадает. Пустая строка в роли разделителя режет на отдельные символы, второй аргумент ограничивает число кусков, а без аргументов вы получите массив из одной целой строки.",
+    "eng": "It cuts a string into pieces at a separator and returns an array. The separator itself doesn’t make it into the result. An empty string as the separator cuts into single characters, the second argument limits the number of pieces, and with no arguments you get an array holding the whole string.",
+    "ua": "Ріже рядок на шматочки за роздільником і повертає масив. Сам роздільник до результату не потрапляє. Порожній рядок у ролі роздільника ріже на окремі символи, другий аргумент обмежує кількість шматків, а без аргументів ви отримаєте масив з одного цілого рядка."
   },
-  "p35": {
-    "ru": "Если не указывать второй параметр, извлекать будет до конца строки:",
-    "eng": "",
-    "ua": ""
+  "split_2": {
+    "ru": "Обратная операция — склеить массив обратно в строку — делается методом массива **~join~**. Его разберём в уроке [«Методы массивов»](page/Array-methods).",
+    "eng": "The reverse operation — gluing an array back into a string — is done with the array method **~join~**. It is covered in the lesson [“Methods of arrays”](page/Array-methods).",
+    "ua": "Зворотна операція — склеїти масив назад у рядок — робиться методом масиву **~join~**. Його розберемо в уроці [«Методи масивів»](page/Array-methods)."
   },
-  "p36": {
-    "ru": "Извлекает подстроку из строки.",
-    "eng": "",
-    "ua": ""
+  "replace_1": {
+    "ru": "**~replace~** находит подстроку и меняет её на другую. Но только первое вхождение! Чтобы заменить все, есть **~replaceAll~** (**^^ES2021^^**). Оба возвращают новую строку — исходная, как обычно, не меняется.",
+    "eng": "**~replace~** finds a substring and swaps it for another. But only the first occurrence! To replace them all, there is **~replaceAll~** (**^^ES2021^^**). Both return a new string — the original, as usual, stays the same.",
+    "ua": "**~replace~** знаходить підрядок і міняє його на інший. Але тільки перше входження! Щоб замінити всі, є **~replaceAll~** (**^^ES2021^^**). Обидва повертають новий рядок — вихідний, як завжди, не змінюється."
   },
-  "p37": {
-    "ru": "Исходная строка не меняется.",
-    "eng": "",
-    "ua": ""
+  "replace_2": {
+    "ru": "Это не баг, это фича. Ну, теперь все три.",
+    "eng": "It’s not a bug, it’s a feature. Well, now all three are.",
+    "ua": "Це не баг, це фіча. Ну, тепер усі три."
   },
-  "p38": {
-    "ru": "Этот метод похож на ~⟦f4⟧~, но второй аргумент указывает длину извлекаемой подстроки.",
-    "eng": "",
-    "ua": ""
+  "replace_3": {
+    "ru": "^^С регулярными выражениями **~replace~** умеет гораздо больше, но это уже совсем другая история.^^",
+    "eng": "^^With regular expressions **~replace~** can do far more, but that is a different story altogether.^^",
+    "ua": "^^З регулярними виразами **~replace~** уміє набагато більше, але це вже зовсім інша історія.^^"
   },
-  "p39": {
-    "ru": "^^в консоли будет:^^ ••денек••",
-    "eng": "",
-    "ua": ""
+  "repeat_1": {
+    "ru": "Повторяет строку указанное число раз и склеивает копии. С нулём вернёт пустую строку, а с отрицательным числом бросит **~RangeError~**.",
+    "eng": "Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a **~RangeError~**.",
+    "ua": "Повторює рядок задану кількість разів і склеює копії. З нулем поверне порожній рядок, а з від’ємним числом кине **~RangeError~**."
   },
-  "p40": {
-    "ru": "^^в консоли будет:^^ ••Веселый••",
-    "eng": "",
-    "ua": ""
+  "chain": {
+    "ru": "Цепочки методов",
+    "eng": "Method chains",
+    "ua": "Ланцюжки методів"
   },
-  "p41": {
-    "ru": "Преобразует символы строки к нижнему регистру",
-    "eng": "",
-    "ua": ""
+  "chain_1": {
+    "ru": "Раз каждый метод возвращает новую строку, у неё можно сразу вызвать следующий метод. Движок выполняет цепочку слева направо: результат одного вызова становится строкой для следующего. Например, приведём в порядок имя, которое пользователь ввёл как попало:",
+    "eng": "Since every method returns a new string, you can call the next method on it right away. The engine runs the chain from left to right: the result of one call becomes the string for the next. For example, let’s tidy up a name a user typed any old way:",
+    "ua": "Оскільки кожен метод повертає новий рядок, на ньому можна одразу викликати наступний метод. Рушій виконує ланцюжок зліва направо: результат одного виклику стає рядком для наступного. Наприклад, наведемо лад в імені, яке користувач увів як прийдеться:"
   },
-  "p42": {
-    "ru": "^^в консоли будет:^^ ••веселый денек был сегодня••",
-    "eng": "",
-    "ua": ""
+  "chain_2": {
+    "ru": "Читайте цепочку как конвейер: строка едет слева направо, и каждый метод делает с ней что-то одно.",
+    "eng": "Read a chain like a conveyor belt: the string travels from left to right, and each method does one thing to it.",
+    "ua": "Читайте ланцюжок як конвеєр: рядок їде зліва направо, і кожен метод робить із ним щось одне."
   },
-  "p43": {
-    "ru": "Преобразует символы строки к верхнему регистру.",
-    "eng": "",
-    "ua": ""
+  "test01Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
   },
-  "p44": {
-    "ru": "^^в консоли будет:^^ ••ВЕСЕЛЫЙ ДЕНЕК БЫЛ СЕГОДНЯ••",
-    "eng": "",
-    "ua": ""
+  "test01Variant1": {
+    "ru": "KYIV",
+    "eng": "KYIV",
+    "ua": "KYIV"
   },
-  "p45": {
-    "ru": "Разбивает строку на массив подстрок и возвращает массив.",
-    "eng": "",
-    "ua": ""
+  "test01Variant1Answer": {
+    "ru": "Неверно. **~toUpperCase~** вернул новую строку **~'KYIV'~**, но её никуда не сохранили. А в **~city~** лежит прежняя.",
+    "eng": "Incorrect. **~toUpperCase~** returned a new string **~'KYIV'~**, but nobody saved it. **~city~** still holds the old one.",
+    "ua": "Неправильно. **~toUpperCase~** повернув новий рядок **~'KYIV'~**, але його нікуди не зберегли. А в **~city~** лежить попередній."
   },
-  "p46": {
-    "ru": "Исходная строка не изменяется.",
-    "eng": "",
-    "ua": ""
+  "test01Variant2": {
+    "ru": "kyiv",
+    "eng": "kyiv",
+    "ua": "kyiv"
   },
-  "p47": {
-    "ru": "Аргументом является символ-разделитель, по которому будет происходить \"расчленение\" строки.",
-    "eng": "",
-    "ua": ""
+  "test01Variant2Answer": {
+    "ru": "Верно! Строки неизменяемы. Движок создал новую строку **~'KYIV'~** и тут же её потерял, потому что результат не положили в переменную.",
+    "eng": "That’s right! Strings are immutable. The engine made a new string **~'KYIV'~** and lost it at once, because the result was not put in a variable.",
+    "ua": "Правильно! Рядки незмінні. Рушій створив новий рядок **~'KYIV'~** і одразу його втратив, бо результат не поклали в змінну."
   },
-  "p48": {
-    "ru": "Если в качестве разделителя использовать пустую строку, то строка будет разбита на символы.",
-    "eng": "",
-    "ua": ""
+  "test01Variant3": {
+    "ru": "Kyiv",
+    "eng": "Kyiv",
+    "ua": "Kyiv"
   },
-  "p49": {
-    "ru": "^^в консоли будет:^^ ••[ \"в\", \"с\", \"лый д\", \"н\", \"к был с\", \"годня\" ]••",
-    "eng": "",
-    "ua": ""
+  "test01Variant3Answer": {
+    "ru": "Неверно. Такого метода, который делает заглавной только первую букву, здесь нет. И даже **~toUpperCase~** не меняет **~city~**.",
+    "eng": "Incorrect. No method here capitalises just the first letter. And even **~toUpperCase~** does not change **~city~**.",
+    "ua": "Неправильно. Методу, який робить великою лише першу літеру, тут немає. І навіть **~toUpperCase~** не змінює **~city~**."
   },
-  "p50": {
-    "ru": "^^в консоли будет:^^ ••[ \"one\", \"two\", \"three\", \"four\", \"five\", \"six\" ]••",
-    "eng": "",
-    "ua": ""
+  "test01Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
   },
-  "p51": {
-    "ru": "Удаляет пробелы в начале и в конце строки.",
-    "eng": "",
-    "ua": ""
+  "test01Variant4Answer": {
+    "ru": "Неверно. В **~city~** по-прежнему лежит строка **~'kyiv'~**: вызов метода её не стёр.",
+    "eng": "Incorrect. **~city~** still holds the string **~'kyiv'~**: calling the method did not erase it.",
+    "ua": "Неправильно. У **~city~** і далі лежить рядок **~'kyiv'~**: виклик методу його не стер."
   },
-  "p52": {
-    "ru": "Возвращает символ, находящийся в заданной аргументом позиции строки.",
-    "eng": "",
-    "ua": ""
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
   },
-  "p53": {
-    "ru": "Возвращает код символа, находящегося в заданной аргументом позиции строки.",
-    "eng": "",
-    "ua": ""
+  "test02Variant1": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
   },
-  "p54": {
-    "ru": "Возвращает новую сроку, содержащую заданное аргументом число копий исходной строки.",
-    "eng": "",
-    "ua": ""
+  "test02Variant1Answer": {
+    "ru": "Неверно. **~1~** — первая **~a~** во всей строке. Но поиск начинается с индекса **~2~**, так что её движок пропускает.",
+    "eng": "Incorrect. **~1~** is the first **~a~** in the whole string. But the search starts at index **~2~**, so the engine skips it.",
+    "ua": "Неправильно. **~1~** — перша **~a~** в усьому рядку. Але пошук починається з індексу **~2~**, тож її рушій пропускає."
   },
-  "p55": {
-    "ru": "^^в консоли будет:^^ ••ХОРОШО! ХОРОШО! ХОРОШО! ХОРОШО!••",
-    "eng": "",
-    "ua": ""
+  "test02Variant2": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
   },
-  "p56": {
-    "ru": "Возвращает новую строку, в которой заданная подстрока заменена на новое значение.",
-    "eng": "",
-    "ua": ""
+  "test02Variant2Answer": {
+    "ru": "Верно! Движок начинает искать с индекса **~2~** (это **~n~**), и первая **~a~** после него стоит на индексе **~3~**.",
+    "eng": "That’s right! The engine starts searching at index **~2~** (that is **~n~**), and the first **~a~** after it is at index **~3~**.",
+    "ua": "Правильно! Рушій починає шукати з індексу **~2~** (це **~n~**), і перша **~a~** після нього стоїть на індексі **~3~**."
   },
-  "p57": {
-    "ru": "Аргументы: заменяемая подстрока, подстрока-заменитель.",
-    "eng": "",
-    "ua": ""
+  "test02Variant3": {
+    "ru": "5",
+    "eng": "5",
+    "ua": "5"
   },
-  "p58": {
-    "ru": "^^в консоли будет:^^ ••Ты победил!••",
-    "eng": "",
-    "ua": ""
+  "test02Variant3Answer": {
+    "ru": "Неверно. **~5~** — это последняя **~a~**. Её вернул бы **~lastIndexOf~**, а **~indexOf~** берёт первую найденную.",
+    "eng": "Incorrect. **~5~** is the last **~a~**. **~lastIndexOf~** would return it, but **~indexOf~** takes the first one it finds.",
+    "ua": "Неправильно. **~5~** — це остання **~a~**. Її повернув би **~lastIndexOf~**, а **~indexOf~** бере першу знайдену."
   },
-  "p59": {
-    "ru": "Методы ~⟦f5⟧~ и ~⟦f6⟧~ дополняют строку другой строкой до тех пор, пока результирующая строка не достигнет указанной длины.",
-    "eng": "",
-    "ua": ""
+  "test02Variant4": {
+    "ru": "-1",
+    "eng": "-1",
+    "ua": "-1"
   },
-  "p60": {
-    "ru": "Дополняющая строка будет повторяться необходимое число раз.",
-    "eng": "",
-    "ua": ""
+  "test02Variant4Answer": {
+    "ru": "Неверно. **~-1~** означает «не нашёл», а после индекса **~2~** букв **~a~** ещё две.",
+    "eng": "Incorrect. **~-1~** means “not found”, and there are still two **~a~** letters after index **~2~**.",
+    "ua": "Неправильно. **~-1~** означає «не знайшов», а після індексу **~2~** літер **~a~** ще дві."
   },
-  "p61": {
-    "ru": "Первый аргумент - результирующая длина строки.",
-    "eng": "",
-    "ua": ""
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
   },
-  "p62": {
-    "ru": "Второй аргумент - строка-заполнитель.",
-    "eng": "",
-    "ua": ""
+  "test03Variant1": {
+    "ru": "Script",
+    "eng": "Script",
+    "ua": "Script"
   },
-  "p63": {
-    "ru": "Если второй аргумент опущен, то заполнение происходит символом пробела.",
-    "eng": "",
-    "ua": ""
+  "test03Variant1Answer": {
+    "ru": "Неверно. **~Script~** — это **~slice(-6)~**, до конца строки. А здесь кусок заканчивается перед индексом **~-3~**.",
+    "eng": "Incorrect. **~Script~** is **~slice(-6)~**, to the end of the string. Here the piece ends before index **~-3~**.",
+    "ua": "Неправильно. **~Script~** — це **~slice(-6)~**, до кінця рядка. А тут шматок закінчується перед індексом **~-3~**."
   },
-  "p64": {
-    "ru": "~⟦f7⟧~ дополняет строку слева.",
-    "eng": "",
-    "ua": ""
+  "test03Variant2": {
+    "ru": "Scr",
+    "eng": "Scr",
+    "ua": "Scr"
   },
-  "p65": {
-    "ru": "~⟦f8⟧~  дополняет строку справа.",
-    "eng": "",
-    "ua": ""
+  "test03Variant2Answer": {
+    "ru": "Верно! **~-6~** — это **~S~**, **~-3~** — это **~i~**. Символ на месте **~end~** в кусок не входит, поэтому получается **~Scr~**.",
+    "eng": "That’s right! **~-6~** is **~S~**, **~-3~** is **~i~**. The character at **~end~** is not included, so we get **~Scr~**.",
+    "ua": "Правильно! **~-6~** — це **~S~**, **~-3~** — це **~i~**. Символ на місці **~end~** до шматка не входить, тому виходить **~Scr~**."
+  },
+  "test03Variant3": {
+    "ru": "ipt",
+    "eng": "ipt",
+    "ua": "ipt"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. **~ipt~** — это последние три символа, **~slice(-3)~**. А **~-3~** здесь — граница, на которой кусок заканчивается.",
+    "eng": "Incorrect. **~ipt~** is the last three characters, **~slice(-3)~**. Here **~-3~** is the boundary where the piece ends.",
+    "ua": "Неправильно. **~ipt~** — це останні три символи, **~slice(-3)~**. А **~-3~** тут — межа, на якій шматок закінчується."
+  },
+  "test03Variant4": {
+    "ru": "пустая строка",
+    "eng": "an empty string",
+    "ua": "порожній рядок"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Пустая строка получилась бы, если бы **~start~** стоял правее **~end~**. Но **~-6~** левее **~-3~**.",
+    "eng": "Incorrect. An empty string would come out if **~start~** were to the right of **~end~**. But **~-6~** is to the left of **~-3~**.",
+    "ua": "Неправильно. Порожній рядок вийшов би, якби **~start~** стояв правіше за **~end~**. Але **~-6~** лівіше за **~-3~**."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "['a', 'b', 'c']",
+    "eng": "['a', 'b', 'c']",
+    "ua": "['a', 'b', 'c']"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. Между двумя запятыми подряд стоит пустое место, и движок честно кладёт его в массив пустой строкой.",
+    "eng": "Incorrect. Between two commas in a row there is nothing, and the engine honestly puts that nothing into the array as an empty string.",
+    "ua": "Неправильно. Між двома комами поспіль нічого немає, і рушій чесно кладе це «нічого» в масив порожнім рядком."
+  },
+  "test04Variant2": {
+    "ru": "['a', 'b', '', 'c']",
+    "eng": "['a', 'b', '', 'c']",
+    "ua": "['a', 'b', '', 'c']"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Движок режет строку на каждой запятой. Между второй и третьей запятой ничего нет, отсюда пустая строка.",
+    "eng": "That’s right! The engine cuts the string at every comma. There is nothing between the second and third commas, hence the empty string.",
+    "ua": "Правильно! Рушій ріже рядок на кожній комі. Між другою і третьою комою нічого немає, звідси порожній рядок."
+  },
+  "test04Variant3": {
+    "ru": "['a', 'b', ',', 'c']",
+    "eng": "['a', 'b', ',', 'c']",
+    "ua": "['a', 'b', ',', 'c']"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Разделитель в результат не попадает никогда: движок его вырезает.",
+    "eng": "Incorrect. The separator never makes it into the result: the engine cuts it out.",
+    "ua": "Неправильно. Роздільник до результату не потрапляє ніколи: рушій його вирізає."
+  },
+  "test04Variant4": {
+    "ru": "['a,b,,c']",
+    "eng": "['a,b,,c']",
+    "ua": "['a,b,,c']"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Целая строка в массиве получается, когда разделитель не найден или не передан. А запятые тут есть.",
+    "eng": "Incorrect. The whole string ends up in the array when the separator is not found or not passed. And there are commas here.",
+    "ua": "Неправильно. Цілий рядок у масиві виходить, коли роздільник не знайдено або не передано. А коми тут є."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "dog dog dog",
+    "eng": "dog dog dog",
+    "ua": "dog dog dog"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. Так сделал бы **~replaceAll~**. **~replace~** со строкой меняет только первое вхождение.",
+    "eng": "Incorrect. That is what **~replaceAll~** would do. **~replace~** with a string changes only the first occurrence.",
+    "ua": "Неправильно. Так зробив би **~replaceAll~**. **~replace~** з рядком міняє лише перше входження."
+  },
+  "test05Variant2": {
+    "ru": "dog cat cat",
+    "eng": "dog cat cat",
+    "ua": "dog cat cat"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! Движок находит первое **~cat~**, меняет его на **~dog~** и на этом останавливается.",
+    "eng": "That’s right! The engine finds the first **~cat~**, swaps it for **~dog~** and stops there.",
+    "ua": "Правильно! Рушій знаходить перше **~cat~**, міняє його на **~dog~** і на цьому зупиняється."
+  },
+  "test05Variant3": {
+    "ru": "cat cat dog",
+    "eng": "cat cat dog",
+    "ua": "cat cat dog"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. **~replace~** не ищет с конца: он берёт первое найденное вхождение.",
+    "eng": "Incorrect. **~replace~** does not search from the end: it takes the first occurrence it finds.",
+    "ua": "Неправильно. **~replace~** не шукає з кінця: він бере перше знайдене входження."
+  },
+  "test05Variant4": {
+    "ru": "cat cat cat",
+    "eng": "cat cat cat",
+    "ua": "cat cat cat"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Метод вернул новую строку, и её сразу передали в **~console.log~**, так что замену мы видим.",
+    "eng": "Incorrect. The method returned a new string, and it went straight into **~console.log~**, so we do see the replacement.",
+    "ua": "Неправильно. Метод повернув новий рядок, і його одразу передали в **~console.log~**, тож заміну ми бачимо."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "6",
+    "eng": "6",
+    "ua": "6"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. **~padStart~** возвращает строку, а строка плюс число — это склеивание, а не сложение.",
+    "eng": "Incorrect. **~padStart~** returns a string, and a string plus a number is concatenation, not addition.",
+    "ua": "Неправильно. **~padStart~** повертає рядок, а рядок плюс число — це склеювання, а не додавання."
+  },
+  "test06Variant2": {
+    "ru": "51",
+    "eng": "51",
+    "ua": "51"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Нули никуда не делись: **~padStart~** дополнил строку до длины 3.",
+    "eng": "Incorrect. The zeros have not gone anywhere: **~padStart~** padded the string to a length of 3.",
+    "ua": "Неправильно. Нулі нікуди не зникли: **~padStart~** доповнив рядок до довжини 3."
+  },
+  "test06Variant3": {
+    "ru": "0051",
+    "eng": "0051",
+    "ua": "0051"
+  },
+  "test06Variant3Answer": {
+    "ru": "Верно! Сначала **~padStart~** делает **~'005'~**, потом движок видит строку плюс число и склеивает их: **~'0051'~**.",
+    "eng": "That’s right! First **~padStart~** makes **~'005'~**, then the engine sees a string plus a number and glues them: **~'0051'~**.",
+    "ua": "Правильно! Спершу **~padStart~** робить **~'005'~**, потім рушій бачить рядок плюс число і склеює їх: **~'0051'~**."
+  },
+  "test06Variant4": {
+    "ru": "006",
+    "eng": "006",
+    "ua": "006"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Чтобы получилось **~006~**, движок должен был бы сложить числа. Но слева строка, и **~+~** её склеивает.",
+    "eng": "Incorrect. For **~006~** the engine would have to add numbers. But there is a string on the left, and **~+~** concatenates it.",
+    "ua": "Неправильно. Щоб вийшло **~006~**, рушій мав би додати числа. Але зліва рядок, і **~+~** його склеює."
+  },
+  "test07Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test07Variant1": {
+    "ru": "true",
+    "eng": "true",
+    "ua": "true"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. За границей строки **~charAt~** возвращает пустую строку, а скобки — **~undefined~**. Строго они не равны.",
+    "eng": "Incorrect. Beyond the end of the string **~charAt~** returns an empty string, and brackets return **~undefined~**. Strictly, they are not equal.",
+    "ua": "Неправильно. За межею рядка **~charAt~** повертає порожній рядок, а дужки — **~undefined~**. Строго вони не рівні."
+  },
+  "test07Variant2": {
+    "ru": "false",
+    "eng": "false",
+    "ua": "false"
+  },
+  "test07Variant2Answer": {
+    "ru": "Верно! Слева **~''~**, справа **~undefined~**. Типы разные, и строгое сравнение даёт **~false~**.",
+    "eng": "That’s right! On the left is **~''~**, on the right **~undefined~**. The types differ, so strict comparison gives **~false~**.",
+    "ua": "Правильно! Зліва **~''~**, справа **~undefined~**. Типи різні, і строге порівняння дає **~false~**."
+  },
+  "test07Variant3": {
+    "ru": "TypeError",
+    "eng": "TypeError",
+    "ua": "TypeError"
+  },
+  "test07Variant3Answer": {
+    "ru": "Неверно. Выход за границу строки — не ошибка. Движок просто возвращает пустую строку или **~undefined~**.",
+    "eng": "Incorrect. Going past the end of a string is not an error. The engine just returns an empty string or **~undefined~**.",
+    "ua": "Неправильно. Вихід за межу рядка — не помилка. Рушій просто повертає порожній рядок або **~undefined~**."
+  },
+  "test07Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. Сравнение **~===~** всегда возвращает **~true~** или **~false~**, а не **~undefined~**.",
+    "eng": "Incorrect. The comparison **~===~** always returns **~true~** or **~false~**, never **~undefined~**.",
+    "ua": "Неправильно. Порівняння **~===~** завжди повертає **~true~** або **~false~**, а не **~undefined~**."
+  },
+  "test08Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test08Variant1": {
+    "ru": "true",
+    "eng": "true",
+    "ua": "true"
+  },
+  "test08Variant1Answer": {
+    "ru": "Неверно. В строке есть **~Script~** с большой буквы, а ищем **~script~** с маленькой. Для **~includes~** это разные строки.",
+    "eng": "Incorrect. The string has **~Script~** with a capital letter, and we are looking for **~script~** in lower case. To **~includes~** those are different strings.",
+    "ua": "Неправильно. У рядку є **~Script~** з великої літери, а шукаємо **~script~** з малої. Для **~includes~** це різні рядки."
+  },
+  "test08Variant2": {
+    "ru": "false",
+    "eng": "false",
+    "ua": "false"
+  },
+  "test08Variant2Answer": {
+    "ru": "Верно! **~includes~** чувствителен к регистру: **~S~** и **~s~** — разные символы.",
+    "eng": "That’s right! **~includes~** is case-sensitive: **~S~** and **~s~** are different characters.",
+    "ua": "Правильно! **~includes~** чутливий до регістру: **~S~** і **~s~** — різні символи."
+  },
+  "test08Variant3": {
+    "ru": "4",
+    "eng": "4",
+    "ua": "4"
+  },
+  "test08Variant3Answer": {
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. А **~includes~** отвечает только **~true~** или **~false~**.",
+    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** only answers **~true~** or **~false~**.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. А **~includes~** відповідає лише **~true~** або **~false~**."
+  },
+  "test08Variant4": {
+    "ru": "-1",
+    "eng": "-1",
+    "ua": "-1"
+  },
+  "test08Variant4Answer": {
+    "ru": "Неверно. **~-1~** — это ответ **~indexOf~**. **~includes~** возвращает логическое значение.",
+    "eng": "Incorrect. **~-1~** is what **~indexOf~** answers. **~includes~** returns a boolean.",
+    "ua": "Неправильно. **~-1~** — це відповідь **~indexOf~**. **~includes~** повертає логічне значення."
+  },
+  "quest01Task": {
+    "ru": "Функция **~capitalize~** должна возвращать слово с заглавной первой буквой, а остальные буквы — строчными: из **~'hELLO'~** — **~'Hello'~**. Сейчас она выдаёт что-то странное. Почини.",
+    "eng": "The function **~capitalize~** should return the word with a capital first letter and the rest in lower case: **~'hELLO'~** becomes **~'Hello'~**. Right now it produces something weird. Repair it.",
+    "ua": "Функція **~capitalize~** має повертати слово з великою першою літерою, а решту літер — малими: з **~'hELLO'~** — **~'Hello'~**. Зараз вона видає щось дивне. Полагодь."
+  },
+  "quest01Check1": {
+    "ru": "из hELLO получается Hello",
+    "eng": "hELLO becomes Hello",
+    "ua": "з hELLO виходить Hello"
+  },
+  "quest01Check2": {
+    "ru": "работает и с другими словами",
+    "eng": "works with other words too",
+    "ua": "працює і з іншими словами"
+  },
+  "quest01Check3": {
+    "ru": "пустая строка не ломает функцию",
+    "eng": "an empty string does not break the function",
+    "ua": "порожній рядок не ламає функцію"
+  },
+  "quest02Task": {
+    "ru": "Функция **~getExtension~** должна возвращать расширение файла — всё, что после последней точки. Если точки нет, — пустую строку. Сейчас для **~final.final.v2.psd~** она возвращает лишнее.",
+    "eng": "The function **~getExtension~** should return the file extension — everything after the last dot. If there is no dot, an empty string. Right now, for **~final.final.v2.psd~**, it returns too much.",
+    "ua": "Функція **~getExtension~** має повертати розширення файлу — усе, що після останньої крапки. Якщо крапки немає, — порожній рядок. Зараз для **~final.final.v2.psd~** вона повертає зайве."
+  },
+  "quest02Check1": {
+    "ru": "final.final.v2.psd → psd",
+    "eng": "final.final.v2.psd → psd",
+    "ua": "final.final.v2.psd → psd"
+  },
+  "quest02Check2": {
+    "ru": "cat.png → png",
+    "eng": "cat.png → png",
+    "ua": "cat.png → png"
+  },
+  "quest02Check3": {
+    "ru": "без точки — пустая строка",
+    "eng": "no dot gives an empty string",
+    "ua": "без крапки — порожній рядок"
+  },
+  "quest03Task": {
+    "ru": "Функция **~maskCard~** должна прятать номер карты: все цифры, кроме последних четырёх, заменить звёздочками, а длину оставить прежней. Сейчас она просто отрезает начало.",
+    "eng": "The function **~maskCard~** should hide a card number: replace every digit except the last four with asterisks and keep the length. Right now it just cuts off the beginning.",
+    "ua": "Функція **~maskCard~** має ховати номер картки: усі цифри, крім останніх чотирьох, замінити зірочками, а довжину лишити тією самою. Зараз вона просто відрізає початок."
+  },
+  "quest03Check1": {
+    "ru": "16 цифр → 12 звёздочек и 4444",
+    "eng": "16 digits → 12 asterisks and 4444",
+    "ua": "16 цифр → 12 зірочок і 4444"
+  },
+  "quest03Check2": {
+    "ru": "работает с номером любой длины",
+    "eng": "works with a number of any length",
+    "ua": "працює з номером будь-якої довжини"
+  },
+  "quest03Check3": {
+    "ru": "звёздочки добавлены padStart",
+    "eng": "the asterisks are added with padStart",
+    "ua": "зірочки додано padStart"
+  },
+  "quest04Task": {
+    "ru": "Функция **~initials~** должна возвращать инициалы: из **~'ada lovelace'~** — **~'A. L.'~**. Пользователь может ввести имя с лишними пробелами по краям. Сейчас функция выдаёт ерунду.",
+    "eng": "The function **~initials~** should return initials: **~'ada lovelace'~** becomes **~'A. L.'~**. The user may type the name with extra spaces at the ends. Right now the function produces nonsense.",
+    "ua": "Функція **~initials~** має повертати ініціали: з **~'ada lovelace'~** — **~'A. L.'~**. Користувач може ввести ім’я із зайвими пробілами по краях. Зараз функція видає нісенітницю."
+  },
+  "quest04Check1": {
+    "ru": "ada lovelace → A. L.",
+    "eng": "ada lovelace → A. L.",
+    "ua": "ada lovelace → A. L."
+  },
+  "quest04Check2": {
+    "ru": "заглавные буквы тоже в порядке",
+    "eng": "capital letters are fine too",
+    "ua": "великі літери теж гаразд"
+  },
+  "quest04Check3": {
+    "ru": "лишние пробелы по краям не мешают",
+    "eng": "extra spaces at the ends do not get in the way",
+    "ua": "зайві пробіли по краях не заважають"
   }
 }

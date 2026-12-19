@@ -6,374 +6,702 @@
 
 {{p3}}
 
-## ![ico-25 icon] {{p4}}
+___
+
+## ![ico-25 icon] {{string_operations}}
 
 {{p5}}
-{{p6}}
 
-~~~js
-var message = 'We aRe the champions'
-
-console.log(message[4])  // R
+~~~demo
+> var message = 'We aRe the champions'
+< undefined
+> message[4]
+< 'R'
+> message[8]
+< 'h'
+> message[message.length - 1]
+< 's'
 ~~~
 
 {{p7}}
 
-{{p8}}
-
-^^{{common.after_example}}^^
-
-~~~js
-var  message = 'Привет', user = 'студент'
-
-console.log(message + ', ' + user)
+~~~demo
+> var message = 'Hello', user = 'student'
+< undefined
+> message + ', ' + user
+< 'Hello, student'
+> var fruit = 'apple', number = 5
+< undefined
+> 'I have ' + number + ' ' + fruit + 's'
+< 'I have 5 apples'
 ~~~
 
-{{p9}}
+{{p8}}
 
-## ![ico-25 icon] {{p10}}
+___
+
+{{morse}}
+
+| Symbol | Code    | Symbol | Code    | Symbol | Code    |
+| A      | • −     | J      | • − − − | S      | • • •   |
+| B      | − • • • | K      | − • −   | T      | −       |
+| C      | − • − • | L      | • − • • | U      | • • −   |
+| D      | − • •   | M      | − −     | V      | • • • − |
+| E      | •       | N      | − •     | W      | • − −   |
+| F      | • • − • | O      | − − −   | X      | − • • − |
+| G      | − − •   | P      | • − − • | Y      | − • − − |
+| H      | • • • • | Q      | − − • − | Z      | − − • • |
+| I      | • •     | R      | • − •   |
+
+{{morse_1}}
+
+~~~~js
+var codes = {
+  a: '•−',
+  b: '−•••',
+  c: '−•−•',
+  d: '−••',
+  e: '•',
+  f: '••−•',
+  g: '−−•',
+  h: '••••',
+  i: '••',
+  j: '•−−−',
+  k: '−•−',
+  l: '•−••',
+  m: '−−',
+  n: '−•',
+  o: '−−−',
+  p: '•−−•',
+  q: '−−•−',
+  r: '•−•',
+  s: '•••',
+  t: '−',
+  u: '••−',
+  v: '•••−',
+  w: '•−−',
+  x: '−••−',
+  y: '−•−−',
+  z: '−−••'
+}
+~~~~
+
+~~~demo
+> var message = 'what is your name'
+< undefined
+> var toSend = ''
+> for (var symbol of message) {
+>   var code = symbol === ' ' ? '   ' : codes[symbol]
+>   toSend += code + ' '
+> }
+< '•−− •••• •− −     •• •••     −•−− −−− ••− •−•     −• •− −− • '
+~~~
+
+___
+
+## ![ico-25 icon] {{string_methods}}
 
 {{p11}}
 
-### indexOf
+{{immutable}}
+
+~~~demo
+> var hero = 'Batman'
+< undefined
+> hero[0] = 'C'
+< 'C'
+> hero
+< 'Batman'
+> hero.toUpperCase()
+< 'BATMAN'
+> hero
+< 'Batman'
+~~~
+
+{{immutable_2}}
+
+___
+
+### ![ico-20 icon] indexOf
 
 {{p12}}
 {{p13}}
 {{p14}}
 
-^^^[indexOf()]
+{{indexOf_more}}
 
-{{p15}}
-
-~~~js
-console.log('My new book'.indexOf('new'))
+~~~demo
+> 'My new book'.indexOf('new')
+< 3
+> var message = 'Things are going quite well'
+< undefined
+> message.indexOf('quite')
+< 17
+> message.indexOf('good')
+< -1
+> message.indexOf('g')
+< 4
+> message.indexOf('g', 5)
+< 11
+> message.indexOf('things')
+< -1
 ~~~
 
-{{p16}}
+___
 
-^^{{common.after}}^^
+### ![ico-20 icon] lastIndexOf
 
-~~~js
-var mainString = 'Дела идут неплохо'
-var pos = mainString.indexOf('идут')
-console.log(pos)
+{{lastIndexOf_1}}
+
+~~~demo
+> var file = 'final.final.v2.psd'
+< undefined
+> file.indexOf('.')
+< 5
+> file.lastIndexOf('.')
+< 14
+> file.lastIndexOf('?')
+< -1
 ~~~
 
-{{p17}}
+___
 
-^^^
+### ![ico-20 icon] includes
 
-### slice
+**^^ES6 (2015)^^**
 
-{{p18}}
-{{p19}}
+{{includes_1}}
+{{includes_2}}
 
-{{p20}}
-{{p21}}
-{{p22}}
-
-{{p23}}
-
-^^^[slice()]
-
-^^{{common.after_example}}^^
-
-~~~js
-var name = 'Меня зовут Мария'.slice(11, 16)
-console.log(name)
+~~~demo
+> var bio = 'Frontend dev, coffee addict, cat person'
+< undefined
+> bio.includes('coffee')
+< true
+> bio.includes('Coffee')
+< false
+> bio.indexOf('coffee') !== -1
+< true
 ~~~
 
-{{p24}}
+___
 
-|^^ 0 ^^|^^ 1 ^^|^^ 2 ^^|^^ 3 ^^|^^ 4 ^^|^^ 5 ^^|^^ 6 ^^|^^ 7 ^^|^^ 8 ^^|^^ 9 ^^|^^ 10 ^^|^^ 11 ^^|^^ 12 ^^|^^ 13 ^^|^^ 14 ^^|^^ 15 ^^|
-{{p25}}
+### ![ico-20 icon] startsWith • endsWith
 
-{{p26}}
+**^^ES6 (2015)^^**
 
-~~~js
-var str = 'Меня зовут Мария'
-var name = str.slice(11, str.length)
-console.log(name)
+{{startsWith_1}}
+
+~~~demo
+> var url = 'https://js-lessons.pp.ua'
+< undefined
+> url.startsWith('https')
+< true
+> var avatar = 'cat.png'
+< undefined
+> avatar.endsWith('.png')
+< true
+> avatar.endsWith('.exe')
+< false
 ~~~
 
-{{p27}}
+___
 
-{{p28}}
+### ![ico-20 icon] charAt • at
 
-{{p29}}
+{{charAt_1}}
 
-|^^-16^^|^^-15^^|^^-14^^|^^-13^^|^^-12^^|^^-11^^|^^-10^^|^^-9^^|^^-8^^|^^-7^^|^^-6^^|^^-5^^|^^-4^^|^^-3^^|^^-2^^|^^-1^^|
-{{p30}}
-|^^ 0 ^^|^^ 1 ^^|^^ 2 ^^|^^ 3 ^^|^^ 4 ^^|^^ 5 ^^|^^ 6 ^^|^^ 7 ^^|^^ 8 ^^|^^ 9 ^^|^^ 10 ^^|^^ 11 ^^|^^ 12 ^^|^^ 13 ^^|^^ 14 ^^|^^ 15 ^^|
+{{at_1}}
 
-~~~js
-str.slice(-11, -6)                  // вернет  "зовут"
-str.slice(-str.length, str.length)  // вернет  "Меня зовут Мария"
-str.slice(-11, str.length)          // вернет  "зовут Мария"
-str.slice(-13, str.length)          // вернет  "я зовут Мария"
-str.slice(-15, -1)                  // вернет  "еня зовут Мари"
-str.slice(-16, -1)                  // вернет  "Меня зовут Мари"
-str.slice(-16,  0)                  // вернет  "" ( пустую строку )
+~~~demo
+> var word = 'vibe'
+< undefined
+> word.charAt(0)
+< 'v'
+> word[10]
+< undefined
+> word.charAt(10)
+< ''
+> word.at(-1)
+< 'e'
+> word.at(-2)
+< 'b'
 ~~~
 
-{{p31}}
+___
 
-~~~js
-str.slice(-str.length)   // вернет  "Меня зовут Мария" ( всю строку )
-str.slice(5)             // вернет  "зовут Мария" ( до конца строки )
+### ![ico-20 icon] charCodeAt
+
+{{charCodeAt_1}}
+
+~~~demo
+> 'A'.charCodeAt(0)
+< 65
+> 'a'.charCodeAt(0)
+< 97
+> '5'.charCodeAt(0)
+< 53
+> '€'.charCodeAt(0)
+< 8364
 ~~~
 
-^^^
+___
 
-### substring
+### ![ico-20 icon] slice
 
-{{p32}}
-{{p33}}
-{{p34}}
+{{slice_1}}
+{{slice_2}}
 
-^^^[substring()]
+![](illustrations/string-slice.svg)
 
-~~~js
-'Хорошего дня'.substring(9, 15) // "дня"
+~~~demo
+> var lang = 'JavaScript'
+< undefined
+> lang.slice(4, 7)
+< 'Scr'
+> lang.slice(-6, -3)
+< 'Scr'
+> lang.slice(0, 4)
+< 'Java'
+> lang.slice(4)
+< 'Script'
+> lang.slice(-6)
+< 'Script'
+> lang
+< 'JavaScript'
 ~~~
 
-{{p35}}
+{{slice_3}}
 
-~~~js
-'Хорошего дня'.substring(9)    // "дня"
+~~~demo
+> var file = 'final.final.v2.psd'
+< undefined
+> file.slice(file.lastIndexOf('.') + 1)
+< 'psd'
 ~~~
 
-^^^
+___
 
-### substr
+### ![ico-20 icon] substring
 
-{{p36}}
-{{p37}}
-{{p38}}
+{{substring_1}}
 
-^^^[substr()]
-
-![ico-25 cap] ** 1 **
-
-~~~js
-var str = 'Веселый денек был сегодня'
-console.log(str.substr(8, 5))
+~~~demo
+> var lang = 'JavaScript'
+< undefined
+> lang.substring(4, 7)
+< 'Scr'
+> lang.substring(7, 4)
+< 'Scr'
+> lang.slice(7, 4)
+< ''
+> lang.substring(-6)
+< 'JavaScript'
 ~~~
 
-{{p39}}
+___
 
-![ico-25 cap] ** 2 **
+### ![ico-20 icon] substr
 
-~~~js
-var str = 'Веселый денек был сегодня'
-console.log(str.substr(0, 7))
+{{substr_1}}
+
+~~~demo
+> 'JavaScript'.substr(4, 3)
+< 'Scr'
+> 'JavaScript'.slice(4, 7)
+< 'Scr'
 ~~~
 
-{{p40}}
+___
 
-^^^
+### ![ico-20 icon] toUpperCase • toLowerCase
 
-### toLowerCase
+{{case_1}}
 
-{{p41}}
-
-^^^[toLowerCase()]
-
-![ico-25 cap]
-
-~~~js
-var str = 'ВЕСЕЛЫЙ ДЕНЕК БЫЛ СЕГОДНЯ'
-console.log(str.toLowerCase ())
+~~~demo
+> 'hello'.toUpperCase()
+< 'HELLO'
+> 'STOP SHOUTING'.toLowerCase()
+< 'stop shouting'
+> var answer = 'YeS'
+< undefined
+> answer === 'yes'
+< false
+> answer.toLowerCase() === 'yes'
+< true
 ~~~
 
-{{p42}}
+___
 
-^^^
+### ![ico-20 icon] trim • trimStart • trimEnd
 
-### toUpperCase
+{{trim_1}}
 
-{{p43}}
-
-^^^[toUpperCase()]
-
-![ico-25 cap]
-
-~~~js
-var str = 'веселый денек был сегодня'
-console.log(str.toUpperCase())
+~~~demo
+> var email = '  user@mail.com  '
+< undefined
+> email.length
+< 17
+> email.trim()
+< 'user@mail.com'
+> email.trim().length
+< 13
+> email.trimStart()
+< 'user@mail.com  '
+> email.trimEnd()
+< '  user@mail.com'
 ~~~
 
-{{p44}}
+___
 
-^^^
-
-### split
-
-{{p45}}
-{{p46}}
-{{p47}}
-{{p48}}
-
-^^^[split()]
-
-![ico-25 cap] ** 1 **
-
-~~~js
-var str = 'веселый денек был сегодня'
-console.log(str.split('е'))
-~~~
-
-{{p49}}
-
-_______________________
-
-![ico-25 cap] ** 2 **
-
-~~~js
-var str = 'one &#124; two &#124; three &#124; four &#124; five &#124; six'
-console.log(str.split(' &#124; '))
-~~~
-
-{{p50}}
-
-^^^
-
-### trim
-
-{{p51}}
-
-^^^[trim()]
-
-![ico-25 cap]
-
-~~~js
-var str = '   54   '
-console.log(str.length)         // 8
-console.log(str.trim().length)  // 2
-~~~
-
-^^^
-
-### charAt
-
-{{p52}}
-
-^^^[charAt()]
-
-![ico-25 cap]
-
-~~~js
-var str = 'ХОРОШО'
-console.log(str.charAt(4))   //  Ш
-~~~
-
-^^^
-
-### charCodeAt
-
-{{p53}}
-
-^^^[charCodeAt()]
-
-![ico-25 cap] ** 1 **
-
-~~~js
-var str = 'ХОРОШО'
-console.log(str.charCodeAt(4))   //  1064
-~~~
-
-![ico-25 cap] ** 2 **
-
-~~~js
-var str = '1234567'
-console.log(str.charCodeAt(4))  //  53
-~~~
-
-^^^
-
-### repeat
-
-{{p54}}
-
-^^^[repeat()]
-
-![ico-25 cap]
-
-~~~js
-var str = 'ХОРОШО! '
-console.log(str.repeat(4))
-~~~
-
-{{p55}}
-
-^^^
-
-### replace
-
-{{p56}}
-{{p57}}
-
-^^^[replace()]
-
-![ico-25 cap]
-
-~~~js
-var str = 'Ты проиграл! '
-console.log(str.replace('проиграл', 'победил'))
-~~~
-
-{{p58}}
-
-^^^
-
-### padStart | padEnd
+### ![ico-20 icon] padStart • padEnd
 
 **^^ES8 (2017)^^**
 
-{{p59}}
-{{p60}}
-{{p61}}
-{{p62}}
-{{p63}}
-{{p64}}
-{{p65}}
+{{pad_1}}
 
-^^^[padStart & padEnd]
+![](illustrations/string-pad.svg)
 
-![ico-25 cap] ** 1 **
-
-~~~js
-'Google'.padStart(5)               //  "Google"
-'Google'.padStart(10)              //  "    Google"
-'Google'.padStart(10).padEnd(15)   //  "    Google     "
-'Google'
-  .padStart(10, '789')
-  .padEnd(15, '45')                //  "7897Google45454"
+~~~demo
+> '7'.padStart(3, '0')
+< '007'
+> '42'.padStart(5, '*')
+< '***42'
+> 'Loading'.padEnd(10, '.')
+< 'Loading...'
+> 'Google'.padStart(10, '789')
+< '7897Google'
+> 'Google'.padStart(3)
+< 'Google'
 ~~~
 
-![ico-25 cap] ** 2 **
+{{pad_2}}
 
 ~~~js
-var cities = ['Naples', 'Washington', 'Geneva']
+var drinks = ['Latte', 'Cappuccino', 'Espresso']
+var prices = ['4.5', '5', '3']
 
-for (var city of cities) {
-  console.log(`City: ${city.padEnd(16)} (${cities.indexOf(city)})`)
+for (var i = 0; i < drinks.length; i++) {
+  console.log(drinks[i].padEnd(12, '.') + prices[i].padStart(5))
 }
 ~~~
 
 ~~~console
-City: Naples           (0)
-City: Washington       (1)
-City: Geneva           (2)
+Latte.......  4.5
+Cappuccino..    5
+Espresso....    3
 ~~~
 
-^^^
+___
 
-___________________________________________________________________________
+### ![ico-20 icon] split
+
+{{split_1}}
+
+![](illustrations/string-split.svg)
+
+~~~demo
+> 'red,green,blue'.split(',')
+< (3) ['red', 'green', 'blue']
+> 'hey'.split('')
+< (3) ['h', 'e', 'y']
+> 'a-b-c-d'.split('-', 2)
+< (2) ['a', 'b']
+> 'no separators'.split()
+< ['no separators']
+~~~
+
+{{split_2}}
+
+___
+
+### ![ico-20 icon] replace • replaceAll
+
+{{replace_1}}
+
+~~~demo
+> var report = 'bug, bug, bug'
+< undefined
+> report.replace('bug', 'feature')
+< 'feature, bug, bug'
+> report.replaceAll('bug', 'feature')
+< 'feature, feature, feature'
+> report
+< 'bug, bug, bug'
+~~~
+
+{{replace_2}}
+{{replace_3}}
+
+___
+
+### ![ico-20 icon] repeat
+
+**^^ES6 (2015)^^**
+
+{{repeat_1}}
+
+~~~demo
+> 'ha'.repeat(3)
+< 'hahaha'
+> '-'.repeat(20)
+< '--------------------'
+> 'ok'.repeat(0)
+< ''
+~~~
+
+___
+
+## ![ico-25 icon] {{chain}}
+
+{{chain_1}}
+
+~~~demo
+> var input = '   aDa LoVeLaCe  '
+< undefined
+> input.trim()
+< 'aDa LoVeLaCe'
+> input.trim().toLowerCase()
+< 'ada lovelace'
+> input.trim().toLowerCase().split(' ')
+< (2) ['ada', 'lovelace']
+~~~
+
+{{chain_2}}
+
+___
+
+## ![ico-25 hw] {{common.tests}}
+
+♣♣♣♣
+? {{test01Question}}
+
+~~~js
+var city = 'kyiv'
+city.toUpperCase()
+
+console.log(city)
+~~~
+
+- {{test01Variant1}}
+= {{test01Variant1Answer}}
+
++ {{test01Variant2}}
+= {{test01Variant2Answer}}
+
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
+
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
+
+? {{test02Question}}
+
+~~~js
+console.log('banana'.indexOf('a', 2))
+~~~
+
+- {{test02Variant1}}
+= {{test02Variant1Answer}}
+
++ {{test02Variant2}}
+= {{test02Variant2Answer}}
+
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+
+? {{test03Question}}
+
+~~~js
+var lang = 'JavaScript'
+
+console.log(lang.slice(-6, -3))
+~~~
+
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
+
++ {{test03Variant2}}
+= {{test03Variant2Answer}}
+
+- {{test03Variant3}}
+= {{test03Variant3Answer}}
+
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
+
+? {{test04Question}}
+
+~~~js
+console.log('a,b,,c'.split(','))
+~~~
+
+- {{test04Variant1}}
+= {{test04Variant1Answer}}
+
++ {{test04Variant2}}
+= {{test04Variant2Answer}}
+
+- {{test04Variant3}}
+= {{test04Variant3Answer}}
+
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
+
+? {{test05Question}}
+
+~~~js
+console.log('cat cat cat'.replace('cat', 'dog'))
+~~~
+
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
+
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
+
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
+
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
+
+? {{test06Question}}
+
+~~~js
+console.log('5'.padStart(3, '0') + 1)
+~~~
+
+- {{test06Variant1}}
+= {{test06Variant1Answer}}
+
+- {{test06Variant2}}
+= {{test06Variant2Answer}}
+
++ {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+~~~js
+console.log('abc'.charAt(5) === 'abc'[5])
+~~~
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
++ {{test07Variant2}}
+= {{test07Variant2Answer}}
+
+- {{test07Variant3}}
+= {{test07Variant3Answer}}
+
+- {{test07Variant4}}
+= {{test07Variant4Answer}}
+
+? {{test08Question}}
+
+~~~js
+console.log('JavaScript'.includes('script'))
+~~~
+
+- {{test08Variant1}}
+= {{test08Variant1Answer}}
+
++ {{test08Variant2}}
+= {{test08Variant2Answer}}
+
+- {{test08Variant3}}
+= {{test08Variant3Answer}}
+
+- {{test08Variant4}}
+= {{test08Variant4Answer}}
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+function capitalize (word) {
+  return word[0].toUpperCase() + word
+}
+
+console.log(capitalize('hELLO'))
+???
+? 4 | {{quest01Check1}}
+capitalize('hELLO') === 'Hello'
+
+? 2 | {{quest01Check2}}
+capitalize('world') === 'World' && capitalize('a') === 'A'
+
+? 2 | {{quest01Check3}}
+capitalize('') === ''
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+function getExtension (fileName) {
+  return fileName.slice(fileName.indexOf('.') + 1)
+}
+
+console.log(getExtension('final.final.v2.psd'))
+???
+? 4 | {{quest02Check1}}
+getExtension('final.final.v2.psd') === 'psd'
+
+? 2 | {{quest02Check2}}
+getExtension('cat.png') === 'png'
+
+? 2 | {{quest02Check3}}
+getExtension('README') === ''
+♠♠♠♠
+
+♠♠♠♠ {{quest03Task}}
+function maskCard (number) {
+  return number.slice(-4)
+}
+
+console.log(maskCard('4111222233334444'))
+???
+? 4 | {{quest03Check1}}
+maskCard('4111222233334444') === '************4444'
+
+? 2 | {{quest03Check2}}
+maskCard('987654') === '**7654' && maskCard('1234') === '1234'
+
+? 1 | {{quest03Check3}}
+/padStart/.test(SOURCE)
+♠♠♠♠
+
+♠♠♠♠ {{quest04Task}}
+function initials (fullName) {
+  var parts = fullName.split('')
+  return parts[0] + '. ' + parts[1] + '.'
+}
+
+console.log(initials('ada lovelace'))
+???
+? 4 | {{quest04Check1}}
+initials('ada lovelace') === 'A. L.'
+
+? 2 | {{quest04Check2}}
+initials('Grace Hopper') === 'G. H.'
+
+? 2 | {{quest04Check3}}
+initials('  linus torvalds  ') === 'L. T.'
+♠♠♠♠
+
+___
 
 ※※※tests ⟦f9⟧※※※
 
-___________________________________________________________________________
+___
 
 [^^![ico-20 link] MDN^^](external/mdn-string)
 [^^![ico-20 link] String Methods^^](external/w3-string-methods)

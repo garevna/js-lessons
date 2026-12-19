@@ -119,8 +119,8 @@ F
 ___
 
 Task: check that the brackets in a string are paired and placed correctly
-^^(To simplify the task, we will assume that the string under test contains only brackets)^^
-^^The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^
+^^(To simplify the task, we will assume that the string under test contains only brackets)
+The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^
 
 ◘◘ ![ico-25 cap] **4** ◘◘
 

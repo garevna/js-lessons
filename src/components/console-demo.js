@@ -48,7 +48,7 @@ const OPERATORS = /^(typeof|instanceof|in|of|await|yield|void)$/
 /** One token, and the class that colours it. */
 const classOf = (token, output) => {
   if (/^['"`]/.test(token)) return output ? 'string-out' : 'string'
-  if (/^\d/.test(token)) return output ? 'number-out' : 'number'
+  if (/^-?\d/.test(token)) return output ? 'number-out' : 'number'
   if (token === 'true' || token === 'false') return output ? 'boolean-out' : 'boolean'
   if (token === 'undefined') return 'undefined'
   if (token === 'null') return 'null'
@@ -70,7 +70,35 @@ const classOf = (token, output) => {
  */
 const TOKEN = /('[^']*'|"[^"]*"|`[^`]*`|\d+\.?\d*|[A-Za-z_$][\w$]*|[=!<>+\-*/%&|^~?]+|\s+|.)/g
 
-const tokenize = (text, output) => (text.match(TOKEN) || []).map((token) => ({
+/**
+ * A minus stuck to a number is the number's sign, not an operator.
+ *
+ * Read as an operator it got the margins the palette puts around operators,
+ * and indexOf answered "- 1". It is the sign when the number follows it with
+ * no space and nothing before it could end an operand — a name, a number, a
+ * closing bracket or quote. So a - 1, x-1 and arr[i]-1 stay subtraction, and
+ * -1, (-1) and [1, -2] are numbers.
+ *
+ * Done on the tokens rather than in TOKEN: a lookbehind would say it in the
+ * pattern, but a browser that does not know lookbehind cannot even parse the
+ * bundle, and every lesson would stop rendering, not only the demos.
+ */
+const ENDS_OPERAND = /[\w$)\]'"`]$/
+
+const signed = (tokens) => tokens.reduce((out, token, at) => {
+  const next = tokens[at + 1]
+  const before = out.filter((one) => !/^\s+$/.test(one)).pop()
+
+  if (token === '-' && next && /^\d/.test(next) && !(before && ENDS_OPERAND.test(before))) {
+    tokens[at + 1] = '-' + next
+    return out
+  }
+
+  out.push(token)
+  return out
+}, [])
+
+const tokenize = (text, output) => signed(text.match(TOKEN) || []).map((token) => ({
   text: token,
   className: /^\s+$/.test(token) ? 'space' : classOf(token, output)
 }))
@@ -148,6 +176,13 @@ const EXTRA = `
 
   .console-demo { opacity: 1; height: auto; margin-top: 0; }
   .console-demo p { word-spacing: normal; margin: 2px 4px; }
+
+  /* Inside a string every space is the string's own, and a run of them is
+     part of the value: the Morse demo separates words with three. HTML
+     folds a run into one, so the strings keep theirs; the code around them
+     is still spaced by the palette. */
+  .console-demo .string,
+  .console-demo .string-out { white-space: pre-wrap; }
   .console-demo .space { white-space: pre; }
   .console-demo .continued { padding-left: 26px; }
   .console-demo .answer { padding-left: 4px; }

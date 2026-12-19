@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-labelledby="title">
+  <title id="title">'7'.padStart(3, '0') adds two zeros on the left to make '007'; 'Loading'.padEnd(10, '.') adds three dots on the right</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="560" fill="url(#bg)" />
+  <rect width="1200" height="560" fill="url(#grid)" />
+  <text x="80" y="70" class="mono code"><tspan class="str">'7'</tspan>.padStart(<tspan class="num">3</tspan>, <tspan class="str">'0'</tspan>)</text>
+  <rect x="80" y="110" width="64" height="64" rx="8" class="pad" />
+  <text x="112.0" y="142.0" class="mono mid char">0</text>
+  <rect x="152" y="110" width="64" height="64" rx="8" class="pad" />
+  <text x="184.0" y="142.0" class="mono mid char">0</text>
+  <rect x="224" y="110" width="64" height="64" rx="8" class="take" />
+  <text x="256.0" y="142.0" class="mono mid char">7</text>
+  <path d="M 80 192 L 80 204 L 288 204 L 288 192" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <text x="184.0" y="238" class="sans mid note">length 3</text>
+  <text x="80" y="320" class="mono code"><tspan class="str">'Loading'</tspan>.padEnd(<tspan class="num">10</tspan>, <tspan class="str">'.'</tspan>)</text>
+  <rect x="80" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="112.0" y="392.0" class="mono mid char">L</text>
+  <rect x="152" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="184.0" y="392.0" class="mono mid char">o</text>
+  <rect x="224" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="256.0" y="392.0" class="mono mid char">a</text>
+  <rect x="296" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="328.0" y="392.0" class="mono mid char">d</text>
+  <rect x="368" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="400.0" y="392.0" class="mono mid char">i</text>
+  <rect x="440" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="472.0" y="392.0" class="mono mid char">n</text>
+  <rect x="512" y="360" width="64" height="64" rx="8" class="take" />
+  <text x="544.0" y="392.0" class="mono mid char">g</text>
+  <rect x="584" y="360" width="64" height="64" rx="8" class="pad" />
+  <text x="616.0" y="392.0" class="mono mid char">.</text>
+  <rect x="656" y="360" width="64" height="64" rx="8" class="pad" />
+  <text x="688.0" y="392.0" class="mono mid char">.</text>
+  <rect x="728" y="360" width="64" height="64" rx="8" class="pad" />
+  <text x="760.0" y="392.0" class="mono mid char">.</text>
+  <path d="M 80 442 L 80 454 L 792 454 L 792 442" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <text x="436.0" y="488" class="sans mid note">length 10</text>
+  <rect x="820" y="110" width="40" height="40" rx="8" class="pad" />
+  <text x="876" y="140" class="sans note">added padding</text>
+  <rect x="820" y="170" width="40" height="40" rx="8" class="take" />
+  <text x="876" y="200" class="sans note">the original string</text>
+</svg>

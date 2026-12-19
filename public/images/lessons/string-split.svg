@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="100%" role="img" aria-labelledby="title">
+  <title id="title">'red,green,blue'.split(',') cuts the string at every comma, drops the commas and returns the array ['red', 'green', 'blue']</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="520" fill="url(#bg)" />
+  <rect width="1200" height="520" fill="url(#grid)" />
+  <text x="600" y="76" class="mono mid code"><tspan class="str">'red,green,blue'</tspan>.split(<tspan class="str">','</tspan>)</text>
+  <rect x="142.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="171.0" y="169.0" class="mono mid char" style="font-size:34px">r</text>
+  <rect x="208.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="237.0" y="169.0" class="mono mid char" style="font-size:34px">e</text>
+  <rect x="274.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="303.0" y="169.0" class="mono mid char" style="font-size:34px">d</text>
+  <rect x="340.0" y="140" width="58" height="58" rx="8" class="cut" />
+  <text x="369.0" y="169.0" class="mono mid char" style="font-size:34px">,</text>
+  <rect x="406.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="435.0" y="169.0" class="mono mid char" style="font-size:34px">g</text>
+  <rect x="472.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="501.0" y="169.0" class="mono mid char" style="font-size:34px">r</text>
+  <rect x="538.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="567.0" y="169.0" class="mono mid char" style="font-size:34px">e</text>
+  <rect x="604.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="633.0" y="169.0" class="mono mid char" style="font-size:34px">e</text>
+  <rect x="670.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="699.0" y="169.0" class="mono mid char" style="font-size:34px">n</text>
+  <rect x="736.0" y="140" width="58" height="58" rx="8" class="cut" />
+  <text x="765.0" y="169.0" class="mono mid char" style="font-size:34px">,</text>
+  <rect x="802.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="831.0" y="169.0" class="mono mid char" style="font-size:34px">b</text>
+  <rect x="868.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="897.0" y="169.0" class="mono mid char" style="font-size:34px">l</text>
+  <rect x="934.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="963.0" y="169.0" class="mono mid char" style="font-size:34px">u</text>
+  <rect x="1000.0" y="140" width="58" height="58" rx="8" class="cell" />
+  <text x="1029.0" y="169.0" class="mono mid char" style="font-size:34px">e</text>
+  <path d="M 369.0 122 L 369.0 216" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 6" />
+  <path d="M 765.0 122 L 765.0 216" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 6" />
+  <text x="600" y="254" class="sans mid note" style="fill:#fb7185">the separator is cut out and dropped</text>
+  <path d="M 237.0 274 L 330.0 336" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="215.0" y="350" width="230" height="76" rx="8" class="take" />
+  <text x="330.0" y="388" class="mono mid char" style="font-size:34px"><tspan class="str">'red'</tspan></text>
+  <text x="330.0" y="468" class="sans mid idx" fill="#67e8f9">[0]</text>
+  <path d="M 567.0 274 L 600.0 336" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="485.0" y="350" width="230" height="76" rx="8" class="take" />
+  <text x="600.0" y="388" class="mono mid char" style="font-size:34px"><tspan class="str">'green'</tspan></text>
+  <text x="600.0" y="468" class="sans mid idx" fill="#67e8f9">[1]</text>
+  <path d="M 930.0 274 L 870.0 336" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="755.0" y="350" width="230" height="76" rx="8" class="take" />
+  <text x="870.0" y="388" class="mono mid char" style="font-size:34px"><tspan class="str">'blue'</tspan></text>
+  <text x="870.0" y="468" class="sans mid idx" fill="#67e8f9">[2]</text>
+  <text x="187.0" y="400" class="mono code" text-anchor="end" style="font-size:48px">[</text>
+  <text x="1013.0" y="400" class="mono code" style="font-size:48px">]</text>
+</svg>
