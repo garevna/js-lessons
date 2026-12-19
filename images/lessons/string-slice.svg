@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-labelledby="title">
+  <title id="title">slice(4, 7) and slice(-6, -3) both cut 'Scr' out of 'JavaScript': start is included, end is not</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="560" fill="url(#bg)" />
+  <rect width="1200" height="560" fill="url(#grid)" />
+  <text x="600" y="80" class="mono mid code"><tspan class="str">'JavaScript'</tspan>.slice(<tspan class="num">4</tspan>, <tspan class="num">7</tspan>)   <tspan class="sans" fill="#64748b">=</tspan>   <tspan class="str">'JavaScript'</tspan>.slice(<tspan class="num">-6</tspan>, <tspan class="num">-3</tspan>)</text>
+  <rect x="185.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="222.0" y="267.0" class="mono mid char">J</text>
+  <rect x="269.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="306.0" y="267.0" class="mono mid char">a</text>
+  <rect x="353.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="390.0" y="267.0" class="mono mid char">v</text>
+  <rect x="437.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="474.0" y="267.0" class="mono mid char">a</text>
+  <rect x="521.0" y="230" width="74" height="74" rx="8" class="take" />
+  <text x="558.0" y="267.0" class="mono mid char">S</text>
+  <rect x="605.0" y="230" width="74" height="74" rx="8" class="take" />
+  <text x="642.0" y="267.0" class="mono mid char">c</text>
+  <rect x="689.0" y="230" width="74" height="74" rx="8" class="take" />
+  <text x="726.0" y="267.0" class="mono mid char">r</text>
+  <rect x="773.0" y="230" width="74" height="74" rx="8" class="ghost" />
+  <text x="810.0" y="267.0" class="mono mid char">i</text>
+  <rect x="857.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="894.0" y="267.0" class="mono mid char">p</text>
+  <rect x="941.0" y="230" width="74" height="74" rx="8" class="cell" />
+  <text x="978.0" y="267.0" class="mono mid char">t</text>
+  <text x="222.0" y="208" class="sans mid idx" fill="#67e8f9">0</text>
+  <text x="222.0" y="344" class="sans mid idx" fill="#f0abfc">-10</text>
+  <text x="306.0" y="208" class="sans mid idx" fill="#67e8f9">1</text>
+  <text x="306.0" y="344" class="sans mid idx" fill="#f0abfc">-9</text>
+  <text x="390.0" y="208" class="sans mid idx" fill="#67e8f9">2</text>
+  <text x="390.0" y="344" class="sans mid idx" fill="#f0abfc">-8</text>
+  <text x="474.0" y="208" class="sans mid idx" fill="#67e8f9">3</text>
+  <text x="474.0" y="344" class="sans mid idx" fill="#f0abfc">-7</text>
+  <text x="558.0" y="208" class="sans mid idx" fill="#67e8f9">4</text>
+  <text x="558.0" y="344" class="sans mid idx" fill="#f0abfc">-6</text>
+  <text x="642.0" y="208" class="sans mid idx" fill="#67e8f9">5</text>
+  <text x="642.0" y="344" class="sans mid idx" fill="#f0abfc">-5</text>
+  <text x="726.0" y="208" class="sans mid idx" fill="#67e8f9">6</text>
+  <text x="726.0" y="344" class="sans mid idx" fill="#f0abfc">-4</text>
+  <text x="810.0" y="208" class="sans mid idx" fill="#67e8f9">7</text>
+  <text x="810.0" y="344" class="sans mid idx" fill="#f0abfc">-3</text>
+  <text x="894.0" y="208" class="sans mid idx" fill="#67e8f9">8</text>
+  <text x="894.0" y="344" class="sans mid idx" fill="#f0abfc">-2</text>
+  <text x="978.0" y="208" class="sans mid idx" fill="#67e8f9">9</text>
+  <text x="978.0" y="344" class="sans mid idx" fill="#f0abfc">-1</text>
+  <text x="161.0" y="208" class="sans idx" fill="#67e8f9" text-anchor="end">index</text>
+  <text x="161.0" y="344" class="sans idx" fill="#f0abfc" text-anchor="end">from the end</text>
+  <text x="558.0" y="158" class="sans mid note" fill="#facc15" style="fill:#facc15">start</text>
+  <text x="810.0" y="158" class="sans mid note" style="fill:#fb7185">end: not included</text>
+  <path d="M 642.0 368 L 642.0 420" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="521.0" y="436" width="74" height="74" rx="8" class="take" />
+  <text x="558.0" y="473.0" class="mono mid char">S</text>
+  <rect x="605.0" y="436" width="74" height="74" rx="8" class="take" />
+  <text x="642.0" y="473.0" class="mono mid char">c</text>
+  <rect x="689.0" y="436" width="74" height="74" rx="8" class="take" />
+  <text x="726.0" y="473.0" class="mono mid char">r</text>
+  <text x="795.0" y="483.0" class="sans note">a new string — the original stays</text>
+</svg>
