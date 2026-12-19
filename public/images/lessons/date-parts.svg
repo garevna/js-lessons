@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 568" width="100%" role="img" aria-labelledby="title">
+  <title id="title">new Date(2026, 11, 19): months are counted from 0, days of the week from Sunday = 0, dates from 1</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="568" fill="url(#bg)" />
+  <rect width="1200" height="568" fill="url(#grid)" />
+  <text x="600" y="72" class="mono" text-anchor="middle" style="font-size:38px;fill:#e2e8f0"><tspan class="kw">new</tspan> Date(<tspan class="num">2026</tspan>, <tspan class="num">11</tspan>, <tspan class="num">19</tspan>)</text>
+  <text x="96" y="156" class="sans" text-anchor="start" style="font-size:26px;fill:#67e8f9">month: getMonth() → 0 … 11</text>
+  <rect x="96" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="134.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">0</text>
+  <text x="134.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Jan</text>
+  <rect x="180" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="218.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">1</text>
+  <text x="218.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Feb</text>
+  <rect x="264" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="302.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">2</text>
+  <text x="302.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Mar</text>
+  <rect x="348" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="386.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">3</text>
+  <text x="386.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Apr</text>
+  <rect x="432" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="470.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">4</text>
+  <text x="470.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">May</text>
+  <rect x="516" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="554.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">5</text>
+  <text x="554.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Jun</text>
+  <rect x="600" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="638.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">6</text>
+  <text x="638.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Jul</text>
+  <rect x="684" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="722.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">7</text>
+  <text x="722.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Aug</text>
+  <rect x="768" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="806.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">8</text>
+  <text x="806.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Sep</text>
+  <rect x="852" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="890.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">9</text>
+  <text x="890.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Oct</text>
+  <rect x="936" y="176" width="76" height="92" rx="8" class="cell" />
+  <text x="974.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">10</text>
+  <text x="974.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Nov</text>
+  <rect x="1020" y="176" width="76" height="92" rx="8" class="take" />
+  <text x="1058.0" y="220" class="mono" text-anchor="middle" style="font-size:34px;fill:#facc15;font-weight:700">11</text>
+  <text x="1058.0" y="252" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Dec</text>
+  <text x="96" y="332" class="sans" text-anchor="start" style="font-size:26px;fill:#f0abfc">day of the week: getDay() → 0 … 6, and 0 is Sunday</text>
+  <rect x="96" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="134.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">0</text>
+  <text x="134.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#f87171">Sun</text>
+  <rect x="180" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="218.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">1</text>
+  <text x="218.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Mon</text>
+  <rect x="264" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="302.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">2</text>
+  <text x="302.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Tue</text>
+  <rect x="348" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="386.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">3</text>
+  <text x="386.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Wed</text>
+  <rect x="432" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="470.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">4</text>
+  <text x="470.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Thu</text>
+  <rect x="516" y="352" width="76" height="92" rx="8" class="cell" />
+  <text x="554.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#e2e8f0;font-weight:700">5</text>
+  <text x="554.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Fri</text>
+  <rect x="600" y="352" width="76" height="92" rx="8" class="take" />
+  <text x="638.0" y="396" class="mono" text-anchor="middle" style="font-size:34px;fill:#facc15;font-weight:700">6</text>
+  <text x="638.0" y="428" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8">Sat</text>
+  <rect x="712" y="352" width="392" height="92" rx="8" class="cell" />
+  <text x="908.0" y="390" class="mono" text-anchor="middle" style="font-size:26px;fill:#e2e8f0">getFullYear() → <tspan class="num">2026</tspan></text>
+  <text x="908.0" y="426" class="mono" text-anchor="middle" style="font-size:26px;fill:#e2e8f0">getDate() → <tspan class="num">19</tspan>  <tspan class="sans" fill="#4ade80">from 1</tspan></text>
+  <text x="600" y="520" class="sans" text-anchor="middle" style="font-size:28px;fill:#cbd5e1">19 December 2026 is a Saturday: month 11, day of the week 6</text>
+</svg>

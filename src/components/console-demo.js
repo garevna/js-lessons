@@ -98,10 +98,31 @@ const signed = (tokens) => tokens.reduce((out, token, at) => {
   return out
 }, [])
 
-const tokenize = (text, output) => signed(text.match(TOKEN) || []).map((token) => ({
-  text: token,
-  className: /^\s+$/.test(token) ? 'space' : classOf(token, output)
-}))
+/**
+ * An operator glued to what is on both sides of it, in an answer, is a
+ * character of the printed text and not an operator.
+ *
+ * A date prints as "… GMT+0200 (…)", and the plus got the operator margins:
+ * "GMT + 0200". In code an operator is spaced by the palette whether it was
+ * written spaced or not; in an answer the console shows the text as it is.
+ */
+const SPACE = /^\s+$/
+
+const glued = (tokens, at) =>
+  /^[=!<>+\-*/%&|^~?]+$/.test(tokens[at]) &&
+  at > 0 && at < tokens.length - 1 &&
+  !SPACE.test(tokens[at - 1]) && !SPACE.test(tokens[at + 1])
+
+const tokenize = (text, output) => {
+  const tokens = signed(text.match(TOKEN) || [])
+
+  return tokens.map((token, at) => ({
+    text: token,
+    className: SPACE.test(token)
+      ? 'space'
+      : output && glued(tokens, at) ? 'default' : classOf(token, output)
+  }))
+}
 
 /**
  * A line that is a value node printed, rather than text a program wrote.
@@ -180,10 +201,12 @@ const EXTRA = `
   /* Inside a string every space is the string's own, and a run of them is
      part of the value: the Morse demo separates words with three. HTML
      folds a run into one, so the strings keep theirs; the code around them
-     is still spaced by the palette. */
+     is still spaced by the palette. pre-wrap and not pre, so a long line
+     can still break at a space: a date prints in seventy characters, and on
+     a phone the end of it was cut off. */
   .console-demo .string,
   .console-demo .string-out { white-space: pre-wrap; }
-  .console-demo .space { white-space: pre; }
+  .console-demo .space { white-space: pre-wrap; }
   .console-demo .continued { padding-left: 26px; }
   .console-demo .answer { padding-left: 4px; }
   .console-demo .caret {

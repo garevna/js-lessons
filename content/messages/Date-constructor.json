@@ -1,222 +1,772 @@
 {
-  "p1": {
-    "ru": "Создать объект даты и времени можно с помощью конструктора **Date()**",
-    "eng": "",
-    "ua": ""
+  "mut": {
+    "ru": "▲▲меняет дату▲▲",
+    "eng": "▲▲changes the date▲▲",
+    "ua": "▲▲змінює дату▲▲"
   },
-  "p2": {
-    "ru": "Конструктор принимает аргументы: год, месяц, число, час, минуты, секунды (и миллисекунды)",
-    "eng": "",
-    "ua": ""
+  "pure": {
+    "ru": "△△не меняет дату△△",
+    "eng": "△△leaves the date alone△△",
+    "ua": "△△не змінює дату△△"
   },
-  "p3": {
-    "ru": "^^![ico-20 warn] нумерация месяцев начинается с 0 (январь - 0, февраль - 1 и т.д.)^^",
-    "eng": "",
-    "ua": ""
+  "intro_1": {
+    "ru": "Дата и время в JavaScript — это объект. Создаёт его встроенный конструктор **_Date_**. А внутри такой объект хранит всего одно число: сколько миллисекунд прошло с полуночи 1 января 1970 года по **UTC** — всемирному времени, от которого отсчитываются все часовые пояса (Киев зимой живёт по UTC+2). Год, месяц, часы, день недели — всё это движок высчитывает из этого числа, когда вы вызываете методы.",
+    "eng": "Date and time in JavaScript are an object. It is created by the built-in constructor **_Date_**. Inside, such an object keeps just one number: how many milliseconds have passed since midnight on 1 January 1970 in **UTC** — the world time all time zones are counted from (in winter Kyiv lives on UTC+2). The year, month, hours, day of the week — the engine works all of these out from that number when you call methods.",
+    "ua": "Дата й час у JavaScript — це об’єкт. Створює його вбудований конструктор **_Date_**. А всередині такий об’єкт зберігає лише одне число: скільки мілісекунд минуло від опівночі 1 січня 1970 року за **UTC** — всесвітнім часом, від якого відлічуються всі часові пояси (Київ узимку живе за UTC+2). Рік, місяць, години, день тижня — усе це рушій обчислює з цього числа, коли ви викликаєте методи."
   },
-  "p4": {
-    "ru": "Но можно и проще:",
-    "eng": "",
-    "ua": ""
+  "intro_2": {
+    "ru": "Даты — легендарный источник багов: месяцы с нуля, часовые пояса, 32 января… Разберём все грабли по очереди, чтобы вы их обходили, а не коллекционировали.",
+    "eng": "Dates are a legendary source of bugs: months from zero, time zones, the 32nd of January… We’ll go through all the rakes one by one, so that you step around them instead of collecting them.",
+    "ua": "Дати — легендарне джерело багів: місяці з нуля, часові пояси, 32 січня… Розберемо всі граблі по черзі, щоб ви їх обходили, а не колекціонували."
   },
-  "p5": {
-    "ru": "• Если вызвать конструктор без аргументов, будет создан объект даты с текущими значениями даты и времени",
-    "eng": "",
-    "ua": ""
+  "new_1": {
+    "ru": "Конструктор **~Date~** вызывают со словом **~new~**. Оно говорит движку: создай новый объект с помощью этого конструктора. Как именно **~new~** это делает, разберём в уроке [Фабричные методы](fabric), а пока достаточно знать: **~new Date(...)~** возвращает объект даты.",
+    "eng": "The constructor **~Date~** is called with the word **~new~**. It tells the engine: create a new object with this constructor. How exactly **~new~** does it, we’ll see in the lesson [Factory methods](fabric); for now it’s enough to know that **~new Date(...)~** returns a date object.",
+    "ua": "Конструктор **~Date~** викликають зі словом **~new~**. Воно каже рушію: створи новий об’єкт за допомогою цього конструктора. Як саме **~new~** це робить, розберемо в уроці [Фабричні методи](fabric), а поки досить знати: **~new Date(...)~** повертає об’єкт дати."
   },
-  "p6": {
-    "ru": "• Если передать аргументы год, месяц и день месяца, то будет создан объект даты с указанным значением даты",
-    "eng": "",
-    "ua": ""
+  "new_2": {
+    "ru": "Без аргументов движок создаёт дату с текущим моментом — тем, когда выполнилась эта строка, с точностью до миллисекунды.",
+    "eng": "With no arguments the engine creates a date holding the current moment — the moment this line ran, down to the millisecond.",
+    "ua": "Без аргументів рушій створює дату з поточним моментом — тим, коли виконався цей рядок, з точністю до мілісекунди."
   },
-  "p7": {
-    "ru": "^^Например, в результате выполнения кода:^^",
-    "eng": "",
-    "ua": ""
+  "new_3": {
+    "ru": "^^В вашей консоли будут ваши дата, время и часовой пояс: консоль показывает дату по часам вашего компьютера.^^",
+    "eng": "^^Your console will show your own date, time and time zone: the console shows a date by your computer’s clock.^^",
+    "ua": "^^У вашій консолі будуть ваші дата, час і часовий пояс: консоль показує дату за годинником вашого комп’ютера.^^"
   },
-  "p8": {
-    "ru": "^^в переменной **newData**  будет:^^",
-    "eng": "",
-    "ua": ""
+  "new_4": {
+    "ru": "![ico-20 warn] Без **~new~** конструктор **~Date~** ведёт себя иначе: объект не создаёт, а возвращает текущую дату строкой. У строки методов даты нет, так что **~new~** не забываем.",
+    "eng": "![ico-20 warn] Without **~new~**, the constructor **~Date~** behaves differently: it creates no object and returns the current date as a string. A string has no date methods, so don’t forget **~new~**.",
+    "ua": "![ico-20 warn] Без **~new~** конструктор **~Date~** поводиться інакше: об’єкт не створює, а повертає поточну дату рядком. У рядка методів дати немає, тож **~new~** не забуваємо."
   },
-  "p9": {
-    "ru": "Переменная  **newData**  является объектом",
-    "eng": "",
-    "ua": ""
+  "parts_1": {
+    "ru": "Можно передать части даты числами: год, месяц, день, часы, минуты, секунды и миллисекунды. Нужны хотя бы год и месяц, остальное по умолчанию — **~1~** для дня и **~0~** для всего прочего.",
+    "eng": "You can pass the parts of a date as numbers: year, month, day, hours, minutes, seconds and milliseconds. You need at least the year and the month; the rest default to **~1~** for the day and **~0~** for everything else.",
+    "ua": "Можна передати частини дати числами: рік, місяць, день, години, хвилини, секунди й мілісекунди. Потрібні принаймні рік і місяць, решта за замовчуванням — **~1~** для дня і **~0~** для всього іншого."
   },
-  "p10": {
-    "ru": "Это экземпляр класса **Date**",
-    "eng": "",
-    "ua": ""
+  "parts_2": {
+    "ru": "![ico-20 warn] Главная грабля: **месяцы считаются с нуля**. Январь — **~0~**, декабрь — **~11~**. А дни месяца — с единицы, как в календаре. Досталось это JavaScript в наследство от Java образца 1995 года, а жить с этим нам.",
+    "eng": "![ico-20 warn] The main rake: **months are counted from zero**. January is **~0~**, December is **~11~**. Days of the month, though, start at one, as on a calendar. JavaScript inherited this from the Java of 1995, and now we live with it.",
+    "ua": "![ico-20 warn] Головні граблі: **місяці рахуються з нуля**. Січень — **~0~**, грудень — **~11~**. А дні місяця — з одиниці, як у календарі. Дісталося це JavaScript у спадок від Java зразка 1995 року, а жити з цим нам."
   },
-  "p11": {
-    "ru": "^^т.е. создан конструктором Date()^^",
-    "eng": "",
-    "ua": ""
+  "parts_3": {
+    "ru": "Месяц **~12~** — не ошибка: движок молча переносит лишнее дальше. Тринадцатый месяц 2026 года — это январь 2027-го. С днями то же самое: 32 января — это 1 февраля, а нулевой день месяца — последний день предыдущего.",
+    "eng": "Month **~12~** is not an error: the engine quietly carries the extra over. The thirteenth month of 2026 is January 2027. Days work the same way: 32 January is 1 February, and day zero of a month is the last day of the month before.",
+    "ua": "Місяць **~12~** — не помилка: рушій мовчки переносить зайве далі. Тринадцятий місяць 2026 року — це січень 2027-го. З днями те саме: 32 січня — це 1 лютого, а нульовий день місяця — останній день попереднього."
   },
-  "p12": {
-    "ru": "Все экземпляры класса **Date** имеют ряд свойств и методов",
-    "eng": "",
-    "ua": ""
+  "parts_4": {
+    "ru": "^^Лайфхак: **~new Date(year, month + 1, 0)~** — последний день месяца **~month~**. Помнить, сколько дней в феврале високосного года, не нужно: движок помнит за вас.^^",
+    "eng": "^^Life hack: **~new Date(year, month + 1, 0)~** is the last day of month **~month~**. No need to remember how many days February has in a leap year: the engine remembers for you.^^",
+    "ua": "^^Лайфхак: **~new Date(year, month + 1, 0)~** — останній день місяця **~month~**. Пам’ятати, скільки днів у лютому високосного року, не треба: рушій пам’ятає за вас.^^"
   },
-  "p13": {
-    "ru": "| Метод | Что возвращает |",
-    "eng": "",
-    "ua": ""
+  "str_1": {
+    "ru": "Можно передать строку. Надёжно движок понимает формат ISO: **~'YYYY-MM-DD'~** или с временем **~'YYYY-MM-DDTHH:mm'~** (буква **~T~** отделяет дату от времени). Месяцы тут человеческие, с единицы: **~'2026-12-19'~** — это 19 декабря.",
+    "eng": "You can pass a string. The format the engine reliably understands is ISO: **~'YYYY-MM-DD'~**, or with the time, **~'YYYY-MM-DDTHH:mm'~** (the letter **~T~** separates the date from the time). Months here are human, from one: **~'2026-12-19'~** is 19 December.",
+    "ua": "Можна передати рядок. Надійно рушій розуміє формат ISO: **~'YYYY-MM-DD'~** або з часом **~'YYYY-MM-DDTHH:mm'~** (літера **~T~** відділяє дату від часу). Місяці тут людські, з одиниці: **~'2026-12-19'~** — це 19 грудня."
   },
-  "p14": {
-    "ru": "| ![ico-20 green-ok] **getDay()** | ^^порядковый номер дня недели (начиная с  0 - воскресенье)^^ |",
-    "eng": "",
-    "ua": ""
+  "str_2": {
+    "ru": "![ico-20 warn] Подвох: строку с одной только датой движок читает как полночь по UTC, а не по вашим часам. В Киеве это уже 02:00 ночи, а в Нью-Йорке — ещё вечер 18 декабря. А строку с временем, но без часового пояса движок читает по вашим часам.",
+    "eng": "![ico-20 warn] The catch: a string with only a date is read by the engine as midnight UTC, not by your clock. In Kyiv that is already 02:00 at night, and in New York it is still the evening of 18 December. A string with a time but no time zone, though, the engine reads by your clock.",
+    "ua": "![ico-20 warn] Підступ: рядок лише з датою рушій читає як північ за UTC, а не за вашим годинником. У Києві це вже 02:00 ночі, а в Нью-Йорку — ще вечір 18 грудня. А рядок із часом, але без часового поясу рушій читає за вашим годинником."
   },
-  "p15": {
-    "ru": "| ![ico-20 green-ok] **getFullYear()** | ^^год^^ |",
-    "eng": "",
-    "ua": ""
+  "str_3": {
+    "ru": "Другие форматы вроде **~'19.12.2026'~** разные браузеры понимают по-разному, а то и не понимают вовсе. Хотите предсказуемости — ISO или числа.",
+    "eng": "Other formats like **~'19.12.2026'~** are understood differently by different browsers, or not at all. If you want predictability, use ISO or numbers.",
+    "ua": "Інші формати на кшталт **~'19.12.2026'~** різні браузери розуміють по-різному, а то й не розуміють зовсім. Хочете передбачуваності — ISO або числа."
   },
-  "p16": {
-    "ru": "| ![ico-20 green-ok] **getMonth()** | ^^порядковый номер месяца (начиная с  0)^^ |",
-    "eng": "",
-    "ua": ""
+  "g_get": {
+    "ru": "Прочитать части даты",
+    "eng": "Reading the parts of a date",
+    "ua": "Прочитати частини дати"
   },
-  "p17": {
-    "ru": "| ![ico-20 green-ok] **getDate()** | ^^день месяца (начиная с  1)^^ |",
-    "eng": "",
-    "ua": ""
+  "get_1": {
+    "ru": "Методы с приставкой **~get~** возвращают отдельные части даты. Ничего не меняют, только читают.",
+    "eng": "Methods with the prefix **~get~** return separate parts of a date. They change nothing, they only read.",
+    "ua": "Методи з префіксом **~get~** повертають окремі частини дати. Нічого не змінюють, лише читають."
   },
-  "p18": {
-    "ru": "| ![ico-20 green-ok] **setDate()** | ^^установит день месяца, указанный аргументом^^ |",
-    "eng": "",
-    "ua": ""
+  "get_fullyear": {
+    "ru": "год, четыре цифры",
+    "eng": "the year, four digits",
+    "ua": "рік, чотири цифри"
   },
-  "p19": {
-    "ru": "| ![ico-20 green-ok] **setMonth()** | ^^установит месяц, указанный аргументом^^ |",
-    "eng": "",
-    "ua": ""
+  "get_month": {
+    "ru": "месяц: от **~0~** (январь) до **~11~** (декабрь)",
+    "eng": "the month: from **~0~** (January) to **~11~** (December)",
+    "ua": "місяць: від **~0~** (січень) до **~11~** (грудень)"
   },
-  "p20": {
-    "ru": "| ![ico-20 green-ok] **setYear()** | ^^установит год, указанный аргументом^^ |",
-    "eng": "",
-    "ua": ""
+  "get_date": {
+    "ru": "день месяца: от **~1~** до **~31~**",
+    "eng": "the day of the month: from **~1~** to **~31~**",
+    "ua": "день місяця: від **~1~** до **~31~**"
   },
-  "p21": {
-    "ru": "| ![ico-20 green-ok] **getHours()** | ^^часы^^ |",
-    "eng": "",
-    "ua": ""
+  "get_day": {
+    "ru": "день недели: от **~0~** (воскресенье) до **~6~** (суббота)",
+    "eng": "the day of the week: from **~0~** (Sunday) to **~6~** (Saturday)",
+    "ua": "день тижня: від **~0~** (неділя) до **~6~** (субота)"
   },
-  "p22": {
-    "ru": "| ![ico-20 green-ok] **getMinutes()** | ^^минуты^^ |",
-    "eng": "",
-    "ua": ""
+  "get_hours": {
+    "ru": "часы: от **~0~** до **~23~**",
+    "eng": "the hours: from **~0~** to **~23~**",
+    "ua": "години: від **~0~** до **~23~**"
   },
-  "p23": {
-    "ru": "| ![ico-20 green-ok] **getSeconds()** | ^^секунды^^ |",
-    "eng": "",
-    "ua": ""
+  "get_minutes": {
+    "ru": "минуты: от **~0~** до **~59~**",
+    "eng": "the minutes: from **~0~** to **~59~**",
+    "ua": "хвилини: від **~0~** до **~59~**"
   },
-  "p24": {
-    "ru": "Можно получить сразу строку с датой с помощью метода **~⟦f0⟧~**:",
-    "eng": "",
-    "ua": ""
+  "get_seconds": {
+    "ru": "секунды: от **~0~** до **~59~**",
+    "eng": "the seconds: from **~0~** to **~59~**",
+    "ua": "секунди: від **~0~** до **~59~**"
   },
-  "p25": {
-    "ru": "или сразу строку времени с помощью метода **~⟦f1⟧~**:",
-    "eng": "",
-    "ua": ""
+  "get_milliseconds": {
+    "ru": "миллисекунды: от **~0~** до **~999~**",
+    "eng": "the milliseconds: from **~0~** to **~999~**",
+    "ua": "мілісекунди: від **~0~** до **~999~**"
   },
-  "p26": {
-    "ru": "Этот метод удобен для вычисления нужной даты, поскольку принимает не только год, но также ему можно передать и месяц, и день месяца",
-    "eng": "",
-    "ua": ""
+  "get_2": {
+    "ru": "**~getDay~** — отдельная песня: неделя у него начинается с воскресенья, как в американском календаре, и воскресенье — это **~0~**. Так что 19 декабря 2026 года — суббота, день номер **~6~**.",
+    "eng": "**~getDay~** is a song of its own: its week starts on Sunday, as on an American calendar, and Sunday is **~0~**. So 19 December 2026 is a Saturday, day number **~6~**.",
+    "ua": "**~getDay~** — окрема пісня: тиждень у нього починається з неділі, як в американському календарі, і неділя — це **~0~**. Тож 19 грудня 2026 року — субота, день номер **~6~**."
   },
-  "p27": {
-    "ru": "Если мы вызовем его с одним аргументом:",
-    "eng": "",
-    "ua": ""
+  "get_3": {
+    "ru": "![ico-20 warn] Не путайте **~getDate~** (день месяца) и **~getDay~** (день недели). Имена издевательски похожи.",
+    "eng": "![ico-20 warn] Don’t mix up **~getDate~** (the day of the month) and **~getDay~** (the day of the week). The names are mockingly alike.",
+    "ua": "![ico-20 warn] Не плутайте **~getDate~** (день місяця) і **~getDay~** (день тижня). Імена знущально схожі."
   },
-  "p28": {
-    "ru": "то в переменной data будет изменен только год",
-    "eng": "",
-    "ua": ""
+  "get_4": {
+    "ru": "Чтобы вывести название месяца, удобно завести массив названий: номер из **~getMonth~** как раз подходит в индексы массива — оба считаются с нуля. Вот где нулевые месяцы наконец-то пригодились.",
+    "eng": "To show the name of a month, it’s handy to keep an array of names: the number from **~getMonth~** fits the array’s indexes perfectly — both are counted from zero. Here the zero-based months finally come in useful.",
+    "ua": "Щоб вивести назву місяця, зручно завести масив назв: номер із **~getMonth~** якраз підходить в індекси масиву — обидва рахуються з нуля. Ось де нульові місяці нарешті знадобилися."
   },
-  "p29": {
-    "ru": "Однако можно использовать два дополнительных аргумента:",
-    "eng": "",
-    "ua": ""
+  "get_5": {
+    "ru": "^^У каждого из этих методов есть двойник с **~UTC~** в имени: **~getUTCHours()~**, **~getUTCDate()~** и так далее. Они возвращают части даты не по вашим часам, а по UTC.^^",
+    "eng": "^^Each of these methods has a twin with **~UTC~** in its name: **~getUTCHours()~**, **~getUTCDate()~** and so on. They return the parts of a date by UTC instead of your clock.^^",
+    "ua": "^^Кожен із цих методів має двійника з **~UTC~** в імені: **~getUTCHours()~**, **~getUTCDate()~** і так далі. Вони повертають частини дати не за вашим годинником, а за UTC.^^"
   },
-  "p30": {
-    "ru": "^^Вычислим дату, которая наступит через 50 дней после 24/05/2019:^^",
-    "eng": "",
-    "ua": ""
+  "get_6": {
+    "ru": "![ico-20 warn] Есть ещё **~getYear()~**, но он устарел и возвращает год минус 1900: для 2026-го — **~126~**. Привет из девяностых. Берите **~getFullYear~**.",
+    "eng": "![ico-20 warn] There is also **~getYear()~**, but it is deprecated and returns the year minus 1900: **~126~** for 2026. Greetings from the nineties. Use **~getFullYear~**.",
+    "ua": "![ico-20 warn] Є ще **~getYear()~**, але він застарів і повертає рік мінус 1900: для 2026-го — **~126~**. Привіт із дев’яностих. Беріть **~getFullYear~**."
   },
-  "p31": {
-    "ru": "^^В консоли будет:^^",
-    "eng": "",
-    "ua": ""
+  "g_set": {
+    "ru": "Изменить части даты",
+    "eng": "Changing the parts of a date",
+    "ua": "Змінити частини дати"
   },
-  "p32": {
-    "ru": "^^Завернем этот код в функцию:^^",
-    "eng": "",
-    "ua": ""
+  "set_1": {
+    "ru": "Методы с приставкой **~set~** меняют дату — тот самый объект, у которого их вызвали. Возвращают они не дату, а новое число миллисекунд внутри неё (обычно оно никому не нужно).",
+    "eng": "Methods with the prefix **~set~** change the date — the very object they were called on. They return not the date but the new number of milliseconds inside it (usually nobody needs it).",
+    "ua": "Методи з префіксом **~set~** змінюють дату — той самий об’єкт, у якого їх викликали. Повертають вони не дату, а нове число мілісекунд у ній (зазвичай воно нікому не потрібне)."
   },
-  "p33": {
-    "ru": "Теперь мы можем вычислять дату, которая будет через **days** дней от указанной **currentDate**",
-    "eng": "",
-    "ua": ""
+  "set_2": {
+    "ru": "Первый аргумент — значение, которое ставим. Но можно передать и следующие части сразу: **~setFullYear(year, month, day)~**, **~setHours(hours, minutes, seconds)~**.",
+    "eng": "The first argument is the value to set. But you can pass the following parts at once too: **~setFullYear(year, month, day)~**, **~setHours(hours, minutes, seconds)~**.",
+    "ua": "Перший аргумент — значення, яке ставимо. Але можна передати й наступні частини одразу: **~setFullYear(year, month, day)~**, **~setHours(hours, minutes, seconds)~**."
   },
-  "p34": {
-    "ru": "^^Вызовем функцию:^^",
-    "eng": "",
-    "ua": ""
+  "set_3": {
+    "ru": "Самое полезное: сеттеры, как и конструктор, переносят лишнее. Поэтому «через N дней» считается в одну строку: берём день месяца, прибавляем N и ставим обратно. Месяцы и даже годы движок перелистнёт сам.",
+    "eng": "The most useful part: setters, like the constructor, carry the extra over. So “in N days” takes one line: take the day of the month, add N and set it back. The engine turns over the months and even the years by itself.",
+    "ua": "Найкорисніше: сетери, як і конструктор, переносять зайве. Тому «через N днів» рахується в один рядок: беремо день місяця, додаємо N і ставимо назад. Місяці й навіть роки рушій перегорне сам."
   },
-  "p35": {
-    "ru": "Разность дат",
-    "eng": "",
-    "ua": ""
+  "set_4": {
+    "ru": "^^30 декабря плюс 5 дней — 4 января следующего года. Никаких «если сейчас декабрь, то…» — движок всё посчитал сам. С отрицательными числами это работает и в прошлое.^^",
+    "eng": "^^30 December plus 5 days is 4 January of the next year. No “if it’s December, then…” — the engine worked it all out. With negative numbers it works backwards in time too.^^",
+    "ua": "^^30 грудня плюс 5 днів — 4 січня наступного року. Жодних «якщо зараз грудень, то…» — рушій усе порахував сам. З від’ємними числами це працює й у минуле.^^"
   },
-  "p36": {
-    "ru": "Вычислим, сколько дней осталось до дня рождения:",
-    "eng": "",
-    "ua": ""
+  "copy_title": {
+    "ru": "Копия даты",
+    "eng": "A copy of a date",
+    "ua": "Копія дати"
   },
-  "p37": {
-    "ru": "Как видите, для вычисления количества дней, оставшихся до указанной даты дня рождения мы сначала устанавливаем текущий год даты дня рождения",
-    "eng": "",
-    "ua": ""
+  "copy_1": {
+    "ru": "![ico-20 warn] Дата — объект, а объект в переменной хранится по ссылке. **~var copy = party~** не копирует дату, а даёт второе имя тому же объекту. Подвинете «копию» — подвинется и оригинал.",
+    "eng": "![ico-20 warn] A date is an object, and a variable holds an object by reference. **~var copy = party~** does not copy the date; it gives the same object a second name. Move the “copy”, and the original moves too.",
+    "ua": "![ico-20 warn] Дата — об’єкт, а об’єкт у змінній зберігається за посиланням. **~var copy = party~** не копіює дату, а дає друге ім’я тому самому об’єкту. Посунете «копію» — посунеться й оригінал."
   },
-  "p38": {
-    "ru": "Это означает, что мы вычисляем оставшиеся до дня рождения дни в пределах текущего года",
-    "eng": "",
-    "ua": ""
+  "copy_2": {
+    "ru": "Настоящая копия — **~new Date(party)~**: движок создаёт новый объект с тем же моментом времени. Теперь двигайте её сколько угодно, оригинал в безопасности.",
+    "eng": "A real copy is **~new Date(party)~**: the engine creates a new object holding the same moment in time. Now move it as much as you like, the original is safe.",
+    "ua": "Справжня копія — **~new Date(party)~**: рушій створює новий об’єкт із тим самим моментом часу. Тепер рухайте її скільки завгодно, оригінал у безпеці."
   },
-  "p39": {
-    "ru": "Мы вычисляем разность двух дат - даты дня рождения и текущей даты",
-    "eng": "",
-    "ua": ""
+  "shift_demo": {
+    "ru": "Попробуйте сами: сдвиньте сегодняшнюю дату на любое число дней. Демо делает копию сегодняшней даты и вызывает у копии **~setDate~**.",
+    "eng": "Try it yourself: shift today’s date by any number of days. The demo makes a copy of today’s date and calls **~setDate~** on the copy.",
+    "ua": "Спробуйте самі: зсуньте сьогоднішню дату на будь-яке число днів. Демо робить копію сьогоднішньої дати й викликає в копії **~setDate~**."
   },
-  "p40": {
-    "ru": "Результат будет в миллисекундах",
-    "eng": "",
-    "ua": ""
+  "g_ms": {
+    "ru": "Дата как число",
+    "eng": "A date as a number",
+    "ua": "Дата як число"
   },
-  "p41": {
-    "ru": "Разделив результат на 1000, мы получим число секунд",
-    "eng": "",
-    "ua": ""
+  "ms_1": {
+    "ru": "Помните число внутри даты? Это **timestamp** (метка времени) — миллисекунды от полуночи 1 января 1970 года по UTC. Его возвращает **~getTime()~**. А **~Date.now()~** возвращает timestamp текущего момента, вообще не создавая объект. Метка ^^ES5^^ относится к **~Date.now~**: **~getTime~** был всегда.",
+    "eng": "Remember the number inside a date? It is the **timestamp** — milliseconds since midnight on 1 January 1970 UTC. **~getTime()~** returns it. And **~Date.now()~** returns the timestamp of the current moment without creating an object at all. The ^^ES5^^ label is for **~Date.now~**: **~getTime~** has always been there.",
+    "ua": "Пам’ятаєте число всередині дати? Це **timestamp** (мітка часу) — мілісекунди від опівночі 1 січня 1970 року за UTC. Його повертає **~getTime()~**. А **~Date.now()~** повертає timestamp поточного моменту, взагалі не створюючи об’єкт. Позначка ^^ES5^^ стосується **~Date.now~**: **~getTime~** був завжди."
   },
-  "p42": {
-    "ru": "Разделив число секунд на 360, мы получим число часов",
-    "eng": "",
-    "ua": ""
+  "ms_2": {
+    "ru": "Как видите, конструктор принимает и timestamp: одно число в **~new Date(...)~** — это миллисекунды. Так дату можно сохранить простым числом, а потом восстановить.",
+    "eng": "As you can see, the constructor takes a timestamp too: a single number in **~new Date(...)~** means milliseconds. That way a date can be saved as a plain number and restored later.",
+    "ua": "Як бачите, конструктор приймає і timestamp: одне число в **~new Date(...)~** — це мілісекунди. Так дату можна зберегти простим числом, а потім відновити."
   },
-  "p43": {
-    "ru": "Разделив число часов на 24, мы получим число дней",
-    "eng": "",
-    "ua": ""
+  "diff_title": {
+    "ru": "Разница и сравнение дат",
+    "eng": "Difference and comparison",
+    "ua": "Різниця й порівняння дат"
   },
-  "p44": {
-    "ru": "Если в этом году день рождения уже прошел, число дней будет отрицательным",
-    "eng": "",
-    "ua": ""
+  "diff_1": {
+    "ru": "Если вычесть одну дату из другой, движок приведёт обе к числам — к их timestamp — и вычтет. Получится разница в миллисекундах. Осталось поделить её на число миллисекунд в сутках.",
+    "eng": "If you subtract one date from another, the engine converts both to numbers — to their timestamps — and subtracts. The result is the difference in milliseconds. All that’s left is to divide it by the number of milliseconds in a day.",
+    "ua": "Якщо відняти одну дату від іншої, рушій зведе обидві до чисел — до їхніх timestamp — і відніме. Вийде різниця в мілісекундах. Лишилося поділити її на число мілісекунд у добі."
+  },
+  "diff_2": {
+    "ru": "![ico-20 warn] Если между датами был переход на летнее время, в одних сутках окажется 23 часа, и деление даст не ровное число. Поэтому результат округляют: **~Math.round~** — встроенная функция, которая округляет число до ближайшего целого.",
+    "eng": "![ico-20 warn] If daylight saving time started between the dates, one of the days has 23 hours, and the division gives an uneven number. So the result is rounded: **~Math.round~** is a built-in function that rounds a number to the nearest integer.",
+    "ua": "![ico-20 warn] Якщо між датами був перехід на літній час, в одній добі виявиться 23 години, і ділення дасть неціле число. Тому результат округлюють: **~Math.round~** — вбудована функція, яка округлює число до найближчого цілого."
+  },
+  "diff_3": {
+    "ru": "^^Там, где летнего времени нет, вы сразу увидите ровное **~90~**. Но код, который работает только в одной стране, — так себе код.^^",
+    "eng": "^^Where there is no daylight saving time, you’ll see an even **~90~** straight away. But code that only works in one country is meh code.^^",
+    "ua": "^^Там, де літнього часу немає, ви одразу побачите рівне **~90~**. Але код, який працює лише в одній країні, — так собі код.^^"
+  },
+  "diff_4": {
+    "ru": "Даты можно сравнивать через **~<~** и **~>~**: движок тоже сравнит числа. А вот **~===~** сравнивает ссылки, и две одинаковые даты окажутся не равны. Хотите проверить равенство — сравнивайте **~getTime()~**.",
+    "eng": "Dates can be compared with **~<~** and **~>~**: the engine compares the numbers here too. But **~===~** compares references, and two identical dates turn out not equal. To check equality, compare **~getTime()~**.",
+    "ua": "Дати можна порівнювати через **~<~** і **~>~**: рушій теж порівняє числа. А от **~===~** порівнює посилання, і дві однакові дати виявляться не рівними. Хочете перевірити рівність — порівнюйте **~getTime()~**."
+  },
+  "birthday_demo": {
+    "ru": "А вот счётчик дней до дня рождения. Он переносит выбранную дату в этот год (а если день рождения уже прошёл — в следующий), вычитает сегодняшнюю дату и делит разницу на сутки.",
+    "eng": "And here is a countdown to a birthday. It moves the chosen date into this year (or into the next one, if the birthday has passed), subtracts today’s date and divides the difference by a day.",
+    "ua": "А ось лічильник днів до дня народження. Він переносить обрану дату в цей рік (а якщо день народження вже минув — у наступний), віднімає сьогоднішню дату й ділить різницю на добу."
+  },
+  "inv_1": {
+    "ru": "Если движок не понял, какую дату от него хотят, ошибки не будет. Будет «битая» дата: внутри у неё вместо числа **~NaN~**, и все её методы возвращают **~NaN~**.",
+    "eng": "If the engine can’t understand which date you want, there will be no error. There will be a “broken” date: it holds **~NaN~** instead of a number, and all its methods return **~NaN~**.",
+    "ua": "Якщо рушій не зрозумів, яку дату від нього хочуть, помилки не буде. Буде «бита» дата: усередині в неї замість числа **~NaN~**, і всі її методи повертають **~NaN~**."
+  },
+  "inv_2": {
+    "ru": "Проверяют дату через **~isNaN(date.getTime())~**. Сравнение с **~NaN~** не поможет: **~NaN~** не равен даже самому себе.",
+    "eng": "A date is checked with **~isNaN(date.getTime())~**. Comparing with **~NaN~** won’t help: **~NaN~** is not equal even to itself.",
+    "ua": "Дату перевіряють через **~isNaN(date.getTime())~**. Порівняння з **~NaN~** не допоможе: **~NaN~** не дорівнює навіть самому собі."
+  },
+  "g_str": {
+    "ru": "Дата строкой",
+    "eng": "A date as a string",
+    "ua": "Дата рядком"
+  },
+  "loc_1": {
+    "ru": "Эти методы превращают дату в строку так, как принято в конкретной стране. Первый аргумент — локаль: язык и регион, например **~'uk-UA'~** или **~'en-US'~**. Не передадите — возьмётся язык браузера, и у каждого пользователя выйдет по-своему.",
+    "eng": "These methods turn a date into a string the way it is done in a particular country. The first argument is the locale: a language and a region, such as **~'uk-UA'~** or **~'en-US'~**. Leave it out, and the browser’s language is used, so every user gets something different.",
+    "ua": "Ці методи перетворюють дату на рядок так, як заведено в певній країні. Перший аргумент — локаль: мова й регіон, наприклад **~'uk-UA'~** або **~'en-US'~**. Не передасте — візьметься мова браузера, і в кожного користувача вийде по-своєму."
+  },
+  "loc_2": {
+    "ru": "^^Американцы пишут месяц перед днём. Так что **~03/04~** в Киеве — 3 апреля, а в Нью-Йорке — 4 марта. Отличный способ пропустить созвон.^^",
+    "eng": "^^Americans write the month before the day. So in Kyiv **~03/04~** is 3 April, and in New York it is 4 March. A great way to miss a call.^^",
+    "ua": "^^Американці пишуть місяць перед днем. Тож **~03/04~** у Києві — 3 квітня, а в Нью-Йорку — 4 березня. Чудовий спосіб пропустити дзвінок.^^"
+  },
+  "loc_3": {
+    "ru": "Второй аргумент — объект с настройками: что показывать и в каком виде. Ходовые свойства — **~weekday~**, **~day~**, **~month~**, **~year~**, **~hour~**, **~minute~**. Значения — **~'numeric'~** или **~'2-digit'~**, а для дня недели и месяца ещё **~'long'~** и **~'short'~** (словами полностью или коротко).",
+    "eng": "The second argument is an object with options: what to show and in what form. The common properties are **~weekday~**, **~day~**, **~month~**, **~year~**, **~hour~**, **~minute~**. The values are **~'numeric'~** or **~'2-digit'~**, and for the weekday and the month also **~'long'~** and **~'short'~** (in words, in full or short).",
+    "ua": "Другий аргумент — об’єкт із налаштуваннями: що показувати і в якому вигляді. Ходові властивості — **~weekday~**, **~day~**, **~month~**, **~year~**, **~hour~**, **~minute~**. Значення — **~'numeric'~** або **~'2-digit'~**, а для дня тижня й місяця ще **~'long'~** і **~'short'~** (словами повністю чи коротко)."
+  },
+  "iso_1": {
+    "ru": "Строка в формате ISO по UTC — общий язык дат для программ: сервер, база данных и браузер в любой стране прочитают её одинаково. Буква **~Z~** в конце означает UTC.",
+    "eng": "A string in ISO format in UTC is the common language of dates between programs: a server, a database and a browser in any country read it the same way. The letter **~Z~** at the end means UTC.",
+    "ua": "Рядок у форматі ISO за UTC — спільна мова дат для програм: сервер, база даних і браузер у будь-якій країні прочитають його однаково. Літера **~Z~** у кінці означає UTC."
+  },
+  "iso_2": {
+    "ru": "^^18:30 по Киеву — это 16:30 по UTC: зимой Киев на два часа впереди.^^",
+    "eng": "^^18:30 in Kyiv is 16:30 UTC: in winter Kyiv is two hours ahead.^^",
+    "ua": "^^18:30 за Києвом — це 16:30 за UTC: узимку Київ на дві години попереду.^^"
+  },
+  "tostr_1": {
+    "ru": "**~toString()~** — тот самый формат, который показывает консоль, **~toDateString()~** — только дата из него. Для людей так себе, для отладки — норм.",
+    "eng": "**~toString()~** is the very format the console shows, and **~toDateString()~** is just the date part of it. Meh for people, fine for debugging.",
+    "ua": "**~toString()~** — той самий формат, який показує консоль, **~toDateString()~** — лише дата з нього. Для людей так собі, для налагодження — норм."
+  },
+  "g_next": {
+    "ru": "Забегая вперёд: Temporal",
+    "eng": "Looking ahead: Temporal",
+    "ua": "Забігаючи наперед: Temporal"
+  },
+  "temporal": {
+    "ru": "Объект **~Date~** появился в 1995 году и с тех пор почти не менялся, со всеми своими странностями. Ему на смену готовится новый встроенный объект **~Temporal~**: месяцы там с единицы, часовые пояса явные, а даты не меняются на месте. Он уже появляется в браузерах, но пока не во всех, так что **~Date~** вам ещё долго пригодится.",
+    "eng": "The **~Date~** object appeared in 1995 and has hardly changed since, quirks and all. A new built-in object, **~Temporal~**, is coming to replace it: months there start at one, time zones are explicit, and dates don’t change in place. It is already appearing in browsers, but not in all of them yet, so **~Date~** will serve you for a long time still.",
+    "ua": "Об’єкт **~Date~** з’явився 1995 року і відтоді майже не змінювався, з усіма своїми дивацтвами. Йому на зміну готується новий вбудований об’єкт **~Temporal~**: місяці там з одиниці, часові пояси явні, а дати не змінюються на місці. Він уже з’являється в браузерах, але поки не в усіх, тож **~Date~** вам ще довго знадобиться."
+  },
+  "sheet": {
+    "ru": "Шпаргалка",
+    "eng": "Cheat sheet",
+    "ua": "Шпаргалка"
+  },
+  "sh_create": {
+    "ru": "создать",
+    "eng": "create",
+    "ua": "створити"
+  },
+  "sh_read": {
+    "ru": "прочитать",
+    "eng": "read",
+    "ua": "прочитати"
+  },
+  "sh_change": {
+    "ru": "изменить",
+    "eng": "change",
+    "ua": "змінити"
+  },
+  "sh_print": {
+    "ru": "вывести",
+    "eng": "print",
+    "ua": "вивести"
+  },
+  "sh_traps": {
+    "ru": "грабли",
+    "eng": "rakes",
+    "ua": "граблі"
+  },
+  "sh_traps_list": {
+    "ru": "месяцы с **~0~** • **~getDay~**: **~0~** — воскресенье • **~'YYYY-MM-DD'~** — полночь по UTC • копия — **~new Date(date)~** • разницу в днях округлять",
+    "eng": "months from **~0~** • **~getDay~**: **~0~** is Sunday • **~'YYYY-MM-DD'~** is midnight UTC • a copy is **~new Date(date)~** • round a difference in days",
+    "ua": "місяці з **~0~** • **~getDay~**: **~0~** — неділя • **~'YYYY-MM-DD'~** — північ за UTC • копія — **~new Date(date)~** • різницю в днях округлювати"
+  },
+  "test01Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test01Variant1": {
+    "ru": "3",
+    "eng": "3",
+    "ua": "3"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Март — третий месяц для людей, а для **~Date~** месяцы считаются с нуля.",
+    "eng": "Incorrect. March is the third month for people, but **~Date~** counts months from zero.",
+    "ua": "Неправильно. Березень — третій місяць для людей, а для **~Date~** місяці рахуються з нуля."
+  },
+  "test01Variant2": {
+    "ru": "2",
+    "eng": "2",
+    "ua": "2"
+  },
+  "test01Variant2Answer": {
+    "ru": "Верно! Движок хранит месяц так, как его передали: **~2~** — это март, потому что январь — **~0~**.",
+    "eng": "That’s right! The engine keeps the month as it was passed: **~2~** is March, because January is **~0~**.",
+    "ua": "Правильно! Рушій зберігає місяць так, як його передали: **~2~** — це березень, бо січень — **~0~**."
+  },
+  "test01Variant3": {
+    "ru": "8",
+    "eng": "8",
+    "ua": "8"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. **~8~** — это день месяца, его вернул бы **~getDate~**.",
+    "eng": "Incorrect. **~8~** is the day of the month; **~getDate~** would return it.",
+    "ua": "Неправильно. **~8~** — це день місяця, його повернув би **~getDate~**."
+  },
+  "test01Variant4": {
+    "ru": "March",
+    "eng": "March",
+    "ua": "March"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~getMonth~** возвращает число, а не название.",
+    "eng": "Incorrect. **~getMonth~** returns a number, not a name.",
+    "ua": "Неправильно. **~getMonth~** повертає число, а не назву."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "7",
+    "eng": "7",
+    "ua": "7"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. У **~getDay~** нет семёрки: дни недели идут от **~0~** до **~6~**.",
+    "eng": "Incorrect. **~getDay~** has no seven: the days of the week go from **~0~** to **~6~**.",
+    "ua": "Неправильно. У **~getDay~** немає сімки: дні тижня йдуть від **~0~** до **~6~**."
+  },
+  "test02Variant2": {
+    "ru": "20",
+    "eng": "20",
+    "ua": "20"
+  },
+  "test02Variant2Answer": {
+    "ru": "Неверно. **~20~** — день месяца, это **~getDate~**. **~getDay~** — день недели.",
+    "eng": "Incorrect. **~20~** is the day of the month, that’s **~getDate~**. **~getDay~** is the day of the week.",
+    "ua": "Неправильно. **~20~** — день місяця, це **~getDate~**. **~getDay~** — день тижня."
+  },
+  "test02Variant3": {
+    "ru": "0",
+    "eng": "0",
+    "ua": "0"
+  },
+  "test02Variant3Answer": {
+    "ru": "Верно! 20 декабря 2026 года — воскресенье, а воскресенье у **~getDay~** — **~0~**.",
+    "eng": "That’s right! 20 December 2026 is a Sunday, and Sunday is **~0~** for **~getDay~**.",
+    "ua": "Правильно! 20 грудня 2026 року — неділя, а неділя в **~getDay~** — **~0~**."
+  },
+  "test02Variant4": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Неделя у **~getDay~** начинается с воскресенья, и это **~0~**, а не **~1~**.",
+    "eng": "Incorrect. The week of **~getDay~** starts on Sunday, and that is **~0~**, not **~1~**.",
+    "ua": "Неправильно. Тиждень у **~getDay~** починається з неділі, і це **~0~**, а не **~1~**."
+  },
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "32",
+    "eng": "32",
+    "ua": "32"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. Тридцать второго числа не бывает, и движок это знает.",
+    "eng": "Incorrect. There is no 32nd day, and the engine knows it.",
+    "ua": "Неправильно. Тридцять другого числа не буває, і рушій це знає."
+  },
+  "test03Variant2": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! Движок перенёс лишний день в следующий месяц: 32 января — это 1 февраля.",
+    "eng": "That’s right! The engine carried the extra day into the next month: 32 January is 1 February.",
+    "ua": "Правильно! Рушій переніс зайвий день у наступний місяць: 32 січня — це 1 лютого."
+  },
+  "test03Variant3": {
+    "ru": "NaN",
+    "eng": "NaN",
+    "ua": "NaN"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Дата не битая: движок не ругается на лишние дни, а переносит их.",
+    "eng": "Incorrect. The date is not broken: the engine doesn’t complain about extra days, it carries them over.",
+    "ua": "Неправильно. Дата не бита: рушій не свариться на зайві дні, а переносить їх."
+  },
+  "test03Variant4": {
+    "ru": "31",
+    "eng": "31",
+    "ua": "31"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Движок не обрезает до последнего дня, а переносит остаток дальше.",
+    "eng": "Incorrect. The engine doesn’t cut it down to the last day; it carries the rest over.",
+    "ua": "Неправильно. Рушій не обрізає до останнього дня, а переносить залишок далі."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "2026",
+    "eng": "2026",
+    "ua": "2026"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. **~b = a~** не копирует дату: обе переменные указывают на один объект.",
+    "eng": "Incorrect. **~b = a~** does not copy the date: both variables point to one object.",
+    "ua": "Неправильно. **~b = a~** не копіює дату: обидві змінні вказують на один об’єкт."
+  },
+  "test04Variant2": {
+    "ru": "2030",
+    "eng": "2030",
+    "ua": "2030"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! **~a~** и **~b~** — два имени одного объекта. Меняем через **~b~** — меняется и **~a~**.",
+    "eng": "That’s right! **~a~** and **~b~** are two names for one object. Change it through **~b~**, and **~a~** changes too.",
+    "ua": "Правильно! **~a~** і **~b~** — два імені одного об’єкта. Змінюємо через **~b~** — змінюється й **~a~**."
+  },
+  "test04Variant3": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Год у даты есть всегда, вопрос только в том, какой.",
+    "eng": "Incorrect. A date always has a year; the only question is which.",
+    "ua": "Неправильно. Рік у дати є завжди, питання лише в тому, який."
+  },
+  "test04Variant4": {
+    "ru": "TypeError",
+    "eng": "TypeError",
+    "ua": "TypeError"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Ошибки нет: **~setFullYear~** спокойно меняет год.",
+    "eng": "Incorrect. There is no error: **~setFullYear~** calmly changes the year.",
+    "ua": "Неправильно. Помилки немає: **~setFullYear~** спокійно змінює рік."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "object",
+    "eng": "object",
+    "ua": "object"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. Объект получился бы с **~new~**. Без него **~Date()~** возвращает строку.",
+    "eng": "Incorrect. You’d get an object with **~new~**. Without it, **~Date()~** returns a string.",
+    "ua": "Неправильно. Об’єкт вийшов би з **~new~**. Без нього **~Date()~** повертає рядок."
+  },
+  "test05Variant2": {
+    "ru": "string",
+    "eng": "string",
+    "ua": "string"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! Без **~new~** движок не создаёт объект, а возвращает текущую дату строкой.",
+    "eng": "That’s right! Without **~new~** the engine creates no object and returns the current date as a string.",
+    "ua": "Правильно! Без **~new~** рушій не створює об’єкт, а повертає поточну дату рядком."
+  },
+  "test05Variant3": {
+    "ru": "function",
+    "eng": "function",
+    "ua": "function"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Функция — это сам **~Date~**. А здесь его вызвали, и **~typeof~** смотрит на результат.",
+    "eng": "Incorrect. **~Date~** itself is a function. Here it was called, and **~typeof~** looks at the result.",
+    "ua": "Неправильно. Функція — це сам **~Date~**. А тут його викликали, і **~typeof~** дивиться на результат."
+  },
+  "test05Variant4": {
+    "ru": "date",
+    "eng": "date",
+    "ua": "date"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Типа **~date~** в JavaScript нет.",
+    "eng": "Incorrect. There is no **~date~** type in JavaScript.",
+    "ua": "Неправильно. Типу **~date~** у JavaScript немає."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "2",
+    "eng": "2",
+    "ua": "2"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. Два — это дни. А разность дат — в миллисекундах.",
+    "eng": "Incorrect. Two is the days. The difference of dates is in milliseconds.",
+    "ua": "Неправильно. Два — це дні. А різниця дат — у мілісекундах."
+  },
+  "test06Variant2": {
+    "ru": "172800000",
+    "eng": "172800000",
+    "ua": "172800000"
+  },
+  "test06Variant2Answer": {
+    "ru": "Верно! Движок привёл обе даты к числам и вычел: двое суток — это **~2 * 86400000~** миллисекунд.",
+    "eng": "That’s right! The engine converted both dates to numbers and subtracted: two days are **~2 * 86400000~** milliseconds.",
+    "ua": "Правильно! Рушій звів обидві дати до чисел і відняв: дві доби — це **~2 * 86400000~** мілісекунд."
+  },
+  "test06Variant3": {
+    "ru": "NaN",
+    "eng": "NaN",
+    "ua": "NaN"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. С минусом движок приводит даты к числам — к их timestamp, — так что число получится.",
+    "eng": "Incorrect. With a minus, the engine converts dates to numbers — their timestamps — so you get a number.",
+    "ua": "Неправильно. З мінусом рушій зводить дати до чисел — до їхніх timestamp, — тож число вийде."
+  },
+  "test06Variant4": {
+    "ru": "TypeError",
+    "eng": "TypeError",
+    "ua": "TypeError"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Даты можно вычитать, ошибки не будет.",
+    "eng": "Incorrect. Dates can be subtracted, there is no error.",
+    "ua": "Неправильно. Дати можна віднімати, помилки не буде."
+  },
+  "test07Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test07Variant1": {
+    "ru": "object",
+    "eng": "object",
+    "ua": "object"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. **~setDate~** меняет саму дату, а возвращает не её.",
+    "eng": "Incorrect. **~setDate~** changes the date itself, but it doesn’t return it.",
+    "ua": "Неправильно. **~setDate~** змінює саму дату, а повертає не її."
+  },
+  "test07Variant2": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. **~setDate~** кое-что возвращает: новый timestamp.",
+    "eng": "Incorrect. **~setDate~** does return something: the new timestamp.",
+    "ua": "Неправильно. **~setDate~** дещо повертає: новий timestamp."
+  },
+  "test07Variant3": {
+    "ru": "number",
+    "eng": "number",
+    "ua": "number"
+  },
+  "test07Variant3Answer": {
+    "ru": "Верно! Сеттеры возвращают новое число миллисекунд внутри даты.",
+    "eng": "That’s right! Setters return the new number of milliseconds inside the date.",
+    "ua": "Правильно! Сетери повертають нове число мілісекунд у даті."
+  },
+  "test07Variant4": {
+    "ru": "string",
+    "eng": "string",
+    "ua": "string"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. Строку возвращают методы **~to...String~**, а не сеттеры.",
+    "eng": "Incorrect. Strings come from the **~to...String~** methods, not from setters.",
+    "ua": "Неправильно. Рядок повертають методи **~to...String~**, а не сетери."
+  },
+  "test08Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test08Variant1": {
+    "ru": "true true",
+    "eng": "true true",
+    "ua": "true true"
+  },
+  "test08Variant1Answer": {
+    "ru": "Неверно. **~===~** сравнивает объекты по ссылке, а здесь два разных объекта.",
+    "eng": "Incorrect. **~===~** compares objects by reference, and here there are two different objects.",
+    "ua": "Неправильно. **~===~** порівнює об’єкти за посиланням, а тут два різні об’єкти."
+  },
+  "test08Variant2": {
+    "ru": "false true",
+    "eng": "false true",
+    "ua": "false true"
+  },
+  "test08Variant2Answer": {
+    "ru": "Верно! Объекты разные, поэтому **~a === b~** — **~false~**. А числа внутри одинаковые.",
+    "eng": "That’s right! The objects are different, so **~a === b~** is **~false~**. But the numbers inside are the same.",
+    "ua": "Правильно! Об’єкти різні, тому **~a === b~** — **~false~**. А числа всередині однакові."
+  },
+  "test08Variant3": {
+    "ru": "false false",
+    "eng": "false false",
+    "ua": "false false"
+  },
+  "test08Variant3Answer": {
+    "ru": "Неверно. Обе даты — один и тот же момент, их timestamp совпадают.",
+    "eng": "Incorrect. Both dates are the same moment, and their timestamps match.",
+    "ua": "Неправильно. Обидві дати — той самий момент, їхні timestamp збігаються."
+  },
+  "test08Variant4": {
+    "ru": "true false",
+    "eng": "true false",
+    "ua": "true false"
+  },
+  "test08Variant4Answer": {
+    "ru": "Неверно. Наоборот: объекты разные, а моменты времени одинаковые.",
+    "eng": "Incorrect. The other way round: the objects differ, but the moments in time are the same.",
+    "ua": "Неправильно. Навпаки: об’єкти різні, а моменти часу однакові."
+  },
+  "quest01Task": {
+    "ru": "Функция **~nextWeek~** должна вернуть дату ровно через неделю, не трогая ту, что ей передали. Сейчас дата через неделю правильная, но и переданная дата съезжает на неделю вперёд.",
+    "eng": "The function **~nextWeek~** should return the date exactly one week later without touching the date passed to it. Right now the week-later date is right, but the passed date also moves a week ahead.",
+    "ua": "Функція **~nextWeek~** має повернути дату рівно через тиждень, не чіпаючи ту, яку їй передали. Зараз дата через тиждень правильна, але й передана дата з’їжджає на тиждень уперед."
+  },
+  "quest01Check1": {
+    "ru": "через неделю после 28 декабря — 4 января",
+    "eng": "a week after 28 December is 4 January",
+    "ua": "через тиждень після 28 грудня — 4 січня"
+  },
+  "quest01Check2": {
+    "ru": "переданная дата не меняется",
+    "eng": "the date passed in does not change",
+    "ua": "передана дата не змінюється"
+  },
+  "quest01Check3": {
+    "ru": "возвращается дата, а не число",
+    "eng": "a date comes back, not a number",
+    "ua": "повертається дата, а не число"
+  },
+  "quest02Task": {
+    "ru": "Функция **~formatDate~** должна вернуть дату в виде **~'ДД.ММ.ГГГГ'~**: для 5 марта 2026 года — **~'05.03.2026'~**. Сейчас она путает день, месяц и год — все три.",
+    "eng": "The function **~formatDate~** should return a date as **~'DD.MM.YYYY'~**: **~'05.03.2026'~** for 5 March 2026. Right now it gets the day, the month and the year wrong — all three.",
+    "ua": "Функція **~formatDate~** має повернути дату у вигляді **~'ДД.ММ.РРРР'~**: для 5 березня 2026 року — **~'05.03.2026'~**. Зараз вона плутає день, місяць і рік — усі три."
+  },
+  "quest02Check1": {
+    "ru": "день — это день месяца",
+    "eng": "the day is the day of the month",
+    "ua": "день — це день місяця"
+  },
+  "quest02Check2": {
+    "ru": "месяц — с единицы, март — 03",
+    "eng": "the month counts from one, March is 03",
+    "ua": "місяць — з одиниці, березень — 03"
+  },
+  "quest02Check3": {
+    "ru": "год — все четыре цифры",
+    "eng": "the year has all four digits",
+    "ua": "рік — усі чотири цифри"
+  },
+  "quest03Task": {
+    "ru": "Функция **~isWeekend~** должна отвечать **~true~** для субботы и воскресенья. Субботу она узнаёт, а воскресенье — нет.",
+    "eng": "The function **~isWeekend~** should answer **~true~** for Saturday and Sunday. It recognises Saturday, but not Sunday.",
+    "ua": "Функція **~isWeekend~** має відповідати **~true~** для суботи й неділі. Суботу вона впізнає, а неділю — ні."
+  },
+  "quest03Check1": {
+    "ru": "воскресенье — выходной",
+    "eng": "Sunday is a day off",
+    "ua": "неділя — вихідний"
+  },
+  "quest03Check2": {
+    "ru": "суббота — выходной",
+    "eng": "Saturday is a day off",
+    "ua": "субота — вихідний"
+  },
+  "quest03Check3": {
+    "ru": "понедельник — не выходной",
+    "eng": "Monday is not a day off",
+    "ua": "понеділок — не вихідний"
+  },
+  "quest04Task": {
+    "ru": "Функция **~daysUntilBirthday~** должна вернуть, сколько дней от **~today~** до ближайшего дня рождения, и **~0~**, если он сегодня. Год рождения не важен. Сейчас она считает в часах, а прошедший в этом году день рождения не переносит на следующий. И помните про сутки в 23 часа.",
+    "eng": "The function **~daysUntilBirthday~** should return how many days there are from **~today~** to the next birthday, and **~0~** if it is today. The year of birth doesn’t matter. Right now it counts in hours and does not move a birthday that has passed this year to the next one. And remember the 23-hour days.",
+    "ua": "Функція **~daysUntilBirthday~** має повернути, скільки днів від **~today~** до найближчого дня народження, і **~0~**, якщо він сьогодні. Рік народження не важливий. Зараз вона рахує в годинах, а день народження, що вже минув цього року, не переносить на наступний. І пам’ятайте про добу у 23 години."
+  },
+  "quest04Check1": {
+    "ru": "до 25 декабря от 19 декабря — 6 дней",
+    "eng": "from 19 December to 25 December is 6 days",
+    "ua": "від 19 грудня до 25 грудня — 6 днів"
+  },
+  "quest04Check2": {
+    "ru": "прошедший день рождения считается до следующего года",
+    "eng": "a birthday that has passed counts to the next year",
+    "ua": "день народження, що минув, рахується до наступного року"
+  },
+  "quest04Check3": {
+    "ru": "день рождения сегодня — 0",
+    "eng": "a birthday today gives 0",
+    "ua": "день народження сьогодні — 0"
   }
 }
