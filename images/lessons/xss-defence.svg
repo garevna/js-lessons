@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 532" width="100%" role="img" aria-labelledby="title">
+  <title id="title">The raw string through innerHTML becomes an img element whose handler runs; escaped with replaceAll it stays text</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="532" fill="url(#bg)" />
+  <rect width="1200" height="532" fill="url(#grid)" />
+  <rect x="300" y="28" width="600" height="68" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="600" y="72" class="mono" text-anchor="middle" style="font-size:26px;fill:#e2e8f0"><tspan class="str">'&lt;img src="x" onerror="steal()"&gt;'</tspan></text>
+  <path d="M 520 100 L 330 150" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <path d="M 680 100 L 870 150" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#arrow)" />
+  <rect x="40" y="160" width="520" height="300" rx="8" fill="#0f1d36" stroke="#fb7185" stroke-width="3" />
+  <rect x="640" y="160" width="520" height="300" rx="8" fill="#0f1d36" stroke="#4ade80" stroke-width="3" />
+  <text x="300.0" y="208" class="mono" text-anchor="middle" style="font-size:28px;fill:#e2e8f0">post.innerHTML = <tspan fill="#fda4af">text</tspan></text>
+  <text x="300.0" y="252" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8">the browser sees a tag and builds it</text>
+  <rect x="110" y="276" width="380" height="60" rx="8" class="cut" />
+  <text x="300.0" y="315" class="mono" text-anchor="middle" style="font-size:26px;fill:#e2e8f0">&lt;img&gt; + onerror</text>
+  <path d="M 300.0 340 L 300.0 372" fill="none" stroke="#fb7185" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="300.0" y="410" class="sans" text-anchor="middle" style="font-size:26px;fill:#fda4af;font-weight:600">the picture fails, steal() runs</text>
+  <text x="300.0" y="442" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8">a new element, a live handler</text>
+  <text x="900.0" y="208" class="mono" text-anchor="middle" style="font-size:24px;fill:#e2e8f0">post.innerHTML = <tspan fill="#86efac">escapeHtml(text)</tspan></text>
+  <text x="900.0" y="252" class="mono" text-anchor="middle" style="font-size:22px;fill:#94a3b8">replaceAll('&lt;', '&amp;lt;') and the rest</text>
+  <rect x="664" y="276" width="472" height="60" rx="8" fill="#0d2a1c" stroke="#4ade80" stroke-width="3" stroke-dasharray="8 6" />
+  <text x="900.0" y="315" class="mono" text-anchor="middle" style="font-size:22px;fill:#cbd5e1">&amp;lt;img src=x onerror=…&amp;gt;</text>
+  <path d="M 900.0 340 L 900.0 372" fill="none" stroke="#4ade80" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="900.0" y="410" class="sans" text-anchor="middle" style="font-size:26px;fill:#86efac;font-weight:600">just letters on the screen</text>
+  <text x="900.0" y="442" class="mono" text-anchor="middle" style="font-size:20px;fill:#94a3b8">&lt;img src="x" onerror="steal()"&gt;</text>
+  <text x="600" y="504" class="sans" text-anchor="middle" style="font-size:26px;fill:#cbd5e1">&amp;lt; is drawn as the &lt; sign, but no tag starts with it, so nothing runs.</text>
+</svg>
