@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-labelledby="title">
+  <title id="title">arr.splice(1, 2, 'X', 'Y', 'Z') removes 'b' and 'c', inserts 'X', 'Y', 'Z' in their place, changes the array and returns ['b', 'c']</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="560" fill="url(#bg)" />
+  <rect width="1200" height="560" fill="url(#grid)" />
+  <style>
+    .add { fill: #0d2a1c; stroke: #4ade80; stroke-width: 3; stroke-dasharray: 8 6; }
+    .gone { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .word { font-size: 28px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+  </style>
+
+  <text x="600" y="70" class="mono mid code">arr.splice(<tspan class="num">1</tspan>, <tspan class="num">2</tspan>, <tspan class="str">'X'</tspan>, <tspan class="str">'Y'</tspan>, <tspan class="str">'Z'</tspan>)</text>
+  <text x="170" y="212.0" class="sans" text-anchor="end" style="font-size:26px;fill:#94a3b8">before</text>
+  <rect x="200" y="160" width="84" height="84" rx="8" class="cell" />
+  <text x="242.0" y="202.0" class="mono mid word">'a'</text>
+  <text x="242.0" y="144" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">0</text>
+  <rect x="296" y="160" width="84" height="84" rx="8" class="gone" />
+  <text x="338.0" y="202.0" class="mono mid word">'b'</text>
+  <text x="338.0" y="144" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">1</text>
+  <rect x="392" y="160" width="84" height="84" rx="8" class="gone" />
+  <text x="434.0" y="202.0" class="mono mid word">'c'</text>
+  <text x="434.0" y="144" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">2</text>
+  <rect x="488" y="160" width="84" height="84" rx="8" class="cell" />
+  <text x="530.0" y="202.0" class="mono mid word">'d'</text>
+  <text x="530.0" y="144" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">3</text>
+  <rect x="584" y="160" width="84" height="84" rx="8" class="cell" />
+  <text x="626.0" y="202.0" class="mono mid word">'e'</text>
+  <text x="626.0" y="144" class="sans idx" text-anchor="middle" style="font-size:28px;fill:#67e8f9">4</text>
+  <path d="M 296 258 L 296 270 L 476 270 L 476 258" fill="none" stroke="#fb7185" stroke-width="3" />
+  <text x="386.0" y="304" class="sans" text-anchor="middle" style="font-size:24px;fill:#fb7185">start 1, delete 2</text>
+  <text x="170" y="402.0" class="sans" text-anchor="end" style="font-size:26px;fill:#94a3b8">after</text>
+  <rect x="200" y="350" width="84" height="84" rx="8" class="cell" />
+  <text x="242.0" y="392.0" class="mono mid word">'a'</text>
+  <rect x="296" y="350" width="84" height="84" rx="8" class="add" />
+  <text x="338.0" y="392.0" class="mono mid word">'X'</text>
+  <rect x="392" y="350" width="84" height="84" rx="8" class="add" />
+  <text x="434.0" y="392.0" class="mono mid word">'Y'</text>
+  <rect x="488" y="350" width="84" height="84" rx="8" class="add" />
+  <text x="530.0" y="392.0" class="mono mid word">'Z'</text>
+  <rect x="584" y="350" width="84" height="84" rx="8" class="cell" />
+  <text x="626.0" y="392.0" class="mono mid word">'d'</text>
+  <rect x="680" y="350" width="84" height="84" rx="8" class="cell" />
+  <text x="722.0" y="392.0" class="mono mid word">'e'</text>
+  <text x="434.0" y="478" class="sans" text-anchor="middle" style="font-size:24px;fill:#4ade80">inserted in their place</text>
+  <text x="488" y="518" class="sans" text-anchor="middle" style="font-size:24px;fill:#cbd5e1">the array itself has changed</text>
+  <text x="990" y="144" class="sans" text-anchor="middle" style="font-size:26px;fill:#94a3b8">returns</text>
+  <text x="860" y="216.0" class="mono code" style="font-size:44px">[</text>
+  <rect x="880" y="160" width="84" height="84" rx="8" class="gone" />
+  <text x="922.0" y="202.0" class="mono mid word">'b'</text>
+  <rect x="976" y="160" width="84" height="84" rx="8" class="gone" />
+  <text x="1018.0" y="202.0" class="mono mid word">'c'</text>
+  <text x="1068" y="216.0" class="mono code" style="font-size:44px">]</text>
+  <text x="970" y="304" class="sans" text-anchor="middle" style="font-size:24px;fill:#fb7185">the removed ones</text>
+</svg>
