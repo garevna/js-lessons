@@ -1,766 +1,477 @@
-# ![ico-30 study] The function object⟪The_function_object⟫
+# ![ico-30 study] Function as an object⟪Function_as_an_object⟫
 
-_______________________________________
+In the lesson [Functions](function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.
 
-**A function is a callable _object_**
-**A function associated with an object via a property is called a _method_**
+Today we’ll work out three things: what is inside a function object, what the engine does when we call it, and how a function finds the variables it needs.
 
-^^![ico-25 file] ECMAScript® 2016 Language Specification^^
+^^A function is an object with a superpower: it can be called. Try calling an array — the engine takes offence and says **~TypeError~**.^^
 
-_______________________________________________
+___
+
+## ![ico-25 icon] A function is an object⟪A_function_is_an_object⟫
+
+### ![ico-20 icon] name • length⟪name_•_length⟫
+
+Since a function is an object, it has properties. The engine fills in two of them itself when it creates the function: **~name~**, the function’s name, and **~length~**, how many parameters are written in its round brackets.
+
+~~~js
+function greet (name, greeting) {
+  return greeting + ', ' + name + '!'
+}
+~~~
+
+~~~demo
+> greet.name
+< 'greet'
+> greet.length
+< 2
+> typeof greet
+< 'function'
+~~~
+
+Notice: **~typeof~** answers **~'function'~**, not **~'object'~**. The engine puts objects that can be called in a group of their own. But that doesn’t stop a function from being an object.
+
+___
+
+### ![ico-20 icon] Properties of its own⟪Properties_of_its_own⟫
+
+Like any object, a function can be given a property of its own. Let **~greet~** count how many times it has been called:
+
+~~~js
+function greet (name) {
+  if (!greet.calls) greet.calls = 0
+  greet.calls++
+  return 'Hi, ' + name + '!'
+}
+~~~
+
+~~~demo
+> greet('Ann')
+< 'Hi, Ann!'
+> greet('Bob')
+< 'Hi, Bob!'
+> greet.calls
+< 2
+~~~
+
+Let’s read the second line of the body the way the engine reads it. **~greet.calls~**: the engine finds the variable **~greet~** — it holds a reference to our function object. In that object it looks for the property **~calls~**. On the first call it isn’t there, and the engine gets **~undefined~**. **~!undefined~** is **~true~**, so the engine runs **~greet.calls = 0~** and creates the property. The third line, **~greet.calls++~**, adds one to it. On the second call the property is already there, and the count goes on.
+
+Why not count in a variable inside the function? Because such a variable lives only while the function is running. The next call starts from a clean sheet — the count is lost. A property, though, sits in the function object itself and doesn’t go anywhere. So a function can collect the results of its work in a property:
+
+~~~js
+function factorial (num) {
+  var result = 1
+  for (var n = 2; n <= num; n++) result *= n
+  if (!factorial.history) factorial.history = []
+  factorial.history.push(num + '! = ' + result)
+  return result
+}
+~~~
+
+~~~demo
+> factorial(5)
+< 120
+> factorial(10)
+< 3628800
+> factorial.history
+< (2) ['5! = 120', '10! = 3628800']
+~~~
+
+^^A function with a diary of its own. Unlike us, it writes down everything and embellishes nothing.^^
+
+___
 
 ## ![ico-25 icon] The arguments object⟪The_arguments_object⟫
 
-JavaScript functions have a built-in object **~arguments~**.
-It has a property **~length~**, just like an array.
-Its elements are accessible by index, just like the elements of an array.
-
-![ico-20 warn] However, it is not an array.
-
-^^Therefore, array methods (**~push~**, **~pop~**, etc.) cannot be applied to it^^
-^^It can be converted into a regular array using the **~Array.from~** method^^
+When we call a function, the engine puts everything we passed in the brackets into the **~arguments~** object: the first argument at index **~0~**, the second at index **~1~**, and so on. And into its **~length~** property it writes how many arguments came. So a function can take any number of arguments, even if it has no parameters at all:
 
 ~~~js
-function test () {
-  var args = Array.from(arguments)
-  ...
+function sum () {
+  var total = 0
+  for (var i = 0; i < arguments.length; i++) total += arguments[i]
+  return total
 }
 ~~~
 
-The object **~arguments~** contains all the arguments passed to the function when it was called.
-They will be accessible by index strictly in the order in which they were passed to the function when it was called.
-
-♦♦♦1♦♦♦
-
-~~~js
-function testArguments () {
-  for (var i = 0; i < arguments.length; i++) {
-    console.log(`[${ (i + ' ]').padEnd(10) } ${ arguments[i] }`)
-  }
-}
-
-testArguments(27, false, 'Fill', [7, 4, 5], null)
+~~~demo
+> sum(1, 2, 3, 4)
+< 10
+> sum()
+< 0
 ~~~
 
-______________________________________
-
-### ![ico-20 icon] arguments.callee⟪arguments.callee⟫
-
-The object **~arguments~** has a property **_~callee~_** – a reference to the function being executed (the ‘owner’ function of the object  ~arguments~).
+Don’t mix up the two **~length~**s. **~pair.length~** is how many parameters are written in the function’s declaration. **~arguments.length~** is how many arguments were passed in this call.
 
 ~~~js
-function testArguments () {
-  console.log(arguments.callee.name)
-}
-
-testArguments() // testArguments
-~~~
-
-^^^[Example 2]
-
-^^Let’s declare the function **~getArguments~**:^^
-
-~~~js
-function getArguments (param) {
-  return param ? param : arguments.callee
+function pair (a, b) {
+  return arguments.length
 }
 ~~~
 
-^^which, if an argument is passed to it, returns the value of that argument; otherwise, it returns a reference to itself.^^
-
-^^Now let’s call this function with and without a parameter:^^
-
-~~~js
-var x = getArguments()
-var y = getArguments('Привет!')
+~~~demo
+> pair.length
+< 2
+> pair(1, 2, 3)
+< 3
+> pair(1)
+< 1
 ~~~
 
-^^We have stored the result of calling the function without arguments in the variable  **~ x ~**,^^
-^^and the result of calling it with the argument “Hello!” in the variable  **~ y ~**^^
-
-^^Now let’s print the variables **~ x ~** and **~ y ~** to the console^^
-
-^^The variable **~ x ~** contains an exact copy of the function **~getArguments~**^^
-
-^^and the variable **~ y ~** contains the string “Hello!”^^
-
-^^Let’s call the function **~ x ~**:^^
+![ico-20 warn] **~arguments~** only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets **~undefined~** — and **~undefined~** can’t be called:
 
 ~~~js
-x('До свидания!')
-~~~
-
-and we’ll get the string ‘Goodbye!’
-
-^^^
-
-^^^[Example 3]
-
-![ico-25 cap] ** 3 **
-
-^^Let’s declare a function that ‘heals itself’, i.e. adds its own properties and methods:^^
-
-~~~js
-function setProperty (prop, val) {
-  arguments.callee[prop] = val
+function last () {
+  return arguments.pop()
 }
 ~~~
 
-^^Now let’s make it create a couple of properties for itself:^^
-
-~~~js
-setProperty('isActive', false)
-setProperty('value', 50)
+~~~demo
+> last(1, 2, 3)
+! TypeError: arguments.pop is not a function
 ~~~
 
-^^And, for good measure, let’s make it create a method for itself:^^
+The method **~Array.from~** ◇◇ES6 (2015)◇◇ makes a real array out of it: it takes an array-like object and returns a new array with the same elements.
 
 ~~~js
-setProperty('method', function () {
-  console.log('А еще я умею вышивать крестиком')
-})
-~~~
-
-^^Here we pass a function to it as the second argument^^
-
-^^Now let’s check that these properties and the method have appeared in the function  **~setProperty~**^^
-
-^^Let’s print the properties **~isActive~** and **~value~** of the function **~setProperty~** to the console and call its method **~method~**^^
-
-^^^
-
-^^^[Example 4]
-
-![ico-25 cap] ** 4 **
-
-^^Let’s create a function that ‘accumulates’ the results of its own computations^^
-
-^^Let this be a function that calculates the factorial of a number^^
-
-~~~js
-var factorial = function (num) {
-  var res = 1, n = 1
-  while (n <= num) res *= n++
+function last () {
+  return Array.from(arguments).pop()
 }
 ~~~
 
-^^Let’s ‘modify’ it as follows:^^
-
-~~~js
-var factorial = function (num) {
-  if (!arguments.callee.res) arguments.callee.res = []
-  var res = 1, n = 1
-  while (n <= num) res *= n++
-  arguments.callee.res.push(res)
-  return res
-}
+~~~demo
+> last(1, 2, 3)
+< 3
 ~~~
 
-^^Let’s call it with different argument values and print the value of the **~res~** property to the console:^^
+^^In old code you’ll come across **~arguments.callee~**, a reference to the function that is running right now. Nobody uses it today: a function has a name and refers to itself by it, like **~greet~** and **~factorial~** above.^^
+
+___
+
+## ![ico-25 icon] The call context and this⟪The_call_context_and_this⟫
+
+In the lesson [Methods](methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object **~window~**.
+
+Picture an ambulance ![ico-30 ambulance]. It is called now to one street, now to another. On arrival the crew has to find out where it is: which floor, whether there is a lift, who is ill. The object a function is called on is its call address, or **call context**.
+
+And everything the crew brings along — the medicine case, the tools, the skills — is the **execution context**. More on it in the next section.
+
+![](illustrations/ambulance.svg)
+
+A function can find out its address through the keyword **~this~**. Inside a function, **~this~** is the object it was called on:
 
 ~~~js
-factorial(5)
-factorial(5)
-
-console.log(factorial.res)
-~~~
-
-^^We’ll get an array ~[120, 3628800]~^^
-
-^^^
-
-^^![ico-20 warn] It’s best to look at the next example after studying DOM element events^^
-
-^^^[Example 5]
-
-![ico-25 cap] ** 5 **
-
-^^In this example, anonymous functions are created to handle the **~click~** event of the buttons^^
-
-^^Each function ‘accumulates’ data about the time the button was clicked in the array **~arguments.callee.res~**^^
-
-~~~js
-var buttons = []
-
-for (var n = 0; n < 5; n++) {
-  buttons[n] = document.body
-    .appendChild(document.createElement('button'))
-  buttons[n].innerText = n
-  buttons[n].onclick = function (event) {
-    if (!arguments.callee.res) arguments.callee.res = []
-    arguments.callee.res.push(Math.round(event.timeStamp))
-    console.log(arguments.callee.res)
+var flat = {
+  address: 'Khreshchatyk, 1',
+  floor: 5,
+  emergency: function () {
+    return 'Going to ' + this.address + ', floor ' + this.floor
   }
 }
 ~~~
 
-^^Let’s modify this code:^^
+~~~demo
+> flat.emergency()
+< 'Going to Khreshchatyk, 1, floor 5'
+~~~
+
+How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, the property **~emergency~** in the object, sees a function in it and calls it. **~flat~** stands before the dot — so in this call **~this~** is **~flat~**. And when the engine gets to **~this.address~**, it takes the address from **~flat~**.
+
+^^Without **~this~**, the ambulance would know everything about medicine and nothing about where to go.^^
+
+One ambulance goes to different addresses, and one function can work on different objects. **~this~** is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
 
 ~~~js
-var buttons = []
-
-for (var n = 0; n < 5; n++) {
-  buttons[n] = document.body
-    .appendChild(document.createElement('button'))
-  buttons[n].innerText = 0
-  buttons[n].style = 'padding: 8px 16px'
-  buttons[n].onclick = function (event) {
-    var func = arguments.callee
-    if (!func.clicksTime) func.clicksTime = []
-    func.clicksTime.push(Math.round(event.timeStamp))
-    console.log(func.clicksTime)
-    var len = func.clicksTime.length
-    event.target.innerText = len
-    func.res = len > 1
-      ? func.clicksTime[len - 1] - func.clicksTime[len - 2]
-      : 0
-    console.info(`Интервал между последними кликами: ${func.res}`)
-  }
+function whoIsThis () {
+  return this
 }
 ~~~
 
-^^What does each button-click handler do now?^^
-
-^^^
-
-_______________________________________________
-
-## ![ico-25 icon] The calling object⟪The_calling_object⟫
-
-In this sense, a function can be compared to ![ico-30 ambulance]
-Just like ![ico-20 ambulance], a function can move from one object to another (from where it is called).
-
-In this context, the objects that call the function constitute the **call context**.
-
-The function itself must have the ‘tools’ to carry out its task within the call context.
-
-All these tools, which do not belong to the call context but are exclusively at the function’s disposal, belong to the **execution context**.
-
-So, where will the ![ico-20 ambulance] go? That is the **call context**.
-What is inside the ![ico-20 ambulance] is the **execution context**.
-
-^^^[Execution context]
-
-![ico-30 ambulance]
-
-| **properties** ^^(variables)^^ | **methods** ^^(functions)^^ |
-| ^^a kit containing instruments, medicines, dressings and various devices (drip stands, a defibrillator, a ventilator, etc.) ^^ | ^^the professional skills of the ambulance crew (they can administer injections, set up an IV drip, use a defibrillator, transfer a patient on a stretcher, etc.)^^ |
-
-^^All of this is carried by the ![ico-20 ambulance]^^
-
-^^^
-
-^^^[Call context]
-
-![ico-30 ambulance]
-
-^^• specific conditions (detached house, flat in a block of flats, presence or absence of a lift, running water, etc.)^^
-^^• a specific patient with specific symptoms, age, medical history, personality, etc.^^
-
-^^^
-
-## ![ico-25 icon] Call context⟪Call_context⟫
-
-The call context is an **object**.
-
-Usually, when a function is called, the name of this object precedes the function name and is separated from it by a full stop:
-
-~~~js
-patient.emergency()
+~~~demo
+> whoIsThis() === window
+< true
+> var cat = { name: 'Tom', whoIsThis: whoIsThis }
+< undefined
+> cat.whoIsThis() === cat
+< true
+> function dog () {}
+< undefined
+> dog.whoIsThis = whoIsThis; dog.whoIsThis() === dog
+< true
 ~~~
 
-As a rule, if the object name is not specified before the function name, the context of the function call is the global object **~window~**.
-
-^^The exception to this are functions whose call context is set using the ~bind()~ method.^^
-
-![ico-20 warn] It follows from this that all JS functions are methods
-If the object (the method’s ‘owner’) is not specified, the global object is implied
-
-_______________________________
-
-^^^[Example 6]
-
-![ico-25 cap] ** 6 **
-
-^^Let’s declare three functions:^^
-
-~~~js
-function first () {
-  console.log('Function "first" is working now.')
-}
-function second () {
-  console.log('Function "second" is working now.')
-}
-function third () {
-  console.log('Function "third" is working now.')
-}
-~~~
-
-^^All three functions are declared in the global context; that is, they are methods of the global object **~window~**.^^
-
-^^As we already know, we can access an object’s properties as if they were elements of an associative array.^^
-
-^^Then the construct:^^
-
-~~~js
-window['first']
-~~~
-
-^^This will return the function **~first~**, which is a property (method) of the global object **~window~**.^^
-
-^^The only thing missing to call this function is the round brackets:^^
-
-~~~js
-window['first']()
-~~~
-
-^^Using this fact, we can call a function whose name is passed to us in a variable of type “_string_”:^^
-
-~~~js
-for (var funcName of ['first', 'second', 'third']) window[funcName]()
-~~~
-
-^^^
-
-____________________________
-
-### ![ico-20 icon] Reference to the call context⟪Reference_to_the_call_context⟫
-
-When an ambulance crew is called out, they receive a reference to the call object.
-
-The crew needs to know where to go, the patient’s symptoms, their age, etc.
-
-Similarly, a function must have access to the object that calls it, and to its properties, which may be necessary for the function to work properly.
-
-Within a function, the keyword **~this~** is a reference to the object in whose context the function is called (i.e. the call context).
-
-![ico-25 cap] For example, for the function ![ico-20 ambulance]
-
-^^![ico-20 green-ok] this.address^^
-^^![ico-20 green-ok] this.floor^^
-^^![ico-20 green-ok] this.flat^^
-^^![ico-20 green-ok] this.patient.name^^
-^^![ico-20 green-ok] this.patient.age^^
-^^![ico-20 green-ok] this.patient.symptoms^^
-...
-
-^^If it weren’t for  **~this~**, the function would hardly be able to help the ‘patient’ ![ico-20 smile].^^
-
-_________________________________________
-
-## ![ico-25 icon] Execution context⟪Execution_context⟫
-
-![ico-20 warn] Every function call results in the creation of a new execution context.
-
-The execution context is created before the code begins to run.
-
-Each return (**~return~**) exits the execution context.
-Until the function has finished executing, its context will remain active.
-As functions can call one another, their context is placed on a stack.
-![](illustrations/function-object-01.png)
-^^(last-in, first-out)^^
-The top of this stack will always be the current execution context.
-
-![](illustrations/function-object-02.png)
-
-So what will be in this context?
-
-![ico-20 green-ok] LexicalEnvironment
-![ico-20 green-ok] Scope chain
-![ico-20 green-ok] ~this~
-
-_____________________________________________
-
-### ![ico-20 icon] Lexical Environment⟪Lexical_Environment⟫
-
-^^When a function is called, it is activated.^^
-^^It needs somewhere safe to ‘store’ the data it will be working with.^^
-^^In addition to the arguments it receives when called, it may have its own internal data, which is needed for the temporary storage of intermediate calculation results.^^
-
-When a function is called, an object is created containing all the necessary variables.
-In the language specification, this object is called **~LexicalEnvironment~.**
-
-~Lexical Environment~ contains the function’s arguments and all variables declared within the function (including functions).
-
-^^It is therefore also referred to as a _variable object_ or an _activation object_.^^
-
-^^Thus, the activation object can be likened to a locker for storing the function’s ‘personal belongings’.^^
-
-^^![ico-20 warn] It is not possible to access the activation object.^^
-
-______________________________________________
-
-### ![ico-20 icon] hoisting⟪hoisting⟫
-
-So, after a function is called:
-
-| ** 1** |   | **The execution context is formed**                      |
-|        | • | ^^An activation object ( ~Lexical Environment~ ) is created^^            |
-|        | • | ^^The scope is defined^^                                 |
-|        | • | ^^The value **~this~** is set^^                           |
-| ** 2** |   | **The code is interpreted and executed**                 |
-
-![ico-20 warn] Please note that all internal variables and nested functions are declared before the code begins to execute, regardless of the order in which they appear in the code.
-![ico-20 warn] However, variables are assigned values when the code begins to execute.
-This leads to the **hoisting** of variable and function declarations.
-
-^^^[Example 7]
-
-![ico-25 cap] ** 7 **
-
-~~~js
-function delegat () {
-  console.log(x)
-  y = x + 5
-  console.log(y)
-  x = 5, y = 10
-
-  return  x * 4 +  y / 2
-
-  var x = 1, y = 1
-}
-~~~
-
-^^Although the variable declarations **_~ x~_** and **_~ y~_** appear in the code after the ~return~ statement, when the execution context is formed in the first stage, an activation object (Lexical Environment) will be created, and all variables declared within the function will be included in this object.^^
-
-^^Thus, the declaration of the variables **_~ x~_** and **_~ y~_** will be ‘hoisted’ (it will take place before the function’s code begins to execute).^^
-
-^^However, value assignment takes place during the second phase, and the code will be executed sequentially, that is, at the time the code is executed.^^
-
-~~~js
-console.log(x)
-~~~
-
-^^The value of the variable **_~ x~_** will not yet have been determined, so the console will display ~undefined~.^^
-
-^^Similarly, at the time the code is executed^^
-
-~~~js
-y = x + 5
-~~~
-
-^^the value of the variable  **_~ x~_**  will be  ~undefined~, so the result of the assignment operation will be  **~NaN~**,  which is what the code will output to the console.^^
-
-~~~js
-console.log(y)
-~~~
-
-^^After that, the code will be executed^^
-
-~~~js
-x = 5, y = 10
-~~~
-
-^^The variables **_~ x~_** and **_~ y~_** will be assigned values.^^
-
-^^Therefore, the function will return the value **25**.^^
-
-^^Value assignment^^
-
-~~~js
-x = 1, y = 1
-~~~
-
-^^will not take place, as the execution context will be exited before this code is reached.^^
-
-^^^
-
-^^^[Example 8]
-
-![ico-25 cap] ** 8**
-
-~~~js
-var treg = 5
-
-function delegat () {
-  treg = 10
-  return
-
-  function treg () {
-    return
-  }
-}
-delegat()
-console.log(treg)  // 5
-~~~
-
-^^In this case, the declaration of the function  **~treg~**  will be included in the _Lexical Environment_ of the function  **~delegat~** during the creation of its execution context, and will not affect the variable  **~treg~**,  which is declared in the global context.^^
-
-^^These will be different variables,  even though their identifiers are the same.^^
-
-^^Therefore,  the console will ultimately display ** 5**.^^
-
-^^^
-
-________________________________
-
-### ![ico-20 icon] Scope⟪Scope⟫
-
-Scope (**~scope~**) limits the scope of variable and function identifiers.
-
-^^^[scope]
-
-^^Imagine two people called Sasha: 👨‍💼 a lad and 🙎 a girl^^
-
-^^There are two rooms, ^^
-^^and the lad Sasha  👨‍💼 is in the first room, ^^
-^^whilst the girl Sasha 🙎 is in the second^^
-
-^^There is an observer in each room^^
-
-^^If we ask the observer in the first room: ^^
-^^_“Who is Sasha?”_, ^^
-^^they will reply: _“A lad”_ 👨‍💼^^
-
-^^Let’s ask a similar question to an observer in the second room, ^^
-^^and we’ll get the answer: _“The girl”_ 🙎^^
-
-^^This is because each room has its own scope^^
-
-_________________________________
-
-^^However, the scope of nested functions will be slightly different^^
-
-^^Let’s imagine that nested functions are boxes with tinted glass walls^^
-^^Our box-like functions are nested one inside the other, like matryoshka dolls: ^^
-^^the second box is inside the first,^^
-^^the third is inside the second, and so on...^^
-
-^^An observer in box 2 will see not only the contents of box 2, ^^
-^^but also the contents of box 1 ^^
-^^and the room in which all the boxes are located^^
-
-^^but they cannot see the contents of box 3, ^^
-^^although the observer in box 3 can see it perfectly well... ^^
-^^as can the observers in all the other boxes ^^
-^^and in the room^^
-
-____________________________
-
-^^Thus, if there is a reference to a variable inside a function, the function will first look for that variable in its own ‘locker’, and if it cannot find it, it will not hesitate to ‘borrow’ that variable from the external locker in which it is located^^
-
-___________________________
-
-^^![ico-20 warn] All the ‘lockers’ belonging to others that are accessible to it constitute ![ico-20 pin] **_a chain of scopes_** of the function, which forms part of its ![ico-20 pin] **execution context**.^^
-
-^^^
-
-^^^[Example 9]
-
-![ico-25 cap] ** 9**
-
-~~~js
-var sample = 1
-
-function changeSample () {
-  sample = 10
-}
-
-changeSample()
-~~~
-
-^^The variable **~sample~** is declared in the global scope, in which the function **~changeSample~** is also declared.^^
-
-^^When the variable **~sample~** is declared, it is assigned the value 1.^^
-
-^^Since within the function **~sample~** there is no declaration of the variable **~changeSample~**, this variable is not included in the activation object (“locker”) of the function **~changeSample~** when the execution context of **~changeSample~** is formed.^^
-
-^^Then, when the assignment is executed^^
-
-~~~js
-sample = 10
-~~~
-
-^^the following occurs:^^
-
-^^The function **~changeSample~**, having found no such variable in its own ‘locker’, looks to the outer ‘locker’, where such a variable does exist, and it is this variable that will be assigned the value 10.^^
-
-^^Thus, for each execution context, there is a distinct  visibility chain.^^
-
-^^The scope chain includes the scopes of all previous contexts on the stack.^^
-
-^^^
-
-^^^[Example 10]
-
-![ico-25 cap] **10**
-
-~~~js
-var sample = 1
-
-function showSample () {
-  console.info('We are in the execution context of the function "showSample"')
-  console.info(`sample === ${sample}`)
-
-  return
-
-  function sample () {}
-}
-
-showSample()
-
-console.info('We left the execution context of the function "showSample"')
-console.info(`Now sample === ${sample}`)
-~~~
-
-~~~console
-We are in the execution context of the function "showSample"
-sample === function sample () {}
-We left the execution context of the function "showSample"
-Now sample === 1
-~~~
-
-^^This example demonstrates how the **hoisting** mechanism works.^^
-^^The variable **~sample~** is declared in the global scope and assigned the value 1.^^
-^^Inside the body of the function **~showSample~**, after the return statement, the function **~sample~** is declared.^^
-^^At first glance, when the code is executed sequentially, this declaration should not take effect, as the ~return~ statement appears earlier.^^
-^^However, all declarations are collected into an activation object before the code begins to execute.^^
-^^Therefore, by the time the code for the function **~showSample~** begins to execute, the function **~sample~** will already have been declared and will be safely located within ~Lexical Environment~ of the function **~showSample~**.^^
-^^As a result, variable and function declarations are ‘promoted’ to the ‘parent’ scope (in our case, the ‘parent’ is the function **~showSample~**).^^
-^^You can verify this by printing the variable **~sample~** to the console.^^
-^^Once the code of the function **~showSample~** has finished executing, its context will be ‘unmounted’, and the global context—in which the variable **~sample~** has the value 1—will become active again.^^
-
-^^^
-
-^^^[Example 11]
-
-![ico-25 cap] **11**
-
-~~~js
-var sample = 1
-
-function showSample () {
-  console.info('We are in the execution context of the function "showSample"')
-  console.info(`(1) ${sample}`)
-  sample()
-  console.info(`(2) ${sample}`)
-  sample = 10
-  console.info(`(3) ${sample}`)
-
-  return
-
-  function sample () { sample = 5 }
-}
-
-showSample()
-
-console.info(`(global) ${sample}`)
-~~~
-
-^^Here, too, the declaration of the function **~sample()~** is brought up.^^
-^^However, the function  **~sample()~**  overrides the value of the variable  **~sample~**.^^
-^^In the context of the execution of the function  **~showSample~**, at the moment the variable **~sample~** is assigned the value 5, there is no other declared variable **~sample~** apart from the function  **~sample()~** itself.^^
-^^Thus, before the function  **~sample()~** is called, the function will be printed to the console.^^
-^^After the function  **~sample()~** is called, the new value (5) of the variable **~sample~** will be printed to the console.^^
-^^After that, the variable **~sample~** will be assigned a new value and the result (10) will be displayed in the console.^^
-^^When the function **~showSample~** finishes executing and its context is ‘unmounted’, the global context will become active, in which the variable **~sample~** has the value 1.^^
-
-^^In this example, the function **~sample()~** has redefined itself (it was a “function”, and has become a “number”).^^
-
-^^^
-
-____________________________________
-
-### ![ico-20 icon] Scope chain⟪Scope_chain⟫
-
-So, a function may use variables that are not present in its ~LexicalEnvironment~.
-
-^^These are external and are in a different context.^^
-^^But they are accessible to the function.^^
-^^The function ‘sees’ them, so they are within its _scope_.^^
-
-^^When a variable or function is referenced within a function, the engine will first look for that variable in the function’s ~LexicalEnvironment~; if it is not found there, the search will continue along the scope chain.^^
-
-^^If the variable (or function) is not found, an exception ![ico-20 err] ~ReferenceError~ will be generated.^^
-
-_______________________________________
-
-### ![ico-20 icon] this⟪this⟫
-
-**~this~** is another component of the function’s execution context.
-
-**~this~** is a reference to the context in which the function was called.
-
-![](slogans/reference-is-a-lockpick.svg)
-
-Using the keyword **~this~**, a function (or method) can access the properties of the object in whose context the function was called.
-
-_______________________________
-
-![ico-25 cap] **12**
-
-~~~js
-function func () {
-  console.log(this)
-}
-~~~
-
-When the function **~func()~** is called, the object ~window~ will be printed to the console.
-Inside the function **~func()~**, ~this~ refers to the object ~window~.
-
-________________________________
-
-![ico-25 cap] **13**
-
-~~~js
-function func () {
-  child()
-
-  function child () {
-    console.log('child this: ', this)
-  }
-}
-
-func()  // window
-~~~
-
-___________________________________
-
-![ico-25 cap] **14**
-
-If, however, the function is a method of an object, then its call context will be that object.
+![ico-20 warn] No object and dot before the name — **~this~** is **~window~**. Even when the function is called inside a method:
 
 ~~~js
 var human = {
   name: 'Ivan',
   say: function () {
-    console.log('this: ', this)
+    function inner () {
+      return this
+    }
+    return inner()
   }
 }
-
-human.say() // будет выведен объект  human
 ~~~
 
-________________________________
+~~~demo
+> human.say() === window
+< true
+~~~
 
-![ico-25 cap] **15**
+The method **~say~** is called like this: **~human.say()~**. **~human~** is before the dot, and in the call of **~say~**, **~this~** is **~human~**. But **~inner~** is called just by name: **~inner()~**. No object and no dot before it — so in the call of **~inner~**, **~this~** is **~window~**. Where the call is written doesn’t matter. All that matters is what stands before the dot.
 
-Now let’s look at a function as an object.
+___
+
+## ![ico-25 icon] The execution context⟪The_execution_context⟫
+
+The ambulance’s case is a good picture for **~this~**. But to understand how a function deals with variables, another picture will serve us better — a **room**.
+
+A function’s code is the blueprint of a room. Until the function is called there is no room, only the blueprint. With every call the engine builds a new room from the blueprint. That room is what we call an **execution context**. When the function finishes, the engine pulls the room down. Call it again — and it builds a new, empty one. That is why a variable inside **~greet~** couldn’t count the calls: every call gets a new room of its own.
+
+What is in the room:
+
+![ico-20 green-ok] **boxes with the variables**: the parameters (holding the arguments from the start), **~arguments~**, the **~var~** variables and the functions declared inside;
+![ico-20 green-ok] **glass walls**: through them you can see the room outside — the one where the function is written in the code (more on this in the section “Scope”);
+![ico-20 green-ok] **the this plate**: which object the function was called on.
+
+![](illustrations/execution-context.svg)
+
+^^In books and in the specification you’ll meet other words. The list of boxes is called an **Environment Record**, and the boxes together with the glass looking out a **Lexical Environment**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the room in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [XSS practice](practice-with-XSS).^^
+
+The engine deals with the room in two steps:
+
+
+| **1** | The engine builds the room and sets out the boxes. The parameters get the arguments straight away. Functions declared with **~function~** go into the room ready-made. And for every **~var~** variable the engine puts out an empty box with its name: its value is **~undefined~** for now. Not a single line of the body has run yet. |
+| **2** | The engine runs the body line by line. Only now do the boxes fill up: every assignment puts a value into its box. |
+
+___
+
+### ![ico-20 icon] hoisting⟪hoisting⟫
+
+Step 1 happens **before** the first line of the body. That’s why a variable can be used before the engine has reached its declaration: the box is already there, just empty.
 
 ~~~js
-function say () {
-  console.log('function say: this: ', this)
-}
-
-function girl () {
-  console.log('function girl: this: ', this)
+function snack () {
+  console.log(fruit)
+  var fruit = 'apple'
+  console.log(fruit)
 }
 ~~~
 
-Let’s add the property **~say~** to the function **~girl~** and call the function ~girl~ and its property ~say~:
+~~~demo
+> snack()
+undefined
+apple
+< undefined
+~~~
+
+Here is how the engine read **~snack()~**:
+
+1. Step 1: the engine builds the room **~snack~**, finds **~var fruit~** in the body and puts out an empty box **~fruit~**.
+2. Line 2, **~console.log(fruit)~**: the engine looks for **~fruit~** — the box is there, but empty. It prints **~undefined~**.
+3. Line 3, **~fruit = 'apple'~**: at step 2 all that is left of the **~var~** is the assignment. The engine puts **~'apple'~** into the box.
+4. Line 4: now the box holds **~apple~**, and that is what **~console.log~** prints.
+
+From the outside it looks as if the declaration had been “lifted” to the top of the function. Hence the name: **hoisting**.
+
+The engine doesn’t care where the **~var~** stands — even at the very end, after **~return~**. A harder puzzle: try to guess what the console prints before you read the explanation.
 
 ~~~js
-girl.say = say
-girl.say()     //  girl
-girl()         // window
+function delegate () {
+  console.log(x)
+  y = x + 5
+  console.log(y)
+  x = 5
+  y = 10
+  return x * 4 + y / 2
+
+  var x = 1, y = 1
+}
 ~~~
 
-________________________________________
+~~~demo
+> delegate()
+undefined
+NaN
+< 25
+~~~
 
-## ![ico-25 icon] prototype⟪prototype⟫
+1. Step 1: the engine finds **~var x, y~** in the body — after **~return~**, but it doesn’t care — and puts out two empty boxes: **~x~** and **~y~**.
+2. **~console.log(x)~**: the box **~x~** is empty — out comes **~undefined~**.
+3. **~y = x + 5~**: the engine evaluates **~undefined + 5~** and gets **~NaN~**, “not a number”. It puts it into **~y~**, and **~console.log(y)~** prints **~NaN~**.
+4. **~x = 5~**, **~y = 10~**: the boxes get new values. The engine evaluates **~5 * 4 + 10 / 2~**, gets **~25~**, and **~return~** hands it back.
+5. The engine never gets to the line **~var x = 1, y = 1~**: **~return~** comes first. It set out the boxes back at step 1, but the ones will never get into them.
 
-• A function as an **_object_** cannot be called using the method ~console.log~
-• For this purpose, you should use the method **~console.dir~**
+Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a **function declaration** differs from a **function expression**. The whole difference is in step 1. The engine puts a declaration into the room as a ready-made function. With an expression, step 1 brings only an empty **~var~** box. The function gets into it at step 2, when the engine reaches that line.
+
+~~~demo
+> hello(); function hello () { return 'Hello!' }
+< 'Hello!'
+> bye(); var bye = function () { return 'Bye!' }
+! TypeError: bye is not a function
+~~~
+
+The engine reached **~bye()~** while the box **~bye~** was still empty: it held **~undefined~**. And **~undefined~** can’t be called — hence the **~TypeError~**.
+
+___
+
+## ![ico-25 icon] The call stack⟪The_call_stack⟫
+
+Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the rooms one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.
+
+Only the top room is ever working. Under it is the room of the function that called it and is waiting. At the very bottom is the **global context**: the big room for the code written outside all functions. The engine builds it first, before the first line of the program.
+
+In the debugger the tower is shown in the **~Call Stack~** panel: the top row is the top room. Set a breakpoint inside **~fifth~** and you’ll see the whole tower:
+
+![](illustrations/call-stack.svg)
+
+^^**~(anonymous)~** at the bottom is the global code that called **~first()~**. Click any row of the stack: the debugger shows the line where that function is waiting, and in the **~Scope~** section, what is in its room.^^
+
+Now step through a program together with the engine. Watch the tower: which room is on top and what is in its boxes.
+
+{{{call-stack.js}}}
+
+^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**’s room, even though **~welcome~** stands right under **~makeLine~** in the tower. Why — in the next section.^^
+
+___
+
+## ![ico-25 icon] Scope⟪Scope⟫
+
+Picture a big room. An observer with a phone sits in it. Inside the big room there are two small ones. Alex the boy lives in one, Alex the girl in the other. Each room has a phone of its own, with its own number.
+
+The walls of the small rooms are tinted glass, like car windows: from inside you see everything outside, but from outside you can’t see what is inside. The observer can’t see either Alex. To find out who Alex is, the observer dials a room’s number. And in each room a different Alex answers.
+
+![](illustrations/alex-rooms.svg)
+
+Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with **~return~**: it hands back the value of its own variable **~alex~**.
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return alex
+}
+function roomB () {
+  var alex = 'girl'
+  return alex
+}
+function getAlex (room) {
+  if (room === 'A') return roomA()
+  if (room === 'B') return roomB()
+}
+~~~
+
+~~~demo
+> getAlex('A')
+< 'boy'
+> getAlex('B')
+< 'girl'
+> alex
+! ReferenceError: alex is not defined
+~~~
+
+What the engine did:
+
+![ico-20 pin] The engine calls **~getAlex('A')~** and builds a room for it. It puts **~'A'~** into the box **~room~**. The condition **~room === 'A'~** is **~true~**, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.
+![ico-20 pin] Inside **~roomA~** the engine looks for **~alex~** in its own room first — and finds the boy. In **~roomB~**, the girl. Its own Alex found, the engine looks no further. One name, two different Alexes, and they don’t get in each other’s way.
+![ico-20 pin] The observer wrote the last line right in the big room. The engine looks for **~alex~** there and doesn’t find it. You can’t look into the small rooms from outside, there is nowhere else to look — **~ReferenceError~**.
+
+Step through it yourself. Pick what to evaluate and watch where the engine looks for each name:
+
+{{{scope-rooms.js}}}
+
+••••
+Everything that can be seen from a room is its **scope**: its own boxes and everything visible through the glass. The engine always searches the same way: first in its own room, then in the room outside, then further out — all the way to the big room. This path from the inside out is called the **scope chain**. Not found even in the big room — **~ReferenceError~**.
+••••
+
+Rooms can nest deeper too, like Russian dolls. The engine simply goes outward until it finds the name:
+
+![](illustrations/scope-nested.svg)
+
+Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits. Now the same thing in code:
+
+~~~js
+var apple = 'apple'
+function blueRoom () {
+  var pear = 'pear'
+  function yellowRoom () {
+    var orange = 'orange'
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+    return pinkRoom()
+  }
+  return yellowRoom()
+}
+~~~
+
+~~~demo
+> blueRoom()
+< (4) ['apple', 'pear', 'orange', 'grapes']
+> grapes
+! ReferenceError: grapes is not defined
+~~~
+
+The line **~return [apple, pear, orange, grapes]~** in the room **~pinkRoom~**. The engine finds **~grapes~** in its own room. **~orange~** one step out, in **~yellowRoom~**. **~pear~** one more step, in **~blueRoom~**. **~apple~** in the big room. But **~grapes~** can’t be seen from the big room: you can’t look in from outside — **~ReferenceError~**.
+
+^^The moral: the deeper you sit, the more fruit you get.^^
+
+___
+
+### ![ico-20 icon] The glass looks where the function is written⟪The_glass_looks_where_the_function_is_written⟫
+
+![ico-20 warn] An important rule. Through the glass you see the room the function is **written** in. Not the one it was phoned from. Look:
+
+~~~js
+function askAlex () {
+  return alex
+}
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+}
+~~~
+
+~~~demo
+> roomA()
+! ReferenceError: alex is not defined
+~~~
+
+Alex the boy sits in **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, and its glass looks into the big room. There is no Alex there. And the room **~roomA~** can’t be seen from outside — not even by the one phoned from it. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer itself. **~askAlex~** tries to make out **~alex~** through the glass — and can’t.
+
+That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside — that is where its glass looks. The engine remembers this place when it creates the function object.
+
+Now step 6 of the stack demo makes sense too. **~makeLine~** is written in the big room, so the engine looked for **~greeting~** there, not in **~welcome~**’s room. Where a room stands in the stack tower is about who is waiting for whom. Where its glass looks is about where the function is written.
+
+___
+
+### ![ico-20 icon] Through the glass you can change things too⟪Through_the_glass_you_can_change_things_too⟫
+
+A function can not only read what is outside but also put a new value there:
+
+~~~js
+var sample = 1
+function changeSample () {
+  sample = 10
+}
+~~~
+
+~~~demo
+> changeSample()
+< undefined
+> sample
+< 10
+~~~
+
+The line **~sample = 10~**: the engine looks for the box **~sample~** in the room **~changeSample~**. It isn’t there. It looks through the glass, finds the box in the big room and puts **~10~** there.
+
+![ico-20 warn] And if there is no box anywhere, the engine doesn’t complain. It quietly creates a new property of the global object **~window~**. One typo in a name — and **~window~** has a new property while your variable stays the same. So always declare your variables.
+
+___
+
+## ![ico-25 icon] A function under the magnifying glass⟪A_function_under_the_magnifying_glass⟫
+
+**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:
 
 ~~~js
 function sample () {}
@@ -768,7 +479,6 @@ function sample () {}
 console.dir(sample)
 ~~~
 
-In the console, we’ll see the following output:
 ~~~console
 ▼ ƒ sample()
       arguments: null
@@ -784,25 +494,275 @@ In the console, we’ll see the following output:
         ▶ 0: Global {type: "global", name: "", object: Window}
 ~~~
 
-![ico-25 warn] Note the property **_~prototype~_**, which is **only present in functions**.
+![ico-20 pin] You already know **~name~** and **~length~**.
+![ico-20 pin] **~arguments~** and **~caller~** with the value **~null~** are leftovers from old versions of the language; there’s no need to use them.
+
+![ico-20 pin] **~prototype~** is an object that functions declared with **~function~** have. It has a **~constructor~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
+
 ![](slogans/function-balls.svg)
-![ico-20 pin] The **_~prototype~_** property of functions is an object.
-![ico-20 pin] This object has a **~constructor~** property.
-![ico-20 pin] The property **~constructor~** is a reference to the function **_~sample()~_** itself.
 
-Why a function needs this object, and what a ‘constructor’ is, we shall work out in the lessons on prototypal inheritance. For now, remember: a function declared with **~function~** has a **_~prototype~_** property, and in it a reference to the function itself.
+![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.
 
-_____________________
+![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.
 
-Please also note the property **~&#95;&#95;proto&#95;&#95;~**, which we will examine further
-![ico-20 pin] this is a **reference** to the object from which the function inherited its properties and methods
-![ico-20 pin] Every function is created by the built-in native object (constructor) **Function**
-^^(which indicates that a function is an **object**).^^
-![ico-20 pin] The **~constructor~** property in **~&#95;&#95;proto&#95;&#95;~** is a reference to **Function**.
+^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
 
-^^~[[FunctionLocation]]~ and ~[[Scopes]]~ are added by Chrome DevTools for debugging purposes^^
+![](slogans/reference-is-a-lockpick.svg)
 
-___________________________________
+___
+
+## ![ico-25 icon] Cheat sheet⟪Cheat_sheet⟫
+
+| A function is an object | **~name~**, **~length~**, properties of its own: **~greet.calls~** |
+| **~arguments~** | all the arguments of a call by index, and **~length~**; not an array — **~Array.from(arguments)~** |
+| **~this~** | the object before the dot in the call; none — **~window~** |
+| Execution context | a room the engine builds for every call: boxes with the variables, glass looking out, **~this~** |
+| hoisting | step 1: empty **~var~** boxes and ready-made functions; step 2: the code line by line |
+| Call stack | a tower of rooms: the working one on top, the big room at the bottom |
+| Scope | first in its own room, then out through the glass; the glass looks where the function is written |
+
+___
+
+## ![ico-25 hw] Tests⟪Tests⟫
+
+♣♣♣♣
+? What will the console print?
+
+~~~js
+function pair (a, b) {
+  return arguments.length
+}
+
+console.log(pair.length, pair(1, 2, 3))
+~~~
+
++ 2 3
+= That’s right! **~pair.length~** is two parameters in the declaration; **~arguments.length~** is three arguments in the call.
+
+- 3 2
+= Incorrect. The other way round: the function’s **~length~** counts parameters, and **~arguments.length~** counts arguments.
+
+- 2 2
+= Incorrect. The extra argument doesn’t vanish: it sits in **~arguments[2]~**.
+
+- 3 3
+= Incorrect. **~pair.length~** doesn’t depend on the call: it is the number of parameters in the declaration.
+
+? What will the console print?
+
+~~~js
+var cat = {
+  nick: 'Tom',
+  hi: function () {
+    return this.nick
+  }
+}
+var hi = cat.hi
+
+console.log(cat.hi(), hi())
+~~~
+
+- Tom Tom
+= Incorrect. The function is the same, but the call is different: **~hi()~** has no object before a dot.
+
++ Tom undefined
+= That’s right! **~hi()~** is called with no owner, its **~this~** is **~window~**, and that has no **~nick~** property.
+
+- undefined Tom
+= Incorrect. **~cat.hi()~** is called on **~cat~**, so its **~this~** is **~cat~**.
+
+- TypeError
+= Incorrect. There’s no error: reading a missing property is allowed, it’s **~undefined~**.
+
+? What will the console print?
+
+~~~js
+console.log(x)
+var x = 5
+~~~
+
+- 5
+= Incorrect. The declaration is hoisted, but the assignment isn’t: it runs only on the second line.
+
++ undefined
+= That’s right! At step 1 the engine put out the box **~x~**, but empty: **~undefined~**.
+
+- ReferenceError
+= Incorrect. The box **~x~** is already there, if empty — so there’s no error.
+
+- null
+= Incorrect. An empty **~var~** box holds **~undefined~**, not **~null~**.
+
+? What will happen?
+
+~~~js
+sayHi()
+
+var sayHi = function () {
+  console.log('Hi')
+}
+~~~
+
+- It prints **~Hi~**
+= Incorrect. A function declaration would work that way. This is an expression: there is no function in **~sayHi~** yet.
+
++ TypeError: sayHi is not a function
+= That’s right! The box **~sayHi~** is still empty — **~undefined~**: the function gets there only on the line with the assignment.
+
+- ReferenceError: sayHi is not defined
+= Incorrect. The box **~sayHi~** is already there: it was put out at step 1.
+
+- It prints nothing
+= Incorrect. **~undefined~** can’t be called; the engine reports an error.
+
+? What will the console print?
+
+~~~js
+var size = 5
+
+function resize () {
+  size = 10
+  return
+  function size () {}
+}
+
+resize()
+console.log(size)
+~~~
+
+- 10
+= Incorrect. **~size = 10~** went into the room **~resize~**, not the big room: at step 1 a **~size~** of its own appeared there — the function.
+
++ 5
+= That’s right! The room **~resize~** has its own box **~size~**, the hoisted function. That’s where the **~10~** went, and the big room still has **~5~**.
+
+- **~ƒ size () {}~**
+= Incorrect. The function **~size~** lives in the room **~resize~**; it can’t be seen from outside.
+
+- undefined
+= Incorrect. The global **~size~** was assigned **~5~**, and nothing touched it after that.
+
+? What will the console print?
+
+~~~js
+var color = 'red'
+
+function paint () {
+  return color
+}
+
+function room () {
+  var color = 'blue'
+  return paint()
+}
+
+console.log(room())
+~~~
+
+- blue
+= Incorrect. That would be so if **~paint~** looked into the room of whoever phoned it. But its glass looks where it is written.
+
++ red
+= That’s right! **~paint~** is written in the big room — that’s where its glass looks. And there it’s **~red~**.
+
+- undefined
+= Incorrect. **~color~** is found in the big room, and it has a value there.
+
+- ReferenceError
+= Incorrect. The name is found along the chain; there’s no error.
+
+? **~first~** calls **~second~**, and **~second~** calls **~third~**. Whose room is on top of the stack while the body of **~third~** runs?
+
+- **~first~**
+= Incorrect. **~first~** came first of the three, so its room stands below the other two.
+
+- **~second~**
+= Incorrect. **~second~** is waiting for **~third~** to finish, and its room stands under **~third~**’s.
+
++ **~third~**
+= That’s right! On top is always the room of the function working right now.
+
+- the big room
+= Incorrect. The big room is at the very bottom of the tower.
+
+? What does **~typeof arguments~** return inside a function?
+
+- **~'array'~**
+= Incorrect. **~typeof~** has no such type, and **~arguments~** isn’t an array anyway.
+
++ **~'object'~**
+= That’s right! It’s an object with indexes and **~length~**, much like an array.
+
+- **~'arguments'~**
+= Incorrect. **~typeof~** answers with a type, not a name.
+
+- **~'function'~**
+= Incorrect. **~arguments~** can’t be called; it isn’t a function.
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] Quest⟪Quest⟫
+
+♠♠♠♠ The function **~order~** should count its calls in the property **~order.count~** and return a string like **~'Order #3: pizza'~**. Right now the counter lives in a variable inside the function, and every call starts from zero.
+function order (dish) {
+  var count = 0
+  count++
+  return 'Order #' + count + ': ' + dish
+}
+
+order('soup')
+order('salad')
+console.log(order('pizza'))
+???
+? 3 | the number grows from call to call
+parseInt(order('tea').split('#')[1]) + 1 === parseInt(order('cake').split('#')[1])
+
+? 3 | the counter is kept in order.count
+typeof order.count === 'number' && order('pie') === 'Order #' + order.count + ': pie'
+
+? 2 | the string has the right shape
+/^Order #\d+: juice$/.test(order('juice'))
+♠♠♠♠
+
+♠♠♠♠ The function **~maxOf~** should return the largest of all its arguments, however many are passed, and **~undefined~** when there are none. Right now it looks only at the first two.
+function maxOf (a, b) {
+  return a > b ? a : b
+}
+
+console.log(maxOf(3, 9, 4, 12))
+???
+? 3 | finds the maximum among many
+maxOf(3, 9, 4, 12, 7) === 12
+
+? 2 | works with a single argument
+maxOf(-5) === -5
+
+? 2 | negative numbers don’t get in the way
+maxOf(-8, -3, -10) === -3
+
+? 1 | no arguments — undefined
+maxOf() === undefined
+♠♠♠♠
+
+♠♠♠♠ The method **~greet~** should greet its owner: **~'Hi, Ann!'~**. And if another object borrows the method, greet that one. Right now it prints **~'Hi, !'~**. ^^Whom did it find at all? The engine looked for **~name~** in the method’s room, didn’t find it and looked through the glass into the big room. And there **~window~** has a **~name~** property of its own — usually an empty string.^^
+var user = {
+  name: 'Ann',
+  greet: function () {
+    return 'Hi, ' + name + '!'
+  }
+}
+
+console.log(user.greet())
+???
+? 4 | greets its owner
+user.greet() === 'Hi, Ann!'
+
+? 4 | a borrowed method greets its new owner
+({ name: 'Bob', greet: user.greet }).greet() === 'Hi, Bob!'
+♠♠♠♠
+
+___
 
 ## [![ico-30 hw] Exercises](test/functionObject)⟪Exercises⟫
 

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Chrome DevTools paused in the function fifth: the Call Stack lists fifth, fourth, third, second, first and the global code</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="680" fill="url(#bg)" />
+  <rect width="1200" height="680" fill="url(#grid)" />
+  <rect x="24" y="24" width="600" height="602" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="72" y="58" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">Sources › stack.js</text>
+  <text x="56" y="94" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">1</text>
+  <text x="88" y="94" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">function first () {</text>
+  <rect x="26" y="102" width="596" height="24" fill="#10304a" />
+  <text x="56" y="120" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">2</text>
+  <text x="88" y="120" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">  second()</text>
+  <text x="56" y="146" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">3</text>
+  <text x="88" y="146" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="56" y="172" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">4</text>
+  <text x="88" y="172" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"></text>
+  <text x="56" y="198" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">5</text>
+  <text x="88" y="198" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">function second () {</text>
+  <rect x="26" y="206" width="596" height="24" fill="#10304a" />
+  <text x="56" y="224" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">6</text>
+  <text x="88" y="224" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">  third()</text>
+  <text x="56" y="250" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">7</text>
+  <text x="88" y="250" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="56" y="276" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">8</text>
+  <text x="88" y="276" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"></text>
+  <text x="56" y="302" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">9</text>
+  <text x="88" y="302" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">function third () {</text>
+  <rect x="26" y="310" width="596" height="24" fill="#10304a" />
+  <text x="56" y="328" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">10</text>
+  <text x="88" y="328" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">  fourth()</text>
+  <text x="56" y="354" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">11</text>
+  <text x="88" y="354" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="56" y="380" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">12</text>
+  <text x="88" y="380" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"></text>
+  <text x="56" y="406" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">13</text>
+  <text x="88" y="406" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">function fourth () {</text>
+  <rect x="26" y="414" width="596" height="24" fill="#10304a" />
+  <text x="56" y="432" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">14</text>
+  <text x="88" y="432" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">  fifth()</text>
+  <text x="56" y="458" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">15</text>
+  <text x="88" y="458" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="56" y="484" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">16</text>
+  <text x="88" y="484" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"></text>
+  <text x="56" y="510" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">17</text>
+  <text x="88" y="510" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">function fifth () {</text>
+  <rect x="26" y="518" width="596" height="24" fill="#3b3a12" />
+  <path d="M 30 520 L 64 520 L 74 530.0 L 64 540 L 30 540 Z" fill="#3b82f6" />
+  <text x="56" y="536" class="mono" text-anchor="end" style="font-size:16px;fill:#e2e8f0" xml:space="preserve">18</text>
+  <text x="88" y="536" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">  console.log('Fifth function')</text>
+  <text x="56" y="562" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">19</text>
+  <text x="88" y="562" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="56" y="588" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">20</text>
+  <text x="88" y="588" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"></text>
+  <rect x="26" y="596" width="596" height="24" fill="#10304a" />
+  <text x="56" y="614" class="mono" text-anchor="end" style="font-size:16px;fill:#64748b" xml:space="preserve">21</text>
+  <text x="88" y="614" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve">first()</text>
+  <rect x="652" y="24" width="524" height="60" rx="8" fill="#2a2508" stroke="#facc15" stroke-width="2" />
+  <text x="914.0" y="63" class="sans" text-anchor="middle" style="font-size:22px;fill:#facc15" xml:space="preserve">Paused on breakpoint</text>
+  <rect x="652" y="104" width="524" height="344" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="672" y="140" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8" xml:space="preserve">▼ Call Stack</text>
+  <rect x="655" y="156" width="518" height="48" fill="#13324f" />
+  <text x="678" y="188" class="sans" text-anchor="start" style="font-size:22px;fill:#60a5fa" xml:space="preserve">➜</text>
+  <text x="708" y="188" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0;font-weight:600" xml:space="preserve">fifth</text>
+  <text x="1156" y="188" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:18</text>
+  <text x="708" y="236" class="mono" text-anchor="start" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">fourth</text>
+  <text x="1156" y="236" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:14</text>
+  <text x="708" y="284" class="mono" text-anchor="start" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">third</text>
+  <text x="1156" y="284" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:10</text>
+  <text x="708" y="332" class="mono" text-anchor="start" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">second</text>
+  <text x="1156" y="332" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:6</text>
+  <text x="708" y="380" class="mono" text-anchor="start" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">first</text>
+  <text x="1156" y="380" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:2</text>
+  <text x="708" y="428" class="mono" text-anchor="start" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">(anonymous)</text>
+  <text x="1156" y="428" class="mono" text-anchor="end" style="font-size:18px;fill:#64748b" xml:space="preserve">stack.js:21</text>
+  <circle cx="802" cy="180.0" r="16" fill="#facc15" />
+  <text x="802" y="187.0" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">1</text>
+  <circle cx="902" cy="420.0" r="16" fill="#facc15" />
+  <text x="902" y="427.0" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">2</text>
+  <circle cx="668" cy="502" r="16" fill="#facc15" />
+  <text x="668" y="509" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">1</text>
+  <text x="696" y="508" class="sans" text-anchor="start" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">on top: the function running now</text>
+  <circle cx="668" cy="536" r="16" fill="#facc15" />
+  <text x="668" y="543" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">2</text>
+  <text x="696" y="542" class="sans" text-anchor="start" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">at the bottom: the global code that called first()</text>
+  <text x="696" y="576" class="sans" text-anchor="start" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">every row is an execution context; a click on a row</text>
+  <text x="696" y="610" class="sans" text-anchor="start" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">shows its line and its Scope</text>
+  <circle cx="668" cy="638" r="16" fill="#facc15" />
+  <text x="668" y="645" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">3</text>
+  <text x="696" y="644" class="sans" text-anchor="start" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">return takes the top row off the stack</text>
+  <circle cx="596" cy="529.0" r="16" fill="#facc15" />
+  <text x="596" y="536.0" class="sans" text-anchor="middle" style="font-size:20px;fill:#060b17;font-weight:700" xml:space="preserve">3</text>
+</svg>
