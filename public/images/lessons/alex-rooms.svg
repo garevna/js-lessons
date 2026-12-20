@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Two people named Alex, a boy and a girl, in two glass rooms inside a big room. The observer in the big room cannot see in, so the observer phones with the global function getAlex, dialling a room’s number, A or B, and the Alex inside answers</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="790" fill="url(#bg)" />
+  <rect width="1200" height="790" fill="url(#grid)" />
+  <style>
+    .ph { opacity: 0; }
+    .pA { animation: win 18s 0s infinite; }
+    .pA2 { animation: win2 18s 1.5s infinite; }
+    .pB { animation: win 18s 6s infinite; }
+    .pB2 { animation: win2 18s 7.5s infinite; }
+    .pC { animation: win 18s 12s infinite; }
+    .pC2 { animation: win2 18s 13.5s infinite; }
+    .flow { stroke-dasharray: 14 10; animation: flow .8s linear infinite; }
+    @keyframes win { 0% { opacity: 0 } 1.7% { opacity: 1 } 31% { opacity: 1 } 33% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes win2 { 0% { opacity: 0 } 1.7% { opacity: 1 } 23% { opacity: 1 } 25% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes flow { to { stroke-dashoffset: -24 } }
+    @media (prefers-reduced-motion: reduce) {
+      .ph, .flow { animation: none; }
+      .still { opacity: 1; }
+    }
+  </style>
+  <rect x="24" y="24" width="1152" height="742" rx="12" fill="#0f1d36" stroke="#94a3b8" stroke-width="3" />
+  <text x="48" y="66" class="sans" text-anchor="start" style="font-size:24px;fill:#94a3b8;font-weight:600" xml:space="preserve">global — the big room</text>
+  <rect x="164" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="190" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="154" y="518" width="64" height="76" rx="16" fill="#22c55e" />
+  <path d="M 158 532 L 142 580" stroke="#22c55e" stroke-width="16" stroke-linecap="round" />
+  <circle cx="141" cy="586" r="8" fill="#f5c9a5" />
+  <rect x="178" y="510" width="16" height="16" fill="#e8b48c" />
+  <circle cx="186" cy="492" r="28" fill="#f5c9a5" />
+  <path d="M 158 486 Q 164 458 186 460 Q 208 458 214 486 Q 186 472 158 486 Z" fill="#64748b" />
+  <circle cx="176" cy="490" r="3.5" fill="#1e293b" />
+  <circle cx="196" cy="490" r="3.5" fill="#1e293b" />
+  <circle cx="176" cy="490" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+  <circle cx="196" cy="490" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+  <line x1="185" y1="490" x2="187" y2="490" stroke="#1e293b" stroke-width="2.5" />
+  <path d="M 177 502 Q 186 509 195 502" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 214 532 L 238 556 L 220 500" fill="none" stroke="#22c55e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="208" y="470" width="16" height="32" rx="4" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+  <circle cx="218" cy="502" r="8" fill="#f5c9a5" />
+  <defs>
+    <clipPath id="clip-roomA"><rect x="370" y="110" width="380" height="600" rx="10" /></clipPath>
+    <clipPath id="clip-roomB"><rect x="776" y="110" width="380" height="600" rx="10" /></clipPath>
+  </defs>
+  <rect x="370" y="110" width="380" height="600" rx="10" fill="#1e3a5f" fill-opacity="0.6" stroke="#67e8f9" stroke-width="5" />
+  <g clip-path="url(#clip-roomA)" stroke="#ffffff" stroke-opacity="0.07" stroke-width="22">
+    <line x1="400" y1="710" x2="600" y2="110" />
+    <line x1="550" y1="710" x2="750" y2="110" />
+    <line x1="700" y1="710" x2="900" y2="110" />
+  </g>
+  <text x="394" y="154" class="mono" text-anchor="start" style="font-size:24px;fill:#67e8f9" xml:space="preserve"><tspan class="kw">function</tspan> roomA ()</text>
+  <rect x="394" y="176" width="332" height="48" rx="8" fill="#0b152b" stroke="#334a6e" stroke-width="2" />
+  <text x="410" y="208" class="mono" text-anchor="start" style="font-size:24px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> alex = <tspan class="str">'boy'</tspan></text>
+  <rect x="508" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="534" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="498" y="518" width="64" height="76" rx="16" fill="#3b82f6" />
+  <path d="M 502 532 L 486 580" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" />
+  <circle cx="485" cy="586" r="8" fill="#f5c9a5" />
+  <rect x="522" y="510" width="16" height="16" fill="#e8b48c" />
+  <circle cx="530" cy="492" r="28" fill="#f5c9a5" />
+  <path d="M 501 490 Q 500 458 530 459 Q 560 458 559 490 Q 542 470 501 490 Z" fill="#4a2f1b" />
+  <circle cx="520" cy="490" r="3.5" fill="#1e293b" />
+  <circle cx="540" cy="490" r="3.5" fill="#1e293b" />
+  <path d="M 521 502 Q 530 509 539 502" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 558 532 L 582 556 L 564 500" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="552" y="470" width="16" height="32" rx="4" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+  <circle cx="562" cy="502" r="8" fill="#f5c9a5" />
+  <text x="530" y="688" class="sans" text-anchor="middle" style="font-size:22px;fill:#e2e8f0;font-weight:600" xml:space="preserve">Alex</text>
+  <rect x="490.0" y="238" width="140" height="48" rx="24" fill="#2a2508" stroke="#facc15" stroke-width="2" />
+  <path d="M 510.0 254 Q 508.0 272 524.0 274 L 530.0 268 L 524.0 262 L 520.0 264 Q 516.0 260 518.0 254 L 522.0 250 L 516.0 246 Z" fill="#facc15" />
+  <text x="578.0" y="270" class="mono" text-anchor="middle" style="font-size:24px;fill:#facc15;font-weight:600" xml:space="preserve">'A'</text>
+  <rect x="776" y="110" width="380" height="600" rx="10" fill="#1e3a5f" fill-opacity="0.6" stroke="#67e8f9" stroke-width="5" />
+  <g clip-path="url(#clip-roomB)" stroke="#ffffff" stroke-opacity="0.07" stroke-width="22">
+    <line x1="806" y1="710" x2="1006" y2="110" />
+    <line x1="956" y1="710" x2="1156" y2="110" />
+    <line x1="1106" y1="710" x2="1306" y2="110" />
+  </g>
+  <text x="800" y="154" class="mono" text-anchor="start" style="font-size:24px;fill:#67e8f9" xml:space="preserve"><tspan class="kw">function</tspan> roomB ()</text>
+  <rect x="800" y="176" width="332" height="48" rx="8" fill="#0b152b" stroke="#334a6e" stroke-width="2" />
+  <text x="816" y="208" class="mono" text-anchor="start" style="font-size:24px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> alex = <tspan class="str">'girl'</tspan></text>
+  <path d="M 906 488 Q 898 536 910 550 L 962 550 Q 974 536 966 488 Z" fill="#b45309" />
+  <rect x="914" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="940" y="582" width="18" height="70" rx="8" fill="#334155" />
+  <path d="M 910 522 L 962 522 L 980 602 L 892 602 Z" fill="#ec4899" stroke="#ec4899" stroke-width="10" stroke-linejoin="round" />
+  <path d="M 908 532 L 892 580" stroke="#ec4899" stroke-width="16" stroke-linecap="round" />
+  <circle cx="891" cy="586" r="8" fill="#f5c9a5" />
+  <rect x="928" y="510" width="16" height="16" fill="#e8b48c" />
+  <circle cx="936" cy="492" r="28" fill="#f5c9a5" />
+  <path d="M 906 494 Q 906 456 936 458 Q 966 456 966 494 Q 944 466 906 494 Z" fill="#b45309" />
+  <circle cx="958" cy="468" r="7" fill="#f472b6" />
+  <circle cx="926" cy="490" r="3.5" fill="#1e293b" />
+  <circle cx="946" cy="490" r="3.5" fill="#1e293b" />
+  <path d="M 927 502 Q 936 509 945 502" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 964 532 L 988 556 L 970 500" fill="none" stroke="#ec4899" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="958" y="470" width="16" height="32" rx="4" fill="#0f172a" stroke="#e2e8f0" stroke-width="2" />
+  <circle cx="968" cy="502" r="8" fill="#f5c9a5" />
+  <text x="936" y="688" class="sans" text-anchor="middle" style="font-size:22px;fill:#e2e8f0;font-weight:600" xml:space="preserve">Alex</text>
+  <rect x="896.0" y="238" width="140" height="48" rx="24" fill="#2a2508" stroke="#facc15" stroke-width="2" />
+  <path d="M 916.0 254 Q 914.0 272 930.0 274 L 936.0 268 L 930.0 262 L 926.0 264 Q 922.0 260 924.0 254 L 928.0 250 L 922.0 246 Z" fill="#facc15" />
+  <text x="984.0" y="270" class="mono" text-anchor="middle" style="font-size:24px;fill:#facc15;font-weight:600" xml:space="preserve">'B'</text>
+  <rect x="68.0" y="662" width="236" height="48" rx="24" fill="#2a2508" stroke="#facc15" stroke-width="2" />
+  <path d="M 88.0 678 Q 86.0 696 102.0 698 L 108.0 692 L 102.0 686 L 98.0 688 Q 94.0 684 96.0 678 L 100.0 674 L 94.0 670 Z" fill="#facc15" />
+  <text x="204" y="694" class="mono" text-anchor="middle" style="font-size:24px;fill:#facc15;font-weight:600" xml:space="preserve">getAlex()</text>
+  <g class="ph pA still">
+  <path d="M 226 476 C 346 322, 450 322, 570 476" fill="none" stroke="#facc15" stroke-width="4" class="flow" />
+  <rect x="490.0" y="238" width="140" height="48" rx="24" fill="#2a2508" stroke="#facc15" stroke-width="4" />
+  <path d="M 510.0 254 Q 508.0 272 524.0 274 L 530.0 268 L 524.0 262 L 520.0 264 Q 516.0 260 518.0 254 L 522.0 250 L 516.0 246 Z" fill="#facc15" />
+  <text x="578.0" y="270" class="mono" text-anchor="middle" style="font-size:24px;fill:#facc15;font-weight:600" xml:space="preserve">'A'</text>
+  <path d="M 60 300 H 328 Q 344 300 344 316 V 388 Q 344 404 328 404 H 200 L 186 456 L 172 404 H 60 Q 44 404 44 388 V 316 Q 44 300 60 300 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+  <text x="194.0" y="344.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">getAlex('A')</text>
+  <text x="194.0" y="376.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">Who is Alex?</text>
+  </g>
+  <g class="ph pA2 still">
+  <path d="M 576 464 Q 586 476 576 488" fill="none" stroke="#facc15" stroke-width="3" />
+  <path d="M 586 456 Q 600 476 586 496" fill="none" stroke="#facc15" stroke-width="3" />
+  <path d="M 466 316 H 654 Q 670 316 670 332 V 384 Q 670 400 654 400 H 544 L 530 456 L 516 400 H 466 Q 450 400 450 384 V 332 Q 450 316 466 316 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+  <text x="560.0" y="368.08" class="sans" text-anchor="middle" style="font-size:28px;fill:#0f172a;font-weight:600" xml:space="preserve">I'm a boy!</text>
+  </g>
+  <g class="ph pA">
+  <text x="600" y="746" class="mono" text-anchor="middle" style="font-size:28px;fill:#e2e8f0" xml:space="preserve">getAlex(<tspan class="str">'A'</tspan>)  →  <tspan class="str">'boy'</tspan></text>
+  </g>
+  <g class="ph pB">
+  <path d="M 226 476 C 346 322, 856 322, 976 476" fill="none" stroke="#facc15" stroke-width="4" class="flow" />
+  <rect x="896.0" y="238" width="140" height="48" rx="24" fill="#2a2508" stroke="#facc15" stroke-width="4" />
+  <path d="M 916.0 254 Q 914.0 272 930.0 274 L 936.0 268 L 930.0 262 L 926.0 264 Q 922.0 260 924.0 254 L 928.0 250 L 922.0 246 Z" fill="#facc15" />
+  <text x="984.0" y="270" class="mono" text-anchor="middle" style="font-size:24px;fill:#facc15;font-weight:600" xml:space="preserve">'B'</text>
+  <path d="M 60 300 H 328 Q 344 300 344 316 V 388 Q 344 404 328 404 H 200 L 186 456 L 172 404 H 60 Q 44 404 44 388 V 316 Q 44 300 60 300 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+  <text x="194.0" y="344.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">getAlex('B')</text>
+  <text x="194.0" y="376.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">Who is Alex?</text>
+  </g>
+  <g class="ph pB2 still">
+  <path d="M 982 464 Q 992 476 982 488" fill="none" stroke="#facc15" stroke-width="3" />
+  <path d="M 992 456 Q 1006 476 992 496" fill="none" stroke="#facc15" stroke-width="3" />
+  <path d="M 872 316 H 1060 Q 1076 316 1076 332 V 384 Q 1076 400 1060 400 H 950 L 936 456 L 922 400 H 872 Q 856 400 856 384 V 332 Q 856 316 872 316 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
+  <text x="966.0" y="368.08" class="sans" text-anchor="middle" style="font-size:28px;fill:#0f172a;font-weight:600" xml:space="preserve">I'm a girl!</text>
+  </g>
+  <g class="ph pB">
+  <text x="600" y="746" class="mono" text-anchor="middle" style="font-size:28px;fill:#e2e8f0" xml:space="preserve">getAlex(<tspan class="str">'B'</tspan>)  →  <tspan class="str">'girl'</tspan></text>
+  </g>
+  <g class="ph pC">
+  <rect x="370" y="170" width="380" height="540" fill="#334155" fill-opacity="0.94" />
+  <text x="560.0" y="490" class="sans" text-anchor="middle" style="font-size:120px;fill:#94a3b8;font-weight:700" xml:space="preserve">?</text>
+  <rect x="776" y="170" width="380" height="540" fill="#334155" fill-opacity="0.94" />
+  <text x="966.0" y="490" class="sans" text-anchor="middle" style="font-size:120px;fill:#94a3b8;font-weight:700" xml:space="preserve">?</text>
+  </g>
+  <g class="ph pC2">
+  <path d="M 60 300 H 328 Q 344 300 344 316 V 388 Q 344 404 328 404 H 200 L 186 456 L 172 404 H 60 Q 44 404 44 388 V 316 Q 44 300 60 300 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="3" stroke-dasharray="8 6" />
+  <text x="194.0" y="344.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">alex?</text>
+  <text x="194.0" y="376.64" class="sans" text-anchor="middle" style="font-size:24px;fill:#0f172a;font-weight:600" xml:space="preserve">I can't see inside</text>
+  </g>
+  <g class="ph pC">
+  <text x="600" y="746" class="mono" text-anchor="middle" style="font-size:28px;fill:#e2e8f0" xml:space="preserve">alex  →  <tspan style="fill:#fb7185">ReferenceError</tspan></text>
+  </g>
+</svg>

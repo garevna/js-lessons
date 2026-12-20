@@ -1,1007 +1,962 @@
 {
-  "p1": {
-    "ru": "Объект function",
-    "eng": "The function object",
-    "ua": "Об’єкт function"
+  "title": {
+    "ru": "Функция как объект",
+    "eng": "Function as an object",
+    "ua": "Функція як об’єкт"
   },
-  "p2": {
-    "ru": "**Функция является вызываемым _объектом_**",
-    "eng": "**A function is a callable _object_**",
-    "ua": "**Функція є _об’єктом_, що викликається**"
+  "intro_1": {
+    "ru": "В уроке [Функции](function) мы узнали: вычисляя function expression, движок создаёт **объект функции** и отдаёт нам ссылку на него. Объект — значит, у функции, как у любого объекта, есть свойства. Но есть у неё и то, чего нет ни у одного другого объекта: её можно вызвать.",
+    "eng": "In the lesson [Functions](function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.",
+    "ua": "В уроці [Функції](function) ми дізналися: обчислюючи function expression, рушій створює **об’єкт функції** і віддає нам посилання на нього. Об’єкт — отже, функція, як і будь-який об’єкт, має властивості. Але є в неї й те, чого немає в жодного іншого об’єкта: її можна викликати."
   },
-  "p3": {
-    "ru": "**Функция, связанная с объектом через свойство, называется _методом_**",
-    "eng": "**A function associated with an object via a property is called a _method_**",
-    "ua": "**Функція, пов’язана з об’єктом через властивість, називається _методом_**"
+  "intro_3": {
+    "ru": "Сегодня разберём три вещи: что лежит в функции-объекте, что движок делает, когда мы её вызываем, и как функция находит нужные ей переменные.",
+    "eng": "Today we’ll work out three things: what is inside a function object, what the engine does when we call it, and how a function finds the variables it needs.",
+    "ua": "Сьогодні розберемо три речі: що лежить у функції-об’єкті, що робить рушій, коли ми її викликаємо, і як функція знаходить потрібні їй змінні."
   },
-  "p4": {
+  "intro_2": {
+    "ru": "^^Функция — это объект с суперспособностью: его можно вызвать. Попробуйте вызвать массив — движок обидится и скажет **~TypeError~**.^^",
+    "eng": "^^A function is an object with a superpower: it can be called. Try calling an array — the engine takes offence and says **~TypeError~**.^^",
+    "ua": "^^Функція — це об’єкт із суперсилою: його можна викликати. Спробуйте викликати масив — рушій образиться і скаже **~TypeError~**.^^"
+  },
+  "g_obj": {
+    "ru": "Функция — это объект",
+    "eng": "A function is an object",
+    "ua": "Функція — це об’єкт"
+  },
+  "obj_1": {
+    "ru": "Раз функция — объект, у неё есть свойства. Два из них движок заполняет сам, когда создаёт функцию: **~name~** — имя функции, и **~length~** — сколько параметров написано у неё в круглых скобках.",
+    "eng": "Since a function is an object, it has properties. The engine fills in two of them itself when it creates the function: **~name~**, the function’s name, and **~length~**, how many parameters are written in its round brackets.",
+    "ua": "Якщо функція — об’єкт, то в неї є властивості. Дві з них рушій заповнює сам, коли створює функцію: **~name~** — ім’я функції, і **~length~** — скільки параметрів написано в її круглих дужках."
+  },
+  "obj_2": {
+    "ru": "Заметьте: **~typeof~** отвечает **~'function'~**, а не **~'object'~**. Объекты, которые можно вызвать, движок выделяет в отдельную группу. Но объектом функция от этого быть не перестаёт.",
+    "eng": "Notice: **~typeof~** answers **~'function'~**, not **~'object'~**. The engine puts objects that can be called in a group of their own. But that doesn’t stop a function from being an object.",
+    "ua": "Зверніть увагу: **~typeof~** відповідає **~'function'~**, а не **~'object'~**. Об’єкти, які можна викликати, рушій виділяє в окрему групу. Але об’єктом функція від цього бути не перестає."
+  },
+  "own_title": {
+    "ru": "Свои свойства",
+    "eng": "Properties of its own",
+    "ua": "Власні властивості"
+  },
+  "obj_3": {
+    "ru": "Функции, как любому объекту, можно добавить своё свойство. Пусть **~greet~** считает, сколько раз её вызвали:",
+    "eng": "Like any object, a function can be given a property of its own. Let **~greet~** count how many times it has been called:",
+    "ua": "Функції, як і будь-якому об’єкту, можна додати власну властивість. Нехай **~greet~** рахує, скільки разів її викликали:"
+  },
+  "obj_4": {
+    "ru": "Прочитаем вторую строку тела, как её читает движок. **~greet.calls~**: движок находит переменную **~greet~** — в ней ссылка на объект нашей функции. В этом объекте он ищет свойство **~calls~**. При первом вызове его там нет, и движок получает **~undefined~**. **~!undefined~** — это **~true~**, поэтому движок выполняет **~greet.calls = 0~** и создаёт свойство. Третья строка, **~greet.calls++~**, увеличивает его на единицу. При втором вызове свойство уже есть, и счёт продолжается.",
+    "eng": "Let’s read the second line of the body the way the engine reads it. **~greet.calls~**: the engine finds the variable **~greet~** — it holds a reference to our function object. In that object it looks for the property **~calls~**. On the first call it isn’t there, and the engine gets **~undefined~**. **~!undefined~** is **~true~**, so the engine runs **~greet.calls = 0~** and creates the property. The third line, **~greet.calls++~**, adds one to it. On the second call the property is already there, and the count goes on.",
+    "ua": "Прочитаймо другий рядок тіла так, як його читає рушій. **~greet.calls~**: рушій знаходить змінну **~greet~** — у ній посилання на об’єкт нашої функції. У цьому об’єкті він шукає властивість **~calls~**. Під час першого виклику її там немає, і рушій отримує **~undefined~**. **~!undefined~** — це **~true~**, тому рушій виконує **~greet.calls = 0~** і створює властивість. Третій рядок, **~greet.calls++~**, збільшує її на одиницю. Під час другого виклику властивість уже є, і лік триває."
+  },
+  "obj_5": {
+    "ru": "А почему бы не считать в переменной внутри функции? Потому что такая переменная живёт, только пока функция работает. Следующий вызов начинает с чистого листа — счёт пропадёт. А свойство лежит в самом объекте функции и никуда не девается. Поэтому функция может копить в свойстве результаты своей работы:",
+    "eng": "Why not count in a variable inside the function? Because such a variable lives only while the function is running. The next call starts from a clean sheet — the count is lost. A property, though, sits in the function object itself and doesn’t go anywhere. So a function can collect the results of its work in a property:",
+    "ua": "А чому б не рахувати у змінній усередині функції? Бо така змінна живе, лише поки функція працює. Наступний виклик починає з чистого аркуша — лік пропаде. А властивість лежить у самому об’єкті функції й нікуди не дівається. Тому функція може накопичувати у властивості результати своєї роботи:"
+  },
+  "obj_6": {
+    "ru": "^^Функция с личным дневником. В отличие от нас, она записывает всё и ничего не приукрашивает.^^",
+    "eng": "^^A function with a diary of its own. Unlike us, it writes down everything and embellishes nothing.^^",
+    "ua": "^^Функція з особистим щоденником. На відміну від нас, вона записує все й нічого не прикрашає.^^"
+  },
+  "g_args": {
     "ru": "Объект arguments",
     "eng": "The arguments object",
     "ua": "Об’єкт arguments"
   },
-  "p5": {
-    "ru": "Функции JavaScript имеют встроенный объект **~⟦f0⟧~**.",
-    "eng": "JavaScript functions have a built-in object **~⟦f0⟧~**.",
-    "ua": "Функції JavaScript мають вбудований об’єкт **~⟦f0⟧~**."
+  "args_1": {
+    "ru": "Когда мы вызываем функцию, движок складывает всё, что мы передали в скобках, в объект **~arguments~**: первый аргумент — под индексом **~0~**, второй — под индексом **~1~**, и так далее. А в его свойство **~length~** записывает, сколько аргументов пришло. Поэтому функция может принять сколько угодно аргументов, даже если параметров у неё нет вовсе:",
+    "eng": "When we call a function, the engine puts everything we passed in the brackets into the **~arguments~** object: the first argument at index **~0~**, the second at index **~1~**, and so on. And into its **~length~** property it writes how many arguments came. So a function can take any number of arguments, even if it has no parameters at all:",
+    "ua": "Коли ми викликаємо функцію, рушій складає все, що ми передали в дужках, в об’єкт **~arguments~**: перший аргумент — під індексом **~0~**, другий — під індексом **~1~**, і так далі. А в його властивість **~length~** записує, скільки аргументів прийшло. Тому функція може прийняти скільки завгодно аргументів, навіть якщо параметрів у неї немає зовсім:"
   },
-  "p6": {
-    "ru": "У него есть свойство **~⟦f1⟧~**, как у массива.",
-    "eng": "It has a property **~⟦f1⟧~**, just like an array.",
-    "ua": "Він має властивість **~⟦f1⟧~**, як і масив."
+  "args_2": {
+    "ru": "Не путайте два **~length~**. **~pair.length~** — сколько параметров написано в объявлении функции. **~arguments.length~** — сколько аргументов передали в этом вызове.",
+    "eng": "Don’t mix up the two **~length~**s. **~pair.length~** is how many parameters are written in the function’s declaration. **~arguments.length~** is how many arguments were passed in this call.",
+    "ua": "Не плутайте два **~length~**. **~pair.length~** — скільки параметрів написано в оголошенні функції. **~arguments.length~** — скільки аргументів передали в цьому виклику."
   },
-  "p7": {
-    "ru": "Его элементы доступны по индексу, как и элементы массива.",
-    "eng": "Its elements are accessible by index, just like the elements of an array.",
-    "ua": "Його елементи доступні за індексом, як і елементи масиву."
+  "args_3": {
+    "ru": "![ico-20 warn] **~arguments~** только похож на массив: у него есть индексы и **~length~**. Но это не массив, и методов массива у него нет. Движок ищет в нём метод **~pop~**, не находит, получает **~undefined~** — а вызвать **~undefined~** нельзя:",
+    "eng": "![ico-20 warn] **~arguments~** only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets **~undefined~** — and **~undefined~** can’t be called:",
+    "ua": "![ico-20 warn] **~arguments~** лише схожий на масив: у нього є індекси й **~length~**. Але це не масив, і методів масиву в нього немає. Рушій шукає в ньому метод **~pop~**, не знаходить, отримує **~undefined~** — а викликати **~undefined~** не можна:"
   },
-  "p8": {
-    "ru": "![ico-20 warn] Однако это не массив.",
-    "eng": "![ico-20 warn] However, it is not an array.",
-    "ua": "![ico-20 warn] Однак це не масив."
+  "args_4": {
+    "ru": "Настоящий массив из него делает метод **~Array.from~** ◇◇ES6 (2015)◇◇: он принимает объект, похожий на массив, и возвращает новый массив с теми же элементами.",
+    "eng": "The method **~Array.from~** ◇◇ES6 (2015)◇◇ makes a real array out of it: it takes an array-like object and returns a new array with the same elements.",
+    "ua": "Справжній масив із нього робить метод **~Array.from~** ◇◇ES6 (2015)◇◇: він приймає об’єкт, схожий на масив, і повертає новий масив з тими самими елементами."
   },
-  "p9": {
-    "ru": "^^Поэтому к нему нельзя применить методы работы с массивами (**~⟦f2⟧~**, **~⟦f3⟧~** и т.д.)^^",
-    "eng": "^^Therefore, array methods (**~⟦f2⟧~**, **~⟦f3⟧~**, etc.) cannot be applied to it^^",
-    "ua": "^^Тому до нього не можна застосовувати методи роботи з масивами (**~⟦f2⟧~**, **~⟦f3⟧~** тощо)^^"
+  "args_5": {
+    "ru": "^^В старом коде встретите **~arguments.callee~** — ссылку на функцию, которая сейчас выполняется. Сегодня ею не пользуются: у функции есть имя, и к себе она обращается по нему, как **~greet~** и **~factorial~** выше.^^",
+    "eng": "^^In old code you’ll come across **~arguments.callee~**, a reference to the function that is running right now. Nobody uses it today: a function has a name and refers to itself by it, like **~greet~** and **~factorial~** above.^^",
+    "ua": "^^У старому коді трапиться **~arguments.callee~** — посилання на функцію, яка зараз виконується. Сьогодні ним не користуються: функція має ім’я і звертається до себе на нього, як **~greet~** і **~factorial~** вище.^^"
   },
-  "p10": {
-    "ru": "^^Его можно преобразовать в обычный массив с помощью метода  **~⟦f4⟧~**^^",
-    "eng": "^^It can be converted into a regular array using the **~⟦f4⟧~** method^^",
-    "ua": "^^Його можна перетворити на звичайний масив за допомогою методу **~⟦f4⟧~**^^"
+  "g_call": {
+    "ru": "Контекст вызова и this",
+    "eng": "The call context and this",
+    "ua": "Контекст виклику і this"
   },
-  "p11": {
-    "ru": "В объекте **~⟦f0⟧~**  находятся все аргументы, переданные функции при ее вызове.",
-    "eng": "The object **~⟦f0⟧~** contains all the arguments passed to the function when it was called.",
-    "ua": "В об’єкті **~⟦f0⟧~**  знаходяться всі аргументи, передані функції під час її виклику."
+  "call_1": {
+    "ru": "В уроке [Методы](methods) мы выяснили: если при вызове перед именем функции стоят объект и точка, этот объект — её хозяин. Если не стоят — хозяин глобальный объект **~window~**.",
+    "eng": "In the lesson [Methods](methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object **~window~**.",
+    "ua": "В уроці [Методи](methods) ми з’ясували: якщо під час виклику перед ім’ям функції стоять об’єкт і крапка, цей об’єкт — її господар. Якщо не стоять — господар глобальний об’єкт **~window~**."
   },
-  "p12": {
-    "ru": "Они будут доступны по индексу строго в том порядке, в каком они были переданы функции при вызове.",
-    "eng": "They will be accessible by index strictly in the order in which they were passed to the function when it was called.",
-    "ua": "Вони будуть доступні за індексом строго в тому порядку, в якому вони були передані функції під час виклику."
+  "call_2": {
+    "ru": "Представьте скорую помощь ![ico-30 ambulance]. Её вызывают то на одну улицу, то на другую. Приехав, бригада должна узнать, куда попала: какой этаж, есть ли лифт, кто заболел. Объект, на котором вызвали функцию, — это её адрес вызова, или **контекст вызова**.",
+    "eng": "Picture an ambulance ![ico-30 ambulance]. It is called now to one street, now to another. On arrival the crew has to find out where it is: which floor, whether there is a lift, who is ill. The object a function is called on is its call address, or **call context**.",
+    "ua": "Уявіть швидку допомогу ![ico-30 ambulance]. Її викликають то на одну вулицю, то на іншу. Приїхавши, бригада має дізнатися, куди потрапила: який поверх, чи є ліфт, хто захворів. Об’єкт, на якому викликали функцію, — це її адреса виклику, або **контекст виклику**."
   },
-  "p13": {
-    "ru": "У объекта **~⟦f0⟧~** есть свойство **_~⟦f5⟧~_** - ссылка на выполняемую функцию (функцию-\"хозяина\" объекта  ~⟦f0⟧~).",
-    "eng": "The object **~⟦f0⟧~** has a property **_~⟦f5⟧~_** – a reference to the function being executed (the ‘owner’ function of the object  ~⟦f0⟧~).",
-    "ua": "Об’єкт **~⟦f0⟧~** має властивість **_~⟦f5⟧~_** — посилання на функцію, що виконується (функцію-«господаря» об’єкта  ~⟦f0⟧~)."
+  "call_3": {
+    "ru": "А всё, что бригада везёт с собой — чемоданчик с лекарствами, инструменты, умения, — это **контекст исполнения**. О нём — в следующем разделе.",
+    "eng": "And everything the crew brings along — the medicine case, the tools, the skills — is the **execution context**. More on it in the next section.",
+    "ua": "А все, що бригада везе із собою, — валізка з ліками, інструменти, уміння, — це **контекст виконання**. Про нього — в наступному розділі."
   },
-  "p14": {
-    "ru": "^^Объявим функцию  **~⟦f6⟧~**:^^",
-    "eng": "^^Let’s declare the function **~⟦f6⟧~**:^^",
-    "ua": "^^Оголосимо функцію  **~⟦f6⟧~**:^^"
+  "call_4": {
+    "ru": "Узнать свой адрес функция может через ключевое слово **~this~**. Внутри функции **~this~** — объект, на котором её вызвали:",
+    "eng": "A function can find out its address through the keyword **~this~**. Inside a function, **~this~** is the object it was called on:",
+    "ua": "Дізнатися свою адресу функція може через ключове слово **~this~**. Усередині функції **~this~** — об’єкт, на якому її викликали:"
   },
-  "p15": {
-    "ru": "^^которая, если ей был передан аргумент, возвращает значение этого аргумента, в противном случае возвращает ссылку на саму себя.^^",
-    "eng": "^^which, if an argument is passed to it, returns the value of that argument; otherwise, it returns a reference to itself.^^",
-    "ua": "^^яка, якщо їй було передано аргумент, повертає значення цього аргументу, в іншому випадку повертає посилання на саму себе.^^"
+  "call_5": {
+    "ru": "Как движок читает **~flat.emergency()~**: находит переменную **~flat~**, в объекте — свойство **~emergency~**, видит в нём функцию и вызывает её. Перед точкой стоит **~flat~** — значит, в этом вызове **~this~** — это **~flat~**. И когда движок дойдёт до **~this.address~**, он возьмёт адрес из **~flat~**.",
+    "eng": "How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, the property **~emergency~** in the object, sees a function in it and calls it. **~flat~** stands before the dot — so in this call **~this~** is **~flat~**. And when the engine gets to **~this.address~**, it takes the address from **~flat~**.",
+    "ua": "Як рушій читає **~flat.emergency()~**: знаходить змінну **~flat~**, в об’єкті — властивість **~emergency~**, бачить у ній функцію й викликає її. Перед крапкою стоїть **~flat~** — отже, у цьому виклику **~this~** — це **~flat~**. І коли рушій дійде до **~this.address~**, він візьме адресу з **~flat~**."
   },
-  "p16": {
-    "ru": "^^Теперь вызовем эту функцию с параметром и без:^^",
-    "eng": "^^Now let’s call this function with and without a parameter:^^",
-    "ua": "^^Тепер викличемо цю функцію з параметром і без:^^"
+  "call_6": {
+    "ru": "^^Без **~this~** скорая знала бы всё о медицине и ничего — о том, куда ехать.^^",
+    "eng": "^^Without **~this~**, the ambulance would know everything about medicine and nothing about where to go.^^",
+    "ua": "^^Без **~this~** швидка знала б усе про медицину і нічого — про те, куди їхати.^^"
   },
-  "p17": {
-    "ru": "^^результат вызова функции без аргументов мы поместили в переменную  **~⟦f7⟧~**,^^",
-    "eng": "^^We have stored the result of calling the function without arguments in the variable  **~⟦f7⟧~**,^^",
-    "ua": "^^результат виклику функції без аргументів ми помістили в змінну  **~⟦f7⟧~**,^^"
+  "call_7": {
+    "ru": "Одна скорая ездит по разным адресам, и одна функция может работать на разных объектах. **~this~** каждый раз тот, кто стоит перед точкой. Даже функция может стоять перед точкой: она ведь тоже объект.",
+    "eng": "One ambulance goes to different addresses, and one function can work on different objects. **~this~** is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.",
+    "ua": "Одна швидка їздить різними адресами, і одна функція може працювати на різних об’єктах. **~this~** щоразу той, хто стоїть перед крапкою. Навіть функція може стояти перед крапкою: вона ж теж об’єкт."
   },
-  "p18": {
-    "ru": "^^а результат вызова с аргументом \"Привет!\" мы поместили в переменную  **~⟦f8⟧~**^^",
-    "eng": "^^and the result of calling it with the argument “Hello!” in the variable  **~⟦f8⟧~**^^",
-    "ua": "^^а результат виклику з аргументом «Привіт!» ми помістили в змінну  **~⟦f8⟧~**^^"
+  "call_8": {
+    "ru": "![ico-20 warn] Нет объекта с точкой перед именем — **~this~** будет **~window~**. Даже если функцию вызвали внутри метода:",
+    "eng": "![ico-20 warn] No object and dot before the name — **~this~** is **~window~**. Even when the function is called inside a method:",
+    "ua": "![ico-20 warn] Немає об’єкта з крапкою перед ім’ям — **~this~** буде **~window~**. Навіть якщо функцію викликали всередині методу:"
   },
-  "p19": {
-    "ru": "^^Теперь выведем в консоль переменные **~⟦f7⟧~** и **~⟦f8⟧~**^^",
-    "eng": "^^Now let’s print the variables **~⟦f7⟧~** and **~⟦f8⟧~** to the console^^",
-    "ua": "^^Тепер виведемо в консоль змінні **~⟦f7⟧~** та **~⟦f8⟧~**^^"
+  "call_9": {
+    "ru": "Метод **~say~** вызван так: **~human.say()~**. Перед точкой **~human~**, и в вызове **~say~** **~this~** — **~human~**. А **~inner~** вызвана просто по имени: **~inner()~**. Перед ней ни объекта, ни точки — значит, в вызове **~inner~** **~this~** — **~window~**. Где написан вызов, неважно. Важно только, что стоит перед точкой.",
+    "eng": "The method **~say~** is called like this: **~human.say()~**. **~human~** is before the dot, and in the call of **~say~**, **~this~** is **~human~**. But **~inner~** is called just by name: **~inner()~**. No object and no dot before it — so in the call of **~inner~**, **~this~** is **~window~**. Where the call is written doesn’t matter. All that matters is what stands before the dot.",
+    "ua": "Метод **~say~** викликано так: **~human.say()~**. Перед крапкою **~human~**, і у виклику **~say~** **~this~** — **~human~**. А **~inner~** викликано просто на ім’я: **~inner()~**. Перед нею ні об’єкта, ні крапки — отже, у виклику **~inner~** **~this~** — **~window~**. Де написано виклик, неважливо. Важливо лише, що стоїть перед крапкою."
   },
-  "p20": {
-    "ru": "^^в переменной **~⟦f7⟧~** находится точная копия функции **~⟦f6⟧~**^^",
-    "eng": "^^The variable **~⟦f7⟧~** contains an exact copy of the function **~⟦f6⟧~**^^",
-    "ua": "^^У змінній **~⟦f7⟧~** міститься точна копія функції **~⟦f6⟧~**^^"
-  },
-  "p21": {
-    "ru": "^^а в переменной **~⟦f8⟧~** - строка \"Привет!\"^^",
-    "eng": "^^and the variable **~⟦f8⟧~** contains the string “Hello!”^^",
-    "ua": "^^а в змінній **~⟦f8⟧~** — рядок «Привіт!»^^"
-  },
-  "p22": {
-    "ru": "^^Вызовем функцию **~⟦f7⟧~**:^^",
-    "eng": "^^Let’s call the function **~⟦f7⟧~**:^^",
-    "ua": "^^Викличемо функцію **~⟦f7⟧~**:^^"
-  },
-  "p23": {
-    "ru": "и получим строку 'До свидания!'",
-    "eng": "and we’ll get the string ‘Goodbye!’",
-    "ua": "і отримаємо рядок «До побачення!»"
-  },
-  "p24": {
-    "ru": "^^Объявим функцию, которая \"сама себя лечит\", т.е. сама добавляет себе свойства и методы:^^",
-    "eng": "^^Let’s declare a function that ‘heals itself’, i.e. adds its own properties and methods:^^",
-    "ua": "^^Оголосимо функцію, яка «сама себе лікує», тобто сама додає собі властивості та методи:^^"
-  },
-  "p25": {
-    "ru": "^^Теперь заставим ее создать себе парочку свойств:^^",
-    "eng": "^^Now let’s make it create a couple of properties for itself:^^",
-    "ua": "^^Тепер змусимо її створити собі кілька властивостей:^^"
-  },
-  "p26": {
-    "ru": "^^Ну, и для пущей убедительности заставим ее создать себе метод:^^",
-    "eng": "^^And, for good measure, let’s make it create a method for itself:^^",
-    "ua": "^^Ну, і для більшої переконливості змусимо її створити собі метод:^^"
-  },
-  "p27": {
-    "ru": "^^здесь мы передаем ей в качестве второго аргумента функцию^^",
-    "eng": "^^Here we pass a function to it as the second argument^^",
-    "ua": "^^тут ми передаємо їй як другий аргумент функцію^^"
-  },
-  "p28": {
-    "ru": "^^Теперь проверим, что эти свойства и метод появились у функции  **~⟦f9⟧~**^^",
-    "eng": "^^Now let’s check that these properties and the method have appeared in the function  **~⟦f9⟧~**^^",
-    "ua": "^^Тепер перевіримо, що ці властивості та метод з’явилися у функції  **~⟦f9⟧~**^^"
-  },
-  "p29": {
-    "ru": "^^Выведем в консоль свойства **~⟦f10⟧~** и **~⟦f11⟧~**   функции  **~⟦f9⟧~**  и вызовем ее метод  **~⟦f12⟧~**^^",
-    "eng": "^^Let’s print the properties **~⟦f10⟧~** and **~⟦f11⟧~** of the function **~⟦f9⟧~** to the console and call its method **~⟦f12⟧~**^^",
-    "ua": "^^Виведемо в консоль властивості **~⟦f10⟧~** і **~⟦f11⟧~**   функції  **~⟦f9⟧~**  та викличемо її метод  **~⟦f12⟧~**^^"
-  },
-  "p30": {
-    "ru": "^^Создадим функцию, которая \"накапливает\" результаты собственных вычислений^^",
-    "eng": "^^Let’s create a function that ‘accumulates’ the results of its own computations^^",
-    "ua": "^^Створимо функцію, яка «накопичує» результати власних обчислень^^"
-  },
-  "p31": {
-    "ru": "^^Пусть это будет функция, вычисляющая факториал числа^^",
-    "eng": "^^Let this be a function that calculates the factorial of a number^^",
-    "ua": "^^Нехай це буде функція, що обчислює факторіал числа^^"
-  },
-  "p32": {
-    "ru": "^^\"модифицируем\" ее следующим образом:^^",
-    "eng": "^^Let’s ‘modify’ it as follows:^^",
-    "ua": "^^«Модифікуємо» її наступним чином:^^"
-  },
-  "p33": {
-    "ru": "^^Вызовем ее с различными значениями аргумента и выведем в консоль значение свойства **~⟦f13⟧~**:^^",
-    "eng": "^^Let’s call it with different argument values and print the value of the **~⟦f13⟧~** property to the console:^^",
-    "ua": "^^Викличемо її з різними значеннями аргументу та виведемо в консоль значення властивості **~⟦f13⟧~**:^^"
-  },
-  "p34": {
-    "ru": "^^Получим массив ~⟦f14⟧~^^",
-    "eng": "^^We’ll get an array ~⟦f14⟧~^^",
-    "ua": "^^Отримаємо масив ~⟦f14⟧~^^"
-  },
-  "p35": {
-    "ru": "^^![ico-20 warn] Следующий пример лучше рассмотреть после изучения событий элементов DOM^^",
-    "eng": "^^![ico-20 warn] It’s best to look at the next example after studying DOM element events^^",
-    "ua": "^^![ico-20 warn] Наступний приклад краще розглянути після вивчення подій елементів DOM^^"
-  },
-  "p36": {
-    "ru": "^^В этом примере создаются анонимные функции, которые обрабатывают событие **~⟦f15⟧~**  кнопок^^",
-    "eng": "^^In this example, anonymous functions are created to handle the **~⟦f15⟧~** event of the buttons^^",
-    "ua": "^^У цьому прикладі створюються анонімні функції, які обробляють подію **~⟦f15⟧~**  кнопок^^"
-  },
-  "p37": {
-    "ru": "^^Каждая функция \"накапливает\" данные о времени клика на кнопке в массиве **~⟦f16⟧~**^^",
-    "eng": "^^Each function ‘accumulates’ data about the time the button was clicked in the array **~⟦f16⟧~**^^",
-    "ua": "^^Кожна функція «накопичує» дані про час кліка на кнопці в масиві **~⟦f16⟧~**^^"
-  },
-  "p38": {
-    "ru": "^^Модифицируем этот код:^^",
-    "eng": "^^Let’s modify this code:^^",
-    "ua": "^^Модифікуємо цей код:^^"
-  },
-  "p39": {
-    "ru": "^^Что теперь делает каждый обработчик клика на кнопке ?^^",
-    "eng": "^^What does each button-click handler do now?^^",
-    "ua": "^^Що тепер робить кожен обробник кліка на кнопці?^^"
-  },
-  "p40": {
-    "ru": "Вызываемый объект",
-    "eng": "The calling object",
-    "ua": "Об’єкт, що викликається"
-  },
-  "p41": {
-    "ru": "В этом смысле функцию можно сравнить с ![ico-30 ambulance]",
-    "eng": "In this sense, a function can be compared to ![ico-30 ambulance]",
-    "ua": "У цьому сенсі функцію можна порівняти з ![ico-30 ambulance]"
-  },
-  "p42": {
-    "ru": "Как и ![ico-20 ambulance], функция может перемещаться от одного объекта к другому (откуда она вызвана).",
-    "eng": "Just like ![ico-20 ambulance], a function can move from one object to another (from where it is called).",
-    "ua": "Як і ![ico-20 ambulance], функція може переміщатися від одного об’єкта до іншого (звідки вона викликана)."
-  },
-  "p43": {
-    "ru": "При этом объекты, вызывающие функцию, являются **контекстом вызова**.",
-    "eng": "In this context, the objects that call the function constitute the **call context**.",
-    "ua": "При цьому об’єкти, що викликають функцію, є **контекстом виклику**."
-  },
-  "p44": {
-    "ru": "Сама функция должна иметь \"инструменты\" для выполнения своей задачи в контексте вызова.",
-    "eng": "The function itself must have the ‘tools’ to carry out its task within the call context.",
-    "ua": "Сама функція повинна мати «інструменти» для виконання свого завдання в контексті виклику."
-  },
-  "p45": {
-    "ru": "Все эти инструменты, не относящиеся к контексту вызова, а находящиеся исключительно в распоряжении функции, относятся к **контексту исполнения**.",
-    "eng": "All these tools, which do not belong to the call context but are exclusively at the function’s disposal, belong to the **execution context**.",
-    "ua": "Усі ці інструменти, що не належать до контексту виклику, а перебувають виключно у розпорядженні функції, належать до **контексту виконання**."
-  },
-  "p46": {
-    "ru": "Итак, куда поедет ![ico-20 ambulance] - это **контекст вызова**.",
-    "eng": "So, where will the ![ico-20 ambulance] go? That is the **call context**.",
-    "ua": "Отже, куди поїде ![ico-20 ambulance] — це **контекст виклику**."
-  },
-  "p47": {
-    "ru": "Что находится внутри ![ico-20 ambulance] - это **контекст исполнения**.",
-    "eng": "What is inside the ![ico-20 ambulance] is the **execution context**.",
-    "ua": "Те, що знаходиться всередині ![ico-20 ambulance] — це **контекст виконання**."
-  },
-  "p48": {
+  "g_exec": {
     "ru": "Контекст исполнения",
-    "eng": "Execution context",
+    "eng": "The execution context",
     "ua": "Контекст виконання"
   },
-  "p49": {
-    "ru": "| **свойства** ^^(переменные)^^ | **методы** ^^(функции)^^ |",
-    "eng": "| **properties** ^^(variables)^^ | **methods** ^^(functions)^^ |",
-    "ua": "| **властивості** ^^(змінні)^^ | **методи** ^^(функції)^^ |"
-  },
-  "p50": {
-    "ru": "| ^^комплект инструментов, медикаментов, перевязочных матералов, различные приборы (капельницы, дефибриллятор, аппарат искусственного дыхания и т.д.)^^ | ^^профессиональные навыки персонала машины скорой помощи (могут сделать укол, поставить капельницу, применить дефибриллятор, перенести больного на носилках и т.д.)^^ |",
-    "eng": "| ^^a kit containing instruments, medicines, dressings and various devices (drip stands, a defibrillator, a ventilator, etc.) ^^ | ^^the professional skills of the ambulance crew (they can administer injections, set up an IV drip, use a defibrillator, transfer a patient on a stretcher, etc.)^^ |",
-    "ua": "| ^^набір інструментів, медикаментів, перев’язувальних матеріалів, різних приладів (крапельниці, дефібрилятор, апарат штучного дихання тощо) ^^ | ^^професійні навички персоналу машини швидкої допомоги (можуть зробити укол, поставити крапельницю, застосувати дефібрилятор, перенести хворого на ношах тощо)^^ |"
-  },
-  "p51": {
-    "ru": "^^Все это функция ![ico-20 ambulance] возит с собой^^",
-    "eng": "^^All of this is carried by the ![ico-20 ambulance]^^",
-    "ua": "^^Все це функція ![ico-20 ambulance] везе з собою^^"
-  },
-  "p52": {
-    "ru": "^^• конкретные условия (частный дом, квартира в многоэтажке, наличие или отсутствие лифта, водопровода и т.д.)^^",
-    "eng": "^^• specific conditions (detached house, flat in a block of flats, presence or absence of a lift, running water, etc.)^^",
-    "ua": "^^• конкретні умови (приватний будинок, квартира у багатоповерхівці, наявність або відсутність ліфта, водопроводу тощо)^^"
-  },
-  "p53": {
-    "ru": "^^• конкретный больной с конкретными симптомами, возрастом, историей болезни, характером и т.д.^^",
-    "eng": "^^• a specific patient with specific symptoms, age, medical history, personality, etc.^^",
-    "ua": "^^• конкретний хворий із конкретними симптомами, віком, історією хвороби, характером тощо^^"
-  },
-  "p54": {
-    "ru": "Контекст вызова - это **объект**.",
-    "eng": "The call context is an **object**.",
-    "ua": "Контекст виклику — це **об’єкт**."
-  },
-  "p55": {
-    "ru": "Обычно при вызове функции имя этого объекта стоит перед именем функции, и отделено от него точкой:",
-    "eng": "Usually, when a function is called, the name of this object precedes the function name and is separated from it by a full stop:",
-    "ua": "Зазвичай під час виклику функції ім’я цього об’єкта стоїть перед ім’ям функції й відокремлене від нього крапкою:"
-  },
-  "p56": {
-    "ru": "Как правило, если имя объекта перед именем функции не указано, то контекстом вызова функции является глобальный объект **~⟦f17⟧~**.",
-    "eng": "As a rule, if the object name is not specified before the function name, the context of the function call is the global object **~⟦f17⟧~**.",
-    "ua": "Як правило, якщо ім’я об’єкта перед ім’ям функції не вказано, то контекстом виклику функції є глобальний об’єкт **~⟦f17⟧~**."
-  },
-  "p57": {
-    "ru": "^^Исключение составляют функции, контекст вызова которых установлен с помощью метода ~⟦f18⟧~.^^",
-    "eng": "^^The exception to this are functions whose call context is set using the ~⟦f18⟧~ method.^^",
-    "ua": "^^Виняток становлять функції, контекст виклику яких встановлюється за допомогою методу ~⟦f18⟧~.^^"
-  },
-  "p58": {
-    "ru": "![ico-20 warn] Отсюда следует, что все функции JS являются методами",
-    "eng": "![ico-20 warn] It follows from this that all JS functions are methods",
-    "ua": "![ico-20 warn] Звідси випливає, що всі функції JS є методами"
-  },
-  "p59": {
-    "ru": "Если объект (\"хозяин\" метода) не указан, подразумевается глобальный объект",
-    "eng": "If the object (the method’s ‘owner’) is not specified, the global object is implied",
-    "ua": "Якщо об’єкт («господар» методу) не вказано, мається на увазі глобальний об’єкт"
-  },
-  "p60": {
-    "ru": "^^Объявим три функции:^^",
-    "eng": "^^Let’s declare three functions:^^",
-    "ua": "^^Оголосимо три функції:^^"
-  },
-  "p61": {
-    "ru": "^^Все три функции объявлены в глобальном контексте, то есть они являются методами глобального объекта **~⟦f17⟧~**.^^",
-    "eng": "^^All three functions are declared in the global context; that is, they are methods of the global object **~⟦f17⟧~**.^^",
-    "ua": "^^Усі три функції оголошені в глобальному контексті, тобто вони є методами глобального об’єкта **~⟦f17⟧~**.^^"
-  },
-  "p62": {
-    "ru": "^^Как мы уже знаем, можно обращаться к свойствам объекта как к элементам ассициативного массива.^^",
-    "eng": "^^As we already know, we can access an object’s properties as if they were elements of an associative array.^^",
-    "ua": "^^Як ми вже знаємо, можна звертатися до властивостей об’єкта як до елементів асоціативного масиву.^^"
-  },
-  "p63": {
-    "ru": "^^Тогда конструкция:^^",
-    "eng": "^^Then the construct:^^",
-    "ua": "^^Тоді конструкція:^^"
-  },
-  "p64": {
-    "ru": "^^вернет нам функцию  **~⟦f19⟧~**, которая является свойством (методом) глобального объекта **~⟦f17⟧~**.^^",
-    "eng": "^^This will return the function **~⟦f19⟧~**, which is a property (method) of the global object **~⟦f17⟧~**.^^",
-    "ua": "^^поверне нам функцію  **~⟦f19⟧~**, яка є властивістю (методом) глобального об’єкта **~⟦f17⟧~**.^^"
-  },
-  "p65": {
-    "ru": "^^Для вызова этой функции не хватает только круглых скобок:^^",
-    "eng": "^^The only thing missing to call this function is the round brackets:^^",
-    "ua": "^^Для виклику цієї функції бракує лише круглих дужок:^^"
-  },
-  "p66": {
-    "ru": "^^Используя этот факт, мы можем вызывать функцию, имя которой нам передано в переменной типа \"_string_\":^^",
-    "eng": "^^Using this fact, we can call a function whose name is passed to us in a variable of type “_string_”:^^",
-    "ua": "^^Використовуючи цей факт, ми можемо викликати функцію, ім’я якої нам передано у змінній типу «_string_»:^^"
-  },
-  "p67": {
-    "ru": "Ссылка на контекст вызова",
-    "eng": "Reference to the call context",
-    "ua": "Посилання на контекст виклику"
-  },
-  "p68": {
-    "ru": "При вызове бригады скорой помощи она получает ссылку на объект вызова.",
-    "eng": "When an ambulance crew is called out, they receive a reference to the call object.",
-    "ua": "Під час виклику бригади швидкої допомоги вона отримує посилання на об’єкт виклику."
-  },
-  "p69": {
-    "ru": "Бригаде нужно знать, куда ехать, симптомы больного, возраст и т.д.",
-    "eng": "The crew needs to know where to go, the patient’s symptoms, their age, etc.",
-    "ua": "Бригаді потрібно знати, куди їхати, симптоми хворого, вік тощо."
-  },
-  "p70": {
-    "ru": "Точно так же функция должна иметь доступ к объекту, который ее вызывает, его свойствам, которые могут быть необходимы для нормальной работы функции.",
-    "eng": "Similarly, a function must have access to the object that calls it, and to its properties, which may be necessary for the function to work properly.",
-    "ua": "Точно так само функція повинна мати доступ до об’єкта, який її викликає, та до його властивостей, які можуть бути необхідними для нормальної роботи функції."
-  },
-  "p71": {
-    "ru": "Внутри функции ключевое слово  **~⟦f20⟧~** является ссылкой на объект, в контексте которого вызвана функция (т.е. на контекст вызова).",
-    "eng": "Within a function, the keyword **~⟦f20⟧~** is a reference to the object in whose context the function is called (i.e. the call context).",
-    "ua": "Усередині функції ключове слово **~⟦f20⟧~** є посиланням на об’єкт, у контексті якого викликано функцію (тобто на контекст виклику)."
-  },
-  "p72": {
-    "ru": "![ico-25 cap] Например, для функции ![ico-20 ambulance]",
-    "eng": "![ico-25 cap] For example, for the function ![ico-20 ambulance]",
-    "ua": "![ico-25 cap] Наприклад, для функції ![ico-20 ambulance]"
-  },
-  "p73": {
-    "ru": "^^![ico-20 green-ok] this.адрес^^",
-    "eng": "^^![ico-20 green-ok] this.address^^",
-    "ua": "^^![ico-20 green-ok] this.адреса^^"
-  },
-  "p74": {
-    "ru": "^^![ico-20 green-ok] this.этаж^^",
-    "eng": "^^![ico-20 green-ok] this.floor^^",
-    "ua": "^^![ico-20 green-ok] this.поверх^^"
-  },
-  "p75": {
-    "ru": "^^![ico-20 green-ok] this.квартира^^",
-    "eng": "^^![ico-20 green-ok] this.flat^^",
-    "ua": "^^![ico-20 green-ok] this.квартира^^"
-  },
-  "p76": {
-    "ru": "^^![ico-20 green-ok] this.больной.имя^^",
-    "eng": "^^![ico-20 green-ok] this.patient.name^^",
-    "ua": "^^![ico-20 green-ok] this.хворий.ім’я^^"
-  },
-  "p77": {
-    "ru": "^^![ico-20 green-ok] this.больной.возраст^^",
-    "eng": "^^![ico-20 green-ok] this.patient.age^^",
-    "ua": "^^![ico-20 green-ok] this.хворий.вік^^"
-  },
-  "p78": {
-    "ru": "^^![ico-20 green-ok] this.больной.симптомы^^",
-    "eng": "^^![ico-20 green-ok] this.patient.symptoms^^",
-    "ua": "^^![ico-20 green-ok] this.хворий.симптоми^^"
-  },
-  "p79": {
-    "ru": "^^Если бы не  **~⟦f20⟧~**, вряд ли функция могла бы помочь \"больному\" ![ico-20 smile].^^",
-    "eng": "^^If it weren’t for  **~⟦f20⟧~**, the function would hardly be able to help the ‘patient’ ![ico-20 smile].^^",
-    "ua": "^^Якби не  **~⟦f20⟧~**, навряд чи функція могла б допомогти «хворому» ![ico-20 smile].^^"
-  },
-  "p80": {
-    "ru": "Контекст исполнения",
-    "eng": "Execution context",
-    "ua": "Контекст виконання"
-  },
-  "p81": {
-    "ru": "![ico-20 warn] Каждый вызов функции приводит к созданию нового контекста выполнения.",
-    "eng": "![ico-20 warn] Every function call results in the creation of a new execution context.",
-    "ua": "![ico-20 warn] Кожен виклик функції призводить до створення нового контексту виконання."
-  },
-  "p82": {
-    "ru": "Создание контекста выполнения происходит до начала выполнения кода.",
-    "eng": "The execution context is created before the code begins to run.",
-    "ua": "Створення контексту виконання відбувається до початку виконання коду."
-  },
-  "p83": {
-    "ru": "При каждом возврате (**~⟦f21⟧~**) происходит выход из контекста выполнения.",
-    "eng": "Each return (**~⟦f21⟧~**) exits the execution context.",
-    "ua": "При кожному поверненні (**~⟦f21⟧~**) відбувається вихід із контексту виконання."
-  },
-  "p84": {
-    "ru": "Пока выполнение функции не завершено, ее контекст будет активным.",
-    "eng": "Until the function has finished executing, its context will remain active.",
-    "ua": "Поки виконання функції не завершено, її контекст залишатиметься активним."
-  },
-  "p85": {
-    "ru": "Поскольку функции могут вызывать друг друга, их контекст помещается в стек.",
-    "eng": "As functions can call one another, their context is placed on a stack.",
-    "ua": "Оскільки функції можуть викликати одна одну, їхній контекст розміщується у стеку."
-  },
-  "p86": {
-    "ru": "^^(очередь: последним пришел - первым ушел)^^",
-    "eng": "^^(last-in, first-out)^^",
-    "ua": "^^(черга: хто прийшов останнім — той пішов першим)^^"
-  },
-  "p87": {
-    "ru": "Верхним в этом стеке всегда будет текущий контекст исполнения.",
-    "eng": "The top of this stack will always be the current execution context.",
-    "ua": "Найвищим у цьому стеку завжди буде поточний контекст виконання."
-  },
-  "p88": {
-    "ru": "Что же будет в этом контексте?",
-    "eng": "So what will be in this context?",
-    "ua": "Що ж буде в цьому контексті?"
-  },
-  "p89": {
-    "ru": "^^Когда происходит вызов функции, она активируется.^^",
-    "eng": "^^When a function is called, it is activated.^^",
-    "ua": "^^Коли відбувається виклик функції, вона активується.^^"
-  },
-  "p90": {
-    "ru": "^^Ей нужно где-то безопасно \"разместить\" свои данные, с которыми она будет работать.^^",
-    "eng": "^^It needs somewhere safe to ‘store’ the data it will be working with.^^",
-    "ua": "^^Їй потрібно десь безпечно «розмістити» свої дані, з якими вона працюватиме.^^"
-  },
-  "p91": {
-    "ru": "^^Кроме аргументов, которые она получит при вызове, у нее могут быть свои внутренние данные, которые нужны для временного хранения промежуточных результатов вычислений.^^",
-    "eng": "^^In addition to the arguments it receives when called, it may have its own internal data, which is needed for the temporary storage of intermediate calculation results.^^",
-    "ua": "^^Окрім аргументів, які вона отримає під час виклику, вона може мати власні внутрішні дані, необхідні для тимчасового зберігання проміжних результатів обчислень.^^"
-  },
-  "p92": {
-    "ru": "При вызове функции создается объект, содержащий все необходимые переменные.",
-    "eng": "When a function is called, an object is created containing all the necessary variables.",
-    "ua": "Під час виклику функції створюється об’єкт, що містить усі необхідні змінні."
-  },
-  "p93": {
-    "ru": "Этот объект в спецификации языка называется **~⟦f22⟧~.**",
-    "eng": "In the language specification, this object is called **~⟦f22⟧~.**",
-    "ua": "Цей об’єкт у специфікації мови називається **~⟦f22⟧~.**"
-  },
-  "p94": {
-    "ru": "~⟦f23⟧~ содержит аргументы функции и все объявленные внутри функции переменные (включая функции).",
-    "eng": "~⟦f23⟧~ contains the function’s arguments and all variables declared within the function (including functions).",
-    "ua": "~⟦f23⟧~ містить аргументи функції та всі змінні, оголошені всередині функції (включно з функціями)."
-  },
-  "p95": {
-    "ru": "^^поэтому его еще называют _объектом переменных_ или _объектом активации_.^^",
-    "eng": "^^It is therefore also referred to as a _variable object_ or an _activation object_.^^",
-    "ua": "^^Тому його ще називають _об’єктом змінних_ або _об’єктом активації_.^^"
-  },
-  "p96": {
-    "ru": "^^Таким образом, объект активации можно сравнить со шкафчиком для хранения \"личных вещей\" функции.^^",
-    "eng": "^^Thus, the activation object can be likened to a locker for storing the function’s ‘personal belongings’.^^",
-    "ua": "^^Таким чином, об’єкт активації можна порівняти з шафкою для зберігання «особистих речей» функції.^^"
-  },
-  "p97": {
-    "ru": "^^![ico-20 warn] Получить доступ к объекту активации невозможно.^^",
-    "eng": "^^![ico-20 warn] It is not possible to access the activation object.^^",
-    "ua": "^^![ico-20 warn] Отримати доступ до об’єкта активації неможливо.^^"
-  },
-  "p98": {
-    "ru": "Итак, после вызова функции:",
-    "eng": "So, after a function is called:",
-    "ua": "Отже, після виклику функції:"
-  },
-  "p99": {
-    "ru": "| ** 1** |   | **Формируется контекст исполнения**                      |",
-    "eng": "| ** 1** |   | **The execution context is formed**                      |",
-    "ua": "| ** 1** |   | **Формується контекст виконання**                      |"
-  },
-  "p100": {
-    "ru": "|        | • | ^^создается объект активации ( ~⟦f23⟧~ )^^ |",
-    "eng": "|        | • | ^^An activation object ( ~⟦f23⟧~ ) is created^^            |",
-    "ua": "|        | • | ^^створюється об’єкт активації ( ~⟦f23⟧~ )^^ |"
-  },
-  "p101": {
-    "ru": "|        | • | ^^определяется область видимости^^                       |",
-    "eng": "|        | • | ^^The scope is defined^^                                 |",
-    "ua": "|        | • | ^^визначається область видимості^^                       |"
-  },
-  "p102": {
-    "ru": "|        | • | ^^устанавливается значение **~⟦f20⟧~**^^                  |",
-    "eng": "|        | • | ^^The value **~⟦f20⟧~** is set^^                           |",
-    "ua": "|        | • | ^^встановлюється значення **~⟦f20⟧~**^^                  |"
-  },
-  "p103": {
-    "ru": "| ** 2** |   | **Код интерпретируется и выполняется**                   |",
-    "eng": "| ** 2** |   | **The code is interpreted and executed**                 |",
-    "ua": "| ** 2** |   | **Код інтерпретується та виконується**                   |"
-  },
-  "p104": {
-    "ru": "![ico-20 warn] Обратите внимание на тот факт, что объявления всех внутренних переменных и вложенных функций происходит раньше, чем код начинает выполняться, независимо от порядка их появления в коде.",
-    "eng": "![ico-20 warn] Please note that all internal variables and nested functions are declared before the code begins to execute, regardless of the order in which they appear in the code.",
-    "ua": "![ico-20 warn] Зверніть увагу на те, що оголошення всіх внутрішніх змінних та вкладених функцій відбувається раніше, ніж код починає виконуватися, незалежно від порядку їх появи в коді."
-  },
-  "p105": {
-    "ru": "![ico-20 warn] А вот присвоение переменным значений происходит, когда код начинает выполняться.",
-    "eng": "![ico-20 warn] However, variables are assigned values when the code begins to execute.",
-    "ua": "![ico-20 warn] А ось присвоєння змінним значень відбувається, коли код починає виконуватися."
-  },
-  "p106": {
-    "ru": "Это приводит к \"поднятию\" (**hoisting**) объявлений переменных и функций.",
-    "eng": "This leads to the **hoisting** of variable and function declarations.",
-    "ua": "Це призводить до «підняття» (**hoisting**) оголошень змінних і функцій."
-  },
-  "p107": {
-    "ru": "^^Хотя объявление переменных  **_~⟦f24⟧~_** и **_~⟦f25⟧~_** стоит в коде после оператора ~⟦f21⟧~, при формировании контекста исполнения на первом этапе будет формироваться объект активации (Lexical Environment), и все переменные, объявленные внутри функции, будут включены в этот объект.^^",
-    "eng": "^^Although the variable declarations **_~⟦f24⟧~_** and **_~⟦f25⟧~_** appear in the code after the ~⟦f21⟧~ statement, when the execution context is formed in the first stage, an activation object (Lexical Environment) will be created, and all variables declared within the function will be included in this object.^^",
-    "ua": "^^Хоча оголошення змінних  **_~⟦f24⟧~_** та **_~⟦f25⟧~_** розміщене в коді після оператора ~⟦f21⟧~, під час формування контексту виконання на першому етапі формуватиметься об’єкт активації (Lexical Environment), і всі змінні, оголошені всередині функції, будуть включені до цього об’єкта.^^"
-  },
-  "p108": {
-    "ru": "^^Таким образом, объявление переменных **_~⟦f24⟧~_** и **_~⟦f25⟧~_** \"поднимется\" (произойдет до начала выполнения кода функции).^^",
-    "eng": "^^Thus, the declaration of the variables **_~⟦f24⟧~_** and **_~⟦f25⟧~_** will be ‘hoisted’ (it will take place before the function’s code begins to execute).^^",
-    "ua": "^^Таким чином, оголошення змінних **_~⟦f24⟧~_** та **_~⟦f25⟧~_** «підніметься» (відбудеться до початку виконання коду функції).^^"
-  },
-  "p109": {
-    "ru": "^^Но присваивание значений происходит уже на втором этапе, и код будет выполняться последовательно, то есть на момент исполнения кода.^^",
-    "eng": "^^However, value assignment takes place during the second phase, and the code will be executed sequentially, that is, at the time the code is executed.^^",
-    "ua": "^^Але присвоєння значень відбувається вже на другому етапі, і код виконуватиметься послідовно, тобто на момент виконання коду.^^"
-  },
-  "p110": {
-    "ru": "^^значение переменной  **_~⟦f24⟧~_**  еще не будет определено, поэтому в консоли будет ~⟦f26⟧~.^^",
-    "eng": "^^The value of the variable **_~⟦f24⟧~_** will not yet have been determined, so the console will display ~⟦f26⟧~.^^",
-    "ua": "^^значення змінної  **_~⟦f24⟧~_**  ще не буде визначено, тому в консолі буде ~⟦f26⟧~.^^"
-  },
-  "p111": {
-    "ru": "^^Аналогично, на момент выполнения кода^^",
-    "eng": "^^Similarly, at the time the code is executed^^",
-    "ua": "^^Аналогічно, на момент виконання коду^^"
-  },
-  "p112": {
-    "ru": "^^значение переменной  **_~⟦f24⟧~_**  будет  ~⟦f26⟧~, поэтому результатом операции присваивания будет  **~⟦f27⟧~**,  что и выдаст в консоль код.^^",
-    "eng": "^^the value of the variable  **_~⟦f24⟧~_**  will be  ~⟦f26⟧~, so the result of the assignment operation will be  **~⟦f27⟧~**,  which is what the code will output to the console.^^",
-    "ua": "^^значення змінної  **_~⟦f24⟧~_**  буде  ~⟦f26⟧~, тому результатом операції присвоєння буде  **~⟦f27⟧~**,  що й видасть у консоль код.^^"
-  },
-  "p113": {
-    "ru": "^^После этого будет выполнен код^^",
-    "eng": "^^After that, the code will be executed^^",
-    "ua": "^^Після цього буде виконано код^^"
-  },
-  "p114": {
-    "ru": "^^Переменные **_~⟦f24⟧~_** и **_~⟦f25⟧~_** получат значения.^^",
-    "eng": "^^The variables **_~⟦f24⟧~_** and **_~⟦f25⟧~_** will be assigned values.^^",
-    "ua": "^^Змінні **_~⟦f24⟧~_** та **_~⟦f25⟧~_** отримають значення.^^"
-  },
-  "p115": {
-    "ru": "^^Поэтому функция вернет значение **25**.^^",
-    "eng": "^^Therefore, the function will return the value **25**.^^",
-    "ua": "^^Тому функція поверне значення **25**.^^"
-  },
-  "p116": {
-    "ru": "^^Присваивание значений^^",
-    "eng": "^^Value assignment^^",
-    "ua": "^^Присвоєння значень^^"
-  },
-  "p117": {
-    "ru": "^^не произойдет, поскольку выход из контекста выполнения будет раньше этого кода.^^",
-    "eng": "^^will not take place, as the execution context will be exited before this code is reached.^^",
-    "ua": "^^не відбудеться, оскільки вихід із контексту виконання відбудеться раніше, ніж цей код.^^"
-  },
-  "p118": {
-    "ru": "^^В этом случае объявление функции  **~⟦f28⟧~**  попадет в _Lexical Environment_ функции  **~⟦f29⟧~** на этапе создания ее контекста выполнения, и не затронет переменную  **~⟦f28⟧~**,  объявленную в глобальном контексте.^^",
-    "eng": "^^In this case, the declaration of the function  **~⟦f28⟧~**  will be included in the _Lexical Environment_ of the function  **~⟦f29⟧~** during the creation of its execution context, and will not affect the variable  **~⟦f28⟧~**,  which is declared in the global context.^^",
-    "ua": "^^У цьому випадку оголошення функції  **~⟦f28⟧~**  потрапить у _Lexical Environment_ функції  **~⟦f29⟧~** на етапі створення її контексту виконання і не торкнеться змінної  **~⟦f28⟧~**,  оголошеної в глобальному контексті.^^"
-  },
-  "p119": {
-    "ru": "^^Это будут разные переменные,  хотя идентификаторы у них совпадают.^^",
-    "eng": "^^These will be different variables,  even though their identifiers are the same.^^",
-    "ua": "^^Це будуть різні змінні,  хоча їхні ідентифікатори збігаються.^^"
-  },
-  "p120": {
-    "ru": "^^Поэтому  в результате в консоли будет ** 5**.^^",
-    "eng": "^^Therefore,  the console will ultimately display ** 5**.^^",
-    "ua": "^^Тому  у результаті в консолі буде ** 5**.^^"
-  },
-  "p121": {
+  "exec_1": {
+    "ru": "Чемоданчик скорой — хорошая картинка для **~this~**. А чтобы понять, как функция обращается с переменными, нам пригодится другая картинка — **комната**.",
+    "eng": "The ambulance’s case is a good picture for **~this~**. But to understand how a function deals with variables, another picture will serve us better — a **room**.",
+    "ua": "Валізка швидкої — гарна картинка для **~this~**. А щоб зрозуміти, як функція поводиться зі змінними, нам знадобиться інша картинка — **кімната**."
+  },
+  "exec_2": {
+    "ru": "Код функции — это чертёж комнаты. Пока функцию не вызвали, комнаты нет, есть только чертёж. Каждый вызов — и движок строит по чертежу новую комнату. Эта комната и называется **контекстом исполнения**. Функция закончила работу — движок комнату разбирает. Вызвали снова — строит новую, пустую. Вот почему переменная внутри **~greet~** не смогла бы считать вызовы: у каждого вызова своя новая комната.",
+    "eng": "A function’s code is the blueprint of a room. Until the function is called there is no room, only the blueprint. With every call the engine builds a new room from the blueprint. That room is what we call an **execution context**. When the function finishes, the engine pulls the room down. Call it again — and it builds a new, empty one. That is why a variable inside **~greet~** couldn’t count the calls: every call gets a new room of its own.",
+    "ua": "Код функції — це креслення кімнати. Поки функцію не викликали, кімнати немає, є лише креслення. Кожен виклик — і рушій будує за кресленням нову кімнату. Ця кімната й називається **контекстом виконання**. Функція закінчила роботу — рушій кімнату розбирає. Викликали знову — будує нову, порожню. Ось чому змінна всередині **~greet~** не змогла б рахувати виклики: кожен виклик має власну нову кімнату."
+  },
+  "exec_3": {
+    "ru": "Что в комнате:",
+    "eng": "What is in the room:",
+    "ua": "Що в кімнаті:"
+  },
+  "exec_4": {
+    "ru": "![ico-20 green-ok] **коробки с переменными**: параметры (в них сразу лежат аргументы), **~arguments~**, переменные **~var~** и функции, объявленные внутри;",
+    "eng": "![ico-20 green-ok] **boxes with the variables**: the parameters (holding the arguments from the start), **~arguments~**, the **~var~** variables and the functions declared inside;",
+    "ua": "![ico-20 green-ok] **коробки зі змінними**: параметри (у них одразу лежать аргументи), **~arguments~**, змінні **~var~** і функції, оголошені всередині;"
+  },
+  "exec_5": {
+    "ru": "![ico-20 green-ok] **стеклянные стены**: сквозь них видно комнату снаружи — ту, где функция написана в коде (об этом — в разделе «Область видимости»);",
+    "eng": "![ico-20 green-ok] **glass walls**: through them you can see the room outside — the one where the function is written in the code (more on this in the section “Scope”);",
+    "ua": "![ico-20 green-ok] **скляні стіни**: крізь них видно кімнату назовні — ту, де функцію написано в коді (про це — в розділі «Область видимості»);"
+  },
+  "exec_6": {
+    "ru": "![ico-20 green-ok] **табличка this**: на каком объекте функцию вызвали.",
+    "eng": "![ico-20 green-ok] **the this plate**: which object the function was called on.",
+    "ua": "![ico-20 green-ok] **табличка this**: на якому об’єкті функцію викликали."
+  },
+  "exec_7": {
+    "ru": "^^В книгах и спецификации вы встретите другие слова. Список коробок называют **Environment Record** (запись окружения), а коробки вместе со стеклом наружу — **Lexical Environment** (лексическое окружение). В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в комнату можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [практике XSS](practice-with-XSS).^^",
+    "eng": "^^In books and in the specification you’ll meet other words. The list of boxes is called an **Environment Record**, and the boxes together with the glass looking out a **Lexical Environment**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the room in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [XSS practice](practice-with-XSS).^^",
+    "ua": "^^У книжках і специфікації трапляться інші слова. Список коробок називають **Environment Record** (запис оточення), а коробки разом зі склом назовні — **Lexical Environment** (лексичне оточення). У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути до кімнати можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [практиці XSS](practice-with-XSS).^^"
+  },
+  "exec_8": {
+    "ru": "Движок работает с комнатой в два шага:",
+    "eng": "The engine deals with the room in two steps:",
+    "ua": "Рушій працює з кімнатою у два кроки:"
+  },
+  "exec_9": {
+    "ru": "Движок строит комнату и расставляет коробки. Параметры сразу получают аргументы. Функции, объявленные через **~function~**, попадают в комнату сразу готовыми. А для каждой переменной **~var~** движок ставит пустую коробку с её именем: значение пока **~undefined~**. Ни одна строка тела ещё не выполнена.",
+    "eng": "The engine builds the room and sets out the boxes. The parameters get the arguments straight away. Functions declared with **~function~** go into the room ready-made. And for every **~var~** variable the engine puts out an empty box with its name: its value is **~undefined~** for now. Not a single line of the body has run yet.",
+    "ua": "Рушій будує кімнату й розставляє коробки. Параметри одразу отримують аргументи. Функції, оголошені через **~function~**, потрапляють до кімнати одразу готовими. А для кожної змінної **~var~** рушій ставить порожню коробку з її ім’ям: значення поки **~undefined~**. Жоден рядок тіла ще не виконано."
+  },
+  "exec_10": {
+    "ru": "Движок выполняет тело строка за строкой. Только теперь коробки наполняются: каждое присваивание кладёт в свою коробку значение.",
+    "eng": "The engine runs the body line by line. Only now do the boxes fill up: every assignment puts a value into its box.",
+    "ua": "Рушій виконує тіло рядок за рядком. Тільки тепер коробки наповнюються: кожне присвоєння кладе у свою коробку значення."
+  },
+  "hoist_1": {
+    "ru": "Шаг 1 случается **до** первой строки тела. Поэтому переменной можно воспользоваться раньше, чем движок дошёл до её объявления: коробка уже стоит, просто пустая.",
+    "eng": "Step 1 happens **before** the first line of the body. That’s why a variable can be used before the engine has reached its declaration: the box is already there, just empty.",
+    "ua": "Крок 1 відбувається **до** першого рядка тіла. Тому змінною можна скористатися раніше, ніж рушій дійшов до її оголошення: коробка вже стоїть, просто порожня."
+  },
+  "hoist_2": {
+    "ru": "Вот как движок прочитал **~snack()~**:",
+    "eng": "Here is how the engine read **~snack()~**:",
+    "ua": "Ось як рушій прочитав **~snack()~**:"
+  },
+  "snack_step_1": {
+    "ru": "Шаг 1: движок строит комнату **~snack~**, находит в теле **~var fruit~** и ставит пустую коробку **~fruit~**.",
+    "eng": "Step 1: the engine builds the room **~snack~**, finds **~var fruit~** in the body and puts out an empty box **~fruit~**.",
+    "ua": "Крок 1: рушій будує кімнату **~snack~**, знаходить у тілі **~var fruit~** і ставить порожню коробку **~fruit~**."
+  },
+  "snack_step_2": {
+    "ru": "Строка 2, **~console.log(fruit)~**: движок ищет **~fruit~** — коробка есть, но пустая. Выводит **~undefined~**.",
+    "eng": "Line 2, **~console.log(fruit)~**: the engine looks for **~fruit~** — the box is there, but empty. It prints **~undefined~**.",
+    "ua": "Рядок 2, **~console.log(fruit)~**: рушій шукає **~fruit~** — коробка є, але порожня. Виводить **~undefined~**."
+  },
+  "snack_step_3": {
+    "ru": "Строка 3, **~fruit = 'apple'~**: от **~var~** на шаге 2 осталось только присваивание. Движок кладёт **~'apple'~** в коробку.",
+    "eng": "Line 3, **~fruit = 'apple'~**: at step 2 all that is left of the **~var~** is the assignment. The engine puts **~'apple'~** into the box.",
+    "ua": "Рядок 3, **~fruit = 'apple'~**: від **~var~** на кроці 2 лишилося тільки присвоєння. Рушій кладе **~'apple'~** у коробку."
+  },
+  "snack_step_4": {
+    "ru": "Строка 4: теперь в коробке **~apple~**, его и выводит **~console.log~**.",
+    "eng": "Line 4: now the box holds **~apple~**, and that is what **~console.log~** prints.",
+    "ua": "Рядок 4: тепер у коробці **~apple~**, його й виводить **~console.log~**."
+  },
+  "hoist_3": {
+    "ru": "Со стороны кажется, будто объявление «подняли» в начало функции. Отсюда и название: **hoisting** (поднятие).",
+    "eng": "From the outside it looks as if the declaration had been “lifted” to the top of the function. Hence the name: **hoisting**.",
+    "ua": "Збоку здається, ніби оголошення «підняли» на початок функції. Звідси й назва: **hoisting** (підняття)."
+  },
+  "hoist_4": {
+    "ru": "Движку всё равно, где стоит **~var~** — хоть в самом конце, после **~return~**. Задачка посложнее: попробуйте угадать, что выведет консоль, прежде чем читать разбор.",
+    "eng": "The engine doesn’t care where the **~var~** stands — even at the very end, after **~return~**. A harder puzzle: try to guess what the console prints before you read the explanation.",
+    "ua": "Рушію байдуже, де стоїть **~var~** — хоч у самому кінці, після **~return~**. Задачка складніша: спробуйте вгадати, що виведе консоль, перш ніж читати розбір."
+  },
+  "hoist_step_1": {
+    "ru": "Шаг 1: движок находит в теле **~var x, y~** — после **~return~**, но ему всё равно — и ставит две пустые коробки: **~x~** и **~y~**.",
+    "eng": "Step 1: the engine finds **~var x, y~** in the body — after **~return~**, but it doesn’t care — and puts out two empty boxes: **~x~** and **~y~**.",
+    "ua": "Крок 1: рушій знаходить у тілі **~var x, y~** — після **~return~**, але йому байдуже — і ставить дві порожні коробки: **~x~** і **~y~**."
+  },
+  "hoist_step_2": {
+    "ru": "**~console.log(x)~**: коробка **~x~** пустая — выводится **~undefined~**.",
+    "eng": "**~console.log(x)~**: the box **~x~** is empty — out comes **~undefined~**.",
+    "ua": "**~console.log(x)~**: коробка **~x~** порожня — виводиться **~undefined~**."
+  },
+  "hoist_step_3": {
+    "ru": "**~y = x + 5~**: движок вычисляет **~undefined + 5~** и получает **~NaN~** — «не число». Кладёт его в **~y~**, и **~console.log(y)~** выводит **~NaN~**.",
+    "eng": "**~y = x + 5~**: the engine evaluates **~undefined + 5~** and gets **~NaN~**, “not a number”. It puts it into **~y~**, and **~console.log(y)~** prints **~NaN~**.",
+    "ua": "**~y = x + 5~**: рушій обчислює **~undefined + 5~** і отримує **~NaN~** — «не число». Кладе його в **~y~**, і **~console.log(y)~** виводить **~NaN~**."
+  },
+  "hoist_step_4": {
+    "ru": "**~x = 5~**, **~y = 10~**: коробки получают новые значения. Движок вычисляет **~5 * 4 + 10 / 2~**, получает **~25~**, и **~return~** отдаёт его.",
+    "eng": "**~x = 5~**, **~y = 10~**: the boxes get new values. The engine evaluates **~5 * 4 + 10 / 2~**, gets **~25~**, and **~return~** hands it back.",
+    "ua": "**~x = 5~**, **~y = 10~**: коробки отримують нові значення. Рушій обчислює **~5 * 4 + 10 / 2~**, отримує **~25~**, і **~return~** віддає його."
+  },
+  "hoist_step_5": {
+    "ru": "До строки **~var x = 1, y = 1~** движок так и не дойдёт: **~return~** раньше. Коробки она поставила ещё на шаге 1, а единицы в них не попадут никогда.",
+    "eng": "The engine never gets to the line **~var x = 1, y = 1~**: **~return~** comes first. It set out the boxes back at step 1, but the ones will never get into them.",
+    "ua": "До рядка **~var x = 1, y = 1~** рушій так і не дійде: **~return~** раніше. Коробки він поставив ще на кроці 1, а одиниці в них не потраплять ніколи."
+  },
+  "hoist_5": {
+    "ru": "Теперь вернём долг из урока [Функции](function): там мы обещали объяснить, чем **function declaration** отличается от **function expression**. Вся разница — в шаге 1. Declaration движок ставит в комнату сразу готовой функцией. А при expression на шаге 1 появляется только пустая коробка **~var~**. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
+    "eng": "Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a **function declaration** differs from a **function expression**. The whole difference is in step 1. The engine puts a declaration into the room as a ready-made function. With an expression, step 1 brings only an empty **~var~** box. The function gets into it at step 2, when the engine reaches that line.",
+    "ua": "Тепер повернімо борг з уроку [Функції](function): там ми обіцяли пояснити, чим **function declaration** відрізняється від **function expression**. Уся різниця — у кроці 1. Declaration рушій ставить до кімнати одразу готовою функцією. А за expression на кроці 1 з’являється лише порожня коробка **~var~**. Функція потрапить у неї на кроці 2, коли рушій дійде до цього рядка."
+  },
+  "hoist_6": {
+    "ru": "Движок дошёл до **~bye()~**, когда коробка **~bye~** была ещё пустой: в ней **~undefined~**. А вызвать **~undefined~** нельзя — отсюда **~TypeError~**.",
+    "eng": "The engine reached **~bye()~** while the box **~bye~** was still empty: it held **~undefined~**. And **~undefined~** can’t be called — hence the **~TypeError~**.",
+    "ua": "Рушій дійшов до **~bye()~**, коли коробка **~bye~** була ще порожня: у ній **~undefined~**. А викликати **~undefined~** не можна — звідси **~TypeError~**."
+  },
+  "g_stack": {
+    "ru": "Стек вызовов",
+    "eng": "The call stack",
+    "ua": "Стек викликів"
+  },
+  "stack_1": {
+    "ru": "Функции часто вызывают друг друга. Пока вызванная работает, та, что её вызвала, ждёт ответа. Комнаты движок ставит одну на другую, как кубики в башне: новую — сверху, и убирает тоже сверху. Эта башня называется **стеком вызовов**. Последним пришёл — первым ушёл.",
+    "eng": "Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the rooms one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.",
+    "ua": "Функції часто викликають одна одну. Поки викликана працює, та, що її викликала, чекає на відповідь. Кімнати рушій ставить одну на одну, як кубики в башті: нову — згори, і знімає теж згори. Ця башта називається **стеком викликів**. Останнім прийшов — першим пішов."
+  },
+  "stack_2": {
+    "ru": "Работает всегда только верхняя комната. Под ней — комната той функции, что её вызвала и ждёт. В самом низу — **глобальный контекст**: большая комната для кода, написанного вне всех функций. Её движок строит первой, ещё до первой строки программы.",
+    "eng": "Only the top room is ever working. Under it is the room of the function that called it and is waiting. At the very bottom is the **global context**: the big room for the code written outside all functions. The engine builds it first, before the first line of the program.",
+    "ua": "Працює завжди лише верхня кімната. Під нею — кімната тієї функції, що її викликала й чекає. У самому низу — **глобальний контекст**: велика кімната для коду, написаного поза всіма функціями. Її рушій будує першою, ще до першого рядка програми."
+  },
+  "stack_3": {
+    "ru": "В отладчике башня видна в панели **~Call Stack~**: верхняя строка — верхняя комната. Поставьте точку останова внутри **~fifth~** — и увидите всю башню:",
+    "eng": "In the debugger the tower is shown in the **~Call Stack~** panel: the top row is the top room. Set a breakpoint inside **~fifth~** and you’ll see the whole tower:",
+    "ua": "У налагоджувачі башту видно на панелі **~Call Stack~**: верхній рядок — верхня кімната. Поставте точку зупинки всередині **~fifth~** — і побачите всю башту:"
+  },
+  "stack_4": {
+    "ru": "^^**~(anonymous)~** внизу — глобальный код, который вызвал **~first()~**. Кликните по любой строке стека: отладчик покажет, на какой строке эта функция ждёт, а в разделе **~Scope~** — что лежит в её комнате.^^",
+    "eng": "^^**~(anonymous)~** at the bottom is the global code that called **~first()~**. Click any row of the stack: the debugger shows the line where that function is waiting, and in the **~Scope~** section, what is in its room.^^",
+    "ua": "^^**~(anonymous)~** унизу — глобальний код, який викликав **~first()~**. Клацніть по будь-якому рядку стека: налагоджувач покаже, на якому рядку ця функція чекає, а в розділі **~Scope~** — що лежить у її кімнаті.^^"
+  },
+  "stack_5": {
+    "ru": "А теперь пройдите программу по шагам вместе с движком. Следите за башней: какая комната сверху и что лежит в её коробках.",
+    "eng": "Now step through a program together with the engine. Watch the tower: which room is on top and what is in its boxes.",
+    "ua": "А тепер пройдіть програму крок за кроком разом із рушієм. Стежте за баштою: яка кімната згори і що лежить у її коробках."
+  },
+  "stack_6": {
+    "ru": "^^Присмотритесь к шагу 6. Внутри **~makeLine~** движок искал **~greeting~** в большой комнате, а не в комнате **~welcome~**, хотя **~welcome~** стоит в башне прямо под **~makeLine~**. Почему так — в следующем разделе.^^",
+    "eng": "^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**’s room, even though **~welcome~** stands right under **~makeLine~** in the tower. Why — in the next section.^^",
+    "ua": "^^Придивіться до кроку 6. Усередині **~makeLine~** рушій шукав **~greeting~** у великій кімнаті, а не в кімнаті **~welcome~**, хоча **~welcome~** стоїть у башті просто під **~makeLine~**. Чому так — у наступному розділі.^^"
+  },
+  "g_scope": {
     "ru": "Область видимости",
     "eng": "Scope",
     "ua": "Область видимості"
   },
-  "p122": {
-    "ru": "Область видимости (**~⟦f30⟧~**) ограничивает действие идентификаторов переменных и функций.",
-    "eng": "Scope (**~⟦f30⟧~**) limits the scope of variable and function identifiers.",
-    "ua": "Область видимості (**~⟦f30⟧~**) обмежує дію ідентифікаторів змінних і функцій."
-  },
-  "p123": {
-    "ru": "^^Представьте себе двух человек по имени Саша: 👨‍💼 парня и 🙎 девушку^^",
-    "eng": "^^Imagine two people called Sasha: 👨‍💼 a lad and 🙎 a girl^^",
-    "ua": "^^Уявіть собі двох людей на ім’я Саша: 👨‍💼 хлопця та 🙎 дівчину^^"
-  },
-  "p124": {
-    "ru": "^^Есть две комнаты, ^^",
-    "eng": "^^There are two rooms, ^^",
-    "ua": "^^Є дві кімнати, ^^"
-  },
-  "p125": {
-    "ru": "^^и парень Саша  👨‍💼 находится в первой комнате, ^^",
-    "eng": "^^and the lad Sasha  👨‍💼 is in the first room, ^^",
-    "ua": "^^і хлопець Саша  👨‍💼 перебуває в першій кімнаті, ^^"
-  },
-  "p126": {
-    "ru": "^^а девушка Саша 🙎 - во второй^^",
-    "eng": "^^whilst the girl Sasha 🙎 is in the second^^",
-    "ua": "^^а дівчина Саша 🙎 — у другій^^"
-  },
-  "p127": {
-    "ru": "^^В каждой комнате есть наблюдатель^^",
-    "eng": "^^There is an observer in each room^^",
-    "ua": "^^У кожній кімнаті є спостерігач^^"
-  },
-  "p128": {
-    "ru": "^^Если мы спросим наблюдателя из первой комнаты: ^^",
-    "eng": "^^If we ask the observer in the first room: ^^",
-    "ua": "^^Якщо ми запитаємо спостерігача з першої кімнати: ^^"
-  },
-  "p129": {
-    "ru": "^^_\"Кем является Саша?\"_, ^^",
-    "eng": "^^_“Who is Sasha?”_, ^^",
-    "ua": "^^_«Ким є Саша?»_, ^^"
-  },
-  "p130": {
-    "ru": "^^то он ответит: _\"Парень\"_ 👨‍💼^^",
-    "eng": "^^they will reply: _“A lad”_ 👨‍💼^^",
-    "ua": "^^то він відповість: _«Хлопець»_ 👨‍💼^^"
-  },
-  "p131": {
-    "ru": "^^Зададим аналогичный вопрос наблюдателю из второй комнаты, ^^",
-    "eng": "^^Let’s ask a similar question to an observer in the second room, ^^",
-    "ua": "^^Задамо аналогічне запитання спостерігачеві з другої кімнати, ^^"
-  },
-  "p132": {
-    "ru": "^^и получим ответ: _\"Девушка\"_ 🙎^^",
-    "eng": "^^and we’ll get the answer: _“The girl”_ 🙎^^",
-    "ua": "^^і отримаємо відповідь: _«Дівчина»_ 🙎^^"
-  },
-  "p133": {
-    "ru": "^^Это происходит потому, что у каждой комнаты есть своя область видимости^^",
-    "eng": "^^This is because each room has its own scope^^",
-    "ua": "^^Це відбувається тому, що кожна кімната має свою зону видимості^^"
-  },
-  "p134": {
-    "ru": "^^Однако область видимости вложенных функций будет несколько иной^^",
-    "eng": "^^However, the scope of nested functions will be slightly different^^",
-    "ua": "^^Однак зона видимості вкладених функцій буде дещо іншою^^"
-  },
-  "p135": {
-    "ru": "^^Предположим, что вложенные функции - коробки со стенками из тонированного стекла^^",
-    "eng": "^^Let’s imagine that nested functions are boxes with tinted glass walls^^",
-    "ua": "^^Припустимо, що вкладені функції — це коробки зі стінками з тонованого скла^^"
-  },
-  "p136": {
-    "ru": "^^Наши функции-коробки вложены одна в другую, как матрешки: ^^",
-    "eng": "^^Our box-like functions are nested one inside the other, like matryoshka dolls: ^^",
-    "ua": "^^Наші функції-коробки вкладені одна в одну, як матрьошки: ^^"
-  },
-  "p137": {
-    "ru": "^^вторая коробка находится внутри первой,^^",
-    "eng": "^^the second box is inside the first,^^",
-    "ua": "^^друга коробка знаходиться всередині першої,^^"
-  },
-  "p138": {
-    "ru": "^^третья - внутри второй, и так далее...^^",
-    "eng": "^^the third is inside the second, and so on...^^",
-    "ua": "^^третя — всередині другої, і так далі...^^"
-  },
-  "p139": {
-    "ru": "^^Наблюдатель в коробке 2 будет видеть не только содержимое коробки 2, ^^",
-    "eng": "^^An observer in box 2 will see not only the contents of box 2, ^^",
-    "ua": "^^Спостерігач у коробці 2 бачитиме не лише вміст коробки 2, ^^"
-  },
-  "p140": {
-    "ru": "^^но и содержимое коробки 1 ^^",
-    "eng": "^^but also the contents of box 1 ^^",
-    "ua": "^^а й вміст коробки 1 ^^"
-  },
-  "p141": {
-    "ru": "^^и комнаты, внутри которой находятся все коробки^^",
-    "eng": "^^and the room in which all the boxes are located^^",
-    "ua": "^^та кімнати, всередині якої знаходяться всі коробки^^"
-  },
-  "p142": {
-    "ru": "^^но он не может увидеть содержимое коробки 3, ^^",
-    "eng": "^^but they cannot see the contents of box 3, ^^",
-    "ua": "^^але він не може побачити вміст коробки 3, ^^"
-  },
-  "p143": {
-    "ru": "^^хотя наблюдатель в коробке 3 его отлично видит... ^^",
-    "eng": "^^although the observer in box 3 can see it perfectly well... ^^",
-    "ua": "^^хоча спостерігач у коробці 3 його чудово бачить... ^^"
-  },
-  "p144": {
-    "ru": "^^как и наблюдателей во всех остальных коробках ^^",
-    "eng": "^^as can the observers in all the other boxes ^^",
-    "ua": "^^як і спостерігачів у всіх інших коробках ^^"
-  },
-  "p145": {
-    "ru": "^^и в комнате^^",
-    "eng": "^^and in the room^^",
-    "ua": "^^і в кімнаті^^"
-  },
-  "p146": {
-    "ru": "^^Таким образом, если внутри функции будет обращение к переменной, то сначала функция будет искать эту переменную в своем \"шкафчике для личных вещей\", и если не найдет, то не постесняется \"позаимствовать\" эту переменную из внешнего шкафчика, внутри которого она находится^^",
-    "eng": "^^Thus, if there is a reference to a variable inside a function, the function will first look for that variable in its own ‘locker’, and if it cannot find it, it will not hesitate to ‘borrow’ that variable from the external locker in which it is located^^",
-    "ua": "^^Таким чином, якщо всередині функції буде звернення до змінної, то спочатку функція шукатиме цю змінну у своїй «шафці для особистих речей», і якщо не знайде, то не соромитиметься «позичити» цю змінну із зовнішньої шафки, всередині якої вона знаходиться^^"
-  },
-  "p147": {
-    "ru": "^^![ico-20 warn] Все доступные ей чужие \"шкафчики\" представляют собой ![ico-20 pin] **_цепочку областей видимости_** функции, которая является частью ее ![ico-20 pin] **контекста выполнения**.^^",
-    "eng": "^^![ico-20 warn] All the ‘lockers’ belonging to others that are accessible to it constitute ![ico-20 pin] **_a chain of scopes_** of the function, which forms part of its ![ico-20 pin] **execution context**.^^",
-    "ua": "^^![ico-20 warn] Усі доступні їй чужі «шафки» являють собою ![ico-20 pin] **_ланцюжок областей видимості_** функції, яка є частиною її ![ico-20 pin] **контексту виконання**.^^"
-  },
-  "p148": {
-    "ru": "^^переменная **~⟦f31⟧~**   объявлена в глобальной области видимости, в которой  также объявлена функция **~⟦f32⟧~**.^^",
-    "eng": "^^The variable **~⟦f31⟧~** is declared in the global scope, in which the function **~⟦f32⟧~** is also declared.^^",
-    "ua": "^^змінна **~⟦f31⟧~**   оголошена в глобальній області видимості, в якій  також оголошена функція **~⟦f32⟧~**.^^"
-  },
-  "p149": {
-    "ru": "^^При объявлении переменной **~⟦f31⟧~** присвоено значение 1.^^",
-    "eng": "^^When the variable **~⟦f31⟧~** is declared, it is assigned the value 1.^^",
-    "ua": "^^Під час оголошення змінної **~⟦f31⟧~** їй присвоєно значення 1.^^"
-  },
-  "p150": {
-    "ru": "^^Поскольку внутри функции **~⟦f32⟧~**  нет объявления переменной **~⟦f31⟧~**, то при формировании контекста выполнения функции **~⟦f32⟧~** эта переменная не попадает в объект активации (\"шкафчик для личных вещей\") функции **~⟦f32⟧~**.^^",
-    "eng": "^^Since within the function **~⟦f31⟧~** there is no declaration of the variable **~⟦f32⟧~**, this variable is not included in the activation object (“locker”) of the function **~⟦f32⟧~** when the execution context of **~⟦f32⟧~** is formed.^^",
-    "ua": "^^Оскільки всередині функції **~⟦f31⟧~**  немає оголошення змінної **~⟦f32⟧~**, то під час формування контексту виконання функції **~⟦f32⟧~** ця змінна не потрапляє в об’єкт активації («шафка для особистих речей») функції **~⟦f32⟧~**.^^"
-  },
-  "p151": {
-    "ru": "^^Тогда при выполнении присваивания^^",
-    "eng": "^^Then, when the assignment is executed^^",
-    "ua": "^^Тоді під час виконання присвоювання^^"
-  },
-  "p152": {
-    "ru": "^^происходит следующее:^^",
-    "eng": "^^the following occurs:^^",
-    "ua": "^^відбувається наступне:^^"
-  },
-  "p153": {
-    "ru": "^^функция **~⟦f32⟧~**, не найдя такой переменной в собственном \"шкафчике\", обращается к внешнему \"шкафчику\", где такая переменная есть, ей-то и будет присвоено значение 10.^^",
-    "eng": "^^The function **~⟦f32⟧~**, having found no such variable in its own ‘locker’, looks to the outer ‘locker’, where such a variable does exist, and it is this variable that will be assigned the value 10.^^",
-    "ua": "^^функція **~⟦f32⟧~**, не знайшовши такої змінної у власному «шафці», звертається до зовнішнього «шафця», де така змінна є, і саме їй буде присвоєно значення 10.^^"
-  },
-  "p154": {
-    "ru": "^^Таким образом, для каждого контекста выполнения существует своя  цепочка областей видимости.^^",
-    "eng": "^^Thus, for each execution context, there is a distinct  visibility chain.^^",
-    "ua": "^^Таким чином, для кожного контексту виконання існує свій ланцюжок областей видимості.^^"
-  },
-  "p155": {
-    "ru": "^^Цепочка областей видимости включает области видимости всех предыдущих контекстов в стеке.^^",
-    "eng": "^^The scope chain includes the scopes of all previous contexts on the stack.^^",
-    "ua": "^^Ланцюжок областей видимості включає області видимості всіх попередніх контекстів у стеку.^^"
-  },
-  "p156": {
-    "ru": "^^В этом примере показано, как работает механизм **hoisting**.^^",
-    "eng": "^^This example demonstrates how the **hoisting** mechanism works.^^",
-    "ua": "^^У цьому прикладі показано, як працює механізм **hoisting**.^^"
-  },
-  "p157": {
-    "ru": "^^Переменная **~⟦f31⟧~**  объявляется в глобальной области видимости с присвоением ей значения 1.^^",
-    "eng": "^^The variable **~⟦f31⟧~** is declared in the global scope and assigned the value 1.^^",
-    "ua": "^^Змінна **~⟦f31⟧~** оголошується в глобальній області видимості з присвоєнням їй значення 1.^^"
-  },
-  "p158": {
-    "ru": "^^Внутри тела функции **~⟦f33⟧~** после оператора return объявляется функция **~⟦f31⟧~**.^^",
-    "eng": "^^Inside the body of the function **~⟦f33⟧~**, after the return statement, the function **~⟦f31⟧~** is declared.^^",
-    "ua": "^^Усередині тіла функції **~⟦f33⟧~** після оператора return оголошується функція **~⟦f31⟧~**.^^"
-  },
-  "p159": {
-    "ru": "^^На первый взгляд, при последовательном выполнении кода это объявление не должно сработать, поскольку оператор ~⟦f21⟧~ стоит выше.^^",
-    "eng": "^^At first glance, when the code is executed sequentially, this declaration should not take effect, as the ~⟦f21⟧~ statement appears earlier.^^",
-    "ua": "^^На перший погляд, при послідовному виконанні коду це оголошення не повинно спрацювати, оскільки оператор ~⟦f21⟧~ стоїть вище.^^"
-  },
-  "p160": {
-    "ru": "^^Однако все объявления собираются в объект активации до того, как код начинает выполняться.^^",
-    "eng": "^^However, all declarations are collected into an activation object before the code begins to execute.^^",
-    "ua": "^^Однак усі оголошення збираються в об’єкт активації до того, як код починає виконуватися.^^"
-  },
-  "p161": {
-    "ru": "^^Поэтому на момент, когда начнется выполнение кода функции **~⟦f33⟧~**, функция **~⟦f31⟧~** будет уже  объявлена и будет благополучно находиться в ~⟦f23⟧~ функции **~⟦f33⟧~**.^^",
-    "eng": "^^Therefore, by the time the code for the function **~⟦f33⟧~** begins to execute, the function **~⟦f31⟧~** will already have been declared and will be safely located within ~⟦f23⟧~ of the function **~⟦f33⟧~**.^^",
-    "ua": "^^Тому на момент, коли почнеться виконання коду функції **~⟦f33⟧~**, функція **~⟦f31⟧~** буде вже оголошена і благополучно перебуватиме в ~⟦f23⟧~ функції **~⟦f33⟧~**.^^"
-  },
-  "p162": {
-    "ru": "^^Благодаря этому объявления переменных и функций \"поднимаются\" в области видимости \"родителя\" (в нашем случае \"родителем\" является функция **~⟦f33⟧~**).^^",
-    "eng": "^^As a result, variable and function declarations are ‘promoted’ to the ‘parent’ scope (in our case, the ‘parent’ is the function **~⟦f33⟧~**).^^",
-    "ua": "^^Завдяки цьому оголошення змінних і функцій «піднімаються» в область видимості «батька» (у нашому випадку «батьком» є функція **~⟦f33⟧~**).^^"
-  },
-  "p163": {
-    "ru": "^^Убедиться в этом позволяет вывод в консоль переменной **~⟦f31⟧~**.^^",
-    "eng": "^^You can verify this by printing the variable **~⟦f31⟧~** to the console.^^",
-    "ua": "^^Переконатися в цьому дозволяє виведення в консоль змінної **~⟦f31⟧~**.^^"
-  },
-  "p164": {
-    "ru": "^^После завершения выполнения кода функции **~⟦f33⟧~** ее контекст будет \"демонтирован\", и опять активным станет глобальный контекст, в котором  переменная **~⟦f31⟧~**  имеет значение 1.^^",
-    "eng": "^^Once the code of the function **~⟦f33⟧~** has finished executing, its context will be ‘unmounted’, and the global context—in which the variable **~⟦f31⟧~** has the value 1—will become active again.^^",
-    "ua": "^^Після завершення виконання коду функції **~⟦f33⟧~** її контекст буде «демонтований», і знову активним стане глобальний контекст, у якому  змінна **~⟦f31⟧~**  має значення 1.^^"
-  },
-  "p165": {
-    "ru": "^^Здесь так же происходит поднятие объявления функции  **~⟦f34⟧~**.^^",
-    "eng": "^^Here, too, the declaration of the function **~⟦f34⟧~** is brought up.^^",
-    "ua": "^^Тут також відбувається підняття оголошення функції **~⟦f34⟧~**.^^"
-  },
-  "p166": {
-    "ru": "^^Но функция  **~⟦f34⟧~**  переопределяет значение  переменной  **~⟦f31⟧~**.^^",
-    "eng": "^^However, the function  **~⟦f34⟧~**  overrides the value of the variable  **~⟦f31⟧~**.^^",
-    "ua": "^^Але функція  **~⟦f34⟧~**  перевизначає значення  змінної  **~⟦f31⟧~**.^^"
-  },
-  "p167": {
-    "ru": "^^В контексте выполнения функции  **~⟦f33⟧~** на момент присваивания переменной **~⟦f31⟧~** значения 5 нет другой объявленной переменной **~⟦f31⟧~**, кроме самой функции  **~⟦f34⟧~**.^^",
-    "eng": "^^In the context of the execution of the function  **~⟦f33⟧~**, at the moment the variable **~⟦f31⟧~** is assigned the value 5, there is no other declared variable **~⟦f31⟧~** apart from the function  **~⟦f34⟧~** itself.^^",
-    "ua": "^^У контексті виконання функції  **~⟦f33⟧~** на момент присвоєння змінній **~⟦f31⟧~** значення 5 немає іншої оголошеної змінної **~⟦f31⟧~**, крім самої функції  **~⟦f34⟧~**.^^"
-  },
-  "p168": {
-    "ru": "^^Таким образом, до вызова функции  **~⟦f34⟧~** в консоль будет выведена функция.^^",
-    "eng": "^^Thus, before the function  **~⟦f34⟧~** is called, the function will be printed to the console.^^",
-    "ua": "^^Таким чином, до виклику функції  **~⟦f34⟧~** у консоль буде виведено функцію.^^"
-  },
-  "p169": {
-    "ru": "^^После вызова функции  **~⟦f34⟧~** в консоль будет выведено новое значение (5) переменной **~⟦f31⟧~**.^^",
-    "eng": "^^After the function  **~⟦f34⟧~** is called, the new value (5) of the variable **~⟦f31⟧~** will be printed to the console.^^",
-    "ua": "^^Після виклику функції  **~⟦f34⟧~** у консоль буде виведено нове значення (5) змінної **~⟦f31⟧~**.^^"
-  },
-  "p170": {
-    "ru": "^^После этого будет выполнено присваивание нового значения переменной **~⟦f31⟧~**  и вывод в консоль (10).^^",
-    "eng": "^^After that, the variable **~⟦f31⟧~** will be assigned a new value and the result (10) will be displayed in the console.^^",
-    "ua": "^^Після цього буде виконано присвоєння нового значення змінній **~⟦f31⟧~**  та виведення в консоль (10).^^"
-  },
-  "p171": {
-    "ru": "^^Когда функция **~⟦f33⟧~** завершит работу, и ее контекст будет \"демонтирован\", станет активным глобальный контекст, в котором переменная **~⟦f31⟧~** имеет значение 1.^^",
-    "eng": "^^When the function **~⟦f33⟧~** finishes executing and its context is ‘unmounted’, the global context will become active, in which the variable **~⟦f31⟧~** has the value 1.^^",
-    "ua": "^^Коли функція **~⟦f33⟧~** завершить роботу, і її контекст буде «демонтований», стане активним глобальний контекст, у якому змінна **~⟦f31⟧~** має значення 1.^^"
-  },
-  "p172": {
-    "ru": "^^В этом примере функция **~⟦f34⟧~** переопределила саму себя (была \"function\", стала \"number\").^^",
-    "eng": "^^In this example, the function **~⟦f34⟧~** has redefined itself (it was a “function”, and has become a “number”).^^",
-    "ua": "^^У цьому прикладі функція **~⟦f34⟧~** перевизначила саму себе (була «function», стала «number»).^^"
-  },
-  "p173": {
-    "ru": "Итак, функция может использовать какие-то переменные, которых нет в ее ~⟦f22⟧~.",
-    "eng": "So, a function may use variables that are not present in its ~⟦f22⟧~.",
-    "ua": "Отже, функція може використовувати певні змінні, яких немає в її ~⟦f22⟧~."
-  },
-  "p174": {
-    "ru": "^^Они являются внешними, и находятся в другом контексте.^^",
-    "eng": "^^These are external and are in a different context.^^",
-    "ua": "^^Вони є зовнішніми і знаходяться в іншому контексті.^^"
-  },
-  "p175": {
-    "ru": "^^Но они доступны функции.^^",
-    "eng": "^^But they are accessible to the function.^^",
-    "ua": "^^Але вони доступні функції.^^"
-  },
-  "p176": {
-    "ru": "^^Функция \"видит\" их, поэтому они находятся в ее _области видимости_.^^",
-    "eng": "^^The function ‘sees’ them, so they are within its _scope_.^^",
-    "ua": "^^Функція «бачить» їх, тому вони знаходяться в її _області видимості_.^^"
-  },
-  "p177": {
-    "ru": "^^Когда внутри функции происходит обращение к переменной или функции, в первую очередь движок будет искать эту переменную в ~⟦f22⟧~ функции, если ее там не окажется - то поиск будет продолжен по цепочке областей видимости.^^",
-    "eng": "^^When a variable or function is referenced within a function, the engine will first look for that variable in the function’s ~⟦f22⟧~; if it is not found there, the search will continue along the scope chain.^^",
-    "ua": "^^Коли всередині функції відбувається звернення до змінної або функції, насамперед движок шукатиме цю змінну в ~⟦f22⟧~ функції; якщо її там не буде — пошук продовжиться по ланцюжку областей видимості.^^"
-  },
-  "p178": {
-    "ru": "^^Если переменная (или функция) не будет обнаружена, будет сгенерировано исключение ![ico-20 err] ~⟦f35⟧~.^^",
-    "eng": "^^If the variable (or function) is not found, an exception ![ico-20 err] ~⟦f35⟧~ will be generated.^^",
-    "ua": "^^Якщо змінну (або функцію) не буде виявлено, буде згенеровано виняток ![ico-20 err] ~⟦f35⟧~.^^"
-  },
-  "p179": {
-    "ru": "**~⟦f20⟧~** - это еще одна составляющая контекста исполнения функции.",
-    "eng": "**~⟦f20⟧~** is another component of the function’s execution context.",
-    "ua": "**~⟦f20⟧~** — це ще одна складова контексту виконання функції."
-  },
-  "p180": {
-    "ru": "**~⟦f20⟧~** является ссылкой на контекст вызова функции.",
-    "eng": "**~⟦f20⟧~** is a reference to the context in which the function was called.",
-    "ua": "**~⟦f20⟧~** є посиланням на контекст виклику функції."
-  },
-  "p181": {
-    "ru": "С помощью ключевого слова  **~⟦f20⟧~**  можно получить доступ из функции (или метода) к свойствам объекта, в контексте которого была вызвана функция.",
-    "eng": "Using the keyword **~⟦f20⟧~**, a function (or method) can access the properties of the object in whose context the function was called.",
-    "ua": "За допомогою ключового слова  **~⟦f20⟧~**  можна отримати доступ із функції (або методу) до властивостей об’єкта, у контексті якого було викликано функцію."
-  },
-  "p182": {
-    "ru": "при вызове функции  **~⟦f36⟧~** в консоль будет выведен объект  ~⟦f17⟧~.",
-    "eng": "When the function **~⟦f36⟧~** is called, the object ~⟦f17⟧~ will be printed to the console.",
-    "ua": "При виклику функції  **~⟦f36⟧~** у консоль буде виведено об’єкт  ~⟦f17⟧~."
-  },
-  "p183": {
-    "ru": "Внутри  функции  **~⟦f36⟧~** ~⟦f20⟧~ указывает на объект  ~⟦f17⟧~.",
-    "eng": "Inside the function **~⟦f36⟧~**, ~⟦f20⟧~ refers to the object ~⟦f17⟧~.",
-    "ua": "Усередині  функції  **~⟦f36⟧~** ~⟦f20⟧~ вказує на об’єкт  ~⟦f17⟧~."
-  },
-  "p184": {
-    "ru": "Если же функция является методом объекта, то ее контекстом вызова будет этот объект.",
-    "eng": "If, however, the function is a method of an object, then its call context will be that object.",
-    "ua": "Якщо ж функція є методом об’єкта, то її контекстом виклику буде цей об’єкт."
-  },
-  "p185": {
-    "ru": "Теперь посмотрим на функцию как на объект.",
-    "eng": "Now let’s look at a function as an object.",
-    "ua": "Тепер розглянемо функцію як об’єкт."
-  },
-  "p186": {
-    "ru": "Добавим функции  **~⟦f37⟧~**  свойство  **~⟦f38⟧~** и вызовем функцию ~⟦f37⟧~ и ее свойство ~⟦f38⟧~:",
-    "eng": "Let’s add the property **~⟦f38⟧~** to the function **~⟦f37⟧~** and call the function ~⟦f37⟧~ and its property ~⟦f38⟧~:",
-    "ua": "Додамо до функції **~⟦f37⟧~** властивість **~⟦f38⟧~** і викличемо функцію ~⟦f37⟧~ та її властивість ~⟦f38⟧~:"
-  },
-  "p187": {
-    "ru": "• Функцию как **_объект_** нельзя вывести с помощью метода ~⟦f39⟧~",
-    "eng": "• A function as an **_object_** cannot be called using the method ~⟦f39⟧~",
-    "ua": "• Функцію як **_об’єкт_** не можна вивести за допомогою методу ~⟦f39⟧~"
-  },
-  "p188": {
-    "ru": "• Для этой цели следует использовать метод **~⟦f40⟧~**",
-    "eng": "• For this purpose, you should use the method **~⟦f40⟧~**",
-    "ua": "• Для цього слід використовувати метод **~⟦f40⟧~**"
-  },
-  "p189": {
-    "ru": "В консоли мы получим следующую картинку:",
-    "eng": "In the console, we’ll see the following output:",
-    "ua": "У консолі ми отримаємо таке зображення:"
-  },
-  "p190": {
-    "ru": "![ico-25 warn] Обратите внимание на свойство **_~⟦f41⟧~_**, которое есть **только у функций**.",
-    "eng": "![ico-25 warn] Note the property **_~⟦f41⟧~_**, which is **only present in functions**.",
-    "ua": "![ico-25 warn] Зверніть увагу на властивість **_~⟦f41⟧~_**, яка є **лише у функцій**."
-  },
-  "p191": {
-    "ru": "![ico-20 pin] свойство **_~⟦f41⟧~_** функций - это объект.",
-    "eng": "![ico-20 pin] The **_~⟦f41⟧~_** property of functions is an object.",
-    "ua": "![ico-20 pin] властивість **_~⟦f41⟧~_** функцій — це об’єкт."
-  },
-  "p192": {
-    "ru": "![ico-20 pin] в этом объекте есть свойство **~⟦f42⟧~**.",
-    "eng": "![ico-20 pin] This object has a **~⟦f42⟧~** property.",
-    "ua": "![ico-20 pin] у цьому об’єкті є властивість **~⟦f42⟧~**."
-  },
-  "p193": {
-    "ru": "![ico-20 pin] свойство **~⟦f42⟧~** - это ссылка на саму функцию **_~⟦f34⟧~_**.",
-    "eng": "![ico-20 pin] The property **~⟦f42⟧~** is a reference to the function **_~⟦f34⟧~_** itself.",
-    "ua": "![ico-20 pin] властивість **~⟦f42⟧~** — це посилання на саму функцію **_~⟦f34⟧~_**."
-  },
-  "p194": {
-    "ru": "Зачем функции этот объект и что значит «конструктор», мы разберём в уроках о прототипном наследовании. Пока запомним: у функции, объявленной через **~function~**, есть свойство **_~⟦f41⟧~_**, а в нём — ссылка на саму функцию.",
-    "eng": "Why a function needs this object, and what a ‘constructor’ is, we shall work out in the lessons on prototypal inheritance. For now, remember: a function declared with **~function~** has a **_~⟦f41⟧~_** property, and in it a reference to the function itself.",
-    "ua": "Навіщо функції цей об’єкт і що означає «конструктор», ми розберемо в уроках про прототипне успадкування. Поки запам’ятаймо: у функції, оголошеної через **~function~**, є властивість **_~⟦f41⟧~_**, а в ній — посилання на саму функцію."
-  },
-  "p195": {
-    "ru": "Обратите также внимание на свойство **~⟦f43⟧~**, которое мы разберем далее",
-    "eng": "Please also note the property **~⟦f43⟧~**, which we will examine further",
-    "ua": "Зверніть також увагу на властивість **~⟦f43⟧~**, яку ми розглянемо далі"
-  },
-  "p196": {
-    "ru": "![ico-20 pin] это **ссылка** на объект, от которого функция унаследовала свои свойства и методы",
-    "eng": "![ico-20 pin] this is a **reference** to the object from which the function inherited its properties and methods",
-    "ua": "![ico-20 pin] це **посилання** на об’єкт, від якого функція успадкувала свої властивості та методи"
-  },
-  "p197": {
-    "ru": "![ico-20 pin] любая функция создается встроенным нативным объектом (конструктором) **Function**",
-    "eng": "![ico-20 pin] Every function is created by the built-in native object (constructor) **Function**",
-    "ua": "![ico-20 pin] будь-яка функція створюється вбудованим нативним об’єктом (конструктором) **Function**"
-  },
-  "p198": {
-    "ru": "^^(что свидетельствует о том, что функция - это **объект**).^^",
-    "eng": "^^(which indicates that a function is an **object**).^^",
-    "ua": "^^(що свідчить про те, що функція — це **об’єкт**).^^"
-  },
-  "p199": {
-    "ru": "![ico-20 pin] свойство **~⟦f42⟧~** в **~⟦f43⟧~** - это ссылка на **Function**.",
-    "eng": "![ico-20 pin] The **~⟦f42⟧~** property in **~⟦f43⟧~** is a reference to **Function**.",
-    "ua": "![ico-20 pin] властивість **~⟦f42⟧~** у **~⟦f43⟧~** — це посилання на **Function**."
-  },
-  "p200": {
-    "ru": "^^~⟦f44⟧~ и ~⟦f45⟧~ добавляет Chrome DevTools для целей отладки^^",
-    "eng": "^^~⟦f44⟧~ and ~⟦f45⟧~ are added by Chrome DevTools for debugging purposes^^",
-    "ua": "^^~⟦f44⟧~ та ~⟦f45⟧~ додає Chrome DevTools для налагодження^^"
-  },
-  "p201": {
-    "ru": "[![ico-30 hw] Упражнения](⟦f46⟧)",
-    "eng": "[![ico-30 hw] Exercises](⟦f46⟧)",
-    "ua": "[![ico-30 hw] Вправи](⟦f46⟧)"
+  "scope_1": {
+    "ru": "Представьте большую комнату. В ней сидит наблюдатель с телефоном. Внутри большой комнаты — две маленькие. В одной живёт Алекс-парень, в другой — Алекс-девушка. В каждой комнате свой телефон со своим номером.",
+    "eng": "Picture a big room. An observer with a phone sits in it. Inside the big room there are two small ones. Alex the boy lives in one, Alex the girl in the other. Each room has a phone of its own, with its own number.",
+    "ua": "Уявіть велику кімнату. У ній сидить спостерігач із телефоном. Усередині великої кімнати — дві маленькі. В одній живе Алекс-хлопець, в іншій — Алекс-дівчина. У кожній кімнаті свій телефон зі своїм номером."
+  },
+  "scope_2": {
+    "ru": "Стены маленьких комнат — из тонированного стекла, как окна в машине: изнутри видно всё, что снаружи, а снаружи не видно, что внутри. Наблюдатель не видит ни одного Алекса. Хочет узнать, кто такой Алекс, — набирает номер комнаты. И в каждой комнате ему отвечает свой Алекс.",
+    "eng": "The walls of the small rooms are tinted glass, like car windows: from inside you see everything outside, but from outside you can’t see what is inside. The observer can’t see either Alex. To find out who Alex is, the observer dials a room’s number. And in each room a different Alex answers.",
+    "ua": "Стіни маленьких кімнат — з тонованого скла, як вікна в машині: зсередини видно все, що назовні, а ззовні не видно, що всередині. Спостерігач не бачить жодного Алекса. Хоче дізнатися, хто такий Алекс, — набирає номер кімнати. І в кожній кімнаті йому відповідає свій Алекс."
+  },
+  "scope_3": {
+    "ru": "Теперь то же самое в коде. Большая комната — глобальный код. Маленькие комнаты — функции **~roomA~** и **~roomB~**. Телефон наблюдателя — глобальная функция **~getAlex~**. Ей передают номер комнаты, **~'A'~** или **~'B'~**, и она звонит в нужную комнату — вызывает её функцию. А комната отвечает через **~return~**: отдаёт значение своей переменной **~alex~**.",
+    "eng": "Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with **~return~**: it hands back the value of its own variable **~alex~**.",
+    "ua": "Тепер те саме в коді. Велика кімната — глобальний код. Маленькі кімнати — функції **~roomA~** і **~roomB~**. Телефон спостерігача — глобальна функція **~getAlex~**. Їй передають номер кімнати, **~'A'~** або **~'B'~**, і вона дзвонить у потрібну кімнату — викликає її функцію. А кімната відповідає через **~return~**: віддає значення своєї змінної **~alex~**."
+  },
+  "scope_4": {
+    "ru": "Что сделал движок:",
+    "eng": "What the engine did:",
+    "ua": "Що зробив рушій:"
+  },
+  "scope_call": {
+    "ru": "![ico-20 pin] Движок вызывает **~getAlex('A')~** и строит для неё комнату. В коробку **~room~** кладёт **~'A'~**. Условие **~room === 'A'~** — **~true~**, и движок вызывает **~roomA()~**. То, что вернёт **~roomA~**, **~getAlex~** отдаст наблюдателю.",
+    "eng": "![ico-20 pin] The engine calls **~getAlex('A')~** and builds a room for it. It puts **~'A'~** into the box **~room~**. The condition **~room === 'A'~** is **~true~**, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.",
+    "ua": "![ico-20 pin] Рушій викликає **~getAlex('A')~** і будує для неї кімнату. У коробку **~room~** кладе **~'A'~**. Умова **~room === 'A'~** — **~true~**, і рушій викликає **~roomA()~**. Те, що поверне **~roomA~**, **~getAlex~** віддасть спостерігачу."
+  },
+  "scope_5": {
+    "ru": "![ico-20 pin] Внутри **~roomA~** движок ищет **~alex~** сначала в своей комнате — и находит парня. В **~roomB~** — девушку. Свой Алекс нашёлся — дальше движок не ищет. Одно имя, два разных Алекса, и друг другу они не мешают.",
+    "eng": "![ico-20 pin] Inside **~roomA~** the engine looks for **~alex~** in its own room first — and finds the boy. In **~roomB~**, the girl. Its own Alex found, the engine looks no further. One name, two different Alexes, and they don’t get in each other’s way.",
+    "ua": "![ico-20 pin] Усередині **~roomA~** рушій шукає **~alex~** спершу у своїй кімнаті — і знаходить хлопця. У **~roomB~** — дівчину. Свій Алекс знайшовся — далі рушій не шукає. Одне ім’я, два різні Алекси, і одне одному вони не заважають."
+  },
+  "scope_7": {
+    "ru": "![ico-20 pin] Последнюю строку наблюдатель написал прямо в большой комнате. Движок ищет **~alex~** там и не находит. Заглянуть в маленькие комнаты снаружи нельзя, искать больше негде — **~ReferenceError~**.",
+    "eng": "![ico-20 pin] The observer wrote the last line right in the big room. The engine looks for **~alex~** there and doesn’t find it. You can’t look into the small rooms from outside, there is nowhere else to look — **~ReferenceError~**.",
+    "ua": "![ico-20 pin] Останній рядок спостерігач написав просто у великій кімнаті. Рушій шукає **~alex~** там і не знаходить. Зазирнути в маленькі кімнати ззовні не можна, шукати більше ніде — **~ReferenceError~**."
+  },
+  "scope_8": {
+    "ru": "Пройдите это по шагам сами. Выберите, что вычислить, и следите, где движок ищет каждое имя:",
+    "eng": "Step through it yourself. Pick what to evaluate and watch where the engine looks for each name:",
+    "ua": "Пройдіть це крок за кроком самі. Виберіть, що обчислити, і стежте, де рушій шукає кожне ім’я:"
+  },
+  "scope_9": {
+    "ru": "Всё, что видно из комнаты, — её **область видимости** (scope): свои коробки и всё, что видно сквозь стекло. Ищет движок всегда одинаково: сначала у себя, потом в комнате снаружи, потом ещё снаружи — и так до большой комнаты. Этот путь изнутри наружу называется **цепочкой областей видимости** (scope chain). Не нашлось даже в большой комнате — **~ReferenceError~**.",
+    "eng": "Everything that can be seen from a room is its **scope**: its own boxes and everything visible through the glass. The engine always searches the same way: first in its own room, then in the room outside, then further out — all the way to the big room. This path from the inside out is called the **scope chain**. Not found even in the big room — **~ReferenceError~**.",
+    "ua": "Усе, що видно з кімнати, — її **область видимості** (scope): власні коробки й усе, що видно крізь скло. Шукає рушій завжди однаково: спершу в себе, потім у кімнаті назовні, потім ще далі назовні — і так до великої кімнати. Цей шлях зсередини назовні називається **ланцюжком областей видимості** (scope chain). Не знайшлося навіть у великій кімнаті — **~ReferenceError~**."
+  },
+  "scope_10": {
+    "ru": "Комнаты бывают вложены и глубже, как матрёшки. Движок просто идёт наружу, пока не найдёт:",
+    "eng": "Rooms can nest deeper too, like Russian dolls. The engine simply goes outward until it finds the name:",
+    "ua": "Кімнати бувають вкладені й глибше, як матрьошки. Рушій просто йде назовні, доки не знайде:"
+  },
+  "scope_eyes": {
+    "ru": "Здесь четыре комнаты, одна в другой. У каждой свой цвет, свой жилец и свой фрукт на полке. Облачко над жильцом показывает, до каких фруктов он может дотянуться: до своего и до всех, что лежат снаружи. Зелёному из самой большой комнаты достаётся только яблоко. А розовому из самой маленькой — все четыре фрукта. Теперь то же самое в коде:",
+    "eng": "Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits. Now the same thing in code:",
+    "ua": "Тут чотири кімнати, одна в одній. Кожна має свій колір, свого мешканця і свій фрукт на полиці. Хмаринка над мешканцем показує, до яких фруктів він може дотягнутися: до свого й до всіх, що лежать назовні. Зеленому з найбільшої кімнати дістається лише яблуко. А рожевому з найменшої — усі чотири фрукти. Тепер те саме в коді:"
+  },
+  "scope_11": {
+    "ru": "Строка **~return [apple, pear, orange, grapes]~** в комнате **~pinkRoom~**. **~grapes~** движок находит у себя. **~orange~** — на шаг наружу, в **~yellowRoom~**. **~pear~** — ещё на шаг, в **~blueRoom~**. **~apple~** — в большой комнате. А из большой комнаты **~grapes~** не видно: снаружи внутрь не заглянуть — **~ReferenceError~**.",
+    "eng": "The line **~return [apple, pear, orange, grapes]~** in the room **~pinkRoom~**. The engine finds **~grapes~** in its own room. **~orange~** one step out, in **~yellowRoom~**. **~pear~** one more step, in **~blueRoom~**. **~apple~** in the big room. But **~grapes~** can’t be seen from the big room: you can’t look in from outside — **~ReferenceError~**.",
+    "ua": "Рядок **~return [apple, pear, orange, grapes]~** у кімнаті **~pinkRoom~**. **~grapes~** рушій знаходить у себе. **~orange~** — на крок назовні, у **~yellowRoom~**. **~pear~** — ще на крок, у **~blueRoom~**. **~apple~** — у великій кімнаті. А з великої кімнати **~grapes~** не видно: ззовні всередину не зазирнути — **~ReferenceError~**."
+  },
+  "scope_12": {
+    "ru": "^^Мораль: чем глубже сидишь, тем больше фруктов достаётся.^^",
+    "eng": "^^The moral: the deeper you sit, the more fruit you get.^^",
+    "ua": "^^Мораль: що глибше сидиш, то більше фруктів дістається.^^"
+  },
+  "lex_title": {
+    "ru": "Стекло смотрит туда, где функция написана",
+    "eng": "The glass looks where the function is written",
+    "ua": "Скло дивиться туди, де функцію написано"
+  },
+  "lex_1": {
+    "ru": "![ico-20 warn] Важное правило. Сквозь стекло видна та комната, внутри которой функция **написана** в коде. Не та, откуда ей позвонили. Посмотрите:",
+    "eng": "![ico-20 warn] An important rule. Through the glass you see the room the function is **written** in. Not the one it was phoned from. Look:",
+    "ua": "![ico-20 warn] Важливе правило. Крізь скло видно ту кімнату, всередині якої функцію **написано** в коді. Не ту, звідки їй подзвонили. Подивіться:"
+  },
+  "lex_2": {
+    "ru": "Алекс-парень сидит в **~roomA~**, и звонок в **~askAlex~** идёт оттуда. Но **~askAlex~** написана в большой комнате, и её стекло смотрит в большую комнату. Там Алекса нет. А комнату **~roomA~** снаружи не видно — даже тому, кому оттуда позвонили. **~getAlex~** справлялась, потому что звонила: вызывала функцию комнаты, и та сама отдавала ответ. А **~askAlex~** пытается разглядеть **~alex~** сквозь стекло — и не может.",
+    "eng": "Alex the boy sits in **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, and its glass looks into the big room. There is no Alex there. And the room **~roomA~** can’t be seen from outside — not even by the one phoned from it. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer itself. **~askAlex~** tries to make out **~alex~** through the glass — and can’t.",
+    "ua": "Алекс-хлопець сидить у **~roomA~**, і дзвінок до **~askAlex~** іде звідти. Але **~askAlex~** написано у великій кімнаті, і її скло дивиться у велику кімнату. Там Алекса немає. А кімнату **~roomA~** ззовні не видно — навіть тому, кому звідти подзвонили. **~getAlex~** впоралася, бо дзвонила: викликала функцію кімнати, і та сама віддавала відповідь. А **~askAlex~** намагається роздивитися **~alex~** крізь скло — і не може."
+  },
+  "lex_3": {
+    "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция, — туда и смотрит её стекло. Движок запоминает это место, когда создаёт объект функции.",
+    "eng": "That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside — that is where its glass looks. The engine remembers this place when it creates the function object.",
+    "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію, — туди й дивиться її скло. Рушій запам’ятовує це місце, коли створює об’єкт функції."
+  },
+  "lex_4": {
+    "ru": "Теперь понятен и шаг 6 в демо со стеком. **~makeLine~** написана в большой комнате, поэтому **~greeting~** движок искал там, а не в комнате **~welcome~**. Где комната стоит в башне стека — это про то, кто кого ждёт. А куда смотрит её стекло — про то, где функция написана.",
+    "eng": "Now step 6 of the stack demo makes sense too. **~makeLine~** is written in the big room, so the engine looked for **~greeting~** there, not in **~welcome~**’s room. Where a room stands in the stack tower is about who is waiting for whom. Where its glass looks is about where the function is written.",
+    "ua": "Тепер зрозумілий і крок 6 у демо зі стеком. **~makeLine~** написано у великій кімнаті, тому **~greeting~** рушій шукав там, а не в кімнаті **~welcome~**. Де кімната стоїть у башті стека — це про те, хто на кого чекає. А куди дивиться її скло — про те, де функцію написано."
+  },
+  "assign_title": {
+    "ru": "Сквозь стекло можно и менять",
+    "eng": "Through the glass you can change things too",
+    "ua": "Крізь скло можна й змінювати"
+  },
+  "assign_1": {
+    "ru": "Функция может не только прочитать то, что снаружи, но и положить туда новое значение:",
+    "eng": "A function can not only read what is outside but also put a new value there:",
+    "ua": "Функція може не лише прочитати те, що назовні, а й покласти туди нове значення:"
+  },
+  "assign_2": {
+    "ru": "Строка **~sample = 10~**: движок ищет коробку **~sample~** в комнате **~changeSample~**. Её там нет. Он смотрит сквозь стекло, находит коробку в большой комнате и кладёт **~10~** туда.",
+    "eng": "The line **~sample = 10~**: the engine looks for the box **~sample~** in the room **~changeSample~**. It isn’t there. It looks through the glass, finds the box in the big room and puts **~10~** there.",
+    "ua": "Рядок **~sample = 10~**: рушій шукає коробку **~sample~** у кімнаті **~changeSample~**. Її там немає. Він дивиться крізь скло, знаходить коробку у великій кімнаті й кладе **~10~** туди."
+  },
+  "assign_3": {
+    "ru": "![ico-20 warn] А если коробки нет нигде, движок не ругается. Он молча заводит новое свойство у глобального объекта **~window~**. Опечатались в имени — и у **~window~** появилось новое свойство, а ваша переменная осталась прежней. Поэтому всегда объявляйте переменные.",
+    "eng": "![ico-20 warn] And if there is no box anywhere, the engine doesn’t complain. It quietly creates a new property of the global object **~window~**. One typo in a name — and **~window~** has a new property while your variable stays the same. So always declare your variables.",
+    "ua": "![ico-20 warn] А якщо коробки немає ніде, рушій не свариться. Він мовчки заводить нову властивість у глобального об’єкта **~window~**. Помилилися в імені — і у **~window~** з’явилася нова властивість, а ваша змінна лишилася такою самою. Тому завжди оголошуйте змінні."
+  },
+  "g_dir": {
+    "ru": "Функция под лупой",
+    "eng": "A function under the magnifying glass",
+    "ua": "Функція під лупою"
+  },
+  "dir_1": {
+    "ru": "**~console.log~** показывает функцию как текст её кода. Чтобы увидеть функцию как **объект**, со всеми свойствами, нужен **~console.dir~**:",
+    "eng": "**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:",
+    "ua": "**~console.log~** показує функцію як текст її коду. Щоб побачити функцію як **об’єкт**, з усіма властивостями, потрібен **~console.dir~**:"
+  },
+  "dir_2": {
+    "ru": "![ico-20 pin] **~name~** и **~length~** вы уже знаете.",
+    "eng": "![ico-20 pin] You already know **~name~** and **~length~**.",
+    "ua": "![ico-20 pin] **~name~** і **~length~** ви вже знаєте."
+  },
+  "dir_3": {
+    "ru": "![ico-20 pin] **~arguments~** и **~caller~** со значением **~null~** — пережитки старых версий языка, пользоваться ими не нужно.",
+    "eng": "![ico-20 pin] **~arguments~** and **~caller~** with the value **~null~** are leftovers from old versions of the language; there’s no need to use them.",
+    "ua": "![ico-20 pin] **~arguments~** і **~caller~** зі значенням **~null~** — пережитки старих версій мови, користуватися ними не треба."
+  },
+  "dir_4": {
+    "ru": "![ico-20 pin] **~prototype~** — объект, который есть у функций, объявленных через **~function~**. В нём свойство **~constructor~** — ссылка на саму функцию. Зачем это нужно, узнаем в уроках о прототипном наследовании.",
+    "eng": "![ico-20 pin] **~prototype~** is an object that functions declared with **~function~** have. It has a **~constructor~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.",
+    "ua": "![ico-20 pin] **~prototype~** — об’єкт, який мають функції, оголошені через **~function~**. У ньому властивість **~constructor~** — посилання на саму функцію. Навіщо це потрібно, дізнаємося в уроках про прототипне успадкування."
+  },
+  "dir_5": {
+    "ru": "![ico-20 pin] **~[[Prototype]]~** — откуда функция берёт свои встроенные свойства и методы. У всех функций они общие, от встроенной функции **~Function~**. Ещё одно доказательство, что функция — объект. Подробнее — тоже в уроках о прототипах.",
+    "eng": "![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.",
+    "ua": "![ico-20 pin] **~[[Prototype]]~** — звідки функція бере свої вбудовані властивості й методи. В усіх функцій вони спільні, від вбудованої функції **~Function~**. Ще один доказ, що функція — об’єкт. Докладніше — теж в уроках про прототипи."
+  },
+  "dir_6": {
+    "ru": "![ico-20 pin] **~[[Scopes]]~** — куда смотрит стекло функции. Движок запомнил это, когда создавал функцию. Здесь только **~Global~**: **~sample~** написана в большой комнате.",
+    "eng": "![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.",
+    "ua": "![ico-20 pin] **~[[Scopes]]~** — куди дивиться скло функції. Рушій запам’ятав це, коли створював функцію. Тут лише **~Global~**: **~sample~** написано у великій кімнаті."
+  },
+  "dir_7": {
+    "ru": "^^**~[[FunctionLocation]]~** (где функция написана) и **~[[Scopes]]~** в таком виде показывает Chrome DevTools, для отладки.^^",
+    "eng": "^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^",
+    "ua": "^^**~[[FunctionLocation]]~** (де функцію написано) і **~[[Scopes]]~** у такому вигляді показує Chrome DevTools, для налагодження.^^"
+  },
+  "sheet": {
+    "ru": "Шпаргалка",
+    "eng": "Cheat sheet",
+    "ua": "Шпаргалка"
+  },
+  "sh_1_k": {
+    "ru": "Функция — объект",
+    "eng": "A function is an object",
+    "ua": "Функція — об’єкт"
+  },
+  "sh_1_v": {
+    "ru": "**~name~**, **~length~**, свои свойства: **~greet.calls~**",
+    "eng": "**~name~**, **~length~**, properties of its own: **~greet.calls~**",
+    "ua": "**~name~**, **~length~**, власні властивості: **~greet.calls~**"
+  },
+  "sh_2_k": {
+    "ru": "**~arguments~**",
+    "eng": "**~arguments~**",
+    "ua": "**~arguments~**"
+  },
+  "sh_2_v": {
+    "ru": "все аргументы вызова по индексам и **~length~**; не массив — **~Array.from(arguments)~**",
+    "eng": "all the arguments of a call by index, and **~length~**; not an array — **~Array.from(arguments)~**",
+    "ua": "усі аргументи виклику за індексами і **~length~**; не масив — **~Array.from(arguments)~**"
+  },
+  "sh_3_k": {
+    "ru": "**~this~**",
+    "eng": "**~this~**",
+    "ua": "**~this~**"
+  },
+  "sh_3_v": {
+    "ru": "объект перед точкой при вызове; нет его — **~window~**",
+    "eng": "the object before the dot in the call; none — **~window~**",
+    "ua": "об’єкт перед крапкою під час виклику; немає його — **~window~**"
+  },
+  "sh_4_k": {
+    "ru": "Контекст исполнения",
+    "eng": "Execution context",
+    "ua": "Контекст виконання"
+  },
+  "sh_4_v": {
+    "ru": "комната, которую движок строит на каждый вызов: коробки с переменными, стекло наружу, **~this~**",
+    "eng": "a room the engine builds for every call: boxes with the variables, glass looking out, **~this~**",
+    "ua": "кімната, яку рушій будує на кожен виклик: коробки зі змінними, скло назовні, **~this~**"
+  },
+  "sh_5_k": {
+    "ru": "hoisting",
+    "eng": "hoisting",
+    "ua": "hoisting"
+  },
+  "sh_5_v": {
+    "ru": "шаг 1: пустые коробки **~var~** и готовые функции; шаг 2: код строка за строкой",
+    "eng": "step 1: empty **~var~** boxes and ready-made functions; step 2: the code line by line",
+    "ua": "крок 1: порожні коробки **~var~** і готові функції; крок 2: код рядок за рядком"
+  },
+  "sh_6_k": {
+    "ru": "Стек вызовов",
+    "eng": "Call stack",
+    "ua": "Стек викликів"
+  },
+  "sh_6_v": {
+    "ru": "башня комнат: сверху — та, что работает; внизу — большая комната",
+    "eng": "a tower of rooms: the working one on top, the big room at the bottom",
+    "ua": "башта кімнат: згори — та, що працює; унизу — велика кімната"
+  },
+  "sh_7_k": {
+    "ru": "Область видимости",
+    "eng": "Scope",
+    "ua": "Область видимості"
+  },
+  "sh_7_v": {
+    "ru": "сначала у себя, потом сквозь стекло наружу; стекло смотрит туда, где функция написана",
+    "eng": "first in its own room, then out through the glass; the glass looks where the function is written",
+    "ua": "спершу в себе, потім крізь скло назовні; скло дивиться туди, де функцію написано"
+  },
+  "test01Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test01Variant1": {
+    "ru": "2 3",
+    "eng": "2 3",
+    "ua": "2 3"
+  },
+  "test01Variant1Answer": {
+    "ru": "Верно! **~pair.length~** — параметров в объявлении два, **~arguments.length~** — аргументов в вызове три.",
+    "eng": "That’s right! **~pair.length~** is two parameters in the declaration; **~arguments.length~** is three arguments in the call.",
+    "ua": "Правильно! **~pair.length~** — параметрів в оголошенні два, **~arguments.length~** — аргументів у виклику три."
+  },
+  "test01Variant2": {
+    "ru": "3 2",
+    "eng": "3 2",
+    "ua": "3 2"
+  },
+  "test01Variant2Answer": {
+    "ru": "Неверно. Наоборот: **~length~** функции считает параметры, а **~arguments.length~** — аргументы.",
+    "eng": "Incorrect. The other way round: the function’s **~length~** counts parameters, and **~arguments.length~** counts arguments.",
+    "ua": "Неправильно. Навпаки: **~length~** функції рахує параметри, а **~arguments.length~** — аргументи."
+  },
+  "test01Variant3": {
+    "ru": "2 2",
+    "eng": "2 2",
+    "ua": "2 2"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. Лишний аргумент никуда не девается: он лежит в **~arguments[2]~**.",
+    "eng": "Incorrect. The extra argument doesn’t vanish: it sits in **~arguments[2]~**.",
+    "ua": "Неправильно. Зайвий аргумент нікуди не дівається: він лежить в **~arguments[2]~**."
+  },
+  "test01Variant4": {
+    "ru": "3 3",
+    "eng": "3 3",
+    "ua": "3 3"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~pair.length~** не зависит от вызова: это число параметров в объявлении.",
+    "eng": "Incorrect. **~pair.length~** doesn’t depend on the call: it is the number of parameters in the declaration.",
+    "ua": "Неправильно. **~pair.length~** не залежить від виклику: це кількість параметрів в оголошенні."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "Tom Tom",
+    "eng": "Tom Tom",
+    "ua": "Tom Tom"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. Функция та же, а вызов другой: у **~hi()~** нет объекта перед точкой.",
+    "eng": "Incorrect. The function is the same, but the call is different: **~hi()~** has no object before a dot.",
+    "ua": "Неправильно. Функція та сама, а виклик інший: у **~hi()~** немає об’єкта перед крапкою."
+  },
+  "test02Variant2": {
+    "ru": "Tom undefined",
+    "eng": "Tom undefined",
+    "ua": "Tom undefined"
+  },
+  "test02Variant2Answer": {
+    "ru": "Верно! **~hi()~** вызвана без хозяина, её **~this~** — **~window~**, а свойства **~nick~** у него нет.",
+    "eng": "That’s right! **~hi()~** is called with no owner, its **~this~** is **~window~**, and that has no **~nick~** property.",
+    "ua": "Правильно! **~hi()~** викликано без господаря, її **~this~** — **~window~**, а властивості **~nick~** у нього немає."
+  },
+  "test02Variant3": {
+    "ru": "undefined Tom",
+    "eng": "undefined Tom",
+    "ua": "undefined Tom"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. **~cat.hi()~** вызвана на **~cat~**, так что её **~this~** — **~cat~**.",
+    "eng": "Incorrect. **~cat.hi()~** is called on **~cat~**, so its **~this~** is **~cat~**.",
+    "ua": "Неправильно. **~cat.hi()~** викликано на **~cat~**, тож її **~this~** — **~cat~**."
+  },
+  "test02Variant4": {
+    "ru": "TypeError",
+    "eng": "TypeError",
+    "ua": "TypeError"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Ошибки нет: прочитать несуществующее свойство можно, это **~undefined~**.",
+    "eng": "Incorrect. There’s no error: reading a missing property is allowed, it’s **~undefined~**.",
+    "ua": "Неправильно. Помилки немає: прочитати неіснуючу властивість можна, це **~undefined~**."
+  },
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "5",
+    "eng": "5",
+    "ua": "5"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. Объявление поднимается, а присваивание — нет: оно выполнится только на второй строке.",
+    "eng": "Incorrect. The declaration is hoisted, but the assignment isn’t: it runs only on the second line.",
+    "ua": "Неправильно. Оголошення піднімається, а присвоєння — ні: воно виконається тільки на другому рядку."
+  },
+  "test03Variant2": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! На шаге 1 движок поставил коробку **~x~**, но пустую: **~undefined~**.",
+    "eng": "That’s right! At step 1 the engine put out the box **~x~**, but empty: **~undefined~**.",
+    "ua": "Правильно! На кроці 1 рушій поставив коробку **~x~**, але порожню: **~undefined~**."
+  },
+  "test03Variant3": {
+    "ru": "ReferenceError",
+    "eng": "ReferenceError",
+    "ua": "ReferenceError"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Коробка **~x~** уже стоит, хоть и пустая, — ошибки не будет.",
+    "eng": "Incorrect. The box **~x~** is already there, if empty — so there’s no error.",
+    "ua": "Неправильно. Коробка **~x~** уже стоїть, хоч і порожня, — помилки не буде."
+  },
+  "test03Variant4": {
+    "ru": "null",
+    "eng": "null",
+    "ua": "null"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. В пустой коробке **~var~** лежит **~undefined~**, а не **~null~**.",
+    "eng": "Incorrect. An empty **~var~** box holds **~undefined~**, not **~null~**.",
+    "ua": "Неправильно. У порожній коробці **~var~** лежить **~undefined~**, а не **~null~**."
+  },
+  "test04Question": {
+    "ru": "Что произойдёт?",
+    "eng": "What will happen?",
+    "ua": "Що станеться?"
+  },
+  "test04Variant1": {
+    "ru": "Выведет **~Hi~**",
+    "eng": "It prints **~Hi~**",
+    "ua": "Виведе **~Hi~**"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. Так сработала бы function declaration. Здесь expression: функции в **~sayHi~** пока нет.",
+    "eng": "Incorrect. A function declaration would work that way. This is an expression: there is no function in **~sayHi~** yet.",
+    "ua": "Неправильно. Так спрацювала б function declaration. Тут expression: функції в **~sayHi~** поки немає."
+  },
+  "test04Variant2": {
+    "ru": "TypeError: sayHi is not a function",
+    "eng": "TypeError: sayHi is not a function",
+    "ua": "TypeError: sayHi is not a function"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Коробка **~sayHi~** пока пустая — **~undefined~**: функция попадёт туда только на строке с присваиванием.",
+    "eng": "That’s right! The box **~sayHi~** is still empty — **~undefined~**: the function gets there only on the line with the assignment.",
+    "ua": "Правильно! Коробка **~sayHi~** поки порожня — **~undefined~**: функція потрапить туди лише на рядку з присвоєнням."
+  },
+  "test04Variant3": {
+    "ru": "ReferenceError: sayHi is not defined",
+    "eng": "ReferenceError: sayHi is not defined",
+    "ua": "ReferenceError: sayHi is not defined"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Коробка **~sayHi~** уже стоит: её поставили на шаге 1.",
+    "eng": "Incorrect. The box **~sayHi~** is already there: it was put out at step 1.",
+    "ua": "Неправильно. Коробка **~sayHi~** уже стоїть: її поставили на кроці 1."
+  },
+  "test04Variant4": {
+    "ru": "Ничего не выведет",
+    "eng": "It prints nothing",
+    "ua": "Нічого не виведе"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Вызвать **~undefined~** нельзя, движок сообщит об ошибке.",
+    "eng": "Incorrect. **~undefined~** can’t be called; the engine reports an error.",
+    "ua": "Неправильно. Викликати **~undefined~** не можна, рушій повідомить про помилку."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "10",
+    "eng": "10",
+    "ua": "10"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. **~size = 10~** попало не в большую комнату, а в комнату **~resize~**: там на шаге 1 появилась своя **~size~** — функция.",
+    "eng": "Incorrect. **~size = 10~** went into the room **~resize~**, not the big room: at step 1 a **~size~** of its own appeared there — the function.",
+    "ua": "Неправильно. **~size = 10~** потрапило не до великої кімнати, а до кімнати **~resize~**: там на кроці 1 з’явилася власна **~size~** — функція."
+  },
+  "test05Variant2": {
+    "ru": "5",
+    "eng": "5",
+    "ua": "5"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! В комнате **~resize~** есть своя коробка **~size~** — поднятая функция. В неё и положили **~10~**, а в большой комнате осталось **~5~**.",
+    "eng": "That’s right! The room **~resize~** has its own box **~size~**, the hoisted function. That’s where the **~10~** went, and the big room still has **~5~**.",
+    "ua": "Правильно! У кімнаті **~resize~** є власна коробка **~size~** — піднята функція. У неї й поклали **~10~**, а у великій кімнаті лишилося **~5~**."
+  },
+  "test05Variant3": {
+    "ru": "**~ƒ size () {}~**",
+    "eng": "**~ƒ size () {}~**",
+    "ua": "**~ƒ size () {}~**"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Функция **~size~** живёт в комнате **~resize~**, снаружи её не видно.",
+    "eng": "Incorrect. The function **~size~** lives in the room **~resize~**; it can’t be seen from outside.",
+    "ua": "Неправильно. Функція **~size~** живе в кімнаті **~resize~**, ззовні її не видно."
+  },
+  "test05Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Глобальной **~size~** присвоили **~5~**, и больше её никто не трогал.",
+    "eng": "Incorrect. The global **~size~** was assigned **~5~**, and nothing touched it after that.",
+    "ua": "Неправильно. Глобальній **~size~** присвоїли **~5~**, і більше її ніхто не чіпав."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "blue",
+    "eng": "blue",
+    "ua": "blue"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. Так было бы, если бы **~paint~** смотрела в комнату того, кто ей позвонил. Но её стекло смотрит туда, где она написана.",
+    "eng": "Incorrect. That would be so if **~paint~** looked into the room of whoever phoned it. But its glass looks where it is written.",
+    "ua": "Неправильно. Так було б, якби **~paint~** дивилася в кімнату того, хто їй подзвонив. Але її скло дивиться туди, де її написано."
+  },
+  "test06Variant2": {
+    "ru": "red",
+    "eng": "red",
+    "ua": "red"
+  },
+  "test06Variant2Answer": {
+    "ru": "Верно! **~paint~** написана в большой комнате — туда и смотрит её стекло. А там **~red~**.",
+    "eng": "That’s right! **~paint~** is written in the big room — that’s where its glass looks. And there it’s **~red~**.",
+    "ua": "Правильно! **~paint~** написано у великій кімнаті — туди й дивиться її скло. А там **~red~**."
+  },
+  "test06Variant3": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. **~color~** нашлась в большой комнате, и значение там есть.",
+    "eng": "Incorrect. **~color~** is found in the big room, and it has a value there.",
+    "ua": "Неправильно. **~color~** знайшлася у великій кімнаті, і значення там є."
+  },
+  "test06Variant4": {
+    "ru": "ReferenceError",
+    "eng": "ReferenceError",
+    "ua": "ReferenceError"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Имя нашлось по цепочке, ошибки нет.",
+    "eng": "Incorrect. The name is found along the chain; there’s no error.",
+    "ua": "Неправильно. Ім’я знайшлося по ланцюжку, помилки немає."
+  },
+  "test07Question": {
+    "ru": "**~first~** вызывает **~second~**, а **~second~** вызывает **~third~**. Чья комната на вершине стека, пока выполняется тело **~third~**?",
+    "eng": "**~first~** calls **~second~**, and **~second~** calls **~third~**. Whose room is on top of the stack while the body of **~third~** runs?",
+    "ua": "**~first~** викликає **~second~**, а **~second~** викликає **~third~**. Чия кімната на вершині стека, поки виконується тіло **~third~**?"
+  },
+  "test07Variant1": {
+    "ru": "**~first~**",
+    "eng": "**~first~**",
+    "ua": "**~first~**"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. **~first~** пришла первой из трёх, значит, её комната стоит ниже двух других.",
+    "eng": "Incorrect. **~first~** came first of the three, so its room stands below the other two.",
+    "ua": "Неправильно. **~first~** прийшла першою з трьох, отже, її кімната стоїть нижче за дві інші."
+  },
+  "test07Variant2": {
+    "ru": "**~second~**",
+    "eng": "**~second~**",
+    "ua": "**~second~**"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. **~second~** ждёт, пока **~third~** закончит, и её комната стоит под комнатой **~third~**.",
+    "eng": "Incorrect. **~second~** is waiting for **~third~** to finish, and its room stands under **~third~**’s.",
+    "ua": "Неправильно. **~second~** чекає, поки **~third~** закінчить, і її кімната стоїть під кімнатою **~third~**."
+  },
+  "test07Variant3": {
+    "ru": "**~third~**",
+    "eng": "**~third~**",
+    "ua": "**~third~**"
+  },
+  "test07Variant3Answer": {
+    "ru": "Верно! Сверху всегда комната той функции, что работает прямо сейчас.",
+    "eng": "That’s right! On top is always the room of the function working right now.",
+    "ua": "Правильно! Згори завжди кімната тієї функції, що працює просто зараз."
+  },
+  "test07Variant4": {
+    "ru": "большая комната",
+    "eng": "the big room",
+    "ua": "велика кімната"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. Большая комната — в самом низу башни.",
+    "eng": "Incorrect. The big room is at the very bottom of the tower.",
+    "ua": "Неправильно. Велика кімната — у самому низу башти."
+  },
+  "test08Question": {
+    "ru": "Что вернёт **~typeof arguments~** внутри функции?",
+    "eng": "What does **~typeof arguments~** return inside a function?",
+    "ua": "Що поверне **~typeof arguments~** усередині функції?"
+  },
+  "test08Variant1": {
+    "ru": "**~'array'~**",
+    "eng": "**~'array'~**",
+    "ua": "**~'array'~**"
+  },
+  "test08Variant1Answer": {
+    "ru": "Неверно. Такого типа у **~typeof~** нет, да и **~arguments~** не массив.",
+    "eng": "Incorrect. **~typeof~** has no such type, and **~arguments~** isn’t an array anyway.",
+    "ua": "Неправильно. Такого типу в **~typeof~** немає, та й **~arguments~** не масив."
+  },
+  "test08Variant2": {
+    "ru": "**~'object'~**",
+    "eng": "**~'object'~**",
+    "ua": "**~'object'~**"
+  },
+  "test08Variant2Answer": {
+    "ru": "Верно! Это объект с индексами и **~length~**, похожий на массив.",
+    "eng": "That’s right! It’s an object with indexes and **~length~**, much like an array.",
+    "ua": "Правильно! Це об’єкт з індексами і **~length~**, схожий на масив."
+  },
+  "test08Variant3": {
+    "ru": "**~'arguments'~**",
+    "eng": "**~'arguments'~**",
+    "ua": "**~'arguments'~**"
+  },
+  "test08Variant3Answer": {
+    "ru": "Неверно. **~typeof~** отвечает типом, а не именем.",
+    "eng": "Incorrect. **~typeof~** answers with a type, not a name.",
+    "ua": "Неправильно. **~typeof~** відповідає типом, а не ім’ям."
+  },
+  "test08Variant4": {
+    "ru": "**~'function'~**",
+    "eng": "**~'function'~**",
+    "ua": "**~'function'~**"
+  },
+  "test08Variant4Answer": {
+    "ru": "Неверно. Вызвать **~arguments~** нельзя, это не функция.",
+    "eng": "Incorrect. **~arguments~** can’t be called; it isn’t a function.",
+    "ua": "Неправильно. **~arguments~** не можна викликати, це не функція."
+  },
+  "quest01Task": {
+    "ru": "Функция **~order~** должна считать свои вызовы в свойстве **~order.count~** и возвращать строку вида **~'Order #3: pizza'~**. Сейчас счётчик живёт в переменной внутри функции, и каждый вызов начинает с нуля.",
+    "eng": "The function **~order~** should count its calls in the property **~order.count~** and return a string like **~'Order #3: pizza'~**. Right now the counter lives in a variable inside the function, and every call starts from zero.",
+    "ua": "Функція **~order~** має рахувати свої виклики у властивості **~order.count~** і повертати рядок на зразок **~'Order #3: pizza'~**. Зараз лічильник живе у змінній усередині функції, і кожен виклик починає з нуля."
+  },
+  "quest01Check1": {
+    "ru": "номер растёт от вызова к вызову",
+    "eng": "the number grows from call to call",
+    "ua": "номер зростає від виклику до виклику"
+  },
+  "quest01Check2": {
+    "ru": "счётчик хранится в order.count",
+    "eng": "the counter is kept in order.count",
+    "ua": "лічильник зберігається в order.count"
+  },
+  "quest01Check3": {
+    "ru": "строка в нужном виде",
+    "eng": "the string has the right shape",
+    "ua": "рядок потрібного вигляду"
+  },
+  "quest02Task": {
+    "ru": "Функция **~maxOf~** должна вернуть наибольший из всех своих аргументов, сколько бы их ни передали, а без аргументов — **~undefined~**. Сейчас она смотрит только на первые два.",
+    "eng": "The function **~maxOf~** should return the largest of all its arguments, however many are passed, and **~undefined~** when there are none. Right now it looks only at the first two.",
+    "ua": "Функція **~maxOf~** має повернути найбільший з усіх своїх аргументів, скільки б їх не передали, а без аргументів — **~undefined~**. Зараз вона дивиться лише на перші два."
+  },
+  "quest02Check1": {
+    "ru": "находит максимум среди многих",
+    "eng": "finds the maximum among many",
+    "ua": "знаходить максимум серед багатьох"
+  },
+  "quest02Check2": {
+    "ru": "работает с одним аргументом",
+    "eng": "works with a single argument",
+    "ua": "працює з одним аргументом"
+  },
+  "quest02Check3": {
+    "ru": "отрицательные числа не мешают",
+    "eng": "negative numbers don’t get in the way",
+    "ua": "від’ємні числа не заважають"
+  },
+  "quest02Check4": {
+    "ru": "без аргументов — undefined",
+    "eng": "no arguments — undefined",
+    "ua": "без аргументів — undefined"
+  },
+  "quest03Task": {
+    "ru": "Метод **~greet~** должен здороваться с хозяином: **~'Hi, Ann!'~**. А если метод одолжит другой объект — с ним. Сейчас он выводит **~'Hi, !'~**. ^^Кого он вообще нашёл? Движок искал **~name~** в комнате метода, не нашёл и посмотрел сквозь стекло в большую комнату. А там у **~window~** есть своё свойство **~name~** — обычно пустая строка.^^",
+    "eng": "The method **~greet~** should greet its owner: **~'Hi, Ann!'~**. And if another object borrows the method, greet that one. Right now it prints **~'Hi, !'~**. ^^Whom did it find at all? The engine looked for **~name~** in the method’s room, didn’t find it and looked through the glass into the big room. And there **~window~** has a **~name~** property of its own — usually an empty string.^^",
+    "ua": "Метод **~greet~** має вітатися з господарем: **~'Hi, Ann!'~**. А якщо метод позичить інший об’єкт — із ним. Зараз він виводить **~'Hi, !'~**. ^^Кого він узагалі знайшов? Рушій шукав **~name~** у кімнаті методу, не знайшов і подивився крізь скло у велику кімнату. А там **~window~** має власну властивість **~name~** — зазвичай порожній рядок.^^"
+  },
+  "quest03Check1": {
+    "ru": "здоровается с хозяином",
+    "eng": "greets its owner",
+    "ua": "вітається з господарем"
+  },
+  "quest03Check2": {
+    "ru": "одолженный метод здоровается с новым хозяином",
+    "eng": "a borrowed method greets its new owner",
+    "ua": "позичений метод вітається з новим господарем"
+  },
+  "exercises": {
+    "ru": "[![ico-30 hw] Упражнения](⟦f0⟧)",
+    "eng": "[![ico-30 hw] Exercises](⟦f0⟧)",
+    "ua": "[![ico-30 hw] Вправи](⟦f0⟧)"
   }
 }

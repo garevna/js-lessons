@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" role="img" aria-labelledby="title">
+  <title id="title">A function as an ambulance: the execution context is what the crew carries with it, the call context is the address it was called to</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="600" fill="url(#bg)" />
+  <rect width="1200" height="600" fill="url(#grid)" />
+  <rect x="24" y="24" width="564" height="552" rx="8" fill="#0b152b" stroke="#facc15" stroke-width="3" />
+  <rect x="612" y="24" width="564" height="552" rx="8" fill="#0b152b" stroke="#67e8f9" stroke-width="3" />
+  <rect x="230" y="80" width="34" height="16" rx="4" fill="#3b82f6" />
+  <rect x="236" y="72" width="22" height="10" rx="4" fill="#60a5fa" opacity="0.6" />
+  <rect x="170" y="94" width="190" height="104" rx="12" fill="#f1f5f9" />
+  <path d="M 360 118 L 406 118 Q 432 120 440 154 L 440 198 L 360 198 Z" fill="#e2e8f0" />
+  <path d="M 370 128 L 406 128 Q 422 130 428 156 L 370 156 Z" fill="#7dd3fc" />
+  <rect x="170" y="164" width="270" height="12" fill="#ef4444" />
+  <rect x="250" y="110" width="30" height="46" rx="3" fill="#ef4444" />
+  <rect x="242" y="118" width="46" height="30" rx="3" fill="#ef4444" />
+  <rect x="432" y="180" width="12" height="8" rx="2" fill="#facc15" />
+  <circle cx="224" cy="200" r="22" fill="#1e293b" />
+  <circle cx="224" cy="200" r="9" fill="#94a3b8" />
+  <circle cx="382" cy="200" r="22" fill="#1e293b" />
+  <circle cx="382" cy="200" r="9" fill="#94a3b8" />
+  <text x="306.0" y="274" class="sans" text-anchor="middle" style="font-size:26px;fill:#facc15;font-weight:700" xml:space="preserve">execution context</text>
+  <text x="306.0" y="306" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8" xml:space="preserve">what the crew carries with it</text>
+  <text x="56" y="354" class="sans" text-anchor="start" style="font-size:21px;fill:#cbd5e1;font-weight:600" xml:space="preserve">properties</text>
+  <text x="168" y="354" class="sans" text-anchor="start" style="font-size:18px;fill:#94a3b8" xml:space="preserve">(variables)</text>
+  <text x="288" y="354" class="sans" text-anchor="start" style="font-size:21px;fill:#cbd5e1;font-weight:600" xml:space="preserve">methods</text>
+  <text x="382" y="354" class="sans" text-anchor="start" style="font-size:18px;fill:#94a3b8" xml:space="preserve">(functions)</text>
+  <text x="56" y="390" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> kit</text>
+  <text x="56" y="418" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> medicines</text>
+  <text x="56" y="446" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> bandages</text>
+  <text x="56" y="474" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> drip</text>
+  <text x="56" y="502" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> defibrillator</text>
+  <text x="56" y="530" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> ventilator</text>
+  <text x="288" y="390" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">function</tspan> inject ()</text>
+  <text x="288" y="418" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">function</tspan> setDrip ()</text>
+  <text x="288" y="446" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">function</tspan> defibrillate ()</text>
+  <text x="288" y="474" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">function</tspan> ventilate ()</text>
+  <text x="288" y="502" class="mono" text-anchor="start" style="font-size:18px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">function</tspan> carry ()</text>
+  <text x="306.0" y="560" class="sans" text-anchor="middle" style="font-size:20px;fill:#fde68a" xml:space="preserve">always with it, on every call</text>
+  <rect x="819" y="64" width="150" height="170" rx="6" fill="#1e3a5f" stroke="#67e8f9" stroke-width="2" />
+  <rect x="837" y="80" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="881" y="80" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="925" y="80" width="26" height="22" rx="3" fill="#facc15" stroke="#334a6e" />
+  <rect x="837" y="116" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="881" y="116" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="925" y="116" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="837" y="152" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="881" y="152" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="925" y="152" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="837" y="188" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="881" y="188" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="925" y="188" width="26" height="22" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <rect x="881" y="206" width="26" height="28" rx="3" fill="#0f1d36" stroke="#334a6e" />
+  <text x="894.0" y="274" class="sans" text-anchor="middle" style="font-size:26px;fill:#67e8f9;font-weight:700" xml:space="preserve">call context</text>
+  <text x="894.0" y="306" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8" xml:space="preserve">where it was called: this</text>
+  <text x="652" y="360" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.address</text>
+  <text x="942" y="360" class="mono" text-anchor="start" style="font-size:19px;fill:#5eead4" xml:space="preserve">'Khreshchatyk, 1'</text>
+  <text x="652" y="388" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.floor</text>
+  <text x="942" y="388" class="mono" text-anchor="start" style="font-size:19px;fill:#fde047" xml:space="preserve">5</text>
+  <text x="652" y="416" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.lift</text>
+  <text x="942" y="416" class="mono" text-anchor="start" style="font-size:19px;fill:#fde047" xml:space="preserve">false</text>
+  <text x="652" y="444" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.water</text>
+  <text x="942" y="444" class="mono" text-anchor="start" style="font-size:19px;fill:#fde047" xml:space="preserve">true</text>
+  <text x="652" y="472" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.patient.age</text>
+  <text x="942" y="472" class="mono" text-anchor="start" style="font-size:19px;fill:#fde047" xml:space="preserve">67</text>
+  <text x="652" y="500" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.patient.symptoms</text>
+  <text x="942" y="500" class="mono" text-anchor="start" style="font-size:19px;fill:#5eead4" xml:space="preserve">['fever']</text>
+  <text x="652" y="528" class="mono" text-anchor="start" style="font-size:19px;fill:#93c5fd" xml:space="preserve">this.patient.history</text>
+  <text x="942" y="528" class="mono" text-anchor="start" style="font-size:19px;fill:#5eead4" xml:space="preserve">[…]</text>
+  <text x="894.0" y="560" class="sans" text-anchor="middle" style="font-size:20px;fill:#a5f3fc" xml:space="preserve">a new address on every call</text>
+  <path d="M 454 144 C 584 174, 692 174, 808 134" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)" />
+  <text x="600" y="124" class="mono" text-anchor="middle" style="font-size:20px;fill:#cbd5e1" xml:space="preserve">flat.emergency()</text>
+</svg>

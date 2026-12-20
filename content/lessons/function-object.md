@@ -1,766 +1,477 @@
-# ![ico-30 study] {{p1}}
+# ![ico-30 study] {{title}}
 
-_______________________________________
+{{intro_1}}
 
-{{p2}}
-{{p3}}
+{{intro_3}}
 
-^^![ico-25 file] ECMAScript® 2016 Language Specification^^
+{{intro_2}}
 
-_______________________________________________
+___
 
-## ![ico-25 icon] {{p4}}
+## ![ico-25 icon] {{g_obj}}
 
-{{p5}}
-{{p6}}
-{{p7}}
+### ![ico-20 icon] name • length
 
-{{p8}}
-
-{{p9}}
-{{p10}}
+{{obj_1}}
 
 ~~~js
-function test () {
-  var args = Array.from(arguments)
-  ...
+function greet (name, greeting) {
+  return greeting + ', ' + name + '!'
 }
 ~~~
 
-{{p11}}
-{{p12}}
-
-♦♦♦1♦♦♦
-
-~~~js
-function testArguments () {
-  for (var i = 0; i < arguments.length; i++) {
-    console.log(`[${ (i + ' ]').padEnd(10) } ${ arguments[i] }`)
-  }
-}
-
-testArguments(27, false, 'Fill', [7, 4, 5], null)
+~~~demo
+> greet.name
+< 'greet'
+> greet.length
+< 2
+> typeof greet
+< 'function'
 ~~~
 
-______________________________________
+{{obj_2}}
 
-### ![ico-20 icon] arguments.callee
+___
 
-{{p13}}
+### ![ico-20 icon] {{own_title}}
 
-~~~js
-function testArguments () {
-  console.log(arguments.callee.name)
-}
-
-testArguments() // testArguments
-~~~
-
-^^^[{{common.example}} 2]
-
-{{p14}}
+{{obj_3}}
 
 ~~~js
-function getArguments (param) {
-  return param ? param : arguments.callee
+function greet (name) {
+  if (!greet.calls) greet.calls = 0
+  greet.calls++
+  return 'Hi, ' + name + '!'
 }
 ~~~
 
-{{p15}}
-
-{{p16}}
-
-~~~js
-var x = getArguments()
-var y = getArguments('Привет!')
+~~~demo
+> greet('Ann')
+< 'Hi, Ann!'
+> greet('Bob')
+< 'Hi, Bob!'
+> greet.calls
+< 2
 ~~~
 
-{{p17}}
-{{p18}}
+{{obj_4}}
 
-{{p19}}
-
-{{p20}}
-
-{{p21}}
-
-{{p22}}
+{{obj_5}}
 
 ~~~js
-x('До свидания!')
-~~~
-
-{{p23}}
-
-^^^
-
-^^^[{{common.example}} 3]
-
-![ico-25 cap] ** 3 **
-
-{{p24}}
-
-~~~js
-function setProperty (prop, val) {
-  arguments.callee[prop] = val
+function factorial (num) {
+  var result = 1
+  for (var n = 2; n <= num; n++) result *= n
+  if (!factorial.history) factorial.history = []
+  factorial.history.push(num + '! = ' + result)
+  return result
 }
 ~~~
 
-{{p25}}
-
-~~~js
-setProperty('isActive', false)
-setProperty('value', 50)
+~~~demo
+> factorial(5)
+< 120
+> factorial(10)
+< 3628800
+> factorial.history
+< (2) ['5! = 120', '10! = 3628800']
 ~~~
 
-{{p26}}
+{{obj_6}}
+
+___
+
+## ![ico-25 icon] {{g_args}}
+
+{{args_1}}
 
 ~~~js
-setProperty('method', function () {
-  console.log('А еще я умею вышивать крестиком')
-})
-~~~
-
-{{p27}}
-
-{{p28}}
-
-{{p29}}
-
-^^^
-
-^^^[{{common.example}} 4]
-
-![ico-25 cap] ** 4 **
-
-{{p30}}
-
-{{p31}}
-
-~~~js
-var factorial = function (num) {
-  var res = 1, n = 1
-  while (n <= num) res *= n++
+function sum () {
+  var total = 0
+  for (var i = 0; i < arguments.length; i++) total += arguments[i]
+  return total
 }
 ~~~
 
-{{p32}}
+~~~demo
+> sum(1, 2, 3, 4)
+< 10
+> sum()
+< 0
+~~~
+
+{{args_2}}
 
 ~~~js
-var factorial = function (num) {
-  if (!arguments.callee.res) arguments.callee.res = []
-  var res = 1, n = 1
-  while (n <= num) res *= n++
-  arguments.callee.res.push(res)
-  return res
+function pair (a, b) {
+  return arguments.length
 }
 ~~~
 
-{{p33}}
-
-~~~js
-factorial(5)
-factorial(5)
-
-console.log(factorial.res)
+~~~demo
+> pair.length
+< 2
+> pair(1, 2, 3)
+< 3
+> pair(1)
+< 1
 ~~~
 
-{{p34}}
-
-^^^
-
-{{p35}}
-
-^^^[{{common.example}} 5]
-
-![ico-25 cap] ** 5 **
-
-{{p36}}
-
-{{p37}}
+{{args_3}}
 
 ~~~js
-var buttons = []
+function last () {
+  return arguments.pop()
+}
+~~~
 
-for (var n = 0; n < 5; n++) {
-  buttons[n] = document.body
-    .appendChild(document.createElement('button'))
-  buttons[n].innerText = n
-  buttons[n].onclick = function (event) {
-    if (!arguments.callee.res) arguments.callee.res = []
-    arguments.callee.res.push(Math.round(event.timeStamp))
-    console.log(arguments.callee.res)
+~~~demo
+> last(1, 2, 3)
+! TypeError: arguments.pop is not a function
+~~~
+
+{{args_4}}
+
+~~~js
+function last () {
+  return Array.from(arguments).pop()
+}
+~~~
+
+~~~demo
+> last(1, 2, 3)
+< 3
+~~~
+
+{{args_5}}
+
+___
+
+## ![ico-25 icon] {{g_call}}
+
+{{call_1}}
+
+{{call_2}}
+
+{{call_3}}
+
+![](illustrations/ambulance.svg)
+
+{{call_4}}
+
+~~~js
+var flat = {
+  address: 'Khreshchatyk, 1',
+  floor: 5,
+  emergency: function () {
+    return 'Going to ' + this.address + ', floor ' + this.floor
   }
 }
 ~~~
 
-{{p38}}
+~~~demo
+> flat.emergency()
+< 'Going to Khreshchatyk, 1, floor 5'
+~~~
+
+{{call_5}}
+
+{{call_6}}
+
+{{call_7}}
 
 ~~~js
-var buttons = []
-
-for (var n = 0; n < 5; n++) {
-  buttons[n] = document.body
-    .appendChild(document.createElement('button'))
-  buttons[n].innerText = 0
-  buttons[n].style = 'padding: 8px 16px'
-  buttons[n].onclick = function (event) {
-    var func = arguments.callee
-    if (!func.clicksTime) func.clicksTime = []
-    func.clicksTime.push(Math.round(event.timeStamp))
-    console.log(func.clicksTime)
-    var len = func.clicksTime.length
-    event.target.innerText = len
-    func.res = len > 1
-      ? func.clicksTime[len - 1] - func.clicksTime[len - 2]
-      : 0
-    console.info(`Интервал между последними кликами: ${func.res}`)
-  }
+function whoIsThis () {
+  return this
 }
 ~~~
 
-{{p39}}
-
-^^^
-
-_______________________________________________
-
-## ![ico-25 icon] {{p40}}
-
-{{p41}}
-{{p42}}
-
-{{p43}}
-
-{{p44}}
-
-{{p45}}
-
-{{p46}}
-{{p47}}
-
-^^^[{{p48}}]
-
-![ico-30 ambulance]
-
-{{p49}}
-{{p50}}
-
-{{p51}}
-
-^^^
-
-^^^[{{common.call_context}}]
-
-![ico-30 ambulance]
-
-{{p52}}
-{{p53}}
-
-^^^
-
-## ![ico-25 icon] {{common.call_context}}
-
-{{p54}}
-
-{{p55}}
-
-~~~js
-patient.emergency()
+~~~demo
+> whoIsThis() === window
+< true
+> var cat = { name: 'Tom', whoIsThis: whoIsThis }
+< undefined
+> cat.whoIsThis() === cat
+< true
+> function dog () {}
+< undefined
+> dog.whoIsThis = whoIsThis; dog.whoIsThis() === dog
+< true
 ~~~
 
-{{p56}}
-
-{{p57}}
-
-{{p58}}
-{{p59}}
-
-_______________________________
-
-^^^[{{common.example}} 6]
-
-![ico-25 cap] ** 6 **
-
-{{p60}}
-
-~~~js
-function first () {
-  console.log('Function "first" is working now.')
-}
-function second () {
-  console.log('Function "second" is working now.')
-}
-function third () {
-  console.log('Function "third" is working now.')
-}
-~~~
-
-{{p61}}
-
-{{p62}}
-
-{{p63}}
-
-~~~js
-window['first']
-~~~
-
-{{p64}}
-
-{{p65}}
-
-~~~js
-window['first']()
-~~~
-
-{{p66}}
-
-~~~js
-for (var funcName of ['first', 'second', 'third']) window[funcName]()
-~~~
-
-^^^
-
-____________________________
-
-### ![ico-20 icon] {{p67}}
-
-{{p68}}
-
-{{p69}}
-
-{{p70}}
-
-{{p71}}
-
-{{p72}}
-
-{{p73}}
-{{p74}}
-{{p75}}
-{{p76}}
-{{p77}}
-{{p78}}
-...
-
-{{p79}}
-
-_________________________________________
-
-## ![ico-25 icon] {{p80}}
-
-{{p81}}
-
-{{p82}}
-
-{{p83}}
-{{p84}}
-{{p85}}
-![](illustrations/function-object-01.png)
-{{p86}}
-{{p87}}
-
-![](illustrations/function-object-02.png)
-
-{{p88}}
-
-![ico-20 green-ok] LexicalEnvironment
-![ico-20 green-ok] {{topic.t12}}
-![ico-20 green-ok] ~this~
-
-_____________________________________________
-
-### ![ico-20 icon] Lexical Environment
-
-{{p89}}
-{{p90}}
-{{p91}}
-
-{{p92}}
-{{p93}}
-
-{{p94}}
-
-{{p95}}
-
-{{p96}}
-
-{{p97}}
-
-______________________________________________
-
-### ![ico-20 icon] hoisting
-
-{{p98}}
-
-{{p99}}
-{{p100}}
-{{p101}}
-{{p102}}
-{{p103}}
-
-{{p104}}
-{{p105}}
-{{p106}}
-
-^^^[{{common.example}} 7]
-
-![ico-25 cap] ** 7 **
-
-~~~js
-function delegat () {
-  console.log(x)
-  y = x + 5
-  console.log(y)
-  x = 5, y = 10
-
-  return  x * 4 +  y / 2
-
-  var x = 1, y = 1
-}
-~~~
-
-{{p107}}
-
-{{p108}}
-
-{{p109}}
-
-~~~js
-console.log(x)
-~~~
-
-{{p110}}
-
-{{p111}}
-
-~~~js
-y = x + 5
-~~~
-
-{{p112}}
-
-~~~js
-console.log(y)
-~~~
-
-{{p113}}
-
-~~~js
-x = 5, y = 10
-~~~
-
-{{p114}}
-
-{{p115}}
-
-{{p116}}
-
-~~~js
-x = 1, y = 1
-~~~
-
-{{p117}}
-
-^^^
-
-^^^[{{common.example}} 8]
-
-![ico-25 cap] ** 8**
-
-~~~js
-var treg = 5
-
-function delegat () {
-  treg = 10
-  return
-
-  function treg () {
-    return
-  }
-}
-delegat()
-console.log(treg)  // 5
-~~~
-
-{{p118}}
-
-{{p119}}
-
-{{p120}}
-
-^^^
-
-________________________________
-
-### ![ico-20 icon] {{p121}}
-
-{{p122}}
-
-^^^[scope]
-
-{{p123}}
-
-{{p124}}
-{{p125}}
-{{p126}}
-
-{{p127}}
-
-{{p128}}
-{{p129}}
-{{p130}}
-
-{{p131}}
-{{p132}}
-
-{{p133}}
-
-_________________________________
-
-{{p134}}
-
-{{p135}}
-{{p136}}
-{{p137}}
-{{p138}}
-
-{{p139}}
-{{p140}}
-{{p141}}
-
-{{p142}}
-{{p143}}
-{{p144}}
-{{p145}}
-
-____________________________
-
-{{p146}}
-
-___________________________
-
-{{p147}}
-
-^^^
-
-^^^[{{common.example}} 9]
-
-![ico-25 cap] ** 9**
-
-~~~js
-var sample = 1
-
-function changeSample () {
-  sample = 10
-}
-
-changeSample()
-~~~
-
-{{p148}}
-
-{{p149}}
-
-{{p150}}
-
-{{p151}}
-
-~~~js
-sample = 10
-~~~
-
-{{p152}}
-
-{{p153}}
-
-{{p154}}
-
-{{p155}}
-
-^^^
-
-^^^[{{common.example}} 10]
-
-![ico-25 cap] **10**
-
-~~~js
-var sample = 1
-
-function showSample () {
-  console.info('We are in the execution context of the function "showSample"')
-  console.info(`sample === ${sample}`)
-
-  return
-
-  function sample () {}
-}
-
-showSample()
-
-console.info('We left the execution context of the function "showSample"')
-console.info(`Now sample === ${sample}`)
-~~~
-
-~~~console
-We are in the execution context of the function "showSample"
-sample === function sample () {}
-We left the execution context of the function "showSample"
-Now sample === 1
-~~~
-
-{{p156}}
-{{p157}}
-{{p158}}
-{{p159}}
-{{p160}}
-{{p161}}
-{{p162}}
-{{p163}}
-{{p164}}
-
-^^^
-
-^^^[{{common.example}} 11]
-
-![ico-25 cap] **11**
-
-~~~js
-var sample = 1
-
-function showSample () {
-  console.info('We are in the execution context of the function "showSample"')
-  console.info(`(1) ${sample}`)
-  sample()
-  console.info(`(2) ${sample}`)
-  sample = 10
-  console.info(`(3) ${sample}`)
-
-  return
-
-  function sample () { sample = 5 }
-}
-
-showSample()
-
-console.info(`(global) ${sample}`)
-~~~
-
-{{p165}}
-{{p166}}
-{{p167}}
-{{p168}}
-{{p169}}
-{{p170}}
-{{p171}}
-
-{{p172}}
-
-^^^
-
-____________________________________
-
-### ![ico-20 icon] {{topic.t12}}
-
-{{p173}}
-
-{{p174}}
-{{p175}}
-{{p176}}
-
-{{p177}}
-
-{{p178}}
-
-_______________________________________
-
-### ![ico-20 icon] this
-
-{{p179}}
-
-{{p180}}
-
-![](slogans/reference-is-a-lockpick.svg)
-
-{{p181}}
-
-_______________________________
-
-![ico-25 cap] **12**
-
-~~~js
-function func () {
-  console.log(this)
-}
-~~~
-
-{{p182}}
-{{p183}}
-
-________________________________
-
-![ico-25 cap] **13**
-
-~~~js
-function func () {
-  child()
-
-  function child () {
-    console.log('child this: ', this)
-  }
-}
-
-func()  // window
-~~~
-
-___________________________________
-
-![ico-25 cap] **14**
-
-{{p184}}
+{{call_8}}
 
 ~~~js
 var human = {
   name: 'Ivan',
   say: function () {
-    console.log('this: ', this)
+    function inner () {
+      return this
+    }
+    return inner()
   }
 }
-
-human.say() // будет выведен объект  human
 ~~~
 
-________________________________
+~~~demo
+> human.say() === window
+< true
+~~~
 
-![ico-25 cap] **15**
+{{call_9}}
 
-{{p185}}
+___
+
+## ![ico-25 icon] {{g_exec}}
+
+{{exec_1}}
+
+{{exec_2}}
+
+{{exec_3}}
+
+{{exec_4}}
+{{exec_5}}
+{{exec_6}}
+
+![](illustrations/execution-context.svg)
+
+{{exec_7}}
+
+{{exec_8}}
+
+
+| **1** | {{exec_9}} |
+| **2** | {{exec_10}} |
+
+___
+
+### ![ico-20 icon] hoisting
+
+{{hoist_1}}
 
 ~~~js
-function say () {
-  console.log('function say: this: ', this)
-}
-
-function girl () {
-  console.log('function girl: this: ', this)
+function snack () {
+  console.log(fruit)
+  var fruit = 'apple'
+  console.log(fruit)
 }
 ~~~
 
-{{p186}}
+~~~demo
+> snack()
+undefined
+apple
+< undefined
+~~~
+
+{{hoist_2}}
+
+1. {{snack_step_1}}
+2. {{snack_step_2}}
+3. {{snack_step_3}}
+4. {{snack_step_4}}
+
+{{hoist_3}}
+
+{{hoist_4}}
 
 ~~~js
-girl.say = say
-girl.say()     //  girl
-girl()         // window
+function delegate () {
+  console.log(x)
+  y = x + 5
+  console.log(y)
+  x = 5
+  y = 10
+  return x * 4 + y / 2
+
+  var x = 1, y = 1
+}
 ~~~
 
-________________________________________
+~~~demo
+> delegate()
+undefined
+NaN
+< 25
+~~~
 
-## ![ico-25 icon] prototype
+1. {{hoist_step_1}}
+2. {{hoist_step_2}}
+3. {{hoist_step_3}}
+4. {{hoist_step_4}}
+5. {{hoist_step_5}}
 
-{{p187}}
-{{p188}}
+{{hoist_5}}
+
+~~~demo
+> hello(); function hello () { return 'Hello!' }
+< 'Hello!'
+> bye(); var bye = function () { return 'Bye!' }
+! TypeError: bye is not a function
+~~~
+
+{{hoist_6}}
+
+___
+
+## ![ico-25 icon] {{g_stack}}
+
+{{stack_1}}
+
+{{stack_2}}
+
+{{stack_3}}
+
+![](illustrations/call-stack.svg)
+
+{{stack_4}}
+
+{{stack_5}}
+
+{{{call-stack.js}}}
+
+{{stack_6}}
+
+___
+
+## ![ico-25 icon] {{g_scope}}
+
+{{scope_1}}
+
+{{scope_2}}
+
+![](illustrations/alex-rooms.svg)
+
+{{scope_3}}
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return alex
+}
+function roomB () {
+  var alex = 'girl'
+  return alex
+}
+function getAlex (room) {
+  if (room === 'A') return roomA()
+  if (room === 'B') return roomB()
+}
+~~~
+
+~~~demo
+> getAlex('A')
+< 'boy'
+> getAlex('B')
+< 'girl'
+> alex
+! ReferenceError: alex is not defined
+~~~
+
+{{scope_4}}
+
+{{scope_call}}
+{{scope_5}}
+{{scope_7}}
+
+{{scope_8}}
+
+{{{scope-rooms.js}}}
+
+••••
+{{scope_9}}
+••••
+
+{{scope_10}}
+
+![](illustrations/scope-nested.svg)
+
+{{scope_eyes}}
+
+~~~js
+var apple = 'apple'
+function blueRoom () {
+  var pear = 'pear'
+  function yellowRoom () {
+    var orange = 'orange'
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+    return pinkRoom()
+  }
+  return yellowRoom()
+}
+~~~
+
+~~~demo
+> blueRoom()
+< (4) ['apple', 'pear', 'orange', 'grapes']
+> grapes
+! ReferenceError: grapes is not defined
+~~~
+
+{{scope_11}}
+
+{{scope_12}}
+
+___
+
+### ![ico-20 icon] {{lex_title}}
+
+{{lex_1}}
+
+~~~js
+function askAlex () {
+  return alex
+}
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+}
+~~~
+
+~~~demo
+> roomA()
+! ReferenceError: alex is not defined
+~~~
+
+{{lex_2}}
+
+{{lex_3}}
+
+{{lex_4}}
+
+___
+
+### ![ico-20 icon] {{assign_title}}
+
+{{assign_1}}
+
+~~~js
+var sample = 1
+function changeSample () {
+  sample = 10
+}
+~~~
+
+~~~demo
+> changeSample()
+< undefined
+> sample
+< 10
+~~~
+
+{{assign_2}}
+
+{{assign_3}}
+
+___
+
+## ![ico-25 icon] {{g_dir}}
+
+{{dir_1}}
 
 ~~~js
 function sample () {}
@@ -768,7 +479,6 @@ function sample () {}
 console.dir(sample)
 ~~~
 
-{{p189}}
 ~~~console
 ▼ ƒ sample()
       arguments: null
@@ -784,26 +494,276 @@ console.dir(sample)
         ▶ 0: Global {type: "global", name: "", object: Window}
 ~~~
 
-{{p190}}
+{{dir_2}}
+{{dir_3}}
+
+{{dir_4}}
+
 ![](slogans/function-balls.svg)
-{{p191}}
-{{p192}}
-{{p193}}
 
-{{p194}}
+{{dir_5}}
 
-_____________________
+{{dir_6}}
 
-{{p195}}
-{{p196}}
-{{p197}}
-{{p198}}
-{{p199}}
+{{dir_7}}
 
-{{p200}}
+![](slogans/reference-is-a-lockpick.svg)
 
-___________________________________
+___
 
-## {{p201}}
+## ![ico-25 icon] {{sheet}}
+
+| {{sh_1_k}} | {{sh_1_v}} |
+| {{sh_2_k}} | {{sh_2_v}} |
+| {{sh_3_k}} | {{sh_3_v}} |
+| {{sh_4_k}} | {{sh_4_v}} |
+| {{sh_5_k}} | {{sh_5_v}} |
+| {{sh_6_k}} | {{sh_6_v}} |
+| {{sh_7_k}} | {{sh_7_v}} |
+
+___
+
+## ![ico-25 hw] {{common.tests}}
+
+♣♣♣♣
+? {{test01Question}}
+
+~~~js
+function pair (a, b) {
+  return arguments.length
+}
+
+console.log(pair.length, pair(1, 2, 3))
+~~~
+
++ {{test01Variant1}}
+= {{test01Variant1Answer}}
+
+- {{test01Variant2}}
+= {{test01Variant2Answer}}
+
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
+
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
+
+? {{test02Question}}
+
+~~~js
+var cat = {
+  nick: 'Tom',
+  hi: function () {
+    return this.nick
+  }
+}
+var hi = cat.hi
+
+console.log(cat.hi(), hi())
+~~~
+
+- {{test02Variant1}}
+= {{test02Variant1Answer}}
+
++ {{test02Variant2}}
+= {{test02Variant2Answer}}
+
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+
+? {{test03Question}}
+
+~~~js
+console.log(x)
+var x = 5
+~~~
+
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
+
++ {{test03Variant2}}
+= {{test03Variant2Answer}}
+
+- {{test03Variant3}}
+= {{test03Variant3Answer}}
+
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
+
+? {{test04Question}}
+
+~~~js
+sayHi()
+
+var sayHi = function () {
+  console.log('Hi')
+}
+~~~
+
+- {{test04Variant1}}
+= {{test04Variant1Answer}}
+
++ {{test04Variant2}}
+= {{test04Variant2Answer}}
+
+- {{test04Variant3}}
+= {{test04Variant3Answer}}
+
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
+
+? {{test05Question}}
+
+~~~js
+var size = 5
+
+function resize () {
+  size = 10
+  return
+  function size () {}
+}
+
+resize()
+console.log(size)
+~~~
+
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
+
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
+
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
+
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
+
+? {{test06Question}}
+
+~~~js
+var color = 'red'
+
+function paint () {
+  return color
+}
+
+function room () {
+  var color = 'blue'
+  return paint()
+}
+
+console.log(room())
+~~~
+
+- {{test06Variant1}}
+= {{test06Variant1Answer}}
+
++ {{test06Variant2}}
+= {{test06Variant2Answer}}
+
+- {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
+- {{test07Variant2}}
+= {{test07Variant2Answer}}
+
++ {{test07Variant3}}
+= {{test07Variant3Answer}}
+
+- {{test07Variant4}}
+= {{test07Variant4Answer}}
+
+? {{test08Question}}
+
+- {{test08Variant1}}
+= {{test08Variant1Answer}}
+
++ {{test08Variant2}}
+= {{test08Variant2Answer}}
+
+- {{test08Variant3}}
+= {{test08Variant3Answer}}
+
+- {{test08Variant4}}
+= {{test08Variant4Answer}}
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+function order (dish) {
+  var count = 0
+  count++
+  return 'Order #' + count + ': ' + dish
+}
+
+order('soup')
+order('salad')
+console.log(order('pizza'))
+???
+? 3 | {{quest01Check1}}
+parseInt(order('tea').split('#')[1]) + 1 === parseInt(order('cake').split('#')[1])
+
+? 3 | {{quest01Check2}}
+typeof order.count === 'number' && order('pie') === 'Order #' + order.count + ': pie'
+
+? 2 | {{quest01Check3}}
+/^Order #\d+: juice$/.test(order('juice'))
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+function maxOf (a, b) {
+  return a > b ? a : b
+}
+
+console.log(maxOf(3, 9, 4, 12))
+???
+? 3 | {{quest02Check1}}
+maxOf(3, 9, 4, 12, 7) === 12
+
+? 2 | {{quest02Check2}}
+maxOf(-5) === -5
+
+? 2 | {{quest02Check3}}
+maxOf(-8, -3, -10) === -3
+
+? 1 | {{quest02Check4}}
+maxOf() === undefined
+♠♠♠♠
+
+♠♠♠♠ {{quest03Task}}
+var user = {
+  name: 'Ann',
+  greet: function () {
+    return 'Hi, ' + name + '!'
+  }
+}
+
+console.log(user.greet())
+???
+? 4 | {{quest03Check1}}
+user.greet() === 'Hi, Ann!'
+
+? 4 | {{quest03Check2}}
+({ name: 'Bob', greet: user.greet }).greet() === 'Hi, Bob!'
+♠♠♠♠
+
+___
+
+## {{exercises}}
 
 [![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)

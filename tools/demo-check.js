@@ -163,12 +163,17 @@ for (const page of pages) {
 
   // ~~~bash is the same session in a terminal, and this runs its commands in
   // node already — so those are the ones it can speak for most exactly.
-  const found = [...text.matchAll(/~~~(?:demo|bash)[^\n]*\n([\s\S]*?)\n~~~/g)]
+  //
+  // A ~~~js block standing right above a session is the code the session runs
+  // against: the lessons keep declarations there and type only one-line
+  // commands into the console, because a declaration typed into the console
+  // over several lines reads badly. So that block is run first.
+  const found = [...text.matchAll(/(?:~~~js\n((?:(?!\n~~~)[\s\S])*)\n~~~[ \t]*\n\s*)?~~~(?:demo|bash)[^\n]*\n([\s\S]*?)\n~~~/g)]
   if (!found.length) continue
 
   const said = []
 
-  for (const [whole, body] of found) {
+  for (const [whole, setup, body] of found) {
     blocks++
 
     const steps = readSession(body)
@@ -177,6 +182,10 @@ for (const page of pages) {
       __printed: printed,
       console: { log (...list) { printed.push(list.map((a) => typeof a === 'string' ? a : String(a)).join(' ')) } }
     })
+    if (setup) {
+      try { vm.runInContext(setup, context, { displayErrors: false }) } catch {}
+      printed.length = 0
+    }
 
     const line = text.slice(0, text.indexOf(whole)).split('\n').length
 

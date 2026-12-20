@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="100%" role="img" aria-labelledby="title">
+  <title id="title">An execution context as a room: the engine builds it for the call makeLine('Ann'), puts a box for every variable in it, the room sees the global room through its glass wall and has a plate saying this is window</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="730" fill="url(#bg)" />
+  <rect width="1200" height="730" fill="url(#grid)" />
+  <rect x="24" y="120" width="460" height="244" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="24" y="100" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8" xml:space="preserve">the code is a blueprint</text>
+  <text x="44" y="166" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve">function makeLine (who) {</text>
+  <text x="44" y="200" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve">  var mark = '!'</text>
+  <text x="44" y="234" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve">  return greeting + ', ' + who + mark</text>
+  <text x="44" y="268" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve">}</text>
+  <text x="44" y="302" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve"></text>
+  <text x="44" y="336" class="mono" text-anchor="start" style="font-size:19px;fill:#e2e8f0" xml:space="preserve">makeLine('Ann')</text>
+  <text x="24" y="520" class="sans" text-anchor="start" style="font-size:22px;fill:#facc15;font-weight:600" xml:space="preserve">a call: the engine builds</text>
+  <text x="24" y="552" class="sans" text-anchor="start" style="font-size:22px;fill:#facc15;font-weight:600" xml:space="preserve">a new room from it</text>
+  <rect x="520" y="24" width="656" height="612" rx="12" fill="#0f1d36" stroke="#94a3b8" stroke-width="3" />
+  <text x="544" y="66" class="sans" text-anchor="start" style="font-size:22px;fill:#94a3b8;font-weight:600" xml:space="preserve">global — the big room</text>
+  <rect x="544" y="86" width="300" height="48" rx="8" fill="#13243f" stroke="#475569" stroke-width="2" />
+  <text x="560" y="118" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve"><tspan class="kw">var</tspan> greeting = <tspan class="str">'Hi'</tspan></text>
+  <rect x="560" y="174" width="576" height="430" rx="10" fill="#1e3a5f" fill-opacity="0.6" stroke="#67e8f9" stroke-width="5" />
+  <text x="584" y="216" class="mono" text-anchor="start" style="font-size:24px;fill:#67e8f9;font-weight:600" xml:space="preserve">makeLine('Ann')</text>
+  <text x="584" y="248" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">a room built for this call</text>
+  <path d="M 584 288 L 604 274 H 724 L 744 288 Z" fill="#a16207" />
+  <rect x="584" y="288" width="160" height="62" rx="4" fill="#ca8a04" />
+  <rect x="600" y="302" width="128" height="34" rx="4" fill="#fefce8" />
+  <text x="664" y="326" class="mono" text-anchor="middle" style="font-size:19px;fill:#0f172a;font-weight:600" xml:space="preserve">who</text>
+  <text x="764" y="326" class="mono" text-anchor="start" style="font-size:20px;fill:#5eead4" xml:space="preserve">'Ann'</text>
+  <path d="M 584 378 L 604 364 H 724 L 744 378 Z" fill="#a16207" />
+  <rect x="584" y="378" width="160" height="62" rx="4" fill="#ca8a04" />
+  <rect x="600" y="392" width="128" height="34" rx="4" fill="#fefce8" />
+  <text x="664" y="416" class="mono" text-anchor="middle" style="font-size:19px;fill:#0f172a;font-weight:600" xml:space="preserve">mark</text>
+  <text x="764" y="416" class="mono" text-anchor="start" style="font-size:20px;fill:#fdba74" xml:space="preserve">undefined → '!'</text>
+  <path d="M 584 468 L 604 454 H 724 L 744 468 Z" fill="#a16207" />
+  <rect x="584" y="468" width="160" height="62" rx="4" fill="#ca8a04" />
+  <rect x="600" y="482" width="128" height="34" rx="4" fill="#fefce8" />
+  <text x="664" y="506" class="mono" text-anchor="middle" style="font-size:19px;fill:#0f172a;font-weight:600" xml:space="preserve">arguments</text>
+  <text x="764" y="506" class="mono" text-anchor="start" style="font-size:20px;fill:#5eead4" xml:space="preserve">{ 0: 'Ann', length: 1 }</text>
+  <path d="M 1076 194 L 850 116" fill="none" stroke="#4ade80" stroke-width="3" stroke-dasharray="4 8" marker-end="url(#arrow)" />
+  <text x="1112" y="216" class="sans" text-anchor="end" style="font-size:20px;fill:#4ade80" xml:space="preserve">sees out through the glass</text>
+  <rect x="926" y="534" width="186" height="48" rx="8" fill="#2b0f1a" stroke="#fb7185" stroke-width="2" />
+  <text x="1019" y="566" class="mono" text-anchor="middle" style="font-size:20px;fill:#e2e8f0" xml:space="preserve">this → window</text>
+  <text x="584" y="566" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">each variable is a box with a name</text>
+  <path d="M 194 350 C 214 460, 470 440, 554 430" fill="none" stroke="#facc15" stroke-width="4" marker-end="url(#arrow)" />
+  <text x="600" y="676" class="sans" text-anchor="middle" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">Step 1: the engine builds the room and puts the boxes in.</text>
+  <text x="600" y="708" class="sans" text-anchor="middle" style="font-size:22px;fill:#cbd5e1" xml:space="preserve">Step 2: it runs the code line by line and fills the boxes.</text>
+</svg>
