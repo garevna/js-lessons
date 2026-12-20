@@ -60,9 +60,9 @@
     "ua": "Клас оголошується не так, як функція, і три відмінності варто запам'ятати одразу: саме на них спотикаються найчастіше."
   },
   "rule_tdz": {
-    "ru": "![ico-20 pin] **Класс не всплывает.** До строки объявления он уже существует, но находится в «мёртвой зоне» (**_^^temporal dead zone^^_**), и любое обращение к нему оттуда — **_^^ReferenceError^^_**.",
-    "eng": "![ico-20 pin] **A class does not hoist.** Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.",
-    "ua": "![ico-20 pin] **Клас не спливає.** До рядка оголошення він уже існує, але перебуває в «мертвій зоні» (**_^^temporal dead zone^^_**), і будь-яке звернення до нього звідти — **_^^ReferenceError^^_**."
+    "ru": "![ico-20 pin] Класс не всплывает. До строки объявления он уже существует, но находится в «мёртвой зоне» (**_^^temporal dead zone^^_**), и любое обращение к нему оттуда — **_^^ReferenceError^^_**.",
+    "eng": "![ico-20 pin] A class does not hoist. Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.",
+    "ua": "![ico-20 pin] Клас не спливає. До рядка оголошення він уже існує, але перебуває в «мертвій зоні» (**_^^temporal dead zone^^_**), і будь-яке звернення до нього звідти — **_^^ReferenceError^^_**."
   },
   "rule_tdz_contrast": {
     "ru": "С функцией так не выйдет: объявленную через {=white.function} можно вызвать выше её объявления, и это работает. С классом — нет.",
@@ -80,9 +80,9 @@
     "ua": "![ico-20 pin] Клас викликається лише через {=white.new}. Це функція — але не та, яку можна просто покликати: без {=white.new} буде **_^^TypeError^^_**."
   },
   "rule_strict": {
-    "ru": "![ico-20 pin] **Тело класса всегда выполняется в строгом режиме** — директиву ~'use strict'~ писать не нужно, она действует сама. Отсюда и поведение {=white.this} при потере контекста, к которому мы ещё вернёмся.",
-    "eng": "![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of {=white.this} on a lost context comes from, which we will come back to.",
-    "ua": "![ico-20 pin] **Тіло класу завжди виконується в суворому режимі** — директиву ~'use strict'~ писати не треба, вона діє сама. Звідси й поведінка {=white.this} при втраті контексту, до якої ми ще повернемося."
+    "ru": "![ico-20 pin] Тело класса всегда выполняется в строгом режиме — директиву ~'use strict'~ писать не нужно, она действует сама. Отсюда и поведение {=white.this} при потере контекста, к которому мы ещё вернёмся.",
+    "eng": "![ico-20 pin] The body of a class always runs in strict mode - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of {=white.this} on a lost context comes from, which we will come back to.",
+    "ua": "![ico-20 pin] Тіло класу завжди виконується в суворому режимі — директиву ~'use strict'~ писати не треба, вона діє сама. Звідси й поведінка {=white.this} при втраті контексту, до якої ми ще повернемося."
   },
   "instanceof_intro": {
     "ru": "Оператор **_~instanceof~_** отвечает на вопрос, создан ли объект этим классом — или любым его предком. Он идёт по цепочке прототипов, а не сравнивает имена.",

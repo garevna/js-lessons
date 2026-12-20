@@ -61,7 +61,7 @@ ___________________________________________________
 
 A class is not declared the way a function is, and three of the differences are worth learning at once - they are what trips people up.
 
-![ico-20 pin] **A class does not hoist.** Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.
+![ico-20 pin] A class does not hoist. Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.
 
 A function is different: one declared with **~_function_~** can be called above its own declaration, and it works. A class cannot.
 
@@ -91,7 +91,7 @@ Why? A class, like a function declared with **~_function_~**, has the internal m
 ! Uncaught TypeError: Class constructor User cannot be invoked without 'new'
 ~~~
 
-![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of ~_this_~ on a lost context comes from, which we will come back to.
+![ico-20 pin] The body of a class always runs in strict mode - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of ~_this_~ on a lost context comes from, which we will come back to.
 
 ___________________________________________________
 
