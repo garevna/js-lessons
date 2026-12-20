@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 984" width="100%" role="img" aria-labelledby="title">
+  <title id="title">How the engine reads delegate(): at step 1 it finds var x, y at the very end and puts out two empty boxes; at step 2 it prints x: undefined, gets NaN for y, prints y: NaN, puts 5 and 10 into the boxes, returns 5 * 4 + 10 / 2 = 25 and never reaches the last line</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="984" fill="url(#bg)" />
+  <rect width="1200" height="984" fill="url(#grid)" />
+  <text x="600" y="52" class="mono" text-anchor="middle" style="font-size:32px;fill:#67e8f9;font-weight:700" xml:space="preserve">delegate()</text>
+  <text x="600" y="84" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8" xml:space="preserve">how the engine reads it</text>
+  <rect x="24" y="144" width="1152" height="48" rx="8" fill="#facc15" fill-opacity="0.16" stroke="#facc15" stroke-width="2" />
+  <text x="48" y="177" class="sans" text-anchor="start" style="font-size:24px;fill:#facc15;font-weight:700" xml:space="preserve">Step 1 · the engine looks through the whole body for var</text>
+  <rect x="40" y="216" width="400" height="64" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="64" y="257" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#f9a8d4">var</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">1</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">1</tspan></text>
+  <path d="M 452 248 L 516 248" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="530" y="242" class="sans" text-anchor="start" style="font-size:21px;fill:#e2e8f0" xml:space="preserve">found at the very end,</text>
+  <text x="530" y="270" class="sans" text-anchor="start" style="font-size:21px;fill:#e2e8f0" xml:space="preserve">after return — no matter</text>
+  <g>
+  <path d="M 880 228 L 894 216 H 986 L 1000 228 Z" fill="#a16207" />
+  <rect x="880" y="228" width="120" height="52" rx="4" fill="#ca8a04" stroke="#facc15" stroke-width="4" />
+  <rect x="890" y="238" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="261" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="868" y="262" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 228 L 1066 216 H 1158 L 1172 228 Z" fill="#a16207" />
+  <rect x="1052" y="228" width="120" height="52" rx="4" fill="#ca8a04" stroke="#facc15" stroke-width="4" />
+  <rect x="1062" y="238" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="261" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="1040" y="262" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <rect x="24" y="320" width="1152" height="48" rx="8" fill="#67e8f9" fill-opacity="0.16" stroke="#67e8f9" stroke-width="2" />
+  <text x="48" y="353" class="sans" text-anchor="start" style="font-size:24px;fill:#67e8f9;font-weight:700" xml:space="preserve">Step 2 · the engine runs the code line by line</text>
+  <rect x="40" y="392" width="400" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="64" y="433" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#fde047">console</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#5eead4">'x:'</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M 452 424 L 516 424" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="530" y="408" width="222.4" height="40" rx="8" fill="#000" stroke="#475569" stroke-width="2" />
+  <text x="544" y="434" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve">❮ x: undefined</text>
+  <g>
+  <path d="M 880 404 L 894 392 H 986 L 1000 404 Z" fill="#a16207" />
+  <rect x="880" y="404" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="890" y="414" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="437" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="868" y="438" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 404 L 1066 392 H 1158 L 1172 404 Z" fill="#a16207" />
+  <rect x="1052" y="404" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="1062" y="414" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="437" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="1040" y="438" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <path d="M 240 456 L 240 484" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="40" y="488" width="400" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="64" y="529" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">+</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">5</tspan></text>
+  <path d="M 452 520 L 516 520" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="530" y="530" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve">undefined + 5 → NaN</text>
+  <g>
+  <path d="M 880 500 L 894 488 H 986 L 1000 500 Z" fill="#a16207" />
+  <rect x="880" y="500" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="890" y="510" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="533" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="868" y="534" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 500 L 1066 488 H 1158 L 1172 500 Z" fill="#a16207" />
+  <rect x="1052" y="500" width="120" height="52" rx="4" fill="#ca8a04" stroke="#facc15" stroke-width="4" />
+  <rect x="1062" y="510" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="533" class="mono" text-anchor="middle" style="font-size:21px;fill:#be123c;font-weight:700" xml:space="preserve">NaN</text>
+  <text x="1040" y="534" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <path d="M 240 552 L 240 580" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="40" y="584" width="400" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="64" y="625" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#fde047">console</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">log</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#5eead4">'y:'</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M 452 616 L 516 616" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="530" y="600" width="140.8" height="40" rx="8" fill="#000" stroke="#475569" stroke-width="2" />
+  <text x="544" y="626" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve">❮ y: NaN</text>
+  <g>
+  <path d="M 880 596 L 894 584 H 986 L 1000 596 Z" fill="#a16207" />
+  <rect x="880" y="596" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="890" y="606" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="629" class="mono" text-anchor="middle" style="font-size:18px;fill:#64748b;font-weight:700" xml:space="preserve">undefined</text>
+  <text x="868" y="630" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 596 L 1066 584 H 1158 L 1172 596 Z" fill="#a16207" />
+  <rect x="1052" y="596" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="1062" y="606" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="629" class="mono" text-anchor="middle" style="font-size:21px;fill:#be123c;font-weight:700" xml:space="preserve">NaN</text>
+  <text x="1040" y="630" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <path d="M 240 648 L 240 676" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="40" y="680" width="400" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="64" y="721" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">5</tspan><tspan fill="#e2e8f0">;</tspan><tspan fill="#e2e8f0">  </tspan><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">10</tspan></text>
+  <path d="M 452 712 L 516 712" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="530" y="722" class="sans" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve">new values</text>
+  <g>
+  <path d="M 880 692 L 894 680 H 986 L 1000 692 Z" fill="#a16207" />
+  <rect x="880" y="692" width="120" height="52" rx="4" fill="#ca8a04" stroke="#facc15" stroke-width="4" />
+  <rect x="890" y="702" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="725" class="mono" text-anchor="middle" style="font-size:21px;fill:#0f172a;font-weight:700" xml:space="preserve">5</text>
+  <text x="868" y="726" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 692 L 1066 680 H 1158 L 1172 692 Z" fill="#a16207" />
+  <rect x="1052" y="692" width="120" height="52" rx="4" fill="#ca8a04" stroke="#facc15" stroke-width="4" />
+  <rect x="1062" y="702" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="725" class="mono" text-anchor="middle" style="font-size:21px;fill:#0f172a;font-weight:700" xml:space="preserve">10</text>
+  <text x="1040" y="726" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <path d="M 240 744 L 240 772" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="40" y="776" width="400" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="64" y="817" class="mono" style="font-size:24px" xml:space="preserve"><tspan fill="#f9a8d4">return</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">*</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">4</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">+</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">/</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">2</tspan></text>
+  <path d="M 452 808 L 516 808" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="530" y="798" class="mono" text-anchor="start" style="font-size:21px;fill:#e2e8f0" xml:space="preserve">5 * 4 + 10 / 2 = 25</text>
+  <rect x="530" y="816" width="86.4" height="40" rx="8" fill="#000" stroke="#475569" stroke-width="2" />
+  <text x="544" y="842" class="mono" text-anchor="start" style="font-size:22px;fill:#e2e8f0" xml:space="preserve">❮ 25</text>
+  <g>
+  <path d="M 880 788 L 894 776 H 986 L 1000 788 Z" fill="#a16207" />
+  <rect x="880" y="788" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="890" y="798" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="940" y="821" class="mono" text-anchor="middle" style="font-size:21px;fill:#0f172a;font-weight:700" xml:space="preserve">5</text>
+  <text x="868" y="822" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">x</text>
+  </g>
+  <g>
+  <path d="M 1052 788 L 1066 776 H 1158 L 1172 788 Z" fill="#a16207" />
+  <rect x="1052" y="788" width="120" height="52" rx="4" fill="#ca8a04" stroke="none" stroke-width="0" />
+  <rect x="1062" y="798" width="100" height="32" rx="4" fill="#fefce8" />
+  <text x="1112" y="821" class="mono" text-anchor="middle" style="font-size:21px;fill:#0f172a;font-weight:700" xml:space="preserve">10</text>
+  <text x="1040" y="822" class="mono" text-anchor="end" style="font-size:24px;fill:#e2e8f0;font-weight:700" xml:space="preserve">y</text>
+  </g>
+  <path d="M 492 828 C 520 856, 560 864, 600 864" fill="none" stroke="#4ade80" stroke-width="0" />
+  <path d="M 240 840 L 240 876" fill="none" stroke="#fb7185" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arrow)" />
+  <g stroke="#fb7185" stroke-width="5" stroke-linecap="round"><path d="M 224 846 l 32 22" /><path d="M 256 846 l -32 22" /></g>
+  <rect x="40" y="880" width="400" height="64" rx="8" fill="#0f1d36" stroke="#94a3b8" stroke-width="3" stroke-dasharray="10 8" opacity="0.45" />
+  <text x="64" y="921" class="mono" style="font-size:24px" xml:space="preserve" opacity="0.45"><tspan fill="#f9a8d4">var</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">x</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">1</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">y</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">1</tspan></text>
+  <text x="530" y="922" class="sans" text-anchor="start" style="font-size:22px;fill:#fb7185" xml:space="preserve">never reached: return came first</text>
+</svg>
