@@ -4,7 +4,7 @@
 
 ## ![ico-25 icon] Синтаксис⟪Syntax⟫
 
-![ico-20 error] **_~function~_**
+![ico-20 error] **~_function_~**
 
 У сигнатурі стрілкової функції немає слова **~function~**
 

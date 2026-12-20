@@ -29,7 +29,7 @@ The first thing to start with is how the engine evaluates our expressions. It ev
 
 ### ![ico-20 icon] Implicit conversion to the string type⟪Implicit_conversion_to_the_string_type⟫
 
-Let’s start by noting that coercion to a string type is the engine’s default behaviour in situations where it ‘doesn’t know what to do’. More precisely, this occurs when the operand of an arithmetic operation is not a primitive value (a string, a number, a boolean value, or ~null~ | ~NaN~ | ~undefined~).
+Let’s start by noting that coercion to a string type is the engine’s default behaviour in situations where it ‘doesn’t know what to do’. More precisely, this occurs when the operand of an arithmetic operation is not a primitive value (a string, a number, a boolean value, or ~_null_~ | ~_NaN_~ | ~_undefined_~).
 
 ~~~demo
 > var user = { name: 'Piter', age: 25 }
@@ -244,7 +244,7 @@ The result of evaluating an expression can be cast to a string type not only by 
 < '250,5,4'
 ~~~
 
-Therefore, if an array acts as an operand in an arithmetic operation (multiplication, division, subtraction or modulo), the situation is slightly different: if the array is empty, it is converted to an empty string, which, when used as an operand in an arithmetic operation, is converted to 0. If the array contains a single element, that element is converted to a string and then to a numeric type (a number or ~NaN~).
+Therefore, if an array acts as an operand in an arithmetic operation (multiplication, division, subtraction or modulo), the situation is slightly different: if the array is empty, it is converted to an empty string, which, when used as an operand in an arithmetic operation, is converted to 0. If the array contains a single element, that element is converted to a string and then to a numeric type (a number or ~_NaN_~).
 
 ~~~demo
 > 20 + '5' - []
@@ -279,7 +279,7 @@ ___
 
 ___
 
-However, if any arithmetic operator is placed before an array, the array is converted to a number (or ~NaN~):
+However, if any arithmetic operator is placed before an array, the array is converted to a number (or ~_NaN_~):
 
 ~~~demo
 > +['8'] + 5

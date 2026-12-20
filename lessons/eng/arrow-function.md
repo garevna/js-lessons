@@ -4,9 +4,9 @@
 
 ## ![ico-25 icon] Syntax⟪Syntax⟫
 
-![ico-20 error] **_~function~_**
+![ico-20 error] **~_function_~**
 
-In the signature of an arrow function, there's no word **_~function~_**:
+In the signature of an arrow function, there's no word **~_function_~**:
 
 ~~~js
 (параметры) => { тело функции }

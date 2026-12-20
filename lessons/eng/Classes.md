@@ -36,7 +36,7 @@ class User {
 
 •••• pin
 ![ico-20 memo] Until 2022, the language standard did not provide a syntax for declaring properties within the body of a class. All private properties had to be created strictly within **_constructor()_**.
-![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the _static_ keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when _new_ is called, before your code runs.
+![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the _static_ keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when **_new_** is called, before your code runs.
 ••••
 
 ~~~js
@@ -63,7 +63,7 @@ A class is not declared the way a function is, and three of the differences are 
 
 ![ico-20 pin] **A class does not hoist.** Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.
 
-A function is different: one declared with ~function~ can be called above its own declaration, and it works. A class cannot.
+A function is different: one declared with **~_function_~** can be called above its own declaration, and it works. A class cannot.
 
 ~~~js
 sayHi()             // works: the function hoists
@@ -80,9 +80,9 @@ class User {
 }
 ~~~
 
-![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without **_~new~_** you get a **_^^TypeError^^_**.
+![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without **~_new_~** you get a **_^^TypeError^^_**.
 
-Why? A class, like a function declared with **~function~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **_~new~_**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.
+Why? A class, like a function declared with **~_function_~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **~_new_~**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.
 
 ~~~demo
 > class User {}
@@ -91,7 +91,7 @@ Why? A class, like a function declared with **~function~**, has the internal met
 ! Uncaught TypeError: Class constructor User cannot be invoked without 'new'
 ~~~
 
-![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of **_~this~_** on a lost context comes from, which we will come back to.
+![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of ~_this_~ on a lost context comes from, which we will come back to.
 
 ___________________________________________________
 
@@ -294,7 +294,7 @@ ___________________________________________________
 
 ## ![ico-25 icon] Initialisation process⟪Initialisation_process⟫
 
-When creating an instance, the engine performs initialisation strictly from top to bottom, but in two distinct stages. Code written within the body of the class is always executed before the body of the **~constructor~** itself.
+When creating an instance, the engine performs initialisation strictly from top to bottom, but in two distinct stages. Code written within the body of the class is always executed before the body of the **~_constructor_~** itself.
 **Stage 1**: The engine creates an empty object (the future instance) in memory and immediately begins to initialise the properties declared in the class body, in the order in which they are written:
 
 Let us consider the procedure for initialising class fields using the previous example 3.
@@ -692,8 +692,8 @@ ___________________________________________________
 
 •••• none
 In the absence of an explicit reference to the object calling the method
-in strict mode, **_this_** will not be a reference to the global object _window_.
-In strict mode, **_this_** will be **_undefined_**.
+in strict mode, _this_ will not be a reference to the global object **_window_**.
+In strict mode, _this_ will be **_undefined_**.
 ••••
 
 Let’s go back to Example 5:
@@ -1027,9 +1027,9 @@ The **_~instanceof~_** operator answers whether an object was made by this class
 < false
 ~~~
 
-That is why **~dog instanceof Animal~** is ~true~ as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.
+That is why **~dog instanceof Animal~** is **_~true~_** as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.
 
-![ico-20 warn] The check looks at the chain, not at whoever called **_~new~_**. Replace an object's prototype after it was made and the answer changes. **_~instanceof~_** says what is in the chain now, not who made it.
+![ico-20 warn] The check looks at the chain, not at whoever called **~_new_~**. Replace an object's prototype after it was made and the answer changes. **_~instanceof~_** says what is in the chain now, not who made it.
 
 ___________________________________________________
 
@@ -1037,10 +1037,10 @@ ___________________________________________________
 
 Methods of the parent class are accessible in the child class via the keyword **~super~**.
 
-The usual (non-static) methods of the parent class are inherited and accessible to the child object via **~this~**. The **~super~** keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.
+The usual (non-static) methods of the parent class are inherited and accessible to the child object via ~_this_~. The **~super~** keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.
 
 The situation is different with static methods (**static**). There are two ways to call a static method of the parent class: using the keyword **~super~** or by specifying the parent class’s name.
-![ico-25 warn] In static methods, **~this~** refers to the class in which the method is called. If a static method of the parent class is called using the keyword **~super~**, then **~this~** will refer to the child class.
+![ico-25 warn] In static methods, ~_this_~ refers to the class in which the method is called. If a static method of the parent class is called using the keyword **~super~**, then ~_this_~ will refer to the child class.
 Thus, static methods are inherited, but the context of the call in them will be a reference to the class in which the method is called.
 
 ![ico-25 warn] It is important to remember that you can only call static methods of the parent class using the **~super~** keyword from within static methods of the child class.
@@ -1135,7 +1135,7 @@ In the previous examples, we did not use the constructor of the derived class
 
 ![ico-20 warning] The first thing you need to do in the constructor of the derived class is to call the **~super()~** method
 
-![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching **~this~** throws a **_^^ReferenceError^^_**.
+![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching ~_this_~ throws a **_^^ReferenceError^^_**.
 
 ♦♦♦15♦♦♦
 
@@ -1208,7 +1208,7 @@ class Canvas {
 ~~~
 
 In this example, the static method **~createCanvas~** of the **~Canvas~** class creates a canvas and inserts it into the document body, and adds a **~resize~** event listener to it.
-Once an instance has been created and the **~resize~** event listener has been attached to the global ~window~ object, the instance will respond to changes in the width of the browser window.
+Once an instance has been created and the **~resize~** event listener has been attached to the global **~window~** object, the instance will respond to changes in the width of the browser window.
 
 ~~~js
 const picture = new Canvas()
@@ -1217,8 +1217,8 @@ window.onresize = function () {
 }
 ~~~
 
-Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to ~true~ if a listener for the ~resize~ event is attached to the global ~window~ object.
-Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global ~window~ object if the static property **~listener~** is set to ~false~.
+Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to **_~true~_** if a listener for the ~resize~ event is attached to the global **~window~** object.
+Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global **~window~** object if the static property **~listener~** is set to **_~false~_**.
 
 ♦♦♦17♦♦♦
 
@@ -1266,7 +1266,7 @@ class Canvas {
 }
 ~~~
 
-Please note that the ~resize~ event listener for the global ~window~ object, which is set using the **~setListener~** class’s static method, creates and dispatches the ~resize~ event for all registered instances of the **~Canvas~** class.
+Please note that the ~resize~ event listener for the global **~window~** object, which is set using the **~setListener~** class’s static method, creates and dispatches the ~resize~ event for all registered instances of the **~Canvas~** class.
 In the instance constructor, we register the instance in the class’s static property **~instances~**, and call the class’s static method **~createCanvas~**, which creates a ~canvas~ and adds a ~resize~ event listener to it.
 
 ___________________________________________________
@@ -1420,7 +1420,7 @@ Everything above is how a class is used. What follows is three facts about what 
 
 ### ![ico-20 icon] A class is a function⟪A_class_is_a_function⟫
 
-Not ‘almost a function’, not ‘a wrapper around one’. **_~typeof~_** answers literally:
+Not ‘almost a function’, not ‘a wrapper around one’. **~_typeof_~** answers literally:
 
 ~~~demo
 > class User {}
@@ -1429,13 +1429,13 @@ Not ‘almost a function’, not ‘a wrapper around one’. **_~typeof~_** answ
 < 'function'
 ~~~
 
-Class syntax is a convenient way of writing what used to be written by hand: a constructor function with its methods on its **_~prototype~_**. The engine does the same thing, only more strictly and in fewer words.
+Class syntax is a convenient way of writing what used to be written by hand: a constructor function with its methods on its **~_prototype_~**. The engine does the same thing, only more strictly and in fewer words.
 
 ___________________________________________________
 
 ### ![ico-20 icon] Methods are not enumerable⟪Methods_are_not_enumerable⟫
 
-Methods put on the **_~prototype~_** are given **~enumerable: false~**. A **~for..in~** loop therefore does not see them and **~Object.keys()~** does not list them - unlike the instance fields.
+Methods put on the **~_prototype_~** are given **~enumerable: false~**. A **~for..in~** loop therefore does not see them and **~Object.keys()~** does not list them - unlike the instance fields.
 
 ~~~demo
 > class User {
@@ -1693,8 +1693,8 @@ ___________________________________________________
 - Static methods are automatically copied to every new instance of the class that is created.
 = Incorrect. Static methods belong to the class itself (the constructor), not to its individual instances.
 
-+ Static methods are called on the class itself, not on its instances, and **_~this~_** within them refers to the class constructor.
-= Correct! You call them via the class name (_Class.method()_), and the keyword **_~this~_** within a static method refers to the class itself.
++ Static methods are called on the class itself, not on its instances, and ~_this_~ within them refers to the class constructor.
+= Correct! You call them via the class name (_Class.method()_), and the keyword ~_this_~ within a static method refers to the class itself.
 
 - Static methods cannot be called unless at least one instance of the class has been created in the code.
 = Incorrect. On the contrary, static methods exist independently of whether any instances have been created.
@@ -1704,24 +1704,24 @@ ___________________________________________________
 
 ? What happens if you detach a method of a normal class from its instance and call it as a normal function (for example, `_const fn = instance.method; fn()_`)?
 
-- **_~this~_** within the method will automatically remain bound to the class instance.
+- ~_this_~ within the method will automatically remain bound to the class instance.
 = Incorrect. When a method is separated from its object, it loses its reference to its original object (‘context loss’).
 
 - A syntax error will occur as early as the script compilation stage.
 = Incorrect. Syntactically, passing a method as a function is perfectly valid; the problem will only become apparent at runtime.
 
-- **_~this~_** inside a method will always point to the global **window** object in all execution modes.
-= Incorrect. Class bodies in JS always execute in strict mode, so when context is lost, **_~this~_** does not become a reference to the global object.
+- ~_this_~ inside a method will always point to the global **window** object in all execution modes.
+= Incorrect. Class bodies in JS always execute in strict mode, so when context is lost, ~_this_~ does not become a reference to the global object.
 
-+ **_~this~_** inside a method will lose its context and, in strict mode, will become **_~undefined~_**.
-= Correct! As classes operate in _strict mode_, when a method is called as a regular function, the value of **_~this~_** is lost and becomes **_~undefined~_**, which will result in an exception when attempting to access properties via **_~this~_**.
++ ~_this_~ inside a method will lose its context and, in strict mode, will become ~_undefined_~.
+= Correct! As classes operate in _strict mode_, when a method is called as a regular function, the value of ~_this_~ is lost and becomes ~_undefined_~, which will result in an exception when attempting to access properties via ~_this_~.
 
 ? Where in modern JS syntax is it permitted to declare public class instance fields?
 
 + Directly within the class body (outside methods and the constructor).
 = Correct! The **Class Fields** standard allows public properties to be declared directly within the class body without using `this` or the constructor.
 
-- Only within the _constructor_ method, with the **_~this~_** keyword required.
+- Only within the _constructor_ method, with the ~_this_~ keyword required.
 = Incorrect. Although historically this was done in this way, modern syntax allows the initialisation of fields to be moved outside the constructor.
 
 - Exclusively in the class prototype after it has been fully declared using a dot.

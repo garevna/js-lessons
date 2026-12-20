@@ -60,8 +60,8 @@ if (!!выражение) {
 Какая ветка кода будет выполнена, зависит от логического значения выражения в круглых скобках оператора **~if~**.
 
 | значение выражения в круглых скобках оператора **~if~**<br />после приведения к логическому типу **~boolean~**       | выполняться будет   |
-| **~true~**    | <span class="first-expression">скрипт 1</span> |
-| **~false~**   | <span class="second-expression">скрипт 2</span> |
+| **_~true~_**    | <span class="first-expression">скрипт 1</span> |
+| **_~false~_**   | <span class="second-expression">скрипт 2</span> |
 
 ^^^[Примечание:]
 
@@ -115,8 +115,8 @@ _________________________________________________________________
 Вычисляется значение ~условия~ и приводится к логическому типу.
 
 | <span class="condition-expression">Условие</span> |  тернарный оператор вычисляет и возвращает значение                                                       |
-| **~true~**                                                     | <span class="first-expression">выражение 1</span>  |
-| **~false~**                                                    | <span class="second-expression">выражение 2</span> |
+| **_~true~_**                                                     | <span class="first-expression">выражение 1</span>  |
+| **_~false~_**                                                    | <span class="second-expression">выражение 2</span> |
 
 
 

@@ -51,10 +51,10 @@ Let the boolean variable **~appleIsRed~** take the value **~true~** when the pro
 The variable **~appleIsRedAndRound~** takes the value **~true~** when the property **~apple.color~** has the value “red” and the property **~apple.shape~** has the value “round”.
 
 | apple.color | apple.shape | appleIsRed | appleIsRound | appleIsRedAndRound |
-|   'red'     |   'round'   |   ~true~   | ~true~       |   ~true~           |
-|   'yellow'  |   'round'   |   ~false~  | ~true~       |   ~false~          |
-|   'red'     |   'square'  |   ~true~   | ~false~      |   ~false~          |
-|   'green'   |   'square'  |   ~false~  | ~false~      |   ~false~          |
+|   'red'     |   'round'   |   **_~true~_**   | **_~true~_**       |   **_~true~_**           |
+|   'yellow'  |   'round'   |   **_~false~_**  | **_~true~_**       |   **_~false~_**          |
+|   'red'     |   'square'  |   **_~true~_**   | **_~false~_**      |   **_~false~_**          |
+|   'green'   |   'square'  |   **_~false~_**  | **_~false~_**      |   **_~false~_**          |
 
 Then the variable **~appleIsRedAndRound~** is already a **logical expression**, because it requires its value to be calculated based on the values of the variables **~appleIsRed~** and **~appleIsRound~**.
 

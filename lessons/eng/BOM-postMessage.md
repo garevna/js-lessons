@@ -5,7 +5,7 @@
 ^^![ico-20 warn] To understand this section, you need to familiarise yourself with the browser’s event model^^
 ___________________________________________________
 
-^^All properties of the ~window~ object that begin with **~on~** allow you to bind functions to window events^^
+^^All properties of the **~window~** object that begin with **~on~** allow you to bind functions to window events^^
 
 ~~~js
 for (var key in window) {

@@ -11,7 +11,7 @@ ___
 
 ### ![ico-20 icon] new Date()⟪new_Date⟫
 
-The constructor **~Date~** is called with the word **~new~**. It tells the engine: create a new object with this constructor. How exactly **~new~** does it, we’ll see in the lesson [Factory methods](fabric); for now it’s enough to know that **~new Date(...)~** returns a date object.
+The constructor **~Date~** is called with the word **~_new_~**. It tells the engine: create a new object with this constructor. How exactly **~_new_~** does it, we’ll see in the lesson [Factory methods](fabric); for now it’s enough to know that **~new Date(...)~** returns a date object.
 With no arguments the engine creates a date holding the current moment — the moment this line ran, down to the millisecond.
 
 ~~~demo
@@ -25,7 +25,7 @@ With no arguments the engine creates a date holding the current moment — the m
 
 ^^Your console will show your own date, time and time zone: the console shows a date by your computer’s clock.^^
 
-![ico-20 warn] Without **~new~**, the constructor **~Date~** behaves differently: it creates no object and returns the current date as a string. A string has no date methods, so don’t forget **~new~**.
+![ico-20 warn] Without **~_new_~**, the constructor **~Date~** behaves differently: it creates no object and returns the current date as a string. A string has no date methods, so don’t forget **~_new_~**.
 
 ~~~demo
 > typeof Date()
@@ -290,7 +290,7 @@ ___
 
 ### ![ico-20 icon] Invalid Date⟪Invalid_Date⟫
 
-If the engine can’t understand which date you want, there will be no error. There will be a “broken” date: it holds **~NaN~** instead of a number, and all its methods return **~NaN~**.
+If the engine can’t understand which date you want, there will be no error. There will be a “broken” date: it holds ~_NaN_~ instead of a number, and all its methods return ~_NaN_~.
 
 ~~~demo
 > var oops = new Date('first of May')
@@ -301,7 +301,7 @@ If the engine can’t understand which date you want, there will be no error. Th
 < NaN
 ~~~
 
-A date is checked with **~isNaN(date.getTime())~**. Comparing with **~NaN~** won’t help: **~NaN~** is not equal even to itself.
+A date is checked with **~isNaN(date.getTime())~**. Comparing with ~_NaN_~ won’t help: ~_NaN_~ is not equal even to itself.
 
 ~~~demo
 > isNaN(oops.getTime())
@@ -486,13 +486,13 @@ console.log(typeof Date())
 ~~~
 
 - object
-= Incorrect. You’d get an object with **~new~**. Without it, **~Date()~** returns a string.
+= Incorrect. You’d get an object with **~_new_~**. Without it, **~Date()~** returns a string.
 
 + string
-= That’s right! Without **~new~** the engine creates no object and returns the current date as a string.
+= That’s right! Without **~_new_~** the engine creates no object and returns the current date as a string.
 
 - function
-= Incorrect. **~Date~** itself is a function. Here it was called, and **~typeof~** looks at the result.
+= Incorrect. **~Date~** itself is a function. Here it was called, and **~_typeof_~** looks at the result.
 
 - date
 = Incorrect. There is no **~date~** type in JavaScript.
@@ -552,7 +552,7 @@ console.log(a === b, a.getTime() === b.getTime())
 = Incorrect. **~===~** compares objects by reference, and here there are two different objects.
 
 + false true
-= That’s right! The objects are different, so **~a === b~** is **~false~**. But the numbers inside are the same.
+= That’s right! The objects are different, so **~a === b~** is **_~false~_**. But the numbers inside are the same.
 
 - false false
 = Incorrect. Both dates are the same moment, and their timestamps match.
@@ -608,7 +608,7 @@ formatDate(new Date(2026, 2, 5)).slice(3, 5) === '03' && formatDate(new Date(202
 formatDate(new Date(2026, 2, 5)).slice(6) === '2026'
 ♠♠♠♠
 
-♠♠♠♠ The function **~isWeekend~** should answer **~true~** for Saturday and Sunday. It recognises Saturday, but not Sunday.
+♠♠♠♠ The function **~isWeekend~** should answer **_~true~_** for Saturday and Sunday. It recognises Saturday, but not Sunday.
 function isWeekend (date) {
   var day = date.getDay()
   return day === 6 || day === 7

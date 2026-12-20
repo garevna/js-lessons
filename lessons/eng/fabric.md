@@ -7,9 +7,9 @@
 
 ☼☼☼ Just say ‘new’ and (almost) every function will return an object. ☼☼☼
 
-The keyword **~new~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~return~ statement.
+The keyword **~_new_~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~return~ statement.
 
-Recall who does what on **~new~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as **~this~**. The function only fills it in. What happens when the function returns something of its own is what we look at now.
+Recall who does what on **~new~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as ~_this_~. The function only fills it in. What happens when the function returns something of its own is what we look at now.
 
 If it does this without using the keyword **_~new~_**, then such a function is a **factory**:
 
@@ -115,7 +115,7 @@ Objects provide behaviour and hide data.
 Data structures provide data but do not possess any significant behaviour
 ••••
 
-A factory can return either. A constructor puts the data into **~this~**, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:
+A factory can return either. A constructor puts the data into ~_this_~, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:
 
 **The ‘_Module_’ pattern**
 
@@ -326,7 +326,7 @@ class User {
 
 In this case, the class’s static method **~createNewUser~** will be non-enumerable whilst everything else will be similar to the constructor-based variant
 
-Notice the **~new this~** inside the method. **~this~** here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:
+Notice the **~new this~** inside the method. ~_this_~ here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:
 
 ◘◘![ico-25 cap] **8**◘◘
 
@@ -355,8 +355,8 @@ ___
 
 ## ![ico-25 icon] A factory or a constructor?⟪A_factory_or_a_constructor?⟫
 
-![ico-20 green-ok] a factory is called without **~new~**, so there is no forgetting it. A constructor called without **~new~** returns **~undefined~**, and in sloppy mode quietly writes its properties into the global object besides;
-![ico-20 green-ok] the data can be hidden in a closure instead of being put out on **~this~**;
+![ico-20 green-ok] a factory is called without **~_new_~**, so there is no forgetting it. A constructor called without **~_new_~** returns ~_undefined_~, and in sloppy mode quietly writes its properties into the global object besides;
+![ico-20 green-ok] the data can be hidden in a closure instead of being put out on ~_this_~;
 ![ico-20 green-ok] a factory can return an object of any kind — that is its polymorphism;
 ![ico-20 warn] **~instanceof~** has nothing to say about a factory: the literal it returned is an instance of **~Object~**;
 ![ico-20 warn] methods declared in the returned literal belong to each object separately. To make them shared, as an instance’s methods are, the factory makes the object with **~Object.create(proto)~**:
@@ -401,15 +401,15 @@ const user = new creator('Ann', 25)
 ~~~
 
 + **~TypeError: creator is not a constructor~**
-= Yes. An arrow function has no internal **[[Construct]]** method, and it cannot be called with **~new~**. It can be a factory, never a constructor.
+= Yes. An arrow function has no internal **[[Construct]]** method, and it cannot be called with **~_new_~**. It can be a factory, never a constructor.
 
 - **~user~** is **~{ name: 'Ann', age: 25 }~**
-= That is what you would get without **~new~**. With it, the body of the function is never reached.
+= That is what you would get without **~_new_~**. With it, the body of the function is never reached.
 
 - **~user~** is an empty instance **~creator {}~**
 = No: an instance of an arrow function cannot be made at all.
 
-- **~user~** is **~undefined~**
+- **~user~** is ~_undefined_~
 = No: the assignment never happens, the call throws.
 
 ? What will the code print?
@@ -425,10 +425,10 @@ console.log(user instanceof creator, user instanceof Object)
 ~~~
 
 + **~false true~**
-= Yes. The function returned an object, and **~new~** hands over that object rather than the instance it had started to make. It is a literal; it knows nothing about **~creator~** and is an instance of **~Object~**.
+= Yes. The function returned an object, and **~_new_~** hands over that object rather than the instance it had started to make. It is a literal; it knows nothing about **~creator~** and is an instance of **~Object~**.
 
 - **~true true~**
-= No: a function that returns an object is a factory, and **~new~** does not change that.
+= No: a function that returns an object is a factory, and **~_new_~** does not change that.
 
 - **~true false~**
 = No: every object literal is an instance of **~Object~**.
@@ -447,16 +447,16 @@ const obj = new simple()
 ~~~
 
 + an empty instance **~simple {}~**
-= Yes. A number is a primitive, and **~new~** pays it no attention: it returns the instance it made itself. A function that returns a primitive is no factory.
+= Yes. A number is a primitive, and **~_new_~** pays it no attention: it returns the instance it made itself. A function that returns a primitive is no factory.
 
 - **~42~**
-= That is what an ordinary call, without **~new~**, would return.
+= That is what an ordinary call, without **~_new_~**, would return.
 
 - **~Number {42}~**
-= No: **~new~** does not wrap the returned primitive; it throws it away.
+= No: **~_new_~** does not wrap the returned primitive; it throws it away.
 
-- **~undefined~**
-= No: a call with **~new~** always gives an object.
+- ~_undefined_~
+= No: a call with **~_new_~** always gives an object.
 
 ? What will the code print?
 
@@ -501,17 +501,17 @@ class Admin extends User {}
 console.log(Admin.create() instanceof Admin)
 ~~~
 
-+ **~true~**
-= Yes. **~this~** in a static method is the class the method was called on — here **~Admin~**. The method is written once, in **~User~**, and makes instances of any subclass.
++ **_~true~_**
+= Yes. ~_this_~ in a static method is the class the method was called on — here **~Admin~**. The method is written once, in **~User~**, and makes instances of any subclass.
 
-- **~false~**: the method is written in **~User~** and makes a **~User~**
+- **_~false~_**: the method is written in **~User~** and makes a **~User~**
 = That would be so with **~new User()~**. **~new this()~** makes an instance of whatever the method was called on.
 
 - **~TypeError~**
 = No: static methods are inherited, and **~Admin~** has **~create~**.
 
-- **~undefined~**
-= No: **~instanceof~** answers only **~true~** or **~false~**.
+- ~_undefined_~
+= No: **~instanceof~** answers only **_~true~_** or **_~false~_**.
 
 ? What will the code print?
 
@@ -530,16 +530,16 @@ const b = make('Bob')
 console.log(a.greet === b.greet, Object.keys(a))
 ~~~
 
-+ **~true~** and **~['name']~**
++ **_~true~_** and **~['name']~**
 = Yes. **~greet~** lives in the prototype, one for all of them, and the objects themselves have only **~name~** — **~Object.keys~** shows own properties alone.
 
-- **~false~** and **~['name']~**
+- **_~false~_** and **~['name']~**
 = No: the method is not copied into the objects; there is one, in the prototype.
 
-- **~true~** and **~['name', 'greet']~**
+- **_~true~_** and **~['name', 'greet']~**
 = No: **~greet~** is not an own property of the object but an inherited one.
 
-- **~false~** and **~['name', 'greet']~**
+- **_~false~_** and **~['name', 'greet']~**
 = That is what you would get if **~greet~** were declared right in the literal the factory returns.
 
 ? What will the code print?
@@ -554,24 +554,24 @@ const ann = Person('Ann')
 console.log(ann)
 ~~~
 
-+ **~undefined~**
-= Yes. Without **~new~** a constructor is an ordinary function with no **~return~**. And **~this~** in sloppy mode is the global object, so **~name~** went there quietly; in strict mode the call would have thrown a **~TypeError~**. A factory cannot be broken this way: it is called without **~new~** to begin with.
++ ~_undefined_~
+= Yes. Without **~_new_~** a constructor is an ordinary function with no **~_return_~**. And ~_this_~ in sloppy mode is the global object, so **~name~** went there quietly; in strict mode the call would have thrown a **~TypeError~**. A factory cannot be broken this way: it is called without **~_new_~** to begin with.
 
 - **~Person {name: 'Ann'}~**
-= That is what you would get with **~new~**.
+= That is what you would get with **~_new_~**.
 
 - **~{name: 'Ann'}~**
 = No: the function returns nothing, and no object comes from anywhere.
 
 - **~TypeError~**
-= So it would be in strict mode, where **~this~** without **~new~** is **~undefined~**. In sloppy mode there is no error.
+= So it would be in strict mode, where ~_this_~ without **~_new_~** is ~_undefined_~. In sloppy mode there is no error.
 ♣♣♣♣
 
 ___
 
 ## ![ico-25 hw] Quest⟪Quest⟫
 
-♠♠♠♠ The account balance lives in **~this~**, and anyone can rewrite it behind **~deposit~**’s back. Rewrite the **~Account~** constructor as a factory **~createAccount(owner, balance)~** that is called without **~new~**. It returns an object with **~owner~**, a **~deposit(sum)~** method and a **~getBalance()~** method, and keeps the balance itself in a closure, so that it cannot be changed from outside.
+♠♠♠♠ The account balance lives in ~_this_~, and anyone can rewrite it behind **~deposit~**’s back. Rewrite the **~Account~** constructor as a factory **~createAccount(owner, balance)~** that is called without **~_new_~**. It returns an object with **~owner~**, a **~deposit(sum)~** method and a **~getBalance()~** method, and keeps the balance itself in a closure, so that it cannot be changed from outside.
 function Account (owner, balance) {
   this.owner = owner
   this.balance = balance

@@ -158,10 +158,10 @@ console.log('<IMG SRC=x>'.includes('<img'))
 = That’s right! We look for **~img~** in small letters, and the string has capitals. That’s why **~toLowerCase~** comes first.
 
 - -1
-= Incorrect. **~indexOf~** would return **~-1~**. **~includes~** answers **~true~** or **~false~**.
+= Incorrect. **~indexOf~** would return **~-1~**. **~includes~** answers **_~true~_** or **_~false~_**.
 
 - 0
-= Incorrect. **~indexOf~** would return an index; **~includes~** answers **~true~** or **~false~**.
+= Incorrect. **~indexOf~** would return an index; **~includes~** answers **_~true~_** or **_~false~_**.
 
 ? Why does the attack use an **~img~** tag with **~onerror~** rather than **~&lt;script>~**?
 

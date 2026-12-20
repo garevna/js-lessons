@@ -51,10 +51,10 @@ var apple = {
 Переменная **~appleIsRedAndRound~** принимает значение **~true~**, когда свойство **~apple.color~** имеет значение 'red', а свойство **~apple.shape~** имеет значение 'round'.
 
 | apple.color | apple.shape | appleIsRed | appleIsRound | appleIsRedAndRound |
-|   'red'     |   'round'   |   ~true~   | ~true~       |   ~true~           |
-|   'yellow'  |   'round'   |   ~false~  | ~true~       |   ~false~          |
-|   'red'     |   'square'  |   ~true~   | ~false~      |   ~false~          |
-|   'green'   |   'square'  |   ~false~  | ~false~      |   ~false~          |
+|   'red'     |   'round'   |   **_~true~_**   | **_~true~_**       |   **_~true~_**           |
+|   'yellow'  |   'round'   |   **_~false~_**  | **_~true~_**       |   **_~false~_**          |
+|   'red'     |   'square'  |   **_~true~_**   | **_~false~_**      |   **_~false~_**          |
+|   'green'   |   'square'  |   **_~false~_**  | **_~false~_**      |   **_~false~_**          |
 
 Тогда переменная **~appleIsRedAndRound~** уже является **логическим выражением**, поскольку требует вычисления ее значения на основе значений переменных **~appleIsRed~** и **~appleIsRound~**.
 

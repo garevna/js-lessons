@@ -20,7 +20,7 @@ function reminder (arg) {
 
 For currying, we use the same **~bind~** decorator that we used to create function instances with a static call context.
 The problem with **~bind(context, ...args)~**: This method was created in JavaScript primarily for context binding (an OOP task), whilst partial argument application (currying) was added as a ‘side feature’.
-Using ~bind~ with an object instead of ~null~ does indeed undermine the pure concept, as it turns the function into an 'object method', introducing a hidden side effect in the form of mutable state (~this~).
+Using ~bind~ with an object instead of ~_null_~ does indeed undermine the pure concept, as it turns the function into an 'object method', introducing a hidden side effect in the form of mutable state (~_this_~).
 Therefore, as before, the first argument passes a reference to the object that will serve as the static context for calling a new instance of the function.
 **~bind(null, ...)~** is a brilliant way to artificially ‘tame’ OOP, explicitly abandoning context and returning the function to the path of purity.
 We can now pass additional arguments, which will become static arguments for the new instance of the function.

@@ -120,7 +120,7 @@ ___
 
 Task: check that the brackets in a string are paired and placed correctly
 ^^(To simplify the task, we will assume that the string under test contains only brackets)
-The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns **~undefined~**. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^
+The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns ~_undefined_~. More on them in the lesson [“Methods of arrays”](page/Array-methods).^^
 
 ◘◘ ![ico-25 cap] **4** ◘◘
 
@@ -164,9 +164,9 @@ Let’s go through the string **~'[()]'~** together with the engine:
 | ~')'~ | **~brackets~** has no key **~')'~**, so it is a closing one. **~pop~** takes out **~'('~**; **~brackets['(']~** is **~')'~** — a match | ~['[']~ |
 | ~']'~ | a closing one. **~pop~** takes out **~'['~**; **~brackets['[']~** is **~']'~** — a match | ~[]~ |
 
-The string is over and **~stack~** is empty: every opened bracket has been closed, so the function returns **~true~**.
+The string is over and **~stack~** is empty: every opened bracket has been closed, so the function returns **_~true~_**.
 
-In the string **~'[(])'~**, at the third step **~pop~** takes out **~'('~**, but **~']'~** has arrived — no match, and the function returns **~false~** at once. If a closing bracket arrives while **~stack~** is empty, **~pop~** returns **~undefined~**, **~brackets[undefined]~** is **~undefined~** too, and the result is **~false~** again. And if something is left in **~stack~** after the loop, some bracket was never closed.
+In the string **~'[(])'~**, at the third step **~pop~** takes out **~'('~**, but **~']'~** has arrived — no match, and the function returns **_~false~_** at once. If a closing bracket arrives while **~stack~** is empty, **~pop~** returns ~_undefined_~, **~brackets[undefined]~** is ~_undefined_~ too, and the result is **_~false~_** again. And if something is left in **~stack~** after the loop, some bracket was never closed.
 
 ___
 
@@ -547,7 +547,7 @@ console.groupEnd('for...in')
     3
 ~~~
 
-The **~for...of~** loop faithfully iterates through the entire length of the array (~_length_ === 4~), returning ~undefined~ at empty positions, whilst the **~for...in~** operator treats the array as a normal object and sees only the keys that actually exist (~'0'~ and ~'3'~).
+The **~for...of~** loop faithfully iterates through the entire length of the array (~_length_ === 4~), returning ~_undefined_~ at empty positions, whilst the **~for...in~** operator treats the array as a normal object and sees only the keys that actually exist (~'0'~ and ~'3'~).
 
 ~~~demo
 > console.log(arr)
@@ -917,7 +917,7 @@ isBalanced('(()') === false && isBalanced('(') === false
 /for\s*\(\s*(var|let|const)\s+\w+\s+of\b/.test(SOURCE)
 ♠♠♠♠
 
-♠♠♠♠ Print, separated by commas, only the skills set to **~true~**: **~html, css, git~**. Right now all of them are printed, with a stray space at the end.
+♠♠♠♠ Print, separated by commas, only the skills set to **_~true~_**: **~html, css, git~**. Right now all of them are printed, with a stray space at the end.
 var skills = { html: true, css: true, react: false, node: false, git: true }
 var list = ''
 
