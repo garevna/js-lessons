@@ -21,7 +21,17 @@
     "Call": "**~_[[Call]]_~**",
     "Construct": "**~_[[Construct]]_~**",
     "Date": "**~Date~**",
-    "Error": "**~Error~**"
+    "Error": "**~Error~**",
+    "var": "**~_var_~**",
+    "let": "**~_let_~**",
+    "const": "**~_const_~**",
+    "return": "**~_return_~**",
+    "typeof": "**~_typeof_~**",
+    "arguments": "~_arguments_~",
+    "NaN": "~_NaN_~",
+    "window": "**~window~**",
+    "ReferenceError": "**~ReferenceError~**",
+    "TypeError": "**~TypeError~**"
   },
   "black": {
     "Obj": "**_Object_**",
@@ -45,6 +55,16 @@
     "Call": "**_[[Call]]_**",
     "Construct": "**_[[Construct]]_**",
     "Date": "**_Date_**",
-    "Error": "**_Error_**"
+    "Error": "**_Error_**",
+    "var": "**_var_**",
+    "let": "**_let_**",
+    "const": "**_const_**",
+    "return": "**_return_**",
+    "typeof": "**_typeof_**",
+    "arguments": "_arguments_",
+    "NaN": "**_NaN_**",
+    "window": "**_window_**",
+    "ReferenceError": "**_ReferenceError_**",
+    "TypeError": "**_TypeError_**"
   }
 }

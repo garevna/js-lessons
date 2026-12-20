@@ -29,7 +29,7 @@ function greet (name, greeting) {
 < 'function'
 ~~~
 
-Notice: **~typeof~** answers **~'function'~**, not **~'object'~**. The engine puts objects that can be called in a group of their own. But that doesn’t stop a function from being an object.
+Notice: **~_typeof_~** answers **~'function'~**, not **~'object'~**. The engine puts objects that can be called in a group of their own. But that doesn’t stop a function from being an object.
 
 ___
 
@@ -54,7 +54,7 @@ function greet (name) {
 < 2
 ~~~
 
-Let’s read the second line of the body the way the engine reads it. **~greet.calls~**: the engine finds the variable **~greet~** — it holds a reference to our function object. In that object it looks for the property **~calls~**. On the first call it isn’t there, and the engine gets **~undefined~**. **~!undefined~** is **~true~**, so the engine runs **~greet.calls = 0~** and creates the property. The third line, **~greet.calls++~**, adds one to it. On the second call the property is already there, and the count goes on.
+Let’s read the second line of the body the way the engine reads it. **~greet.calls~**: the engine finds the variable **~greet~** — it holds a reference to our function object. In that object it looks for the property **~calls~**. On the first call it isn’t there, and the engine gets ~_undefined_~. **~!undefined~** is **_~true~_**, so the engine runs **~greet.calls = 0~** and creates the property. The third line, **~greet.calls++~**, adds one to it. On the second call the property is already there, and the count goes on.
 
 Why not count in a variable inside the function? Because such a variable lives only while the function is running. The next call starts from a clean sheet — the count is lost. A property, though, sits in the function object itself and doesn’t go anywhere. So a function can collect the results of its work in a property:
 
@@ -83,12 +83,14 @@ ___
 
 ## ![ico-25 icon] The arguments object⟪The_arguments_object⟫
 
-When we call a function, the engine puts everything we passed in the brackets into the **~arguments~** object: the first argument at index **~0~**, the second at index **~1~**, and so on. And into its **~length~** property it writes how many arguments came. So a function can take any number of arguments, even if it has no parameters at all:
+When we call a function, the engine puts everything we passed in the brackets into the ~_arguments_~ object: the first argument at index **~0~**, the second at index **~1~**, and so on. And into its **~length~** property it writes how many arguments came. So a function can take any number of arguments, even if it has no parameters at all:
 
 ~~~js
 function sum () {
   var total = 0
-  for (var i = 0; i < arguments.length; i++) total += arguments[i]
+  for (var i = 0; i < arguments.length; i++) {
+    total += arguments[i]
+  }
   return total
 }
 ~~~
@@ -117,7 +119,7 @@ function pair (a, b) {
 < 1
 ~~~
 
-![ico-20 warn] **~arguments~** only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets **~undefined~** — and **~undefined~** can’t be called:
+![ico-20 warn] ~_arguments_~ only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets ~_undefined_~ — and ~_undefined_~ can’t be called:
 
 ~~~js
 function last () {
@@ -157,7 +159,7 @@ And everything the crew brings along — the medicine case, the tools, the skill
 
 ![](illustrations/ambulance.svg)
 
-A function can find out its address through the keyword **~this~**. Inside a function, **~this~** is the object it was called on:
+A function can find out its address through the keyword ~_this_~. Inside a function, ~_this_~ is the object it was called on:
 
 ~~~js
 var flat = {
@@ -174,11 +176,11 @@ var flat = {
 < 'Going to Khreshchatyk, 1, floor 5'
 ~~~
 
-How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, the property **~emergency~** in the object, sees a function in it and calls it. **~flat~** stands before the dot — so in this call **~this~** is **~flat~**. And when the engine gets to **~this.address~**, it takes the address from **~flat~**.
+How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, the property **~emergency~** in the object, sees a function in it and calls it. **~flat~** stands before the dot — so in this call ~_this_~ is **~flat~**. And when the engine gets to **~this.address~**, it takes the address from **~flat~**.
 
-^^Without **~this~**, the ambulance would know everything about medicine and nothing about where to go.^^
+^^Without ~_this_~, the ambulance would know everything about medicine and nothing about where to go.^^
 
-One ambulance goes to different addresses, and one function can work on different objects. **~this~** is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
+One ambulance goes to different addresses, and one function can work on different objects. ~_this_~ is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
 
 ~~~js
 function whoIsThis () {
@@ -199,7 +201,7 @@ function whoIsThis () {
 < true
 ~~~
 
-![ico-20 warn] No object and dot before the name — **~this~** is **~window~**. Even when the function is called inside a method:
+![ico-20 warn] No object and dot before the name — ~_this_~ is **~window~**. Even when the function is called inside a method:
 
 ~~~js
 var human = {
@@ -218,30 +220,29 @@ var human = {
 < true
 ~~~
 
-The method **~say~** is called like this: **~human.say()~**. **~human~** is before the dot, and in the call of **~say~**, **~this~** is **~human~**. But **~inner~** is called just by name: **~inner()~**. No object and no dot before it — so in the call of **~inner~**, **~this~** is **~window~**. Where the call is written doesn’t matter. All that matters is what stands before the dot.
+The method **~say~** is called like this: **~human.say()~**. **~human~** is before the dot, and in the call of **~say~**, ~_this_~ is **~human~**. But **~inner~** is called just by name: **~inner()~**. No object and no dot before it — so in the call of **~inner~**, ~_this_~ is **~window~**. Where the call is written doesn’t matter. All that matters is what stands before the dot.
 
 ___
 
 ## ![ico-25 icon] The execution context⟪The_execution_context⟫
 
-The ambulance’s case is a good picture for **~this~**. But to understand how a function deals with variables, another picture will serve us better — a **room**.
+The ambulance’s case is a good picture for ~_this_~. But to understand how a function deals with variables, another picture will serve us better — a **room**.
 
 A function’s code is the blueprint of a room. Until the function is called there is no room, only the blueprint. With every call the engine builds a new room from the blueprint. That room is what we call an **execution context**. When the function finishes, the engine pulls the room down. Call it again — and it builds a new, empty one. That is why a variable inside **~greet~** couldn’t count the calls: every call gets a new room of its own.
 
 What is in the room:
 
-![ico-20 green-ok] **boxes with the variables**: the parameters (holding the arguments from the start), **~arguments~**, the **~var~** variables and the functions declared inside;
+![ico-20 green-ok] **boxes with the variables**: the parameters (holding the arguments from the start), ~_arguments_~, the **~_var_~** variables and the functions declared inside;
 ![ico-20 green-ok] **glass walls**: through them you can see the room outside — the one where the function is written in the code (more on this in the section “Scope”);
 ![ico-20 green-ok] **the this plate**: which object the function was called on.
 
 ![](illustrations/execution-context.svg)
 
-^^In books and in the specification you’ll meet other words. The list of boxes is called an **Environment Record**, and the boxes together with the glass looking out a **Lexical Environment**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the room in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [XSS practice](practice-with-XSS).^^
+In books and in the specification you’ll meet other words. The list of boxes is called an **^^Environment Record^^**, and the boxes together with the glass looking out a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the room in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](practice-with-XSS).
 
 The engine deals with the room in two steps:
 
-
-| **1** | The engine builds the room and sets out the boxes. The parameters get the arguments straight away. Functions declared with **~function~** go into the room ready-made. And for every **~var~** variable the engine puts out an empty box with its name: its value is **~undefined~** for now. Not a single line of the body has run yet. |
+| **1** | The engine builds the room and sets out the boxes. The parameters get the arguments straight away. Functions declared with **~_function_~** go into the room ready-made. And for every **~_var_~** variable the engine puts out an empty box with its name: its value is ~_undefined_~ for now. Not a single line of the body has run yet. |
 | **2** | The engine runs the body line by line. Only now do the boxes fill up: every assignment puts a value into its box. |
 
 ___
@@ -252,35 +253,38 @@ Step 1 happens **before** the first line of the body. That’s why a variable ca
 
 ~~~js
 function snack () {
-  console.log(fruit)
+  console.log('Before assignment: ', fruit)
   var fruit = 'apple'
-  console.log(fruit)
+  console.log('After assignment: ', fruit)
 }
 ~~~
 
 ~~~demo
 > snack()
-undefined
-apple
+< Before assignment:  undefined
+< After assignment:  apple
 < undefined
 ~~~
 
 Here is how the engine read **~snack()~**:
 
-1. Step 1: the engine builds the room **~snack~**, finds **~var fruit~** in the body and puts out an empty box **~fruit~**.
-2. Line 2, **~console.log(fruit)~**: the engine looks for **~fruit~** — the box is there, but empty. It prints **~undefined~**.
-3. Line 3, **~fruit = 'apple'~**: at step 2 all that is left of the **~var~** is the assignment. The engine puts **~'apple'~** into the box.
-4. Line 4: now the box holds **~apple~**, and that is what **~console.log~** prints.
+•••• none
+
+1. Step 1: the engine builds the room _snack_, finds **_var fruit_** in the body and puts out an empty box _fruit_.
+2. Line 2, **_console.log('Before assignment: ', fruit)_**: the engine looks for _fruit_ — the box is there, but empty. It prints **_undefined_**.
+3. Line 3, **_fruit = 'apple'_**: at step 2 all that is left of the **_var_** is the assignment. The engine puts **'apple'** into the box.
+4. Line 4: now the box holds **apple**, and that is what **_console.log('After assignment: ', fruit)_** prints.
+••••
 
 From the outside it looks as if the declaration had been “lifted” to the top of the function. Hence the name: **hoisting**.
 
-The engine doesn’t care where the **~var~** stands — even at the very end, after **~return~**. A harder puzzle: try to guess what the console prints before you read the explanation.
+The engine doesn’t care where the **~_var_~** stands — even at the very end, after **~_return_~**. A harder puzzle: try to guess what the console prints before you open the demo and look at the diagram below it.
 
 ~~~js
 function delegate () {
-  console.log(x)
+  console.log('x:', x)
   y = x + 5
-  console.log(y)
+  console.log('y:', y)
   x = 5
   y = 10
   return x * 4 + y / 2
@@ -291,18 +295,16 @@ function delegate () {
 
 ~~~demo
 > delegate()
-undefined
-NaN
+< x: undefined
+< y: NaN
 < 25
 ~~~
 
-1. Step 1: the engine finds **~var x, y~** in the body — after **~return~**, but it doesn’t care — and puts out two empty boxes: **~x~** and **~y~**.
-2. **~console.log(x)~**: the box **~x~** is empty — out comes **~undefined~**.
-3. **~y = x + 5~**: the engine evaluates **~undefined + 5~** and gets **~NaN~**, “not a number”. It puts it into **~y~**, and **~console.log(y)~** prints **~NaN~**.
-4. **~x = 5~**, **~y = 10~**: the boxes get new values. The engine evaluates **~5 * 4 + 10 / 2~**, gets **~25~**, and **~return~** hands it back.
-5. The engine never gets to the line **~var x = 1, y = 1~**: **~return~** comes first. It set out the boxes back at step 1, but the ones will never get into them.
+![](illustrations/hoisting-delegate.svg)
 
-Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a **function declaration** differs from a **function expression**. The whole difference is in step 1. The engine puts a declaration into the room as a ready-made function. With an expression, step 1 brings only an empty **~var~** box. The function gets into it at step 2, when the engine reaches that line.
+•••• none
+Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine puts a _function declaration_ into the room as a ready-made function. With an _function expression_, step 1 brings only an empty **_var_** box. The function gets into it at step 2, when the engine reaches that line.
+••••
 
 ~~~demo
 > hello(); function hello () { return 'Hello!' }
@@ -311,7 +313,7 @@ Now we can pay off a debt from the lesson [Functions](function): there we promis
 ! TypeError: bye is not a function
 ~~~
 
-The engine reached **~bye()~** while the box **~bye~** was still empty: it held **~undefined~**. And **~undefined~** can’t be called — hence the **~TypeError~**.
+The engine reached **~bye()~** while the box **~bye~** was still empty: it held ~_undefined_~. And ~_undefined_~ can’t be called — hence the **~TypeError~**.
 
 ___
 
@@ -343,7 +345,7 @@ The walls of the small rooms are tinted glass, like car windows: from inside you
 
 ![](illustrations/alex-rooms.svg)
 
-Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with **~return~**: it hands back the value of its own variable **~alex~**.
+Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with **~_return_~**: it hands back the value of its own variable **~alex~**.
 
 ~~~js
 function roomA () {
@@ -371,7 +373,7 @@ function getAlex (room) {
 
 What the engine did:
 
-![ico-20 pin] The engine calls **~getAlex('A')~** and builds a room for it. It puts **~'A'~** into the box **~room~**. The condition **~room === 'A'~** is **~true~**, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.
+![ico-20 pin] The engine calls **~getAlex('A')~** and builds a room for it. It puts **~'A'~** into the box **~room~**. The condition **~room === 'A'~** is **_~true~_**, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.
 ![ico-20 pin] Inside **~roomA~** the engine looks for **~alex~** in its own room first — and finds the boy. In **~roomB~**, the girl. Its own Alex found, the engine looks no further. One name, two different Alexes, and they don’t get in each other’s way.
 ![ico-20 pin] The observer wrote the last line right in the big room. The engine looks for **~alex~** there and doesn’t find it. You can’t look into the small rooms from outside, there is nowhere else to look — **~ReferenceError~**.
 
@@ -380,7 +382,7 @@ Step through it yourself. Pick what to evaluate and watch where the engine looks
 {{{scope-rooms.js}}}
 
 ••••
-Everything that can be seen from a room is its **scope**: its own boxes and everything visible through the glass. The engine always searches the same way: first in its own room, then in the room outside, then further out — all the way to the big room. This path from the inside out is called the **scope chain**. Not found even in the big room — **~ReferenceError~**.
+Everything that can be seen from a room is its **scope**: its own boxes and everything visible through the glass. The engine always searches the same way: first in its own room, then in the room outside, then further out — all the way to the big room. This path from the inside out is called the **scope chain**. Not found even in the big room — **_ReferenceError_**.
 ••••
 
 Rooms can nest deeper too, like Russian dolls. The engine simply goes outward until it finds the name:
@@ -495,9 +497,9 @@ console.dir(sample)
 ~~~
 
 ![ico-20 pin] You already know **~name~** and **~length~**.
-![ico-20 pin] **~arguments~** and **~caller~** with the value **~null~** are leftovers from old versions of the language; there’s no need to use them.
+![ico-20 pin] ~_arguments_~ and **~caller~** with the value ~_null_~ are leftovers from old versions of the language; there’s no need to use them.
 
-![ico-20 pin] **~prototype~** is an object that functions declared with **~function~** have. It has a **~constructor~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
+![ico-20 pin] **~_prototype_~** is an object that functions declared with **~_function_~** have. It has a **~_constructor_~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
 
 ![](slogans/function-balls.svg)
 
@@ -514,10 +516,10 @@ ___
 ## ![ico-25 icon] Cheat sheet⟪Cheat_sheet⟫
 
 | A function is an object | **~name~**, **~length~**, properties of its own: **~greet.calls~** |
-| **~arguments~** | all the arguments of a call by index, and **~length~**; not an array — **~Array.from(arguments)~** |
-| **~this~** | the object before the dot in the call; none — **~window~** |
-| Execution context | a room the engine builds for every call: boxes with the variables, glass looking out, **~this~** |
-| hoisting | step 1: empty **~var~** boxes and ready-made functions; step 2: the code line by line |
+| ~_arguments_~ | all the arguments of a call by index, and **~length~**; not an array — **~Array.from(arguments)~** |
+| ~_this_~ | the object before the dot in the call; none — **~window~** |
+| Execution context | a room the engine builds for every call: boxes with the variables, glass looking out, ~_this_~ |
+| hoisting | step 1: empty **~_var_~** boxes and ready-made functions; step 2: the code line by line |
 | Call stack | a tower of rooms: the working one on top, the big room at the bottom |
 | Scope | first in its own room, then out through the glass; the glass looks where the function is written |
 
@@ -566,13 +568,13 @@ console.log(cat.hi(), hi())
 = Incorrect. The function is the same, but the call is different: **~hi()~** has no object before a dot.
 
 + Tom undefined
-= That’s right! **~hi()~** is called with no owner, its **~this~** is **~window~**, and that has no **~nick~** property.
+= That’s right! **~hi()~** is called with no owner, its ~_this_~ is **~window~**, and that has no **~nick~** property.
 
 - undefined Tom
-= Incorrect. **~cat.hi()~** is called on **~cat~**, so its **~this~** is **~cat~**.
+= Incorrect. **~cat.hi()~** is called on **~cat~**, so its ~_this_~ is **~cat~**.
 
 - TypeError
-= Incorrect. There’s no error: reading a missing property is allowed, it’s **~undefined~**.
+= Incorrect. There’s no error: reading a missing property is allowed, it’s ~_undefined_~.
 
 ? What will the console print?
 
@@ -585,13 +587,13 @@ var x = 5
 = Incorrect. The declaration is hoisted, but the assignment isn’t: it runs only on the second line.
 
 + undefined
-= That’s right! At step 1 the engine put out the box **~x~**, but empty: **~undefined~**.
+= That’s right! At step 1 the engine put out the box **~x~**, but empty: ~_undefined_~.
 
 - ReferenceError
 = Incorrect. The box **~x~** is already there, if empty — so there’s no error.
 
 - null
-= Incorrect. An empty **~var~** box holds **~undefined~**, not **~null~**.
+= Incorrect. An empty **~_var_~** box holds ~_undefined_~, not ~_null_~.
 
 ? What will happen?
 
@@ -607,13 +609,13 @@ var sayHi = function () {
 = Incorrect. A function declaration would work that way. This is an expression: there is no function in **~sayHi~** yet.
 
 + TypeError: sayHi is not a function
-= That’s right! The box **~sayHi~** is still empty — **~undefined~**: the function gets there only on the line with the assignment.
+= That’s right! The box **~sayHi~** is still empty — ~_undefined_~: the function gets there only on the line with the assignment.
 
 - ReferenceError: sayHi is not defined
 = Incorrect. The box **~sayHi~** is already there: it was put out at step 1.
 
 - It prints nothing
-= Incorrect. **~undefined~** can’t be called; the engine reports an error.
+= Incorrect. ~_undefined_~ can’t be called; the engine reports an error.
 
 ? What will the console print?
 
@@ -688,16 +690,16 @@ console.log(room())
 ? What does **~typeof arguments~** return inside a function?
 
 - **~'array'~**
-= Incorrect. **~typeof~** has no such type, and **~arguments~** isn’t an array anyway.
+= Incorrect. **~_typeof_~** has no such type, and ~_arguments_~ isn’t an array anyway.
 
 + **~'object'~**
 = That’s right! It’s an object with indexes and **~length~**, much like an array.
 
 - **~'arguments'~**
-= Incorrect. **~typeof~** answers with a type, not a name.
+= Incorrect. **~_typeof_~** answers with a type, not a name.
 
 - **~'function'~**
-= Incorrect. **~arguments~** can’t be called; it isn’t a function.
+= Incorrect. ~_arguments_~ can’t be called; it isn’t a function.
 ♣♣♣♣
 
 ___
@@ -725,7 +727,7 @@ typeof order.count === 'number' && order('pie') === 'Order #' + order.count + ':
 /^Order #\d+: juice$/.test(order('juice'))
 ♠♠♠♠
 
-♠♠♠♠ The function **~maxOf~** should return the largest of all its arguments, however many are passed, and **~undefined~** when there are none. Right now it looks only at the first two.
+♠♠♠♠ The function **~maxOf~** should return the largest of all its arguments, however many are passed, and ~_undefined_~ when there are none. Right now it looks only at the first two.
 function maxOf (a, b) {
   return a > b ? a : b
 }

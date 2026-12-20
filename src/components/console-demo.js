@@ -207,7 +207,28 @@ const EXTRA = `
   .console-demo .string,
   .console-demo .string-out { white-space: pre-wrap; }
   .console-demo .space { white-space: pre-wrap; }
-  .console-demo .continued { padding-left: 26px; }
+
+  /* The palette spaces keywords and operators itself, for the hand-written
+     demos where the spaces between spans are swallowed. Here a space is a
+     token of its own and is shown, so the palette's margin came on top of it:
+     "var  x  =  '2'", and "default :" where the lesson wrote "default:". A
+     keyword keeps only the spaces that were written. An operator keeps its
+     margin on a side with no space, so x=1 still reads as it did. */
+  .console-demo .var,
+  .console-demo .operator-1 { margin-right: 0; }
+  .console-demo .space + .math { margin-left: 0; }
+  .console-demo .math:has(+ .space) { margin-right: 0; }
+
+  /* A line that continues a command starts where the command's code starts:
+     under the first character after ❯, not at a fixed 26px that missed it by
+     the width of the mark. The mark is drawn and hidden, so the two agree in
+     any font. */
+  .console-demo .continued { padding-right: 4px; }
+  .console-demo .continued:before {
+    content: '❯';
+    margin-right: 8px;
+    visibility: hidden;
+  }
   .console-demo .answer { padding-left: 4px; }
   .console-demo .caret {
     color: #fd0;
@@ -279,6 +300,7 @@ const EXTRA = `
   .bash-demo .continued { padding-left: 0; }
   .bash-demo .continued:before {
     content: '...';
+    visibility: visible;
     color: #ddd;
     margin-right: 8px;
   }

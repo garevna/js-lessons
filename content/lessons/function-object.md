@@ -88,7 +88,9 @@ ___
 ~~~js
 function sum () {
   var total = 0
-  for (var i = 0; i < arguments.length; i++) total += arguments[i]
+  for (var i = 0; i < arguments.length; i++) {
+    total += arguments[i]
+  }
   return total
 }
 ~~~
@@ -240,7 +242,6 @@ ___
 
 {{exec_8}}
 
-
 | **1** | {{exec_9}} |
 | **2** | {{exec_10}} |
 
@@ -252,25 +253,28 @@ ___
 
 ~~~js
 function snack () {
-  console.log(fruit)
+  console.log('Before assignment: ', fruit)
   var fruit = 'apple'
-  console.log(fruit)
+  console.log('After assignment: ', fruit)
 }
 ~~~
 
 ~~~demo
 > snack()
-undefined
-apple
+< Before assignment:  undefined
+< After assignment:  apple
 < undefined
 ~~~
 
 {{hoist_2}}
 
+•••• none
+
 1. {{snack_step_1}}
 2. {{snack_step_2}}
 3. {{snack_step_3}}
 4. {{snack_step_4}}
+••••
 
 {{hoist_3}}
 
@@ -278,9 +282,9 @@ apple
 
 ~~~js
 function delegate () {
-  console.log(x)
+  console.log('x:', x)
   y = x + 5
-  console.log(y)
+  console.log('y:', y)
   x = 5
   y = 10
   return x * 4 + y / 2
@@ -291,18 +295,16 @@ function delegate () {
 
 ~~~demo
 > delegate()
-undefined
-NaN
+< x: undefined
+< y: NaN
 < 25
 ~~~
 
-1. {{hoist_step_1}}
-2. {{hoist_step_2}}
-3. {{hoist_step_3}}
-4. {{hoist_step_4}}
-5. {{hoist_step_5}}
+![](illustrations/hoisting-delegate.svg)
 
+•••• none
 {{hoist_5}}
+••••
 
 ~~~demo
 > hello(); function hello () { return 'Hello!' }
