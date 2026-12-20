@@ -150,9 +150,9 @@
     "ua": "у консоль буде викинуто виняток:"
   },
   "throwAnything": {
-    "ru": "![ico-20 warn] Обрати внимание: здесь брошен обычный объект, а не экземпляр **~Error~**. Оператор **~throw~** принимает любое значение — строку, число, объект, — а свойства ~name~, ~message~ и ~stack~ есть у него только потому, что мы их сами написали.",
-    "eng": "![ico-20 warn] Note that what is thrown here is a plain object, not an instance of **~Error~**. The **~throw~** statement takes any value — a string, a number, an object — and this one has ~name~, ~message~ and ~stack~ only because we wrote them ourselves.",
-    "ua": "![ico-20 warn] Зверни увагу: тут кинуто звичайний об’єкт, а не екземпляр **~Error~**. Оператор **~throw~** приймає будь-яке значення — рядок, число, об’єкт, — а властивості ~name~, ~message~ і ~stack~ є в нього лише тому, що ми їх самі написали."
+    "ru": "![ico-20 warn] Обрати внимание: здесь брошен обычный объект, а не экземпляр {=white.Error}. Оператор **~throw~** принимает любое значение — строку, число, объект, — а свойства ~name~, ~message~ и ~stack~ есть у него только потому, что мы их сами написали.",
+    "eng": "![ico-20 warn] Note that what is thrown here is a plain object, not an instance of {=white.Error}. The **~throw~** statement takes any value — a string, a number, an object — and this one has ~name~, ~message~ and ~stack~ only because we wrote them ourselves.",
+    "ua": "![ico-20 warn] Зверни увагу: тут кинуто звичайний об’єкт, а не екземпляр {=white.Error}. Оператор **~throw~** приймає будь-яке значення — рядок, число, об’єкт, — а властивості ~name~, ~message~ і ~stack~ є в нього лише тому, що ми їх самі написали."
   },
   "aggWhat": {
     "ru": "Конструктор **AggregateError** создаёт одну ошибку, которая держит в себе несколько других. Он нужен там, где неудача не одна: проверка формы нашла три негодных поля, загрузка пробовала четыре зеркала и ни одно не ответило. Бросать первую попавшуюся и молчать об остальных — значит рассказать четверть правды.",
@@ -190,9 +190,9 @@
     "ua": "![ico-20 warn] Властивість ~stack~ не стандартизована, і консоль друкує не її: у заголовку вона показує ~name~ і ~message~. Тому помилка, створена без повідомлення, виглядає в консолі просто як **~AggregateError~** — хоч скільки тексту було б записано в ~stack~."
   },
   "quest01Task": {
-    "ru": "Проверка останавливается на первой же негодной записи, и о второй никто не узнает. Почини так, чтобы она прошла список до конца, собрала все негодные записи и бросила одну **~AggregateError~** с общим сообщением — своим, а не взятым у одной из вложенных ошибок (например, **~The list is not all integers~**), а каждая негодная запись осталась внутри отдельным **~TypeError~** со своим сообщением.",
-    "eng": "The check stops at the first bad entry, and nobody ever hears about the second. Repair it so that it goes through the whole list, collects every bad entry and throws one **~AggregateError~** with a common message — its own, not one borrowed from an error inside (say, **~The list is not all integers~**) — each bad entry staying inside as a **~TypeError~** of its own with its own message.",
-    "ua": "Перевірка зупиняється на першому-ліпшому негодящому записі, і про другий ніхто не дізнається. Почини так, щоб вона пройшла список до кінця, зібрала всі негодящі записи й кинула одну **~AggregateError~** зі спільним повідомленням — власним, а не взятим в однієї з вкладених помилок (наприклад, **~The list is not all integers~**), а кожен негодящий запис лишився всередині окремим **~TypeError~** зі своїм повідомленням."
+    "ru": "Проверка останавливается на первой же негодной записи, и о второй никто не узнает. Почини так, чтобы она прошла список до конца, собрала все негодные записи и бросила одну **~AggregateError~** с общим сообщением — своим, а не взятым у одной из вложенных ошибок (например, **~The list is not all integers~**), а каждая негодная запись осталась внутри отдельным {=white.TypeError} со своим сообщением.",
+    "eng": "The check stops at the first bad entry, and nobody ever hears about the second. Repair it so that it goes through the whole list, collects every bad entry and throws one **~AggregateError~** with a common message — its own, not one borrowed from an error inside (say, **~The list is not all integers~**) — each bad entry staying inside as a {=white.TypeError} of its own with its own message.",
+    "ua": "Перевірка зупиняється на першому-ліпшому негодящому записі, і про другий ніхто не дізнається. Почини так, щоб вона пройшла список до кінця, зібрала всі негодящі записи й кинула одну **~AggregateError~** зі спільним повідомленням — власним, а не взятим в однієї з вкладених помилок (наприклад, **~The list is not all integers~**), а кожен негодящий запис лишився всередині окремим {=white.TypeError} зі своїм повідомленням."
   },
   "quest01Check1": {
     "ru": "брошена одна ошибка, и это AggregateError",
@@ -245,9 +245,9 @@
     "ua": "**~Uncaught Error: Argument must be an array~**"
   },
   "test01Variant1Answer": {
-    "ru": "Да. Перебор **~null~** бросает ~TypeError~, его ловит **~catch~** — и бросает дальше уже свою, заготовленную ошибку; ловить её некому. ![ico-20 warn] Заготовки удобны, но у такой ошибки стек указывает на строку, где её **создали**, а не где бросили, и один и тот же объект гуляет по всему коду.",
-    "eng": "Yes. Iterating **~null~** throws a ~TypeError~, the **~catch~** takes it — and throws its own ready-made error instead, which nobody is left to catch. ![ico-20 warn] Ready-made errors are convenient, but such an error’s stack points at the line where it was **created**, not where it was thrown, and the same object travels through the whole codebase.",
-    "ua": "Так. Перебір **~null~** кидає ~TypeError~, його ловить **~catch~** — і кидає далі вже свою, заготовлену помилку; ловити її нікому. ![ico-20 warn] Заготовки зручні, але в такої помилки стек указує на рядок, де її **створили**, а не де кинули, і той самий об’єкт мандрує всім кодом."
+    "ru": "Да. Перебор {=white.null} бросает {=white.TypeError}, его ловит **~catch~** — и бросает дальше уже свою, заготовленную ошибку; ловить её некому. ![ico-20 warn] Заготовки удобны, но у такой ошибки стек указывает на строку, где её **создали**, а не где бросили, и один и тот же объект гуляет по всему коду.",
+    "eng": "Yes. Iterating {=white.null} throws a {=white.TypeError}, the **~catch~** takes it — and throws its own ready-made error instead, which nobody is left to catch. ![ico-20 warn] Ready-made errors are convenient, but such an error’s stack points at the line where it was **created**, not where it was thrown, and the same object travels through the whole codebase.",
+    "ua": "Так. Перебір {=white.null} кидає {=white.TypeError}, його ловить **~catch~** — і кидає далі вже свою, заготовлену помилку; ловити її нікому. ![ico-20 warn] Заготовки зручні, але в такої помилки стек указує на рядок, де її **створили**, а не де кинули, і той самий об’єкт мандрує всім кодом."
   },
   "test01Variant2": {
     "ru": "**~Uncaught TypeError: arr is not iterable~**",
@@ -290,9 +290,9 @@
     "ua": "**~notProperty: There is no such a property~**"
   },
   "test02Variant1Answer": {
-    "ru": "Да. Ошибка — обычный объект: ей дали имя (ключ, под которым она лежит) и дописали метод. Метод вызван как **~error.callback()~**, поэтому **~this~** внутри — сама ошибка, а **~toString()~** у ошибки складывает имя и сообщение.",
-    "eng": "Yes. An error is an ordinary object: it was given a name — the key it is stored under — and a method was added to it. The method is called as **~error.callback()~**, so **~this~** inside it is the error itself, and an error’s **~toString()~** joins name and message.",
-    "ua": "Так. Помилка — звичайний об’єкт: їй дали ім’я (ключ, під яким вона лежить) і дописали метод. Метод викликано як **~error.callback()~**, тому **~this~** усередині — сама помилка, а **~toString()~** у помилки складає ім’я та повідомлення."
+    "ru": "Да. Ошибка — обычный объект: ей дали имя (ключ, под которым она лежит) и дописали метод. Метод вызван как **~error.callback()~**, поэтому {=white.this} внутри — сама ошибка, а **~toString()~** у ошибки складывает имя и сообщение.",
+    "eng": "Yes. An error is an ordinary object: it was given a name — the key it is stored under — and a method was added to it. The method is called as **~error.callback()~**, so {=white.this} inside it is the error itself, and an error’s **~toString()~** joins name and message.",
+    "ua": "Так. Помилка — звичайний об’єкт: їй дали ім’я (ключ, під яким вона лежить) і дописали метод. Метод викликано як **~error.callback()~**, тому {=white.this} усередині — сама помилка, а **~toString()~** у помилки складає ім’я та повідомлення."
   },
   "test02Variant2": {
     "ru": "**~There is no such a property~**",
@@ -310,9 +310,9 @@
     "ua": "**~Error: There is no such a property~**"
   },
   "test02Variant3Answer": {
-    "ru": "Так было бы, не перепиши цикл имя: он поставил вместо **~Error~** ключ **~notProperty~**.",
-    "eng": "That is what it would say had the loop not rewritten the name: it put the key **~notProperty~** in place of **~Error~**.",
-    "ua": "Так було б, якби цикл не переписав ім’я: він поставив замість **~Error~** ключ **~notProperty~**."
+    "ru": "Так было бы, не перепиши цикл имя: он поставил вместо {=white.Error} ключ **~notProperty~**.",
+    "eng": "That is what it would say had the loop not rewritten the name: it put the key **~notProperty~** in place of {=white.Error}.",
+    "ua": "Так було б, якби цикл не переписав ім’я: він поставив замість {=white.Error} ключ **~notProperty~**."
   },
   "test02Variant4": {
     "ru": "Ничего: у ошибки не может быть своих методов",
@@ -405,9 +405,9 @@
     "ua": "Ні: **~err.message~** — властивість об’єкта помилки, а тут у **~err~** лежить сам рядок."
   },
   "test04Variant4": {
-    "ru": "**~TypeError~**: бросать можно только ошибки",
-    "eng": "**~TypeError~**: only errors may be thrown",
-    "ua": "**~TypeError~**: кидати можна лише помилки"
+    "ru": "{=white.TypeError}: бросать можно только ошибки",
+    "eng": "{=white.TypeError}: only errors may be thrown",
+    "ua": "{=white.TypeError}: кидати можна лише помилки"
   },
   "test04Variant4Answer": {
     "ru": "Нет, бросать можно что угодно — другое дело, что ловить такое неудобно.",
@@ -475,9 +475,9 @@
     "ua": "Так. Два перші властивості друкуються, на третій виклик кидає помилку, і, оскільки ловити її нікому, цикл не продовжиться: переривається не ітерація, а все, що було в стеку."
   },
   "test06Variant2": {
-    "ru": "**~sample~**, **~figure~**, **~undefined~**",
-    "eng": "**~sample~**, **~figure~**, **~undefined~**",
-    "ua": "**~sample~**, **~figure~**, **~undefined~**"
+    "ru": "**~sample~**, **~figure~**, {=white.undefined}",
+    "eng": "**~sample~**, **~figure~**, {=white.undefined}",
+    "ua": "**~sample~**, **~figure~**, {=white.undefined}"
   },
   "test06Variant2Answer": {
     "ru": "Нет: функция не вернула ничего — она бросила ошибку, а это не то же самое.",
@@ -540,9 +540,9 @@
     "ua": "Ні: ім’я в помилки переписано, і друкується саме воно."
   },
   "test07Variant4": {
-    "ru": "**~sample~**, **~figure~**, **~undefined~**",
-    "eng": "**~sample~**, **~figure~**, **~undefined~**",
-    "ua": "**~sample~**, **~figure~**, **~undefined~**"
+    "ru": "**~sample~**, **~figure~**, {=white.undefined}",
+    "eng": "**~sample~**, **~figure~**, {=white.undefined}",
+    "ua": "**~sample~**, **~figure~**, {=white.undefined}"
   },
   "test07Variant4Answer": {
     "ru": "Нет: в **~catch~** печатают имя и сообщение, а не то, что вернул метод.",
@@ -570,9 +570,9 @@
     "ua": "спершу **~value~**, потім **~cleanup~**"
   },
   "test08Variant2Answer": {
-    "ru": "Нет: **~return~** не выпускает управление из функции мимо **~finally~**.",
-    "eng": "No: a **~return~** does not let control leave the function past **~finally~**.",
-    "ua": "Ні: **~return~** не випускає управління з функції повз **~finally~**."
+    "ru": "Нет: {=white.return} не выпускает управление из функции мимо **~finally~**.",
+    "eng": "No: a {=white.return} does not let control leave the function past **~finally~**.",
+    "ua": "Ні: {=white.return} не випускає управління з функції повз **~finally~**."
   },
   "test08Variant3": {
     "ru": "только **~value~**",
@@ -580,9 +580,9 @@
     "ua": "лише **~value~**"
   },
   "test08Variant3Answer": {
-    "ru": "Нет: **~finally~** выполняется всегда, в том числе после **~return~**.",
-    "eng": "No: **~finally~** always runs, after a **~return~** as well.",
-    "ua": "Ні: **~finally~** виконується завжди, зокрема й після **~return~**."
+    "ru": "Нет: **~finally~** выполняется всегда, в том числе после {=white.return}.",
+    "eng": "No: **~finally~** always runs, after a {=white.return} as well.",
+    "ua": "Ні: **~finally~** виконується завжди, зокрема й після {=white.return}."
   },
   "test08Variant4": {
     "ru": "только **~cleanup~**",
@@ -730,9 +730,9 @@
     "ua": "Ні: кинуто **~AggregateError~**, а вкладені помилки лежать у **~errors~** і самі по собі не спливають."
   },
   "quest03Task": {
-    "ru": "Метод **~changeParams~** верит аргументу на слово, и любой вызов не по форме роняет код: **~null~**, вызов без аргумента, объект без **~center~**, пустой массив. Почини так, чтобы ни один из пяти вызовов не бросил исключение: правильный аргумент применяется целиком, а любой другой не меняет ничего — параметры остаются такими, какими были.",
-    "eng": "The **~changeParams~** method takes its argument on trust, and any call out of shape brings the code down: **~null~**, a call with no argument, an object with no **~center~**, an empty array. Repair it so that not one of the five calls throws: a proper argument is applied in full, and any other one changes nothing — the parameters stay as they were.",
-    "ua": "Метод **~changeParams~** вірить аргументу на слово, і будь-який виклик не за формою валить код: **~null~**, виклик без аргумента, об’єкт без **~center~**, порожній масив. Почини так, щоб жоден із п’яти викликів не кинув винятку: правильний аргумент застосовується цілком, а будь-який інший не змінює нічого — параметри лишаються такими, якими були."
+    "ru": "Метод **~changeParams~** верит аргументу на слово, и любой вызов не по форме роняет код: {=white.null}, вызов без аргумента, объект без **~center~**, пустой массив. Почини так, чтобы ни один из пяти вызовов не бросил исключение: правильный аргумент применяется целиком, а любой другой не меняет ничего — параметры остаются такими, какими были.",
+    "eng": "The **~changeParams~** method takes its argument on trust, and any call out of shape brings the code down: {=white.null}, a call with no argument, an object with no **~center~**, an empty array. Repair it so that not one of the five calls throws: a proper argument is applied in full, and any other one changes nothing — the parameters stay as they were.",
+    "ua": "Метод **~changeParams~** вірить аргументу на слово, і будь-який виклик не за формою валить код: {=white.null}, виклик без аргумента, об’єкт без **~center~**, порожній масив. Почини так, щоб жоден із п’яти викликів не кинув винятку: правильний аргумент застосовується цілком, а будь-який інший не змінює нічого — параметри лишаються такими, якими були."
   },
   "quest03Check1": {
     "ru": "ни один вызов не уронил код: пять строк, и ни одного TypeError",

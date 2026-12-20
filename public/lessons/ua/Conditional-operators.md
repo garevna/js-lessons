@@ -60,8 +60,8 @@ if (!!вираз) {
 Яка гілка коду буде виконана, залежить від логічного значення виразу в круглих дужках оператора **~if~**.
 
 | значення виразу в круглих дужках оператора **~if~**<br />після приведення до логічного типу **~boolean~**       | виконуватиметься   |
-| **~true~**    | <span class="first-expression">скрипт 1</span> |
-| **~false~**   | <span class="second-expression">скрипт 2</span> |
+| **_~true~_**    | <span class="first-expression">скрипт 1</span> |
+| **_~false~_**   | <span class="second-expression">скрипт 2</span> |
 
 ^^^[Примітка:]
 
@@ -115,8 +115,8 @@ _________________________________________________________________
 Обчислюється значення ~умови~ і приводиться до логічного типу.
 
 | <span class="condition-expression">Умова</span> |  тернарний оператор обчислює та повертає значення                                                       |
-| **~true~**                                                     | <span class="first-expression">вираз 1</span>  |
-| **~false~**                                                    | <span class="second-expression">вираз 2</span> |
+| **_~true~_**                                                     | <span class="first-expression">вираз 1</span>  |
+| **_~false~_**                                                    | <span class="second-expression">вираз 2</span> |
 
 
 

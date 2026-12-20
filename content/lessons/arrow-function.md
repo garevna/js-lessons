@@ -4,7 +4,7 @@
 
 ## ![ico-25 icon] {{common.syntax}}
 
-![ico-20 error] **_~function~_**
+![ico-20 error] {=white.function}
 
 {{p3}}
 

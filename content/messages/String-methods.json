@@ -90,9 +90,9 @@
     "ua": "Той самий **~indexOf~**, тільки шукає з кінця рядка. Потрібен, коли цікавить останнє входження, — наприклад, крапка перед розширенням в імені файлу на кшталт **~final.final.v2.psd~** (у всіх був такий файл, не заперечуйте)."
   },
   "includes_1": {
-    "ru": "Когда индекс не нужен, а нужен честный ответ «есть или нет», берите **~includes~**. Он возвращает **~true~** или **~false~**. Раньше то же самое писали как **~str.indexOf('x') !== -1~** — работает, но читается как заклинание.",
-    "eng": "When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **~true~** or **~false~**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.",
-    "ua": "Коли індекс не потрібен, а потрібна чесна відповідь «є чи немає», беріть **~includes~**. Він повертає **~true~** або **~false~**. Раніше те саме писали як **~str.indexOf('x') !== -1~** — працює, але читається як заклинання."
+    "ru": "Когда индекс не нужен, а нужен честный ответ «есть или нет», берите **~includes~**. Он возвращает {=white.true} или {=white.false}. Раньше то же самое писали как **~str.indexOf('x') !== -1~** — работает, но читается как заклинание.",
+    "eng": "When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns {=white.true} or {=white.false}. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.",
+    "ua": "Коли індекс не потрібен, а потрібна чесна відповідь «є чи немає», беріть **~includes~**. Він повертає {=white.true} або {=white.false}. Раніше те саме писали як **~str.indexOf('x') !== -1~** — працює, але читається як заклинання."
   },
   "includes_2": {
     "ru": "Регистр, как и у **~indexOf~**, имеет значение.",
@@ -100,14 +100,14 @@
     "ua": "Регістр, як і в **~indexOf~**, має значення."
   },
   "startsWith_1": {
-    "ru": "Проверяют, с чего строка начинается и чем заканчивается. Ответ — **~true~** или **~false~**. Идеальны для проверок «это вообще ссылка?» или «это точно картинка, а не очередной **~.exe~**?».",
-    "eng": "They check what a string starts and ends with. The answer is **~true~** or **~false~**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”",
-    "ua": "Перевіряють, з чого рядок починається і чим закінчується. Відповідь — **~true~** або **~false~**. Ідеальні для перевірок «це взагалі посилання?» чи «це точно картинка, а не черговий **~.exe~**?»."
+    "ru": "Проверяют, с чего строка начинается и чем заканчивается. Ответ — {=white.true} или {=white.false}. Идеальны для проверок «это вообще ссылка?» или «это точно картинка, а не очередной **~.exe~**?».",
+    "eng": "They check what a string starts and ends with. The answer is {=white.true} or {=white.false}. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”",
+    "ua": "Перевіряють, з чого рядок починається і чим закінчується. Відповідь — {=white.true} або {=white.false}. Ідеальні для перевірок «це взагалі посилання?» чи «це точно картинка, а не черговий **~.exe~**?»."
   },
   "charAt_1": {
-    "ru": "**~charAt~** возвращает символ по индексу — то же самое, что квадратные скобки. Разница только за границами строки: скобки вернут **~undefined~**, а **~charAt~** — пустую строку.",
-    "eng": "**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give **~undefined~**, and **~charAt~** gives an empty string.",
-    "ua": "**~charAt~** повертає символ за індексом — те саме, що квадратні дужки. Різниця лише за межами рядка: дужки повернуть **~undefined~**, а **~charAt~** — порожній рядок."
+    "ru": "**~charAt~** возвращает символ по индексу — то же самое, что квадратные скобки. Разница только за границами строки: скобки вернут {=white.undefined}, а **~charAt~** — пустую строку.",
+    "eng": "**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give {=white.undefined}, and **~charAt~** gives an empty string.",
+    "ua": "**~charAt~** повертає символ за індексом — те саме, що квадратні дужки. Різниця лише за межами рядка: дужки повернуть {=white.undefined}, а **~charAt~** — порожній рядок."
   },
   "at_1": {
     "ru": "**~at~** — новенький ◇◇ES2022◇◇ и умеет то, чего не умеют скобки: отрицательные индексы. **~at(-1)~** — последний символ. Прощай, **~str[str.length - 1]~**, ты был с нами слишком долго.",
@@ -490,9 +490,9 @@
     "ua": "true"
   },
   "test07Variant1Answer": {
-    "ru": "Неверно. За границей строки **~charAt~** возвращает пустую строку, а скобки — **~undefined~**. Строго они не равны.",
-    "eng": "Incorrect. Beyond the end of the string **~charAt~** returns an empty string, and brackets return **~undefined~**. Strictly, they are not equal.",
-    "ua": "Неправильно. За межею рядка **~charAt~** повертає порожній рядок, а дужки — **~undefined~**. Строго вони не рівні."
+    "ru": "Неверно. За границей строки **~charAt~** возвращает пустую строку, а скобки — {=white.undefined}. Строго они не равны.",
+    "eng": "Incorrect. Beyond the end of the string **~charAt~** returns an empty string, and brackets return {=white.undefined}. Strictly, they are not equal.",
+    "ua": "Неправильно. За межею рядка **~charAt~** повертає порожній рядок, а дужки — {=white.undefined}. Строго вони не рівні."
   },
   "test07Variant2": {
     "ru": "false",
@@ -500,9 +500,9 @@
     "ua": "false"
   },
   "test07Variant2Answer": {
-    "ru": "Верно! Слева **~''~**, справа **~undefined~**. Типы разные, и строгое сравнение даёт **~false~**.",
-    "eng": "That’s right! On the left is **~''~**, on the right **~undefined~**. The types differ, so strict comparison gives **~false~**.",
-    "ua": "Правильно! Зліва **~''~**, справа **~undefined~**. Типи різні, і строге порівняння дає **~false~**."
+    "ru": "Верно! Слева **~''~**, справа {=white.undefined}. Типы разные, и строгое сравнение даёт {=white.false}.",
+    "eng": "That’s right! On the left is **~''~**, on the right {=white.undefined}. The types differ, so strict comparison gives {=white.false}.",
+    "ua": "Правильно! Зліва **~''~**, справа {=white.undefined}. Типи різні, і строге порівняння дає {=white.false}."
   },
   "test07Variant3": {
     "ru": "TypeError",
@@ -510,9 +510,9 @@
     "ua": "TypeError"
   },
   "test07Variant3Answer": {
-    "ru": "Неверно. Выход за границу строки — не ошибка. Движок просто возвращает пустую строку или **~undefined~**.",
-    "eng": "Incorrect. Going past the end of a string is not an error. The engine just returns an empty string or **~undefined~**.",
-    "ua": "Неправильно. Вихід за межу рядка — не помилка. Рушій просто повертає порожній рядок або **~undefined~**."
+    "ru": "Неверно. Выход за границу строки — не ошибка. Движок просто возвращает пустую строку или {=white.undefined}.",
+    "eng": "Incorrect. Going past the end of a string is not an error. The engine just returns an empty string or {=white.undefined}.",
+    "ua": "Неправильно. Вихід за межу рядка — не помилка. Рушій просто повертає порожній рядок або {=white.undefined}."
   },
   "test07Variant4": {
     "ru": "undefined",
@@ -520,9 +520,9 @@
     "ua": "undefined"
   },
   "test07Variant4Answer": {
-    "ru": "Неверно. Сравнение **~===~** всегда возвращает **~true~** или **~false~**, а не **~undefined~**.",
-    "eng": "Incorrect. The comparison **~===~** always returns **~true~** or **~false~**, never **~undefined~**.",
-    "ua": "Неправильно. Порівняння **~===~** завжди повертає **~true~** або **~false~**, а не **~undefined~**."
+    "ru": "Неверно. Сравнение **~===~** всегда возвращает {=white.true} или {=white.false}, а не {=white.undefined}.",
+    "eng": "Incorrect. The comparison **~===~** always returns {=white.true} or {=white.false}, never {=white.undefined}.",
+    "ua": "Неправильно. Порівняння **~===~** завжди повертає {=white.true} або {=white.false}, а не {=white.undefined}."
   },
   "test08Question": {
     "ru": "Что выведет консоль?",
@@ -555,9 +555,9 @@
     "ua": "4"
   },
   "test08Variant3Answer": {
-    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. А **~includes~** отвечает только **~true~** или **~false~**.",
-    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** only answers **~true~** or **~false~**.",
-    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. А **~includes~** відповідає лише **~true~** або **~false~**."
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. А **~includes~** отвечает только {=white.true} или {=white.false}.",
+    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** only answers {=white.true} or {=white.false}.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. А **~includes~** відповідає лише {=white.true} або {=white.false}."
   },
   "test08Variant4": {
     "ru": "-1",

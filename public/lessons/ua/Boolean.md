@@ -51,10 +51,10 @@ var apple = {
 Змінна **~appleIsRedAndRound~** приймає значення **~true~**, коли властивість **~apple.color~** має значення “red”, а властивість **~apple.shape~** має значення “round”.
 
 | apple.color | apple.shape | appleIsRed | appleIsRound | appleIsRedAndRound |
-|   'red'     |   'round'   |   ~true~   | ~true~       |   ~true~           |
-|   'yellow'  |   'round'   |   ~false~  | ~true~       |   ~false~          |
-|   'red'     |   'square'  |   ~true~   | ~false~      |   ~false~          |
-|   'green'   |   'square'  |   ~false~  | ~false~      |   ~false~          |
+|   'red'     |   'round'   |   **_~true~_**   | **_~true~_**       |   **_~true~_**           |
+|   'yellow'  |   'round'   |   **_~false~_**  | **_~true~_**       |   **_~false~_**          |
+|   'red'     |   'square'  |   **_~true~_**   | **_~false~_**      |   **_~false~_**          |
+|   'green'   |   'square'  |   **_~false~_**  | **_~false~_**      |   **_~false~_**          |
 
 Тоді змінна **~appleIsRedAndRound~** вже є **логічним виразом**, оскільки вимагає обчислення її значення на основі значень змінних **~appleIsRed~** і **~appleIsRound~**.
 

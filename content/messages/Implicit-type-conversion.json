@@ -50,9 +50,9 @@
     "ua": "Неявне приведення до типу string"
   },
   "to_string_1": {
-    "ru": "Начнем с того, что приведение к типу string является дефолтным поведением движка в ситуациях, когда он 'не знает, что делать'. Точнее, когда операнд арифметической операции не является примитивным значением (строкой, числом, логическим значением, или ~null~ | ~NaN~ | ~undefined~).",
-    "eng": "Let’s start by noting that coercion to a string type is the engine’s default behaviour in situations where it ‘doesn’t know what to do’. More precisely, this occurs when the operand of an arithmetic operation is not a primitive value (a string, a number, a boolean value, or ~null~ | ~NaN~ | ~undefined~).",
-    "ua": "Почнемо з того, що приведення до типу string є стандартною поведінкою движка в ситуаціях, коли він «не знає, що робити». Точніше, коли операнд арифметичної операції не є примітивним значенням (рядком, числом, логічним значенням або ~null~ | ~NaN~ | ~undefined~)."
+    "ru": "Начнем с того, что приведение к типу string является дефолтным поведением движка в ситуациях, когда он 'не знает, что делать'. Точнее, когда операнд арифметической операции не является примитивным значением (строкой, числом, логическим значением, или {=white.null} | {=white.NaN} | {=white.undefined}).",
+    "eng": "Let’s start by noting that coercion to a string type is the engine’s default behaviour in situations where it ‘doesn’t know what to do’. More precisely, this occurs when the operand of an arithmetic operation is not a primitive value (a string, a number, a boolean value, or {=white.null} | {=white.NaN} | {=white.undefined}).",
+    "ua": "Почнемо з того, що приведення до типу string є стандартною поведінкою движка в ситуаціях, коли він «не знає, що робити». Точніше, коли операнд арифметичної операції не є примітивним значенням (рядком, числом, логічним значенням або {=white.null} | {=white.NaN} | {=white.undefined})."
   },
   "to_string_2": {
     "ru": "Аналогичная история происходит в операциях сравнения. Движок не может сравнить объект с каким-либо примитивным значением, пока не получит тем или иным способом примитивное значение этого объекта. И по дефолту он будет приводить этот объект к примитивному значению типа ~string~.",
@@ -85,14 +85,14 @@
     "ua": "Перетворити результат обчислення виразу на рядок можна не лише шляхом явного додавання операнда типу string. Наприклад, додавання порожнього масиву дає той самий результат. Тобто якщо масив виступає операндом у виразі, то він перетворюється на рядок."
   },
   "array_as_operand_2": {
-    "ru": "Поэтому если массив выступает в качестве операнда арифметической операции (умножения, деления, вычитания, взятия остатка от деления), то ситуация несколько иная: если массив пустой, то приводится к пустой строке, которая, будучи операндом арифметической операции, приводится к 0. Если массив содержит один элемент, то этот элемент приводится к строке, а далее - к числовому типу (число или ~NaN~).",
-    "eng": "Therefore, if an array acts as an operand in an arithmetic operation (multiplication, division, subtraction or modulo), the situation is slightly different: if the array is empty, it is converted to an empty string, which, when used as an operand in an arithmetic operation, is converted to 0. If the array contains a single element, that element is converted to a string and then to a numeric type (a number or ~NaN~).",
-    "ua": "Тому, якщо масив виступає операндом арифметичної операції (множення, ділення, віднімання, обчислення залишку від ділення), ситуація дещо інша: якщо масив порожній, його приводять до порожнього рядка, який, будучи операндом арифметичної операції, приводять до 0. Якщо масив містить один елемент, то цей елемент зводиться до рядка, а далі — до числового типу (число або ~NaN~)."
+    "ru": "Поэтому если массив выступает в качестве операнда арифметической операции (умножения, деления, вычитания, взятия остатка от деления), то ситуация несколько иная: если массив пустой, то приводится к пустой строке, которая, будучи операндом арифметической операции, приводится к 0. Если массив содержит один элемент, то этот элемент приводится к строке, а далее - к числовому типу (число или {=white.NaN}).",
+    "eng": "Therefore, if an array acts as an operand in an arithmetic operation (multiplication, division, subtraction or modulo), the situation is slightly different: if the array is empty, it is converted to an empty string, which, when used as an operand in an arithmetic operation, is converted to 0. If the array contains a single element, that element is converted to a string and then to a numeric type (a number or {=white.NaN}).",
+    "ua": "Тому, якщо масив виступає операндом арифметичної операції (множення, ділення, віднімання, обчислення залишку від ділення), ситуація дещо інша: якщо масив порожній, його приводять до порожнього рядка, який, будучи операндом арифметичної операції, приводять до 0. Якщо масив містить один елемент, то цей елемент зводиться до рядка, а далі — до числового типу (число або {=white.NaN})."
   },
   "array_as_operand_3": {
-    "ru": "Однако если перед массивом использовать любой знак арифметической операции, то массив приводится к числу (или ~NaN~):",
-    "eng": "However, if any arithmetic operator is placed before an array, the array is converted to a number (or ~NaN~):",
-    "ua": "Однак якщо перед масивом використати будь-який знак арифметичної операції, то масив перетворюється на число (або ~NaN~):"
+    "ru": "Однако если перед массивом использовать любой знак арифметической операции, то массив приводится к числу (или {=white.NaN}):",
+    "eng": "However, if any arithmetic operator is placed before an array, the array is converted to a number (or {=white.NaN}):",
+    "ua": "Однак якщо перед масивом використати будь-який знак арифметичної операції, то масив перетворюється на число (або {=white.NaN}):"
   },
   "to_number": {
     "ru": "Неявное приведение к типу number",

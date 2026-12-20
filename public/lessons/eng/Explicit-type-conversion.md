@@ -1,7 +1,7 @@
 # ![ico-30 study] Type coercion⟪Type_coercion⟫
 
 The fact that the engine allows us to use different data types in expressions leads to undesirable consequences: we can never be certain of the data type of the result. Such ambiguity leads to errors and application failures.
-One of the most troublesome consequences of such ambiguity is the appearance of the insidious value **~NaN~** (~Not a Number~) in our calculations.
+One of the most troublesome consequences of such ambiguity is the appearance of the insidious value ~_NaN_~ (~Not a Number~) in our calculations.
 
 ~~~demo
 > var x = 10, y = '***'
@@ -113,7 +113,7 @@ Similarly, explicit coercion to the **~number~** type using the constructor func
 
 ^^^
 
-Let’s see in which cases an explicit coercion to the **~number~** type using the **~Number()~** constructor function will return **~NaN~**:
+Let’s see in which cases an explicit coercion to the **~number~** type using the **~Number()~** constructor function will return ~_NaN_~:
 
 ~~~demo
 > Number(undefined)
@@ -130,7 +130,7 @@ Let’s see in which cases an explicit coercion to the **~number~** type using t
 < NaN
 ~~~
 
-The constructor function **~Number()~** converts only primitive values to the **~number~** type, i.e. strings, numbers, booleans, **~null~**, **~NaN~** and **~undefined~**.
+The constructor function **~Number()~** converts only primitive values to the **~number~** type, i.e. strings, numbers, booleans, ~_null_~, ~_NaN_~ and ~_undefined_~.
 The engine evaluates the expression passed to the **~Number()~** constructor function within round brackets. If the result is a primitive value, that value is passed to the **~Number()~** constructor function.
 If, however, the result is an array or an object, the engine will use the **_built-in mechanism to evaluate the primitive value_** of that object.
 By default, to obtain the primitive value of an array or object, it is coerced to **~string~**, [►►► ^^but this behaviour can be changed^^ ►►►](page/value-of).
@@ -150,10 +150,10 @@ So, the constructor function **~Number()~** accepts only primitive values; there
 
 | **~x~**     | **~Number(x)~**       |
 | ~number~    | **~x~**               |
-| ~string~    | If the string contains only digits and a digit separator, the result will be a number; otherwise, it will be **~NaN~**.               |
-| ~boolean~   | ~true~ → 1<br />~false~ → 0    |
+| ~string~    | If the string contains only digits and a digit separator, the result will be a number; otherwise, it will be ~_NaN_~.               |
+| ~boolean~   | **_~true~_** → 1<br />**_~false~_** → 0    |
 | ~array~     | An array is coerced to a string: ~[a, b, c]~ → ~'a,b,c'~. If the array is empty, the string will be empty. See above for converting a string to a numeric type.               |
-| ~object~    | An object is coerced to the string ~'[object Object]'~, so the result of the type conversion will be **~NaN~**.               |
+| ~object~    | An object is coerced to the string ~'[object Object]'~, so the result of the type conversion will be ~_NaN_~.               |
 
 ![ico-25 hw] Tests
 

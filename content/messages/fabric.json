@@ -10,9 +10,9 @@
     "ua": "Просто скажи «new», і (майже) кожна функція поверне об’єкт."
   },
   "p3": {
-    "ru": "Ключевое слово **~new~** перед вызовом функции превращает эту функцию в конструктор, и результатом такого вызова всегда будет объект, независимо от того, есть или нет в теле функции оператор ~⟦f0⟧~.",
-    "eng": "The keyword **~new~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~⟦f0⟧~ statement.",
-    "ua": "Ключове слово **~new~** перед викликом функції перетворює цю функцію на конструктор, і результатом такого виклику завжди буде об’єкт, незалежно від того, чи є в тілі функції оператор ~⟦f0⟧~."
+    "ru": "Ключевое слово {=white.new} перед вызовом функции превращает эту функцию в конструктор, и результатом такого вызова всегда будет объект, независимо от того, есть или нет в теле функции оператор ~⟦f0⟧~.",
+    "eng": "The keyword {=white.new} before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~⟦f0⟧~ statement.",
+    "ua": "Ключове слово {=white.new} перед викликом функції перетворює цю функцію на конструктор, і результатом такого виклику завжди буде об’єкт, незалежно від того, чи є в тілі функції оператор ~⟦f0⟧~."
   },
   "p4": {
     "ru": "Если она делает это без использования ключевого слова **_~⟦f1⟧~_**, то такая функция является **фабрикой**:",
@@ -20,9 +20,9 @@
     "ua": "Якщо вона робить це без використання ключового слова **_~⟦f1⟧~_**, то така функція є **фабрикою**:"
   },
   "p5": {
-    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: как мы знаем из уроков «Модель наследования JS» и «Стрелочные функции», у неё нет внутреннего метода **[[Construct]]**, и вызов с **~⟦f1⟧~** бросит **~TypeError~**.",
-    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~⟦f1⟧~** throws a **~TypeError~**.",
-    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: як ми знаємо з уроків «Модель успадкування в JS» і «Стрілкові функції», у неї немає внутрішнього методу **[[Construct]]**, і виклик із **~⟦f1⟧~** кине **~TypeError~**."
+    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: как мы знаем из уроков «Модель наследования JS» и «Стрелочные функции», у неё нет внутреннего метода **[[Construct]]**, и вызов с **~⟦f1⟧~** бросит {=white.TypeError}.",
+    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~⟦f1⟧~** throws a {=white.TypeError}.",
+    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: як ми знаємо з уроків «Модель успадкування в JS» і «Стрілкові функції», у неї немає внутрішнього методу **[[Construct]]**, і виклик із **~⟦f1⟧~** кине {=white.TypeError}."
   },
   "p6": {
     "ru": "Она является фабрикой, потому что возвращает объект.",
@@ -185,9 +185,9 @@
     "ua": "^^А «під капотом» клас — той самий конструктор, і працює те саме прототипне успадкування.^^"
   },
   "objectsBridge": {
-    "ru": "Фабрика может вернуть и то и другое. Конструктор кладёт данные в **~this~**, и они открыты всем. Фабрика может оставить их в замыкании и отдать наружу только поведение — получится объект в том смысле, в каком о нём говорит Мартин. Так устроен паттерн «Модуль»:",
-    "eng": "A factory can return either. A constructor puts the data into **~this~**, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:",
-    "ua": "Фабрика може повернути і те, і інше. Конструктор кладе дані в **~this~**, і вони відкриті всім. Фабрика може залишити їх у замиканні й віддати назовні лише поведінку — вийде об’єкт у тому сенсі, у якому про нього говорить Мартін. Так влаштований патерн «Модуль»:"
+    "ru": "Фабрика может вернуть и то и другое. Конструктор кладёт данные в {=white.this}, и они открыты всем. Фабрика может оставить их в замыкании и отдать наружу только поведение — получится объект в том смысле, в каком о нём говорит Мартин. Так устроен паттерн «Модуль»:",
+    "eng": "A factory can return either. A constructor puts the data into {=white.this}, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:",
+    "ua": "Фабрика може повернути і те, і інше. Конструктор кладе дані в {=white.this}, і вони відкриті всім. Фабрика може залишити їх у замиканні й віддати назовні лише поведінку — вийде об’єкт у тому сенсі, у якому про нього говорить Мартін. Так влаштований патерн «Модуль»:"
   },
   "moduleIsFactory": {
     "ru": "IIFE здесь — та же фабрика, только вызванная один раз, на месте. Вызовите её дважды — получите два объекта, и у каждого будут свои скрытые данные: у каждого вызова фабрики своё замыкание.",
@@ -205,9 +205,9 @@
     "ua": "Цикл викликає **~area()~** у кожної фігури, не питаючи, хто вона. Щоб додати трикутник, досить дописати одну гілку у фабриці — цикл міняти не треба."
   },
   "newThis": {
-    "ru": "Обратите внимание на **~new this~** внутри метода. **~this~** здесь — тот конструктор, у которого метод вызвали. Вызовите его у наследника — и получите экземпляр наследника, хотя сам метод написан один раз, в родителе. Это и есть полиморфизм фабричного метода:",
-    "eng": "Notice the **~new this~** inside the method. **~this~** here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:",
-    "ua": "Зверніть увагу на **~new this~** усередині методу. **~this~** тут — той конструктор, у якого метод викликали. Викличте його в нащадка — і отримаєте екземпляр нащадка, хоча сам метод написано один раз, у батьківському класі. Це і є поліморфізм фабричного методу:"
+    "ru": "Обратите внимание на **~new this~** внутри метода. {=white.this} здесь — тот конструктор, у которого метод вызвали. Вызовите его у наследника — и получите экземпляр наследника, хотя сам метод написан один раз, в родителе. Это и есть полиморфизм фабричного метода:",
+    "eng": "Notice the **~new this~** inside the method. {=white.this} here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:",
+    "ua": "Зверніть увагу на **~new this~** усередині методу. {=white.this} тут — той конструктор, у якого метод викликали. Викличте його в нащадка — і отримаєте екземпляр нащадка, хоча сам метод написано один раз, у батьківському класі. Це і є поліморфізм фабричного методу:"
   },
   "versus": {
     "ru": "Фабрика или конструктор?",
@@ -215,14 +215,14 @@
     "ua": "Фабрика чи конструктор?"
   },
   "versusNew": {
-    "ru": "![ico-20 green-ok] фабрику вызывают без **~new~**, и забыть его нельзя. Конструктор, вызванный без **~new~**, вернёт **~undefined~**, а в нестрогом режиме ещё и молча запишет свойства в глобальный объект;",
-    "eng": "![ico-20 green-ok] a factory is called without **~new~**, so there is no forgetting it. A constructor called without **~new~** returns **~undefined~**, and in sloppy mode quietly writes its properties into the global object besides;",
-    "ua": "![ico-20 green-ok] фабрику викликають без **~new~**, і забути його неможливо. Конструктор, викликаний без **~new~**, поверне **~undefined~**, а в нестрогому режимі ще й мовчки запише властивості в глобальний об’єкт;"
+    "ru": "![ico-20 green-ok] фабрику вызывают без {=white.new}, и забыть его нельзя. Конструктор, вызванный без {=white.new}, вернёт {=white.undefined}, а в нестрогом режиме ещё и молча запишет свойства в глобальный объект;",
+    "eng": "![ico-20 green-ok] a factory is called without {=white.new}, so there is no forgetting it. A constructor called without {=white.new} returns {=white.undefined}, and in sloppy mode quietly writes its properties into the global object besides;",
+    "ua": "![ico-20 green-ok] фабрику викликають без {=white.new}, і забути його неможливо. Конструктор, викликаний без {=white.new}, поверне {=white.undefined}, а в нестрогому режимі ще й мовчки запише властивості в глобальний об’єкт;"
   },
   "versusPrivate": {
-    "ru": "![ico-20 green-ok] данные можно спрятать в замыкании, а не выставлять в **~this~**;",
-    "eng": "![ico-20 green-ok] the data can be hidden in a closure instead of being put out on **~this~**;",
-    "ua": "![ico-20 green-ok] дані можна сховати в замиканні, а не виставляти в **~this~**;"
+    "ru": "![ico-20 green-ok] данные можно спрятать в замыкании, а не выставлять в {=white.this};",
+    "eng": "![ico-20 green-ok] the data can be hidden in a closure instead of being put out on {=white.this};",
+    "ua": "![ico-20 green-ok] дані можна сховати в замиканні, а не виставляти в {=white.this};"
   },
   "versusKinds": {
     "ru": "![ico-20 green-ok] фабрика может вернуть объект любого вида — в этом её полиморфизм;",
@@ -255,9 +255,9 @@
     "ua": "**~TypeError: creator is not a constructor~**"
   },
   "test01Variant1Answer": {
-    "ru": "Да. У стрелочной функции нет внутреннего метода **[[Construct]]**, и вызвать её с **~new~** нельзя. Фабрикой она быть может, конструктором — нет.",
-    "eng": "Yes. An arrow function has no internal **[[Construct]]** method, and it cannot be called with **~new~**. It can be a factory, never a constructor.",
-    "ua": "Так. У стрілкової функції немає внутрішнього методу **[[Construct]]**, і викликати її з **~new~** не можна. Фабрикою вона бути може, конструктором — ні."
+    "ru": "Да. У стрелочной функции нет внутреннего метода **[[Construct]]**, и вызвать её с {=white.new} нельзя. Фабрикой она быть может, конструктором — нет.",
+    "eng": "Yes. An arrow function has no internal **[[Construct]]** method, and it cannot be called with {=white.new}. It can be a factory, never a constructor.",
+    "ua": "Так. У стрілкової функції немає внутрішнього методу **[[Construct]]**, і викликати її з {=white.new} не можна. Фабрикою вона бути може, конструктором — ні."
   },
   "test01Variant2": {
     "ru": "**~user~** — **~{ name: 'Ann', age: 25 }~**",
@@ -265,9 +265,9 @@
     "ua": "**~user~** — **~{ name: 'Ann', age: 25 }~**"
   },
   "test01Variant2Answer": {
-    "ru": "Так было бы без **~new~**. С ним до тела функции дело не доходит.",
-    "eng": "That is what you would get without **~new~**. With it, the body of the function is never reached.",
-    "ua": "Так було б без **~new~**. З ним до тіла функції справа не доходить."
+    "ru": "Так было бы без {=white.new}. С ним до тела функции дело не доходит.",
+    "eng": "That is what you would get without {=white.new}. With it, the body of the function is never reached.",
+    "ua": "Так було б без {=white.new}. З ним до тіла функції справа не доходить."
   },
   "test01Variant3": {
     "ru": "**~user~** — пустой экземпляр **~creator {}~**",
@@ -280,9 +280,9 @@
     "ua": "Ні: екземпляр стрілкової функції створити не можна взагалі."
   },
   "test01Variant4": {
-    "ru": "**~user~** — **~undefined~**",
-    "eng": "**~user~** is **~undefined~**",
-    "ua": "**~user~** — **~undefined~**"
+    "ru": "**~user~** — {=white.undefined}",
+    "eng": "**~user~** is {=white.undefined}",
+    "ua": "**~user~** — {=white.undefined}"
   },
   "test01Variant4Answer": {
     "ru": "Нет: до присваивания дело не дойдёт, вызов бросит исключение.",
@@ -300,9 +300,9 @@
     "ua": "**~false true~**"
   },
   "test02Variant1Answer": {
-    "ru": "Да. Функция вернула объект, и **~new~** отдаёт именно его, а не созданный было экземпляр. Это литерал, он ничего не знает о **~creator~** — экземпляр **~Object~**.",
-    "eng": "Yes. The function returned an object, and **~new~** hands over that object rather than the instance it had started to make. It is a literal; it knows nothing about **~creator~** and is an instance of **~Object~**.",
-    "ua": "Так. Функція повернула об’єкт, і **~new~** віддає саме його, а не створений було екземпляр. Це літерал, він нічого не знає про **~creator~** — екземпляр **~Object~**."
+    "ru": "Да. Функция вернула объект, и {=white.new} отдаёт именно его, а не созданный было экземпляр. Это литерал, он ничего не знает о **~creator~** — экземпляр **~Object~**.",
+    "eng": "Yes. The function returned an object, and {=white.new} hands over that object rather than the instance it had started to make. It is a literal; it knows nothing about **~creator~** and is an instance of **~Object~**.",
+    "ua": "Так. Функція повернула об’єкт, і {=white.new} віддає саме його, а не створений було екземпляр. Це літерал, він нічого не знає про **~creator~** — екземпляр **~Object~**."
   },
   "test02Variant2": {
     "ru": "**~true true~**",
@@ -310,9 +310,9 @@
     "ua": "**~true true~**"
   },
   "test02Variant2Answer": {
-    "ru": "Нет: функция, которая возвращает объект, — фабрика, и **~new~** этого не меняет.",
-    "eng": "No: a function that returns an object is a factory, and **~new~** does not change that.",
-    "ua": "Ні: функція, яка повертає об’єкт, — фабрика, і **~new~** цього не змінює."
+    "ru": "Нет: функция, которая возвращает объект, — фабрика, и {=white.new} этого не меняет.",
+    "eng": "No: a function that returns an object is a factory, and {=white.new} does not change that.",
+    "ua": "Ні: функція, яка повертає об’єкт, — фабрика, і {=white.new} цього не змінює."
   },
   "test02Variant3": {
     "ru": "**~true false~**",
@@ -345,9 +345,9 @@
     "ua": "порожній екземпляр **~simple {}~**"
   },
   "test03Variant1Answer": {
-    "ru": "Да. Число — примитив, и **~new~** его не замечает: он возвращает экземпляр, который создал сам. Функция, возвращающая примитив, фабрикой не является.",
-    "eng": "Yes. A number is a primitive, and **~new~** pays it no attention: it returns the instance it made itself. A function that returns a primitive is no factory.",
-    "ua": "Так. Число — примітив, і **~new~** його не помічає: він повертає екземпляр, який створив сам. Функція, що повертає примітив, фабрикою не є."
+    "ru": "Да. Число — примитив, и {=white.new} его не замечает: он возвращает экземпляр, который создал сам. Функция, возвращающая примитив, фабрикой не является.",
+    "eng": "Yes. A number is a primitive, and {=white.new} pays it no attention: it returns the instance it made itself. A function that returns a primitive is no factory.",
+    "ua": "Так. Число — примітив, і {=white.new} його не помічає: він повертає екземпляр, який створив сам. Функція, що повертає примітив, фабрикою не є."
   },
   "test03Variant2": {
     "ru": "**~42~**",
@@ -355,9 +355,9 @@
     "ua": "**~42~**"
   },
   "test03Variant2Answer": {
-    "ru": "Так вернул бы обычный вызов, без **~new~**.",
-    "eng": "That is what an ordinary call, without **~new~**, would return.",
-    "ua": "Так повернув би звичайний виклик, без **~new~**."
+    "ru": "Так вернул бы обычный вызов, без {=white.new}.",
+    "eng": "That is what an ordinary call, without {=white.new}, would return.",
+    "ua": "Так повернув би звичайний виклик, без {=white.new}."
   },
   "test03Variant3": {
     "ru": "**~Number {42}~**",
@@ -365,19 +365,19 @@
     "ua": "**~Number {42}~**"
   },
   "test03Variant3Answer": {
-    "ru": "Нет: **~new~** не оборачивает возвращённый примитив, он его отбрасывает.",
-    "eng": "No: **~new~** does not wrap the returned primitive; it throws it away.",
-    "ua": "Ні: **~new~** не обгортає повернений примітив, він його відкидає."
+    "ru": "Нет: {=white.new} не оборачивает возвращённый примитив, он его отбрасывает.",
+    "eng": "No: {=white.new} does not wrap the returned primitive; it throws it away.",
+    "ua": "Ні: {=white.new} не обгортає повернений примітив, він його відкидає."
   },
   "test03Variant4": {
-    "ru": "**~undefined~**",
-    "eng": "**~undefined~**",
-    "ua": "**~undefined~**"
+    "ru": "{=white.undefined}",
+    "eng": "{=white.undefined}",
+    "ua": "{=white.undefined}"
   },
   "test03Variant4Answer": {
-    "ru": "Нет: вызов с **~new~** всегда даёт объект.",
-    "eng": "No: a call with **~new~** always gives an object.",
-    "ua": "Ні: виклик із **~new~** завжди дає об’єкт."
+    "ru": "Нет: вызов с {=white.new} всегда даёт объект.",
+    "eng": "No: a call with {=white.new} always gives an object.",
+    "ua": "Ні: виклик із {=white.new} завжди дає об’єкт."
   },
   "test04Question": {
     "ru": "Что напечатает код?",
@@ -430,19 +430,19 @@
     "ua": "Що надрукує код?"
   },
   "test05Variant1": {
-    "ru": "**~true~**",
-    "eng": "**~true~**",
-    "ua": "**~true~**"
+    "ru": "{=white.true}",
+    "eng": "{=white.true}",
+    "ua": "{=white.true}"
   },
   "test05Variant1Answer": {
-    "ru": "Да. **~this~** в статическом методе — тот класс, у которого метод вызвали, здесь **~Admin~**. Метод написан один раз, в **~User~**, а создаёт экземпляры любого наследника.",
-    "eng": "Yes. **~this~** in a static method is the class the method was called on — here **~Admin~**. The method is written once, in **~User~**, and makes instances of any subclass.",
-    "ua": "Так. **~this~** у статичному методі — той клас, у якого метод викликали, тут **~Admin~**. Метод написано один раз, у **~User~**, а створює він екземпляри будь-якого нащадка."
+    "ru": "Да. {=white.this} в статическом методе — тот класс, у которого метод вызвали, здесь **~Admin~**. Метод написан один раз, в **~User~**, а создаёт экземпляры любого наследника.",
+    "eng": "Yes. {=white.this} in a static method is the class the method was called on — here **~Admin~**. The method is written once, in **~User~**, and makes instances of any subclass.",
+    "ua": "Так. {=white.this} у статичному методі — той клас, у якого метод викликали, тут **~Admin~**. Метод написано один раз, у **~User~**, а створює він екземпляри будь-якого нащадка."
   },
   "test05Variant2": {
-    "ru": "**~false~**: метод написан в **~User~** и создаёт **~User~**",
-    "eng": "**~false~**: the method is written in **~User~** and makes a **~User~**",
-    "ua": "**~false~**: метод написано в **~User~**, і він створює **~User~**"
+    "ru": "{=white.false}: метод написан в **~User~** и создаёт **~User~**",
+    "eng": "{=white.false}: the method is written in **~User~** and makes a **~User~**",
+    "ua": "{=white.false}: метод написано в **~User~**, і він створює **~User~**"
   },
   "test05Variant2Answer": {
     "ru": "Так было бы с **~new User()~**. **~new this()~** создаёт экземпляр того, у кого метод вызвали.",
@@ -450,9 +450,9 @@
     "ua": "Так було б із **~new User()~**. **~new this()~** створює екземпляр того, у кого метод викликали."
   },
   "test05Variant3": {
-    "ru": "**~TypeError~**",
-    "eng": "**~TypeError~**",
-    "ua": "**~TypeError~**"
+    "ru": "{=white.TypeError}",
+    "eng": "{=white.TypeError}",
+    "ua": "{=white.TypeError}"
   },
   "test05Variant3Answer": {
     "ru": "Нет: статические методы наследуются, у **~Admin~** метод **~create~** есть.",
@@ -460,14 +460,14 @@
     "ua": "Ні: статичні методи успадковуються, в **~Admin~** метод **~create~** є."
   },
   "test05Variant4": {
-    "ru": "**~undefined~**",
-    "eng": "**~undefined~**",
-    "ua": "**~undefined~**"
+    "ru": "{=white.undefined}",
+    "eng": "{=white.undefined}",
+    "ua": "{=white.undefined}"
   },
   "test05Variant4Answer": {
-    "ru": "Нет: **~instanceof~** отвечает только **~true~** или **~false~**.",
-    "eng": "No: **~instanceof~** answers only **~true~** or **~false~**.",
-    "ua": "Ні: **~instanceof~** відповідає лише **~true~** або **~false~**."
+    "ru": "Нет: **~instanceof~** отвечает только {=white.true} или {=white.false}.",
+    "eng": "No: **~instanceof~** answers only {=white.true} or {=white.false}.",
+    "ua": "Ні: **~instanceof~** відповідає лише {=white.true} або {=white.false}."
   },
   "test06Question": {
     "ru": "Что напечатает код?",
@@ -475,9 +475,9 @@
     "ua": "Що надрукує код?"
   },
   "test06Variant1": {
-    "ru": "**~true~** и **~['name']~**",
-    "eng": "**~true~** and **~['name']~**",
-    "ua": "**~true~** і **~['name']~**"
+    "ru": "{=white.true} и **~['name']~**",
+    "eng": "{=white.true} and **~['name']~**",
+    "ua": "{=white.true} і **~['name']~**"
   },
   "test06Variant1Answer": {
     "ru": "Да. **~greet~** лежит в прототипе, один на всех, а у самих объектов есть только **~name~** — **~Object.keys~** показывает лишь собственные свойства.",
@@ -485,9 +485,9 @@
     "ua": "Так. **~greet~** лежить у прототипі, один на всіх, а в самих об’єктів є лише **~name~** — **~Object.keys~** показує тільки власні властивості."
   },
   "test06Variant2": {
-    "ru": "**~false~** и **~['name']~**",
-    "eng": "**~false~** and **~['name']~**",
-    "ua": "**~false~** і **~['name']~**"
+    "ru": "{=white.false} и **~['name']~**",
+    "eng": "{=white.false} and **~['name']~**",
+    "ua": "{=white.false} і **~['name']~**"
   },
   "test06Variant2Answer": {
     "ru": "Нет: метод не копируется в объекты, он один, в прототипе.",
@@ -495,9 +495,9 @@
     "ua": "Ні: метод не копіюється в об’єкти, він один, у прототипі."
   },
   "test06Variant3": {
-    "ru": "**~true~** и **~['name', 'greet']~**",
-    "eng": "**~true~** and **~['name', 'greet']~**",
-    "ua": "**~true~** і **~['name', 'greet']~**"
+    "ru": "{=white.true} и **~['name', 'greet']~**",
+    "eng": "{=white.true} and **~['name', 'greet']~**",
+    "ua": "{=white.true} і **~['name', 'greet']~**"
   },
   "test06Variant3Answer": {
     "ru": "Нет: **~greet~** не собственное свойство объекта, а унаследованное.",
@@ -505,9 +505,9 @@
     "ua": "Ні: **~greet~** не власна властивість об’єкта, а успадкована."
   },
   "test06Variant4": {
-    "ru": "**~false~** и **~['name', 'greet']~**",
-    "eng": "**~false~** and **~['name', 'greet']~**",
-    "ua": "**~false~** і **~['name', 'greet']~**"
+    "ru": "{=white.false} и **~['name', 'greet']~**",
+    "eng": "{=white.false} and **~['name', 'greet']~**",
+    "ua": "{=white.false} і **~['name', 'greet']~**"
   },
   "test06Variant4Answer": {
     "ru": "Так было бы, если бы **~greet~** объявили прямо в литерале, который возвращает фабрика.",
@@ -520,14 +520,14 @@
     "ua": "Що надрукує код?"
   },
   "test07Variant1": {
-    "ru": "**~undefined~**",
-    "eng": "**~undefined~**",
-    "ua": "**~undefined~**"
+    "ru": "{=white.undefined}",
+    "eng": "{=white.undefined}",
+    "ua": "{=white.undefined}"
   },
   "test07Variant1Answer": {
-    "ru": "Да. Без **~new~** конструктор — обычная функция без **~return~**. А **~this~** в нестрогом режиме — глобальный объект, так что **~name~** молча ушло туда; в строгом режиме вызов бросил бы **~TypeError~**. Фабрику так не сломать: её и вызывают без **~new~**.",
-    "eng": "Yes. Without **~new~** a constructor is an ordinary function with no **~return~**. And **~this~** in sloppy mode is the global object, so **~name~** went there quietly; in strict mode the call would have thrown a **~TypeError~**. A factory cannot be broken this way: it is called without **~new~** to begin with.",
-    "ua": "Так. Без **~new~** конструктор — звичайна функція без **~return~**. А **~this~** у нестрогому режимі — глобальний об’єкт, тож **~name~** мовчки пішло туди; у строгому режимі виклик кинув би **~TypeError~**. Фабрику так не зламати: її й викликають без **~new~**."
+    "ru": "Да. Без {=white.new} конструктор — обычная функция без {=white.return}. А {=white.this} в нестрогом режиме — глобальный объект, так что **~name~** молча ушло туда; в строгом режиме вызов бросил бы {=white.TypeError}. Фабрику так не сломать: её и вызывают без {=white.new}.",
+    "eng": "Yes. Without {=white.new} a constructor is an ordinary function with no {=white.return}. And {=white.this} in sloppy mode is the global object, so **~name~** went there quietly; in strict mode the call would have thrown a {=white.TypeError}. A factory cannot be broken this way: it is called without {=white.new} to begin with.",
+    "ua": "Так. Без {=white.new} конструктор — звичайна функція без {=white.return}. А {=white.this} у нестрогому режимі — глобальний об’єкт, тож **~name~** мовчки пішло туди; у строгому режимі виклик кинув би {=white.TypeError}. Фабрику так не зламати: її й викликають без {=white.new}."
   },
   "test07Variant2": {
     "ru": "**~Person {name: 'Ann'}~**",
@@ -535,9 +535,9 @@
     "ua": "**~Person {name: 'Ann'}~**"
   },
   "test07Variant2Answer": {
-    "ru": "Так было бы с **~new~**.",
-    "eng": "That is what you would get with **~new~**.",
-    "ua": "Так було б із **~new~**."
+    "ru": "Так было бы с {=white.new}.",
+    "eng": "That is what you would get with {=white.new}.",
+    "ua": "Так було б із {=white.new}."
   },
   "test07Variant3": {
     "ru": "**~{name: 'Ann'}~**",
@@ -550,19 +550,19 @@
     "ua": "Ні: функція нічого не повертає, об’єкт нізвідки не візьметься."
   },
   "test07Variant4": {
-    "ru": "**~TypeError~**",
-    "eng": "**~TypeError~**",
-    "ua": "**~TypeError~**"
+    "ru": "{=white.TypeError}",
+    "eng": "{=white.TypeError}",
+    "ua": "{=white.TypeError}"
   },
   "test07Variant4Answer": {
-    "ru": "Так было бы в строгом режиме, где **~this~** без **~new~** — **~undefined~**. В нестрогом ошибки нет.",
-    "eng": "So it would be in strict mode, where **~this~** without **~new~** is **~undefined~**. In sloppy mode there is no error.",
-    "ua": "Так було б у строгому режимі, де **~this~** без **~new~** — **~undefined~**. У нестрогому помилки немає."
+    "ru": "Так было бы в строгом режиме, где {=white.this} без {=white.new} — {=white.undefined}. В нестрогом ошибки нет.",
+    "eng": "So it would be in strict mode, where {=white.this} without {=white.new} is {=white.undefined}. In sloppy mode there is no error.",
+    "ua": "Так було б у строгому режимі, де {=white.this} без {=white.new} — {=white.undefined}. У нестрогому помилки немає."
   },
   "quest01Task": {
-    "ru": "Баланс счёта лежит в **~this~**, и любой может переписать его в обход **~deposit~**. Перепиши конструктор **~Account~** фабрикой **~createAccount(owner, balance)~**, которую вызывают без **~new~**. Она возвращает объект с **~owner~**, методом **~deposit(sum)~** и методом **~getBalance()~**, а сам баланс держит в замыкании, чтобы снаружи его было не изменить.",
-    "eng": "The account balance lives in **~this~**, and anyone can rewrite it behind **~deposit~**’s back. Rewrite the **~Account~** constructor as a factory **~createAccount(owner, balance)~** that is called without **~new~**. It returns an object with **~owner~**, a **~deposit(sum)~** method and a **~getBalance()~** method, and keeps the balance itself in a closure, so that it cannot be changed from outside.",
-    "ua": "Баланс рахунку лежить у **~this~**, і будь-хто може переписати його в обхід **~deposit~**. Перепиши конструктор **~Account~** фабрикою **~createAccount(owner, balance)~**, яку викликають без **~new~**. Вона повертає об’єкт з **~owner~**, методом **~deposit(sum)~** і методом **~getBalance()~**, а сам баланс тримає в замиканні, щоб ззовні його не можна було змінити."
+    "ru": "Баланс счёта лежит в {=white.this}, и любой может переписать его в обход **~deposit~**. Перепиши конструктор **~Account~** фабрикой **~createAccount(owner, balance)~**, которую вызывают без {=white.new}. Она возвращает объект с **~owner~**, методом **~deposit(sum)~** и методом **~getBalance()~**, а сам баланс держит в замыкании, чтобы снаружи его было не изменить.",
+    "eng": "The account balance lives in {=white.this}, and anyone can rewrite it behind **~deposit~**’s back. Rewrite the **~Account~** constructor as a factory **~createAccount(owner, balance)~** that is called without {=white.new}. It returns an object with **~owner~**, a **~deposit(sum)~** method and a **~getBalance()~** method, and keeps the balance itself in a closure, so that it cannot be changed from outside.",
+    "ua": "Баланс рахунку лежить у {=white.this}, і будь-хто може переписати його в обхід **~deposit~**. Перепиши конструктор **~Account~** фабрикою **~createAccount(owner, balance)~**, яку викликають без {=white.new}. Вона повертає об’єкт з **~owner~**, методом **~deposit(sum)~** і методом **~getBalance()~**, а сам баланс тримає в замиканні, щоб ззовні його не можна було змінити."
   },
   "quest01Check1": {
     "ru": "счёт создаётся вызовом createAccount, без new",
@@ -585,9 +585,9 @@
     "ua": "у кожного рахунку свій баланс"
   },
   "quest02Task": {
-    "ru": "Цикл считает общую площадь фигур и падает: квадрат отвечает на **~getArea()~** вместо **~area()~**, а треугольника фабрика не знает вовсе. Почини фабрику **~createShape~** так, чтобы все фигуры отвечали на один и тот же метод **~area()~** и цикл не пришлось менять. Добавь равносторонний треугольник со стороной **~size~** (его площадь — √3 / 4 · size²), а на неизвестную фигуру фабрика пусть бросает **~TypeError~**.",
-    "eng": "The loop adds up the area of the shapes and falls over: the square answers **~getArea()~** instead of **~area()~**, and the factory does not know a triangle at all. Repair the **~createShape~** factory so that every shape answers one and the same **~area()~** and the loop needs no change. Add an equilateral triangle with side **~size~** (its area is √3 / 4 · size²), and make the factory throw a **~TypeError~** for a shape it does not know.",
-    "ua": "Цикл рахує загальну площу фігур і падає: квадрат відповідає на **~getArea()~** замість **~area()~**, а трикутника фабрика не знає взагалі. Почини фабрику **~createShape~** так, щоб усі фігури відповідали на той самий метод **~area()~** і цикл не довелося міняти. Додай рівносторонній трикутник зі стороною **~size~** (його площа — √3 / 4 · size²), а на невідому фігуру фабрика хай кидає **~TypeError~**."
+    "ru": "Цикл считает общую площадь фигур и падает: квадрат отвечает на **~getArea()~** вместо **~area()~**, а треугольника фабрика не знает вовсе. Почини фабрику **~createShape~** так, чтобы все фигуры отвечали на один и тот же метод **~area()~** и цикл не пришлось менять. Добавь равносторонний треугольник со стороной **~size~** (его площадь — √3 / 4 · size²), а на неизвестную фигуру фабрика пусть бросает {=white.TypeError}.",
+    "eng": "The loop adds up the area of the shapes and falls over: the square answers **~getArea()~** instead of **~area()~**, and the factory does not know a triangle at all. Repair the **~createShape~** factory so that every shape answers one and the same **~area()~** and the loop needs no change. Add an equilateral triangle with side **~size~** (its area is √3 / 4 · size²), and make the factory throw a {=white.TypeError} for a shape it does not know.",
+    "ua": "Цикл рахує загальну площу фігур і падає: квадрат відповідає на **~getArea()~** замість **~area()~**, а трикутника фабрика не знає взагалі. Почини фабрику **~createShape~** так, щоб усі фігури відповідали на той самий метод **~area()~** і цикл не довелося міняти. Додай рівносторонній трикутник зі стороною **~size~** (його площа — √3 / 4 · size²), а на невідому фігуру фабрика хай кидає {=white.TypeError}."
   },
   "quest02Check1": {
     "ru": "цикл досчитал общую площадь: total: 8.87",
@@ -610,8 +610,8 @@
     "ua": "на невідому фігуру фабрика кидає TypeError"
   },
   "newCreates": {
-    "ru": "Вспомним, кто что делает при **~⟦f1⟧~** (урок «Модель наследования JS»): объект создаёт движок, выполняя **[[Construct]]**, — сразу с прототипом **~F.prototype~** — и передаёт его функции как **~this~**. Функция его только заполняет. А вот что будет, если функция вернёт что-то сама, мы сейчас и разберём.",
-    "eng": "Recall who does what on **~⟦f1⟧~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as **~this~**. The function only fills it in. What happens when the function returns something of its own is what we look at now.",
-    "ua": "Пригадаймо, хто що робить під час **~⟦f1⟧~** (урок «Модель успадкування в JS»): об’єкт створює рушій, виконуючи **[[Construct]]**, — одразу з прототипом **~F.prototype~** — і передає його функції як **~this~**. Функція його лише заповнює. А от що буде, якщо функція поверне щось сама, ми зараз і розберемо."
+    "ru": "Вспомним, кто что делает при **~⟦f1⟧~** (урок «Модель наследования JS»): объект создаёт движок, выполняя **[[Construct]]**, — сразу с прототипом **~F.prototype~** — и передаёт его функции как {=white.this}. Функция его только заполняет. А вот что будет, если функция вернёт что-то сама, мы сейчас и разберём.",
+    "eng": "Recall who does what on **~⟦f1⟧~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as {=white.this}. The function only fills it in. What happens when the function returns something of its own is what we look at now.",
+    "ua": "Пригадаймо, хто що робить під час **~⟦f1⟧~** (урок «Модель успадкування в JS»): об’єкт створює рушій, виконуючи **[[Construct]]**, — одразу з прототипом **~F.prototype~** — і передає його функції як {=white.this}. Функція його лише заповнює. А от що буде, якщо функція поверне щось сама, ми зараз і розберемо."
   }
 }

@@ -135,7 +135,7 @@ ___
 
 △△leaves the array alone△△ ◇◇ES2016◇◇
 
-An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds **~NaN~**, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **~false~**, remember?).
+An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds ~_NaN_~, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **_~false~_**, remember?).
 
 ~~~demo
 > var stack = ['html', 'css', 'js']
@@ -169,7 +169,7 @@ ___
 
 △△leaves the array alone△△ ◇◇ES2022◇◇
 
-Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give **~undefined~**: to them, **~-1~** is just the name of a property that doesn’t exist.
+Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give ~_undefined_~: to them, **~-1~** is just the name of a property that doesn’t exist.
 
 ~~~demo
 > var versions = ['v1', 'v2', 'v3']
@@ -312,7 +312,7 @@ ___
 
 ## ![ico-25 icon] Array.isArray⟪Array.isArray⟫
 
-This is a method of the **~Array~** constructor itself, not of an array. You need it because **~typeof~**, asked about an array, honestly answers **~'object'~** — which doesn’t help much.
+This is a method of the **~Array~** constructor itself, not of an array. You need it because **~_typeof_~**, asked about an array, honestly answers **~'object'~** — which doesn’t help much.
 
 ~~~demo
 > typeof [1, 2, 3]
@@ -411,7 +411,7 @@ console.log([1, 2, 3].includes('2'))
 = That’s right! The comparison is strict: the string **~'2'~** is not equal to the number **~2~**.
 
 - 1
-= Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** answers **~true~** or **~false~**.
+= Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** answers **_~true~_** or **_~false~_**.
 
 - -1
 = Incorrect. **~-1~** is what **~indexOf~** answers.
@@ -467,13 +467,13 @@ console.log(x.at(-1) + x[-1])
 = Incorrect. **~x[-1]~** is not the last element but a non-existent property named **~-1~**.
 
 - 3
-= Incorrect. **~x.at(-1)~** is indeed **~3~**, but **~undefined~** gets added to it.
+= Incorrect. **~x.at(-1)~** is indeed **~3~**, but ~_undefined_~ gets added to it.
 
 + NaN
-= That’s right! **~at(-1)~** gives **~3~**, and **~x[-1]~** gives **~undefined~**. A number plus **~undefined~** is **~NaN~**.
+= That’s right! **~at(-1)~** gives **~3~**, and **~x[-1]~** gives ~_undefined_~. A number plus ~_undefined_~ is ~_NaN_~.
 
 - TypeError
-= Incorrect. Reading a property that doesn’t exist is not an error; it gives **~undefined~**.
+= Incorrect. Reading a property that doesn’t exist is not an error; it gives ~_undefined_~.
 
 ? What will the console print?
 
@@ -577,7 +577,7 @@ removeItem(list, 'a')
 list.join() === 'b'
 ♠♠♠♠
 
-♠♠♠♠ The function **~isPalindrome~** should say whether a word reads the same both ways, regardless of case: **~'Level'~** is a palindrome. Right now it always answers **~false~**.
+♠♠♠♠ The function **~isPalindrome~** should say whether a word reads the same both ways, regardless of case: **~'Level'~** is a palindrome. Right now it always answers **_~false~_**.
 function isPalindrome (word) {
   return word === word.split('').reverse()
 }

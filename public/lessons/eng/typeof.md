@@ -85,8 +85,8 @@ Possible values ​​(strings) returned by the **~typeof~** operator:
 • ~bigint~
 • ~boolean~
 • ~object~
-• ~undefined~
-• ~function~
+• ~_undefined_~
+• **~_function_~**
 • ~symbol~
 
 As you can see, there are data types on this list that we haven't covered yet and that we have yet to explore.

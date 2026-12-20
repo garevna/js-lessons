@@ -595,7 +595,7 @@ try {
 ~~~
 
 + **~Uncaught Error: Argument must be an array~**
-= Yes. Iterating **~null~** throws a ~TypeError~, the **~catch~** takes it — and throws its own ready-made error instead, which nobody is left to catch. ![ico-20 warn] Ready-made errors are convenient, but such an error’s stack points at the line where it was **created**, not where it was thrown, and the same object travels through the whole codebase.
+= Yes. Iterating ~_null_~ throws a **~TypeError~**, the **~catch~** takes it — and throws its own ready-made error instead, which nobody is left to catch. ![ico-20 warn] Ready-made errors are convenient, but such an error’s stack points at the line where it was **created**, not where it was thrown, and the same object travels through the whole codebase.
 
 - **~Uncaught TypeError: arr is not iterable~**
 = That error came first, but the **~catch~** took it; a different one got out.
@@ -633,7 +633,7 @@ try {
 ~~~
 
 + **~notProperty: There is no such a property~**
-= Yes. An error is an ordinary object: it was given a name — the key it is stored under — and a method was added to it. The method is called as **~error.callback()~**, so **~this~** inside it is the error itself, and an error’s **~toString()~** joins name and message.
+= Yes. An error is an ordinary object: it was given a name — the key it is stored under — and a method was added to it. The method is called as **~error.callback()~**, so ~_this_~ inside it is the error itself, and an error’s **~toString()~** joins name and message.
 
 - **~There is no such a property~**
 = That is the message alone, and **~toString()~** puts the name in front of it.
@@ -737,7 +737,7 @@ for (const prop in obj) {
 + **~sample~**, **~figure~** — and then an uncaught **~Error: Sample error~**
 = Yes. The first two properties are printed, on the third the call throws, and as nobody is there to catch it the loop does not go on: it is not one iteration that stops but everything on the stack.
 
-- **~sample~**, **~figure~**, **~undefined~**
+- **~sample~**, **~figure~**, ~_undefined_~
 = No: the function did not return nothing — it threw, which is not the same thing.
 
 - **~sample~**, **~figure~** — and nothing more, the error disappears
@@ -782,7 +782,7 @@ for (const prop in obj) {
 - **~sample~**, **~figure~**, **~Error: Ha-ha!~**
 = No: the error’s name was rewritten, and that is what is printed.
 
-- **~sample~**, **~figure~**, **~undefined~**
+- **~sample~**, **~figure~**, ~_undefined_~
 = No: the **~catch~** prints the name and the message, not what the method returned.
 
 ? In what order will the lines come out?
@@ -803,10 +803,10 @@ console.log(read())
 = Yes. The value is already worked out and waiting, but **~finally~** runs before the function hands it over.
 
 - **~value~** first, then **~cleanup~**
-= No: a **~return~** does not let control leave the function past **~finally~**.
+= No: a **~_return_~** does not let control leave the function past **~finally~**.
 
 - **~value~** only
-= No: **~finally~** always runs, after a **~return~** as well.
+= No: **~finally~** always runs, after a **~_return_~** as well.
 
 - **~cleanup~** only
 = No: the returned value is still there, and the outer **~console.log~** prints it.
@@ -969,7 +969,7 @@ for (let at = open; at < SOURCE.length; at++) {
 from !== -1 && !/\b(return|throw)\b/.test(SOURCE.slice(open, to))
 ♠♠♠♠
 
-♠♠♠♠ The **~changeParams~** method takes its argument on trust, and any call out of shape brings the code down: **~null~**, a call with no argument, an object with no **~center~**, an empty array. Repair it so that not one of the five calls throws: a proper argument is applied in full, and any other one changes nothing — the parameters stay as they were.
+♠♠♠♠ The **~changeParams~** method takes its argument on trust, and any call out of shape brings the code down: ~_null_~, a call with no argument, an object with no **~center~**, an empty array. Repair it so that not one of the five calls throws: a proper argument is applied in full, and any other one changes nothing — the parameters stay as they were.
 const figure = {
   type: 'circle',
   params: {

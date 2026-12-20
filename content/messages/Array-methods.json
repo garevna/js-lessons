@@ -80,9 +80,9 @@
     "ua": "Як у рядків: шукають елемент і повертають його індекс, а не знайшли — **~-1~**. **~lastIndexOf~** шукає з кінця. Порівнюють строго, як **~===~**: рядок **~'10'~** — це не число **~10~**."
   },
   "includes_1": {
-    "ru": "Ответ «есть или нет» без возни с **~-1~**. Сравнивает почти как **~===~**, с одним исключением: **~NaN~** он находит, а **~indexOf~** — нет (ведь **~NaN === NaN~** — это **~false~**, помните?).",
-    "eng": "An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds **~NaN~**, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **~false~**, remember?).",
-    "ua": "Відповідь «є чи немає» без мороки з **~-1~**. Порівнює майже як **~===~**, з одним винятком: **~NaN~** він знаходить, а **~indexOf~** — ні (адже **~NaN === NaN~** — це **~false~**, пам’ятаєте?)."
+    "ru": "Ответ «есть или нет» без возни с **~-1~**. Сравнивает почти как **~===~**, с одним исключением: {=white.NaN} он находит, а **~indexOf~** — нет (ведь **~NaN === NaN~** — это {=white.false}, помните?).",
+    "eng": "An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds {=white.NaN}, and **~indexOf~** doesn’t (because **~NaN === NaN~** is {=white.false}, remember?).",
+    "ua": "Відповідь «є чи немає» без мороки з **~-1~**. Порівнює майже як **~===~**, з одним винятком: {=white.NaN} він знаходить, а **~indexOf~** — ні (адже **~NaN === NaN~** — це {=white.false}, пам’ятаєте?)."
   },
   "includes_2": {
     "ru": "![ico-20 warn] Если элементы массива — объекты или массивы, **~includes~** и **~indexOf~** сравнивают не содержимое, а ссылки. Два одинаковых на вид массива — это два разных массива в памяти, поэтому «такой же» не найдётся. Найдётся только тот самый, на который у вас есть ссылка.",
@@ -90,9 +90,9 @@
     "ua": "![ico-20 warn] Якщо елементи масиву — об’єкти чи масиви, **~includes~** і **~indexOf~** порівнюють не вміст, а посилання. Два однакові на вигляд масиви — це два різні масиви в пам’яті, тому «такий самий» не знайдеться. Знайдеться лише той самий, на який у вас є посилання."
   },
   "at_1": {
-    "ru": "Как у строк: принимает отрицательные индексы, и **~at(-1)~** — это последний элемент, без всяких **~arr[arr.length - 1]~**. А квадратные скобки с **~-1~** вернут **~undefined~**: для них **~-1~** — просто имя свойства, которого нет.",
-    "eng": "Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give **~undefined~**: to them, **~-1~** is just the name of a property that doesn’t exist.",
-    "ua": "Як у рядків: приймає від’ємні індекси, і **~at(-1)~** — це останній елемент, без жодних **~arr[arr.length - 1]~**. А квадратні дужки з **~-1~** повернуть **~undefined~**: для них **~-1~** — просто ім’я властивості, якої немає."
+    "ru": "Как у строк: принимает отрицательные индексы, и **~at(-1)~** — это последний элемент, без всяких **~arr[arr.length - 1]~**. А квадратные скобки с **~-1~** вернут {=white.undefined}: для них **~-1~** — просто имя свойства, которого нет.",
+    "eng": "Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give {=white.undefined}: to them, **~-1~** is just the name of a property that doesn’t exist.",
+    "ua": "Як у рядків: приймає від’ємні індекси, і **~at(-1)~** — це останній елемент, без жодних **~arr[arr.length - 1]~**. А квадратні дужки з **~-1~** повернуть {=white.undefined}: для них **~-1~** — просто ім’я властивості, якої немає."
   },
   "g_join": {
     "ru": "Склеить и разгладить",
@@ -140,9 +140,9 @@
     "ua": "Мутуючі методи зручні рівно до моменту, коли з’ясовується, що цей самий масив потрібен комусь іще у вихідному вигляді. Тому в них з’явилися «ввічливі» двійники: **~toReversed~** і **~toSpliced~** роблять те саме, що **~reverse~** і **~splice~**, але повертають новий масив, а **~with(index, value)~** — це **~arr[index] = value~**, тільки в копії."
   },
   "isArray_1": {
-    "ru": "Это метод не массива, а самого конструктора **~Array~**. Нужен он потому, что **~typeof~** на вопрос о массиве честно отвечает **~'object'~** — и толку от такого ответа немного.",
-    "eng": "This is a method of the **~Array~** constructor itself, not of an array. You need it because **~typeof~**, asked about an array, honestly answers **~'object'~** — which doesn’t help much.",
-    "ua": "Це метод не масиву, а самого конструктора **~Array~**. Потрібен він тому, що **~typeof~** на питання про масив чесно відповідає **~'object'~** — і користі з такої відповіді небагато."
+    "ru": "Это метод не массива, а самого конструктора **~Array~**. Нужен он потому, что {=white.typeof} на вопрос о массиве честно отвечает **~'object'~** — и толку от такого ответа немного.",
+    "eng": "This is a method of the **~Array~** constructor itself, not of an array. You need it because {=white.typeof}, asked about an array, honestly answers **~'object'~** — which doesn’t help much.",
+    "ua": "Це метод не масиву, а самого конструктора **~Array~**. Потрібен він тому, що {=white.typeof} на питання про масив чесно відповідає **~'object'~** — і користі з такої відповіді небагато."
   },
   "sheet": {
     "ru": "Шпаргалка",
@@ -315,9 +315,9 @@
     "ua": "1"
   },
   "test04Variant3Answer": {
-    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. **~includes~** отвечает **~true~** или **~false~**.",
-    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** answers **~true~** or **~false~**.",
-    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. **~includes~** відповідає **~true~** або **~false~**."
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, да и то **~-1~**. **~includes~** отвечает {=white.true} или {=white.false}.",
+    "eng": "Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** answers {=white.true} or {=white.false}.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, та й то **~-1~**. **~includes~** відповідає {=white.true} або {=white.false}."
   },
   "test04Variant4": {
     "ru": "-1",
@@ -440,9 +440,9 @@
     "ua": "3"
   },
   "test07Variant2Answer": {
-    "ru": "Неверно. **~x.at(-1)~** действительно **~3~**, но к нему прибавляется **~undefined~**.",
-    "eng": "Incorrect. **~x.at(-1)~** is indeed **~3~**, but **~undefined~** gets added to it.",
-    "ua": "Неправильно. **~x.at(-1)~** справді **~3~**, але до нього додається **~undefined~**."
+    "ru": "Неверно. **~x.at(-1)~** действительно **~3~**, но к нему прибавляется {=white.undefined}.",
+    "eng": "Incorrect. **~x.at(-1)~** is indeed **~3~**, but {=white.undefined} gets added to it.",
+    "ua": "Неправильно. **~x.at(-1)~** справді **~3~**, але до нього додається {=white.undefined}."
   },
   "test07Variant3": {
     "ru": "NaN",
@@ -450,9 +450,9 @@
     "ua": "NaN"
   },
   "test07Variant3Answer": {
-    "ru": "Верно! **~at(-1)~** даёт **~3~**, а **~x[-1]~** — **~undefined~**. Число плюс **~undefined~** — это **~NaN~**.",
-    "eng": "That’s right! **~at(-1)~** gives **~3~**, and **~x[-1]~** gives **~undefined~**. A number plus **~undefined~** is **~NaN~**.",
-    "ua": "Правильно! **~at(-1)~** дає **~3~**, а **~x[-1]~** — **~undefined~**. Число плюс **~undefined~** — це **~NaN~**."
+    "ru": "Верно! **~at(-1)~** даёт **~3~**, а **~x[-1]~** — {=white.undefined}. Число плюс {=white.undefined} — это {=white.NaN}.",
+    "eng": "That’s right! **~at(-1)~** gives **~3~**, and **~x[-1]~** gives {=white.undefined}. A number plus {=white.undefined} is {=white.NaN}.",
+    "ua": "Правильно! **~at(-1)~** дає **~3~**, а **~x[-1]~** — {=white.undefined}. Число плюс {=white.undefined} — це {=white.NaN}."
   },
   "test07Variant4": {
     "ru": "TypeError",
@@ -460,9 +460,9 @@
     "ua": "TypeError"
   },
   "test07Variant4Answer": {
-    "ru": "Неверно. Обращение к несуществующему свойству — не ошибка, а **~undefined~**.",
-    "eng": "Incorrect. Reading a property that doesn’t exist is not an error; it gives **~undefined~**.",
-    "ua": "Неправильно. Звернення до неіснуючої властивості — не помилка, а **~undefined~**."
+    "ru": "Неверно. Обращение к несуществующему свойству — не ошибка, а {=white.undefined}.",
+    "eng": "Incorrect. Reading a property that doesn’t exist is not an error; it gives {=white.undefined}.",
+    "ua": "Неправильно. Звернення до неіснуючої властивості — не помилка, а {=white.undefined}."
   },
   "test08Question": {
     "ru": "Что выведет консоль?",
@@ -570,9 +570,9 @@
     "ua": "змінюється той самий список, який передали"
   },
   "quest04Task": {
-    "ru": "Функция **~isPalindrome~** должна отвечать, читается ли слово одинаково в обе стороны, причём регистр не важен: **~'Level'~** — палиндром. Сейчас она всегда отвечает **~false~**.",
-    "eng": "The function **~isPalindrome~** should say whether a word reads the same both ways, regardless of case: **~'Level'~** is a palindrome. Right now it always answers **~false~**.",
-    "ua": "Функція **~isPalindrome~** має відповідати, чи читається слово однаково в обидва боки, причому регістр не важливий: **~'Level'~** — паліндром. Зараз вона завжди відповідає **~false~**."
+    "ru": "Функция **~isPalindrome~** должна отвечать, читается ли слово одинаково в обе стороны, причём регистр не важен: **~'Level'~** — палиндром. Сейчас она всегда отвечает {=white.false}.",
+    "eng": "The function **~isPalindrome~** should say whether a word reads the same both ways, regardless of case: **~'Level'~** is a palindrome. Right now it always answers {=white.false}.",
+    "ua": "Функція **~isPalindrome~** має відповідати, чи читається слово однаково в обидва боки, причому регістр не важливий: **~'Level'~** — паліндром. Зараз вона завжди відповідає {=white.false}."
   },
   "quest04Check1": {
     "ru": "racecar — палиндром",

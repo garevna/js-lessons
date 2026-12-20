@@ -187,7 +187,7 @@ segments: 0.459228515625ms
 
 So, the code’s performance hovers around half a millisecond
 
-Half a millisecond on nine intervals says next to nothing: the interesting question is what happens when there are many of them. Let us build an array of four hundred and press the same button — the DevTools console lets a ~const~ be declared again under the same name:
+Half a millisecond on nine intervals says next to nothing: the interesting question is what happens when there are many of them. Let us build an array of four hundred and press the same button — the DevTools console lets a **~_const_~** be declared again under the same name:
 
 ~~~~js
 const segments = Array.from({ length: 400 }, (_, index) => [index, 400 + index * 7 % 400])

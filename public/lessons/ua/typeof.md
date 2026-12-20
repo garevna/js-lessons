@@ -85,8 +85,8 @@ typeof typeof boolean
 • ~bigint~
 • ~boolean~
 • ~object~
-• ~undefined~
-• ~function~
+• ~_undefined_~
+• **~_function_~**
 • ~symbol~
 
 Як бачите, у цьому списку є типи даних, які ми поки що не розглядали і які нам ще належить вивчити.

@@ -60,8 +60,8 @@ Two code branches appear in this entry: _~script 1~_ and _~script 2~_. <span cla
 Which code branch is executed depends on the logical value of the expression in the parentheses of the **~if~** statement.
 
 | the value of the expression in parentheses in the **~if~** operator<br />after being coerced to the **~boolean~** logical type       | will be executed   |
-| **~true~**    | <span class="first-expression">script 1</span> |
-| **~false~**   | <span class="second-expression">script 2</span> |
+| **_~true~_**    | <span class="first-expression">script 1</span> |
+| **_~false~_**   | <span class="second-expression">script 2</span> |
 
 ^^^[Note:]
 
@@ -115,8 +115,8 @@ Error
 The value of the ~condition~ is calculated and coerced to a Boolean type.
 
 | <span class="condition-expression">Condition</span> |  the ternary operator evaluates and returns the value of                                                       |
-| **~true~**                                                     | <span class="first-expression">expression 1</span>  |
-| **~false~**                                                    | <span class="second-expression">expression 2</span> |
+| **_~true~_**                                                     | <span class="first-expression">expression 1</span>  |
+| **_~false~_**                                                    | <span class="second-expression">expression 2</span> |
 
 
 

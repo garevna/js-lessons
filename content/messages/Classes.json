@@ -45,9 +45,9 @@
     "ua": "![ico-20 memo] До 2022 року в стандарті мови не було синтаксису для оголошення властивостей у тілі класу. Усі власні властивості мали створюватися виключно всередині **_constructor()_**."
   },
   "p10": {
-    "ru": "![ico-20 memo] С появлением спецификации **Class Fields** правила расширились. Теперь любая переменная (свойство), объявленная прямо в теле класса без ключевого слова _static_, автоматически становится собственным свойством каждого создаваемого экземпляра. Под капотом движок сам «переносит» эти объявления в конструктор и выполняет их в момент вызова _new_ перед вашим кодом.",
-    "eng": "![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the _static_ keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when _new_ is called, before your code runs.",
-    "ua": "![ico-20 memo] З появою специфікації **Class Fields** правила розширилися. Тепер будь-яка змінна (властивість), оголошена безпосередньо в тілі класу без ключового слова _static_, автоматично стає власною властивістю кожного створюваного екземпляра. «Під капотом» движок сам «переносить» ці оголошення в конструктор і виконує їх у момент виклику _new_ перед вашим кодом."
+    "ru": "![ico-20 memo] С появлением спецификации **Class Fields** правила расширились. Теперь любая переменная (свойство), объявленная прямо в теле класса без ключевого слова _static_, автоматически становится собственным свойством каждого создаваемого экземпляра. Под капотом движок сам «переносит» эти объявления в конструктор и выполняет их в момент вызова {=black.new} перед вашим кодом.",
+    "eng": "![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the _static_ keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when {=black.new} is called, before your code runs.",
+    "ua": "![ico-20 memo] З появою специфікації **Class Fields** правила розширилися. Тепер будь-яка змінна (властивість), оголошена безпосередньо в тілі класу без ключового слова _static_, автоматично стає власною властивістю кожного створюваного екземпляра. «Під капотом» движок сам «переносить» ці оголошення в конструктор і виконує їх у момент виклику {=black.new} перед вашим кодом."
   },
   "rules": {
     "ru": "Правила объявления",
@@ -65,9 +65,9 @@
     "ua": "![ico-20 pin] **Клас не спливає.** До рядка оголошення він уже існує, але перебуває в «мертвій зоні» (**_^^temporal dead zone^^_**), і будь-яке звернення до нього звідти — **_^^ReferenceError^^_**."
   },
   "rule_tdz_contrast": {
-    "ru": "С функцией так не выйдет: объявленную через ~function~ можно вызвать выше её объявления, и это работает. С классом — нет.",
-    "eng": "A function is different: one declared with ~function~ can be called above its own declaration, and it works. A class cannot.",
-    "ua": "З функцією так не вийде: оголошену через ~function~ можна викликати вище за її оголошення, і це працює. З класом — ні."
+    "ru": "С функцией так не выйдет: объявленную через {=white.function} можно вызвать выше её объявления, и это работает. С классом — нет.",
+    "eng": "A function is different: one declared with {=white.function} can be called above its own declaration, and it works. A class cannot.",
+    "ua": "З функцією так не вийде: оголошену через {=white.function} можна викликати вище за її оголошення, і це працює. З класом — ні."
   },
   "rules_works": {
     "ru": "работает: функция всплывает",
@@ -75,14 +75,14 @@
     "ua": "працює: функція спливає"
   },
   "rule_new": {
-    "ru": "![ico-20 pin] **Класс вызывается только через ~new~.** Это функция — но не та, которую можно просто позвать: без **_~new~_** будет **_^^TypeError^^_**.",
-    "eng": "![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without **_~new~_** you get a **_^^TypeError^^_**.",
-    "ua": "![ico-20 pin] **Клас викликається лише через ~new~.** Це функція — але не та, яку можна просто покликати: без **_~new~_** буде **_^^TypeError^^_**."
+    "ru": "![ico-20 pin] **Класс вызывается только через ~new~.** Это функция — но не та, которую можно просто позвать: без {=white.new} будет **_^^TypeError^^_**.",
+    "eng": "![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without {=white.new} you get a **_^^TypeError^^_**.",
+    "ua": "![ico-20 pin] **Клас викликається лише через ~new~.** Це функція — але не та, яку можна просто покликати: без {=white.new} буде **_^^TypeError^^_**."
   },
   "rule_strict": {
-    "ru": "![ico-20 pin] **Тело класса всегда выполняется в строгом режиме** — директиву ~'use strict'~ писать не нужно, она действует сама. Отсюда и поведение **_~this~_** при потере контекста, к которому мы ещё вернёмся.",
-    "eng": "![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of **_~this~_** on a lost context comes from, which we will come back to.",
-    "ua": "![ico-20 pin] **Тіло класу завжди виконується в суворому режимі** — директиву ~'use strict'~ писати не треба, вона діє сама. Звідси й поведінка **_~this~_** при втраті контексту, до якої ми ще повернемося."
+    "ru": "![ico-20 pin] **Тело класса всегда выполняется в строгом режиме** — директиву ~'use strict'~ писать не нужно, она действует сама. Отсюда и поведение {=white.this} при потере контекста, к которому мы ещё вернёмся.",
+    "eng": "![ico-20 pin] **The body of a class always runs in strict mode** - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of {=white.this} on a lost context comes from, which we will come back to.",
+    "ua": "![ico-20 pin] **Тіло класу завжди виконується в суворому режимі** — директиву ~'use strict'~ писати не треба, вона діє сама. Звідси й поведінка {=white.this} при втраті контексту, до якої ми ще повернемося."
   },
   "instanceof_intro": {
     "ru": "Оператор **_~instanceof~_** отвечает на вопрос, создан ли объект этим классом — или любым его предком. Он идёт по цепочке прототипов, а не сравнивает имена.",
@@ -90,14 +90,14 @@
     "ua": "Оператор **_~instanceof~_** відповідає на питання, чи створено об'єкт цим класом — або будь-яким його предком. Він іде ланцюжком прототипів, а не порівнює імена."
   },
   "instanceof_chain": {
-    "ru": "Поэтому **~dog instanceof Animal~** — тоже ~true~: **~Animal~** стоит в той же цепочке, по которой проверка поднимается до самого конца.",
-    "eng": "That is why **~dog instanceof Animal~** is ~true~ as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.",
-    "ua": "Тому **~dog instanceof Animal~** — теж ~true~: **~Animal~** стоїть у тому самому ланцюжку, яким перевірка піднімається до самого кінця."
+    "ru": "Поэтому **~dog instanceof Animal~** — тоже {=white.true}: **~Animal~** стоит в той же цепочке, по которой проверка поднимается до самого конца.",
+    "eng": "That is why **~dog instanceof Animal~** is {=white.true} as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.",
+    "ua": "Тому **~dog instanceof Animal~** — теж {=white.true}: **~Animal~** стоїть у тому самому ланцюжку, яким перевірка піднімається до самого кінця."
   },
   "instanceof_warn": {
-    "ru": "![ico-20 warn] Проверка смотрит на цепочку, а не на того, кто вызвал **_~new~_**. Подмените объекту прототип после создания — и ответ изменится. **_~instanceof~_** говорит, что у объекта в цепочке сейчас, а не кто его сделал.",
-    "eng": "![ico-20 warn] The check looks at the chain, not at whoever called **_~new~_**. Replace an object's prototype after it was made and the answer changes. **_~instanceof~_** says what is in the chain now, not who made it.",
-    "ua": "![ico-20 warn] Перевірка дивиться на ланцюжок, а не на того, хто викликав **_~new~_**. Підмініть об'єкту прототип після створення — і відповідь зміниться. **_~instanceof~_** каже, що в об'єкта в ланцюжку зараз, а не хто його зробив."
+    "ru": "![ico-20 warn] Проверка смотрит на цепочку, а не на того, кто вызвал {=white.new}. Подмените объекту прототип после создания — и ответ изменится. **_~instanceof~_** говорит, что у объекта в цепочке сейчас, а не кто его сделал.",
+    "eng": "![ico-20 warn] The check looks at the chain, not at whoever called {=white.new}. Replace an object's prototype after it was made and the answer changes. **_~instanceof~_** says what is in the chain now, not who made it.",
+    "ua": "![ico-20 warn] Перевірка дивиться на ланцюжок, а не на того, хто викликав {=white.new}. Підмініть об'єкту прототип після створення — і відповідь зміниться. **_~instanceof~_** каже, що в об'єкта в ланцюжку зараз, а не хто його зробив."
   },
   "under_hood": {
     "ru": "Под капотом",
@@ -115,14 +115,14 @@
     "ua": "Клас — це функція"
   },
   "hood_typeof": {
-    "ru": "Не «почти функция» и не «обёртка над функцией». **_~typeof~_** отвечает буквально:",
-    "eng": "Not ‘almost a function’, not ‘a wrapper around one’. **_~typeof~_** answers literally:",
-    "ua": "Не «майже функція» і не «обгортка над функцією». **_~typeof~_** відповідає буквально:"
+    "ru": "Не «почти функция» и не «обёртка над функцией». {=white.typeof} отвечает буквально:",
+    "eng": "Not ‘almost a function’, not ‘a wrapper around one’. {=white.typeof} answers literally:",
+    "ua": "Не «майже функція» і не «обгортка над функцією». {=white.typeof} відповідає буквально:"
   },
   "hood_typeof_note": {
-    "ru": "Синтаксис классов — удобная запись того, что раньше писали руками: функция-конструктор и методы в её **_~prototype~_**. Движок делает то же самое, только строже и короче.",
-    "eng": "Class syntax is a convenient way of writing what used to be written by hand: a constructor function with its methods on its **_~prototype~_**. The engine does the same thing, only more strictly and in fewer words.",
-    "ua": "Синтаксис класів — зручний запис того, що раніше писали руками: функція-конструктор і методи в її **_~prototype~_**. Движок робить те саме, тільки суворіше й коротше."
+    "ru": "Синтаксис классов — удобная запись того, что раньше писали руками: функция-конструктор и методы в её {=white.prototype}. Движок делает то же самое, только строже и короче.",
+    "eng": "Class syntax is a convenient way of writing what used to be written by hand: a constructor function with its methods on its {=white.prototype}. The engine does the same thing, only more strictly and in fewer words.",
+    "ua": "Синтаксис класів — зручний запис того, що раніше писали руками: функція-конструктор і методи в її {=white.prototype}. Движок робить те саме, тільки суворіше й коротше."
   },
   "hood_enumerable_title": {
     "ru": "Методы не перечисляются",
@@ -130,9 +130,9 @@
     "ua": "Методи не перелічуються"
   },
   "hood_enumerable": {
-    "ru": "Методы, записанные в **_~prototype~_**, получают флаг **~enumerable: false~**. Поэтому цикл **~for..in~** их не видит и **~Object.keys()~** не показывает — в отличие от полей экземпляра.",
-    "eng": "Methods put on the **_~prototype~_** are given **~enumerable: false~**. A **~for..in~** loop therefore does not see them and **~Object.keys()~** does not list them - unlike the instance fields.",
-    "ua": "Методи, записані в **_~prototype~_**, отримують прапорець **~enumerable: false~**. Тому цикл **~for..in~** їх не бачить і **~Object.keys()~** не показує — на відміну від полів екземпляра."
+    "ru": "Методы, записанные в {=white.prototype}, получают флаг **~enumerable: false~**. Поэтому цикл **~for..in~** их не видит и **~Object.keys()~** не показывает — в отличие от полей экземпляра.",
+    "eng": "Methods put on the {=white.prototype} are given **~enumerable: false~**. A **~for..in~** loop therefore does not see them and **~Object.keys()~** does not list them - unlike the instance fields.",
+    "ua": "Методи, записані в {=white.prototype}, отримують прапорець **~enumerable: false~**. Тому цикл **~for..in~** їх не бачить і **~Object.keys()~** не показує — на відміну від полів екземпляра."
   },
   "hood_enumerable_why": {
     "ru": "![ico-20 pin] Так и задумано: перебирая объект, почти всегда хотят его данные, а не его поведение. Метод никуда не делся — он на месте и вызывается, просто не попадает в перебор.",
@@ -235,9 +235,9 @@
     "ua": "Мене викликають як"
   },
   "p19": {
-    "ru": "При создании экземпляра движок выполняет инициализацию строго сверху вниз, но в два четких этапа. Код, написанный в теле класса, всегда выполняется раньше, чем тело самого **~constructor~**.",
-    "eng": "When creating an instance, the engine performs initialisation strictly from top to bottom, but in two distinct stages. Code written within the body of the class is always executed before the body of the **~constructor~** itself.",
-    "ua": "Під час створення екземпляра движок виконує ініціалізацію суворо зверху вниз, але у два чіткі етапи. Код, написаний у тілі класу, завжди виконується раніше, ніж тіло самого **~constructor~**."
+    "ru": "При создании экземпляра движок выполняет инициализацию строго сверху вниз, но в два четких этапа. Код, написанный в теле класса, всегда выполняется раньше, чем тело самого {=white.constructor}.",
+    "eng": "When creating an instance, the engine performs initialisation strictly from top to bottom, but in two distinct stages. Code written within the body of the class is always executed before the body of the {=white.constructor} itself.",
+    "ua": "Під час створення екземпляра движок виконує ініціалізацію суворо зверху вниз, але у два чіткі етапи. Код, написаний у тілі класу, завжди виконується раніше, ніж тіло самого {=white.constructor}."
   },
   "p20": {
     "ru": "**Этап 1**: Движок создает в памяти пустой объект (будущий экземпляр) и сразу начинает инициализировать свойства, объявленные в теле класса, по порядку их написания:",
@@ -290,7 +290,7 @@
     "ua": "Це дозволить відстежити порядок ініціалізації змінних."
   },
   "resume": {
-    "ru": "Обратите внимание на **~thirdField~**. Даже если свойство объявлено в теле класса ниже конструктора, движок все равно поднимет его инициализацию и выполнит до того, как запустится код внутри **~constructor~**.",
+    "ru": "Обратите внимание на **~thirdField~**. Даже если свойство объявлено в теле класса ниже конструктора, движок все равно поднимет его инициализацию и выполнит до того, как запустится код внутри {=white.constructor}.",
     "eng": "This will allow us to track the order in which the variables are initialised.",
     "ua": "Це дозволить відстежити порядок ініціалізації змінних."
   },
@@ -520,14 +520,14 @@
     "ua": "За відсутності явного вказівника на об’єкт, що викликає метод"
   },
   "p61": {
-    "ru": "в строгом режиме **_this_** не будет ссылкой на глобальный объект _window_.",
-    "eng": "in strict mode, **_this_** will not be a reference to the global object _window_.",
-    "ua": "у строгому режимі **_this_** не буде посиланням на глобальний об’єкт _window_."
+    "ru": "в строгом режиме {=black.this} не будет ссылкой на глобальный объект {=black.window}.",
+    "eng": "in strict mode, {=black.this} will not be a reference to the global object {=black.window}.",
+    "ua": "у строгому режимі {=black.this} не буде посиланням на глобальний об’єкт {=black.window}."
   },
   "p62": {
-    "ru": "В строгом режиме **_this_** будет **_undefined_**.",
-    "eng": "In strict mode, **_this_** will be **_undefined_**.",
-    "ua": "У строгому режимі **_this_** буде **_undefined_**."
+    "ru": "В строгом режиме {=black.this} будет {=black.undefined}.",
+    "eng": "In strict mode, {=black.this} will be {=black.undefined}.",
+    "ua": "У строгому режимі {=black.this} буде {=black.undefined}."
   },
   "p234": {
     "ru": "В этом примере контекст теряется в функции **_setProp()_**, объявленной внутри метода **_addProperties_**",
@@ -625,24 +625,24 @@
     "ua": "(що відповідає прототипній моделі успадкування — ми отримали ланцюжок прототипів)."
   },
   "p83": {
-    "ru": "Методы родительского класса доступны в дочернем классе посредством ключевого слова **~super~**.",
-    "eng": "Methods of the parent class are accessible in the child class via the keyword **~super~**.",
-    "ua": "Методи батьківського класу доступні в дочірньому класі за допомогою ключового слова **~super~**."
+    "ru": "Методы родительского класса доступны в дочернем классе посредством ключевого слова {=white.super}.",
+    "eng": "Methods of the parent class are accessible in the child class via the keyword {=white.super}.",
+    "ua": "Методи батьківського класу доступні в дочірньому класі за допомогою ключового слова {=white.super}."
   },
   "p84": {
-    "ru": "Обычные (не статические) методы родителя наследуются и доступны дочернему объекту через **~this~**. Ключевое слово **~super~** для них нужно только тогда, когда метод с таким же именем есть у экземпляра (или в дочернем классе), и есть необходимость вызвать родительскую версию.",
-    "eng": "The usual (non-static) methods of the parent class are inherited and accessible to the child object via **~this~**. The **~super~** keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.",
-    "ua": "Звичайні (не статичні) методи батьківського об’єкта успадковуються і доступні дочірньому об’єкту через **~this~**. Ключове слово **~super~** для них потрібне лише тоді, коли метод із таким самим іменем є в екземплярі (або в дочірньому класі) і необхідно викликати батьківську версію."
+    "ru": "Обычные (не статические) методы родителя наследуются и доступны дочернему объекту через {=white.this}. Ключевое слово {=white.super} для них нужно только тогда, когда метод с таким же именем есть у экземпляра (или в дочернем классе), и есть необходимость вызвать родительскую версию.",
+    "eng": "The usual (non-static) methods of the parent class are inherited and accessible to the child object via {=white.this}. The {=white.super} keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.",
+    "ua": "Звичайні (не статичні) методи батьківського об’єкта успадковуються і доступні дочірньому об’єкту через {=white.this}. Ключове слово {=white.super} для них потрібне лише тоді, коли метод із таким самим іменем є в екземплярі (або в дочірньому класі) і необхідно викликати батьківську версію."
   },
   "p85": {
-    "ru": "Со статическими методами (**static**) дело обстоит иначе. У нас есть два варианта вызова статического метода родительского класса: через ключевое слово **~super~** или через имя родительского класса.",
-    "eng": "The situation is different with static methods (**static**). There are two ways to call a static method of the parent class: using the keyword **~super~** or by specifying the parent class’s name.",
-    "ua": "Зі статичними методами (**static**) ситуація інша. У нас є два варіанти виклику статичного методу батьківського класу: через ключове слово **~super~** або через ім’я батьківського класу."
+    "ru": "Со статическими методами (**static**) дело обстоит иначе. У нас есть два варианта вызова статического метода родительского класса: через ключевое слово {=white.super} или через имя родительского класса.",
+    "eng": "The situation is different with static methods (**static**). There are two ways to call a static method of the parent class: using the keyword {=white.super} or by specifying the parent class’s name.",
+    "ua": "Зі статичними методами (**static**) ситуація інша. У нас є два варіанти виклику статичного методу батьківського класу: через ключове слово {=white.super} або через ім’я батьківського класу."
   },
   "p86": {
-    "ru": "![ico-25 warn] В статических методах **~this~** ссылается на класс, в котором вызывается метод. Если статический метод родителя вызывается через ключевое слово **~super~**, то **~this~** будет ссылкой на дочерний класс.",
-    "eng": "![ico-25 warn] In static methods, **~this~** refers to the class in which the method is called. If a static method of the parent class is called using the keyword **~super~**, then **~this~** will refer to the child class.",
-    "ua": "![ico-25 warn] У статичних методах **~this~** посилається на клас, у якому викликається метод. Якщо статичний метод батьківського класу викликається через ключове слово **~super~**, то **~this~** буде посиланням на дочірній клас."
+    "ru": "![ico-25 warn] В статических методах {=white.this} ссылается на класс, в котором вызывается метод. Если статический метод родителя вызывается через ключевое слово {=white.super}, то {=white.this} будет ссылкой на дочерний класс.",
+    "eng": "![ico-25 warn] In static methods, {=white.this} refers to the class in which the method is called. If a static method of the parent class is called using the keyword {=white.super}, then {=white.this} will refer to the child class.",
+    "ua": "![ico-25 warn] У статичних методах {=white.this} посилається на клас, у якому викликається метод. Якщо статичний метод батьківського класу викликається через ключове слово {=white.super}, то {=white.this} буде посиланням на дочірній клас."
   },
   "p87": {
     "ru": "Таким образом, статические методы наследуются, но контекст вызова в них будет ссылкой на класс, в котором вызывается метод.",
@@ -650,9 +650,9 @@
     "ua": "Таким чином, статичні методи успадковуються, але контекст виклику в них буде посиланням на клас, у якому викликається метод."
   },
   "p88": {
-    "ru": "![ico-25 warn] Важно помнить, что вызывать статические методы родительского класса через ключевое слово **~super~** можно только внутри статических методов дочернего класса.",
-    "eng": "![ico-25 warn] It is important to remember that you can only call static methods of the parent class using the **~super~** keyword from within static methods of the child class.",
-    "ua": "![ico-25 warn] Важливо пам’ятати, що викликати статичні методи батьківського класу за допомогою ключового слова **~super~** можна лише всередині статичних методів дочірнього класу."
+    "ru": "![ico-25 warn] Важно помнить, что вызывать статические методы родительского класса через ключевое слово {=white.super} можно только внутри статических методов дочернего класса.",
+    "eng": "![ico-25 warn] It is important to remember that you can only call static methods of the parent class using the {=white.super} keyword from within static methods of the child class.",
+    "ua": "![ico-25 warn] Важливо пам’ятати, що викликати статичні методи батьківського класу за допомогою ключового слова {=white.super} можна лише всередині статичних методів дочірнього класу."
   },
   "p89": {
     "ru": "^^![ico-20 speach] Создадим экземпляр дочернего класса:^^",
@@ -710,24 +710,24 @@
     "ua": "У цьому прикладі статичний метод **~createCanvas~** класу **~Canvas~** створює та вставляє в тіло документа полотно canvas, а також додає до нього слухач події **~resize~**."
   },
   "p154": {
-    "ru": "После создания экземпляра и установки прослушивателя события **~resize~** глобального объекта ~window~ созданный экземпляр будет реагировать на изменение ширины окна браузера.",
-    "eng": "Once an instance has been created and the **~resize~** event listener has been attached to the global ~window~ object, the instance will respond to changes in the width of the browser window.",
-    "ua": "Після створення екземпляра та встановлення слухача події **~resize~** глобального об’єкта ~window~ створений екземпляр реагуватиме на зміну ширини вікна браузера."
+    "ru": "После создания экземпляра и установки прослушивателя события **~resize~** глобального объекта {=white.window} созданный экземпляр будет реагировать на изменение ширины окна браузера.",
+    "eng": "Once an instance has been created and the **~resize~** event listener has been attached to the global {=white.window} object, the instance will respond to changes in the width of the browser window.",
+    "ua": "Після створення екземпляра та встановлення слухача події **~resize~** глобального об’єкта {=white.window} створений екземпляр реагуватиме на зміну ширини вікна браузера."
   },
   "p155": {
-    "ru": "Давайте немного усовершенствуем этот пример. Добавим классу **~Canvas~** статическое свойство **~instances~**, в котором будут регистрироваться все созданные экземпляры, а так же статическое свойство **~listener~**, которое будет принимать значение ~true~, если прослушиватель события ~resize~ установлен для глобального объекта ~window~.",
-    "eng": "Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to ~true~ if a listener for the ~resize~ event is attached to the global ~window~ object.",
-    "ua": "Давайте трохи вдосконалимо цей приклад. Додамо до класу **~Canvas~** статичну властивість **~instances~**, у якій реєструватимуться всі створені екземпляри, а також статичну властивість **~listener~**, яка прийматиме значення ~true~, якщо слухач події ~resize~ встановлено для глобального об’єкта ~window~."
+    "ru": "Давайте немного усовершенствуем этот пример. Добавим классу **~Canvas~** статическое свойство **~instances~**, в котором будут регистрироваться все созданные экземпляры, а так же статическое свойство **~listener~**, которое будет принимать значение {=white.true}, если прослушиватель события ~resize~ установлен для глобального объекта {=white.window}.",
+    "eng": "Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to {=white.true} if a listener for the ~resize~ event is attached to the global {=white.window} object.",
+    "ua": "Давайте трохи вдосконалимо цей приклад. Додамо до класу **~Canvas~** статичну властивість **~instances~**, у якій реєструватимуться всі створені екземпляри, а також статичну властивість **~listener~**, яка прийматиме значення {=white.true}, якщо слухач події ~resize~ встановлено для глобального об’єкта {=white.window}."
   },
   "p156": {
-    "ru": "Также добавим классу **~Canvas~** статический метод **~setListener~**, который устанавливает прослушиватель события ~resize~ на глобальный объект ~window~, если статическое свойство **~listener~** имеет значение ~false~.",
-    "eng": "Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global ~window~ object if the static property **~listener~** is set to ~false~.",
-    "ua": "Також додамо до класу **~Canvas~** статичний метод **~setListener~**, який встановлює слухач події ~resize~ для глобального об’єкта ~window~, якщо статична властивість **~listener~** має значення ~false~."
+    "ru": "Также добавим классу **~Canvas~** статический метод **~setListener~**, который устанавливает прослушиватель события ~resize~ на глобальный объект {=white.window}, если статическое свойство **~listener~** имеет значение {=white.false}.",
+    "eng": "Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global {=white.window} object if the static property **~listener~** is set to {=white.false}.",
+    "ua": "Також додамо до класу **~Canvas~** статичний метод **~setListener~**, який встановлює слухач події ~resize~ для глобального об’єкта {=white.window}, якщо статична властивість **~listener~** має значення {=white.false}."
   },
   "p157": {
-    "ru": "Обратите внимание, что прослушиватель события ~resize~ глобального объекта ~window~, который устанавливается статическим методом класса **~setListener~**, создает и диспатчит событие ~resize~ для всех зарегистрированных экземпляров класса **~Canvas~**.",
-    "eng": "Please note that the ~resize~ event listener for the global ~window~ object, which is set using the **~setListener~** class’s static method, creates and dispatches the ~resize~ event for all registered instances of the **~Canvas~** class.",
-    "ua": "Зверніть увагу, що слухач події ~resize~ глобального об’єкта ~window~, який встановлюється за допомогою статичного методу класу **~setListener~**, створює та розповсюджує подію ~resize~ для всіх зареєстрованих екземплярів класу **~Canvas~**."
+    "ru": "Обратите внимание, что прослушиватель события ~resize~ глобального объекта {=white.window}, который устанавливается статическим методом класса **~setListener~**, создает и диспатчит событие ~resize~ для всех зарегистрированных экземпляров класса **~Canvas~**.",
+    "eng": "Please note that the ~resize~ event listener for the global {=white.window} object, which is set using the **~setListener~** class’s static method, creates and dispatches the ~resize~ event for all registered instances of the **~Canvas~** class.",
+    "ua": "Зверніть увагу, що слухач події ~resize~ глобального об’єкта {=white.window}, який встановлюється за допомогою статичного методу класу **~setListener~**, створює та розповсюджує подію ~resize~ для всіх зареєстрованих екземплярів класу **~Canvas~**."
   },
   "p158": {
     "ru": "В конструкторе экземпляра мы регистрируем его в статическом свойстве класса **~instances~**, и вызываем статический метод класса **~createCanvas~**, создающий холст ~canvas~ и добавляющий ему прослушивателя события ~resize~.",
@@ -880,9 +880,9 @@
     "ua": "У конструкторі дочірнього класу викличемо метод **~⟦f13⟧~**, щоб було створено контейнер **&lt;svg>** з потрібними розмірами."
   },
   "p189": {
-    "ru": "![ico-25 speach] Метод **_⟦f13⟧_** должен быть вызван первым в конструкторе, поскольку до его вызова  значение _this_  не будет определено.",
-    "eng": "![ico-25 speach] The method **_⟦f13⟧_** must be called first in the constructor, as the value of _this_ will not be defined.",
-    "ua": "![ico-25 speach] Метод **_⟦f13⟧_** має бути викликаний першим у конструкторі, оскільки до його виклику значення _this_ не буде визначено."
+    "ru": "![ico-25 speach] Метод **_⟦f13⟧_** должен быть вызван первым в конструкторе, поскольку до его вызова  значение {=black.this}  не будет определено.",
+    "eng": "![ico-25 speach] The method **_⟦f13⟧_** must be called first in the constructor, as the value of {=black.this} will not be defined.",
+    "ua": "![ico-25 speach] Метод **_⟦f13⟧_** має бути викликаний першим у конструкторі, оскільки до його виклику значення {=black.this} не буде визначено."
   },
   "p190": {
     "ru": "![ico-20 speach] Проверим, как работает расширенный класс **~ExtendedSVG~**:",
@@ -990,9 +990,9 @@
     "ua": "Статичні методи автоматично копіюються в кожен новий створений екземпляр класу."
   },
   "test03Variant2": {
-    "ru": "Статические методы вызываются на самом классе, а не в его экземплярах, и **_~this~_** внутри них ссылается на конструктор класса.",
-    "eng": "Static methods are called on the class itself, not on its instances, and **_~this~_** within them refers to the class constructor.",
-    "ua": "Статичні методи викликаються безпосередньо в класі, а не в його екземплярах, і **_~this~_** всередині них посилається на конструктор класу."
+    "ru": "Статические методы вызываются на самом классе, а не в его экземплярах, и {=white.this} внутри них ссылается на конструктор класса.",
+    "eng": "Static methods are called on the class itself, not on its instances, and {=white.this} within them refers to the class constructor.",
+    "ua": "Статичні методи викликаються безпосередньо в класі, а не в його екземплярах, і {=white.this} всередині них посилається на конструктор класу."
   },
   "test03Variant3": {
     "ru": "Статические методы невозможно вызывать, если в коде не создан хотя бы один экземпляр класса.",
@@ -1010,9 +1010,9 @@
     "ua": "Неправильно. Статичні методи належать самому класу-конструктору, а не його окремим екземплярам."
   },
   "test03Variant2Answer": {
-    "ru": "Верно! Вы вызываете их через имя класса (_Class.method()_), а ключевое слово **_~this~_** внутри статического метода указывает на сам класс.",
-    "eng": "Correct! You call them via the class name (_Class.method()_), and the keyword **_~this~_** within a static method refers to the class itself.",
-    "ua": "Правильно! Ви викликаєте їх через ім’я класу (_Class.method()_), а ключове слово **_~this~_** всередині статичного методу вказує на сам клас."
+    "ru": "Верно! Вы вызываете их через имя класса (_Class.method()_), а ключевое слово {=white.this} внутри статического метода указывает на сам класс.",
+    "eng": "Correct! You call them via the class name (_Class.method()_), and the keyword {=white.this} within a static method refers to the class itself.",
+    "ua": "Правильно! Ви викликаєте їх через ім’я класу (_Class.method()_), а ключове слово {=white.this} всередині статичного методу вказує на сам клас."
   },
   "test03Variant3Answer": {
     "ru": "Неверно. Напротив, статические методы существуют независимо от создания каких-либо экземпляров.",
@@ -1030,9 +1030,9 @@
     "ua": "Що станеться, якщо відокремити метод звичайного класу від екземпляра та викликати його як звичайну функцію (наприклад, _const fn = instance.method; fn()_)?"
   },
   "test04Variant1": {
-    "ru": "**_~this~_** внутри метода автоматически останется привязанным к экземпляру класса.",
-    "eng": "**_~this~_** within the method will automatically remain bound to the class instance.",
-    "ua": "**_~this~_** усередині методу автоматично залишиться прив’язаним до екземпляра класу."
+    "ru": "{=white.this} внутри метода автоматически останется привязанным к экземпляру класса.",
+    "eng": "{=white.this} within the method will automatically remain bound to the class instance.",
+    "ua": "{=white.this} усередині методу автоматично залишиться прив’язаним до екземпляра класу."
   },
   "test04Variant2": {
     "ru": "Возникнет ошибка синтаксиса ещё на этапе компиляции скрипта.",
@@ -1040,14 +1040,14 @@
     "ua": "Виникне синтаксична помилка ще на етапі компіляції скрипта."
   },
   "test04Variant3": {
-    "ru": "**_~this~_** внутри метода всегда будет указывать на глобальный объект **window** во всех режимах выполнения.",
-    "eng": "**_~this~_** inside a method will always point to the global **window** object in all execution modes.",
-    "ua": "**_~this~_** усередині методу завжди вказуватиме на глобальний об’єкт **window** у всіх режимах виконання."
+    "ru": "{=white.this} внутри метода всегда будет указывать на глобальный объект **window** во всех режимах выполнения.",
+    "eng": "{=white.this} inside a method will always point to the global **window** object in all execution modes.",
+    "ua": "{=white.this} усередині методу завжди вказуватиме на глобальний об’єкт **window** у всіх режимах виконання."
   },
   "test04Variant4": {
-    "ru": "**_~this~_** внутри метода потеряет контекст и в строгом режиме станет равным **_~undefined~_**.",
-    "eng": "**_~this~_** inside a method will lose its context and, in strict mode, will become **_~undefined~_**.",
-    "ua": "**_~this~_** всередині методу втратить контекст і в строгому режимі стане рівним **_~undefined~_**."
+    "ru": "{=white.this} внутри метода потеряет контекст и в строгом режиме станет равным {=white.undefined}.",
+    "eng": "{=white.this} inside a method will lose its context and, in strict mode, will become {=white.undefined}.",
+    "ua": "{=white.this} всередині методу втратить контекст і в строгому режимі стане рівним {=white.undefined}."
   },
   "test04Variant1Answer": {
     "ru": "Неверно. При отделении метода от объекта метод теряет ссылку на свой исходный объект («потеря контекста»).",
@@ -1060,14 +1060,14 @@
     "ua": "Неправильно. Синтаксично передача методу як функції є цілком коректною, проблема проявиться лише під час виконання."
   },
   "test04Variant3Answer": {
-    "ru": "Неверно. Тела классов в JS всегда выполняются в строгом режиме (_strict mode_), поэтому при потере контекста **_~this~_** не становится ссылкой на глобальный объект.",
-    "eng": "Incorrect. Class bodies in JS always execute in strict mode, so when context is lost, **_~this~_** does not become a reference to the global object.",
-    "ua": "Неправильно. Тіла класів у JS завжди виконуються у строгому режимі (_strict mode_), тому при втраті контексту **_~this~_** не стає посиланням на глобальний об’єкт."
+    "ru": "Неверно. Тела классов в JS всегда выполняются в строгом режиме (_strict mode_), поэтому при потере контекста {=white.this} не становится ссылкой на глобальный объект.",
+    "eng": "Incorrect. Class bodies in JS always execute in strict mode, so when context is lost, {=white.this} does not become a reference to the global object.",
+    "ua": "Неправильно. Тіла класів у JS завжди виконуються у строгому режимі (_strict mode_), тому при втраті контексту {=white.this} не стає посиланням на глобальний об’єкт."
   },
   "test04Variant4Answer": {
-    "ru": "Верно! Поскольку классы работают в _strict mode_, при вызове метода как обычной функции значение **_~this~_** теряется и становится **_~undefined~_**, что приведет к исключению при попытке обратиться к свойствам через **_~this~_**.",
-    "eng": "Correct! As classes operate in _strict mode_, when a method is called as a regular function, the value of **_~this~_** is lost and becomes **_~undefined~_**, which will result in an exception when attempting to access properties via **_~this~_**.",
-    "ua": "Правильно! Оскільки класи працюють у _strict mode_, під час виклику методу як звичайної функції значення **_~this~_** втрачається і стає **_~undefined~_**, що призведе до винятку при спробі звернутися до властивостей через **_~this~_**."
+    "ru": "Верно! Поскольку классы работают в _strict mode_, при вызове метода как обычной функции значение {=white.this} теряется и становится {=white.undefined}, что приведет к исключению при попытке обратиться к свойствам через {=white.this}.",
+    "eng": "Correct! As classes operate in _strict mode_, when a method is called as a regular function, the value of {=white.this} is lost and becomes {=white.undefined}, which will result in an exception when attempting to access properties via {=white.this}.",
+    "ua": "Правильно! Оскільки класи працюють у _strict mode_, під час виклику методу як звичайної функції значення {=white.this} втрачається і стає {=white.undefined}, що призведе до винятку при спробі звернутися до властивостей через {=white.this}."
   },
   "test05Question": {
     "ru": "Где в современном синтаксисе JS разрешено объявлять публичные поля экземпляра класса?",
@@ -1080,9 +1080,9 @@
     "ua": "Безпосередньо в тілі класу (поза методами та конструктором)."
   },
   "test05Variant2": {
-    "ru": "Только внутри метода _constructor_ с обязательным указанием ключевого слова **_~this~_**.",
-    "eng": "Only within the _constructor_ method, with the **_~this~_** keyword required.",
-    "ua": "Тільки всередині методу _constructor_ з обов’язковим зазначенням ключового слова **_~this~_**."
+    "ru": "Только внутри метода _constructor_ с обязательным указанием ключевого слова {=white.this}.",
+    "eng": "Only within the _constructor_ method, with the {=white.this} keyword required.",
+    "ua": "Тільки всередині методу _constructor_ з обов’язковим зазначенням ключового слова {=white.this}."
   },
   "test05Variant3": {
     "ru": "Исключительно в прототипе класса после его полного объявления через точку.",
@@ -1195,13 +1195,13 @@
     "ua": "Лікується це двома способами. Перший — знімати з обліку руками: метод, який прибирає полотно з документа й викреслює екземпляр із реєстру. Він простий, але його треба не забути викликати. Другий — тримати в реєстрі слабкі посилання, і про нього нижче."
   },
   "classConstruct": {
-    "ru": "Почему так? У класса, как и у функции, объявленной через **~function~**, есть внутренний метод **[[Construct]]** — движок выполняет его, когда класс вызывают с **_~new~_**. А обычный вызов (**[[Call]]**) у класса движок не выполняет вовсе: сразу бросает **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^.",
-    "eng": "Why? A class, like a function declared with **~function~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **_~new~_**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.",
-    "ua": "Чому так? У класу, як і у функції, оголошеної через **~function~**, є внутрішній метод **[[Construct]]** — рушій виконує його, коли клас викликають із **_~new~_**. А звичайний виклик (**[[Call]]**) класу рушій не виконує взагалі: одразу кидає **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^."
+    "ru": "Почему так? У класса, как и у функции, объявленной через {=white.function}, есть внутренний метод **[[Construct]]** — движок выполняет его, когда класс вызывают с {=white.new}. А обычный вызов (**[[Call]]**) у класса движок не выполняет вовсе: сразу бросает **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^.",
+    "eng": "Why? A class, like a function declared with {=white.function}, has the internal method **[[Construct]]** — the engine carries it out when the class is called with {=white.new}. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.",
+    "ua": "Чому так? У класу, як і у функції, оголошеної через {=white.function}, є внутрішній метод **[[Construct]]** — рушій виконує його, коли клас викликають із {=white.new}. А звичайний виклик (**[[Call]]**) класу рушій не виконує взагалі: одразу кидає **_^^TypeError^^_** — ^^Class constructor User cannot be invoked without 'new'^^."
   },
   "superCreates": {
-    "ru": "![ico-20 pin] Почему **~super()~** — первым? Выполняя **[[Construct]]** наследника, движок не создаёт объект сам: этот шаг он поручает конструктору родителя, и происходит это внутри **~super()~**. Пока **~super()~** не вызван, объекта ещё нет — и обращение к **~this~** бросит **_^^ReferenceError^^_**.",
-    "eng": "![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching **~this~** throws a **_^^ReferenceError^^_**.",
-    "ua": "![ico-20 pin] Чому **~super()~** — першим? Виконуючи **[[Construct]]** нащадка, рушій не створює об’єкт сам: цей крок він доручає конструктору батька, і відбувається це всередині **~super()~**. Поки **~super()~** не викликано, об’єкта ще немає — і звернення до **~this~** кине **_^^ReferenceError^^_**."
+    "ru": "![ico-20 pin] Почему **~super()~** — первым? Выполняя **[[Construct]]** наследника, движок не создаёт объект сам: этот шаг он поручает конструктору родителя, и происходит это внутри **~super()~**. Пока **~super()~** не вызван, объекта ещё нет — и обращение к {=white.this} бросит **_^^ReferenceError^^_**.",
+    "eng": "![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching {=white.this} throws a **_^^ReferenceError^^_**.",
+    "ua": "![ico-20 pin] Чому **~super()~** — першим? Виконуючи **[[Construct]]** нащадка, рушій не створює об’єкт сам: цей крок він доручає конструктору батька, і відбувається це всередині **~super()~**. Поки **~super()~** не викликано, об’єкта ще немає — і звернення до {=white.this} кине **_^^ReferenceError^^_**."
   }
 }

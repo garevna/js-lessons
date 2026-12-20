@@ -80,11 +80,11 @@ __________________________________
 
 ## ![ico-25 icon] Intercepting new: the construct trap⟪Intercepting_new:_the_construct_trap⟫
 
-The **~construct~** trap fires when the proxy is called with **~new~**. It intercepts the internal **[[Construct]]** method — work the engine would otherwise do (the lesson ‘The JS inheritance model’). Now our code decides. The trap’s parameters:
+The **~construct~** trap fires when the proxy is called with **~_new_~**. It intercepts the internal **[[Construct]]** method — work the engine would otherwise do (the lesson ‘The JS inheritance model’). Now our code decides. The trap’s parameters:
 
 ![ico-20 green-ok] **~target~** — the function wrapped in the proxy;
-![ico-20 green-ok] **~args~** — an array of the arguments **~new~** was called with;
-![ico-20 green-ok] **~newTarget~** — whatever stood after **~new~**: usually the proxy itself.
+![ico-20 green-ok] **~args~** — an array of the arguments **~_new_~** was called with;
+![ico-20 green-ok] **~newTarget~** — whatever stood after **~_new_~**: usually the proxy itself.
 
 Here is a proxy that reports every new instance and passes the work on:
 
@@ -117,7 +117,7 @@ new User(Ann)
 ~~~
 
 ![ico-20 warn] the trap must return an object: a primitive gets a **~TypeError~** from the proxy — ^^'construct' on proxy: trap returned non-object^^;
-![ico-20 warn] a proxy gets **[[Construct]]** only from its target. Wrapped round an arrow function — or round a plain object, like our **~user~** from the start of the lesson — it cannot be called with **~new~**: there is a **~TypeError~**, and the trap never even fires.
+![ico-20 warn] a proxy gets **[[Construct]]** only from its target. Wrapped round an arrow function — or round a plain object, like our **~user~** from the start of the lesson — it cannot be called with **~_new_~**: there is a **~TypeError~**, and the trap never even fires.
 
 ___
 
@@ -125,7 +125,7 @@ ___
 
 Inside the trap the instance was made by **~Reflect.construct~**. The **~Reflect~** object gathers methods named like the proxy traps — **~get~**, **~set~**, **~deleteProperty~**, **~construct~** and the rest — and each hands the engine the work it would have done without the interception. That is why it is handy to call it inside a trap instead of redoing the engine’s work by hand.
 
-**~Reflect.construct(target, args, newTarget)~** is **~new target(...args)~**, except that the arguments come as an array, and the optional third parameter says whose **~prototype~** the new object gets:
+**~Reflect.construct(target, args, newTarget)~** is **~new target(...args)~**, except that the arguments come as an array, and the optional third parameter says whose **~_prototype_~** the new object gets:
 
 ◘◘![ico-25 cap] **2**◘◘
 
@@ -160,7 +160,7 @@ A function without **[[Construct]]** is refused by **~Reflect.construct~**: ^^Ty
 
 ___
 
-And here is the kind of thing **~construct~** is written for in practice — a singleton: a class that can have only one instance. However many times **~new~** is called, the same object comes back:
+And here is the kind of thing **~construct~** is written for in practice — a singleton: a class that can have only one instance. However many times **~_new_~** is called, the same object comes back:
 
 ◘◘![ico-25 cap] **3**◘◘
 
@@ -178,7 +178,7 @@ const Config = new Proxy(class Config {}, {
 < true
 ~~~
 
-**~this~** inside a trap is the handler object itself, so the instance that has been made is kept right in it.
+~_this_~ inside a trap is the handler object itself, so the instance that has been made is kept right in it.
 
 __________________________________
 

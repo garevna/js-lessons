@@ -5,8 +5,8 @@
     "ua": "Стрілкові функції"
   },
   "p3": {
-    "ru": "В сигнатуре стрелочной функции нет слова **_~function~_**:",
-    "eng": "In the signature of an arrow function, there's no word **_~function~_**:",
+    "ru": "В сигнатуре стрелочной функции нет слова {=white.function}:",
+    "eng": "In the signature of an arrow function, there's no word {=white.function}:",
     "ua": "У сигнатурі стрілкової функції немає слова **~⟦f20⟧~**"
   },
   "p4": {

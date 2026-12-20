@@ -60,8 +60,8 @@ if (!!{{common.expression}}) {
 {{p16}}
 
 | {{p51}}       | {{p17}}   |
-| **~true~**    | <span class="first-expression">{{p48}} 1</span> |
-| **~false~**   | <span class="second-expression">{{p48}} 2</span> |
+| {=white.true}    | <span class="first-expression">{{p48}} 1</span> |
+| {=white.false}   | <span class="second-expression">{{p48}} 2</span> |
 
 ^^^[{{common.note}}]
 
@@ -115,8 +115,8 @@ _________________________________________________________________
 {{p29}}
 
 | <span class="condition-expression">{{common.condition}}</span> |  {{p30}}                                                       |
-| **~true~**                                                     | <span class="first-expression">{{common.expression}} 1</span>  |
-| **~false~**                                                    | <span class="second-expression">{{common.expression}} 2</span> |
+| {=white.true}                                                     | <span class="first-expression">{{common.expression}} 1</span>  |
+| {=white.false}                                                    | <span class="second-expression">{{common.expression}} 2</span> |
 
 {{p31}}
 

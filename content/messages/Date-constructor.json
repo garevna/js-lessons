@@ -10,9 +10,9 @@
     "ua": "△△не змінює дату△△"
   },
   "intro_1": {
-    "ru": "Дата и время в JavaScript — это объект. Создаёт его встроенный конструктор **_Date_**. А внутри такой объект хранит всего одно число: сколько миллисекунд прошло с полуночи 1 января 1970 года по **UTC** — всемирному времени, от которого отсчитываются все часовые пояса (Киев зимой живёт по UTC+2). Год, месяц, часы, день недели — всё это движок высчитывает из этого числа, когда вы вызываете методы.",
-    "eng": "Date and time in JavaScript are an object. It is created by the built-in constructor **_Date_**. Inside, such an object keeps just one number: how many milliseconds have passed since midnight on 1 January 1970 in **UTC** — the world time all time zones are counted from (in winter Kyiv lives on UTC+2). The year, month, hours, day of the week — the engine works all of these out from that number when you call methods.",
-    "ua": "Дата й час у JavaScript — це об’єкт. Створює його вбудований конструктор **_Date_**. А всередині такий об’єкт зберігає лише одне число: скільки мілісекунд минуло від опівночі 1 січня 1970 року за **UTC** — всесвітнім часом, від якого відлічуються всі часові пояси (Київ узимку живе за UTC+2). Рік, місяць, години, день тижня — усе це рушій обчислює з цього числа, коли ви викликаєте методи."
+    "ru": "Дата и время в JavaScript — это объект. Создаёт его встроенный конструктор {=black.Date}. А внутри такой объект хранит всего одно число: сколько миллисекунд прошло с полуночи 1 января 1970 года по **UTC** — всемирному времени, от которого отсчитываются все часовые пояса (Киев зимой живёт по UTC+2). Год, месяц, часы, день недели — всё это движок высчитывает из этого числа, когда вы вызываете методы.",
+    "eng": "Date and time in JavaScript are an object. It is created by the built-in constructor {=black.Date}. Inside, such an object keeps just one number: how many milliseconds have passed since midnight on 1 January 1970 in **UTC** — the world time all time zones are counted from (in winter Kyiv lives on UTC+2). The year, month, hours, day of the week — the engine works all of these out from that number when you call methods.",
+    "ua": "Дата й час у JavaScript — це об’єкт. Створює його вбудований конструктор {=black.Date}. А всередині такий об’єкт зберігає лише одне число: скільки мілісекунд минуло від опівночі 1 січня 1970 року за **UTC** — всесвітнім часом, від якого відлічуються всі часові пояси (Київ узимку живе за UTC+2). Рік, місяць, години, день тижня — усе це рушій обчислює з цього числа, коли ви викликаєте методи."
   },
   "intro_2": {
     "ru": "Даты — легендарный источник багов: месяцы с нуля, часовые пояса, 32 января… Разберём все грабли по очереди, чтобы вы их обходили, а не коллекционировали.",
@@ -20,9 +20,9 @@
     "ua": "Дати — легендарне джерело багів: місяці з нуля, часові пояси, 32 січня… Розберемо всі граблі по черзі, щоб ви їх обходили, а не колекціонували."
   },
   "new_1": {
-    "ru": "Конструктор **~Date~** вызывают со словом **~new~**. Оно говорит движку: создай новый объект с помощью этого конструктора. Как именно **~new~** это делает, разберём в уроке [Фабричные методы](fabric), а пока достаточно знать: **~new Date(...)~** возвращает объект даты.",
-    "eng": "The constructor **~Date~** is called with the word **~new~**. It tells the engine: create a new object with this constructor. How exactly **~new~** does it, we’ll see in the lesson [Factory methods](fabric); for now it’s enough to know that **~new Date(...)~** returns a date object.",
-    "ua": "Конструктор **~Date~** викликають зі словом **~new~**. Воно каже рушію: створи новий об’єкт за допомогою цього конструктора. Як саме **~new~** це робить, розберемо в уроці [Фабричні методи](fabric), а поки досить знати: **~new Date(...)~** повертає об’єкт дати."
+    "ru": "Конструктор {=white.Date} вызывают со словом {=white.new}. Оно говорит движку: создай новый объект с помощью этого конструктора. Как именно {=white.new} это делает, разберём в уроке [Фабричные методы](fabric), а пока достаточно знать: **~new Date(...)~** возвращает объект даты.",
+    "eng": "The constructor {=white.Date} is called with the word {=white.new}. It tells the engine: create a new object with this constructor. How exactly {=white.new} does it, we’ll see in the lesson [Factory methods](fabric); for now it’s enough to know that **~new Date(...)~** returns a date object.",
+    "ua": "Конструктор {=white.Date} викликають зі словом {=white.new}. Воно каже рушію: створи новий об’єкт за допомогою цього конструктора. Як саме {=white.new} це робить, розберемо в уроці [Фабричні методи](fabric), а поки досить знати: **~new Date(...)~** повертає об’єкт дати."
   },
   "new_2": {
     "ru": "Без аргументов движок создаёт дату с текущим моментом — тем, когда выполнилась эта строка, с точностью до миллисекунды.",
@@ -35,9 +35,9 @@
     "ua": "^^У вашій консолі будуть ваші дата, час і часовий пояс: консоль показує дату за годинником вашого комп’ютера.^^"
   },
   "new_4": {
-    "ru": "![ico-20 warn] Без **~new~** конструктор **~Date~** ведёт себя иначе: объект не создаёт, а возвращает текущую дату строкой. У строки методов даты нет, так что **~new~** не забываем.",
-    "eng": "![ico-20 warn] Without **~new~**, the constructor **~Date~** behaves differently: it creates no object and returns the current date as a string. A string has no date methods, so don’t forget **~new~**.",
-    "ua": "![ico-20 warn] Без **~new~** конструктор **~Date~** поводиться інакше: об’єкт не створює, а повертає поточну дату рядком. У рядка методів дати немає, тож **~new~** не забуваємо."
+    "ru": "![ico-20 warn] Без {=white.new} конструктор {=white.Date} ведёт себя иначе: объект не создаёт, а возвращает текущую дату строкой. У строки методов даты нет, так что {=white.new} не забываем.",
+    "eng": "![ico-20 warn] Without {=white.new}, the constructor {=white.Date} behaves differently: it creates no object and returns the current date as a string. A string has no date methods, so don’t forget {=white.new}.",
+    "ua": "![ico-20 warn] Без {=white.new} конструктор {=white.Date} поводиться інакше: об’єкт не створює, а повертає поточну дату рядком. У рядка методів дати немає, тож {=white.new} не забуваємо."
   },
   "parts_1": {
     "ru": "Можно передать части даты числами: год, месяц, день, часы, минуты, секунды и миллисекунды. Нужны хотя бы год и месяц, остальное по умолчанию — **~1~** для дня и **~0~** для всего прочего.",
@@ -240,14 +240,14 @@
     "ua": "А ось лічильник днів до дня народження. Він переносить обрану дату в цей рік (а якщо день народження вже минув — у наступний), віднімає сьогоднішню дату й ділить різницю на добу."
   },
   "inv_1": {
-    "ru": "Если движок не понял, какую дату от него хотят, ошибки не будет. Будет «битая» дата: внутри у неё вместо числа **~NaN~**, и все её методы возвращают **~NaN~**.",
-    "eng": "If the engine can’t understand which date you want, there will be no error. There will be a “broken” date: it holds **~NaN~** instead of a number, and all its methods return **~NaN~**.",
-    "ua": "Якщо рушій не зрозумів, яку дату від нього хочуть, помилки не буде. Буде «бита» дата: усередині в неї замість числа **~NaN~**, і всі її методи повертають **~NaN~**."
+    "ru": "Если движок не понял, какую дату от него хотят, ошибки не будет. Будет «битая» дата: внутри у неё вместо числа {=white.NaN}, и все её методы возвращают {=white.NaN}.",
+    "eng": "If the engine can’t understand which date you want, there will be no error. There will be a “broken” date: it holds {=white.NaN} instead of a number, and all its methods return {=white.NaN}.",
+    "ua": "Якщо рушій не зрозумів, яку дату від нього хочуть, помилки не буде. Буде «бита» дата: усередині в неї замість числа {=white.NaN}, і всі її методи повертають {=white.NaN}."
   },
   "inv_2": {
-    "ru": "Проверяют дату через **~isNaN(date.getTime())~**. Сравнение с **~NaN~** не поможет: **~NaN~** не равен даже самому себе.",
-    "eng": "A date is checked with **~isNaN(date.getTime())~**. Comparing with **~NaN~** won’t help: **~NaN~** is not equal even to itself.",
-    "ua": "Дату перевіряють через **~isNaN(date.getTime())~**. Порівняння з **~NaN~** не допоможе: **~NaN~** не дорівнює навіть самому собі."
+    "ru": "Проверяют дату через **~isNaN(date.getTime())~**. Сравнение с {=white.NaN} не поможет: {=white.NaN} не равен даже самому себе.",
+    "eng": "A date is checked with **~isNaN(date.getTime())~**. Comparing with {=white.NaN} won’t help: {=white.NaN} is not equal even to itself.",
+    "ua": "Дату перевіряють через **~isNaN(date.getTime())~**. Порівняння з {=white.NaN} не допоможе: {=white.NaN} не дорівнює навіть самому собі."
   },
   "g_str": {
     "ru": "Дата строкой",
@@ -290,9 +290,9 @@
     "ua": "Забігаючи наперед: Temporal"
   },
   "temporal": {
-    "ru": "Объект **~Date~** появился в 1995 году и с тех пор почти не менялся, со всеми своими странностями. Ему на смену готовится новый встроенный объект **~Temporal~**: месяцы там с единицы, часовые пояса явные, а даты не меняются на месте. Он уже появляется в браузерах, но пока не во всех, так что **~Date~** вам ещё долго пригодится.",
-    "eng": "The **~Date~** object appeared in 1995 and has hardly changed since, quirks and all. A new built-in object, **~Temporal~**, is coming to replace it: months there start at one, time zones are explicit, and dates don’t change in place. It is already appearing in browsers, but not in all of them yet, so **~Date~** will serve you for a long time still.",
-    "ua": "Об’єкт **~Date~** з’явився 1995 року і відтоді майже не змінювався, з усіма своїми дивацтвами. Йому на зміну готується новий вбудований об’єкт **~Temporal~**: місяці там з одиниці, часові пояси явні, а дати не змінюються на місці. Він уже з’являється в браузерах, але поки не в усіх, тож **~Date~** вам ще довго знадобиться."
+    "ru": "Объект {=white.Date} появился в 1995 году и с тех пор почти не менялся, со всеми своими странностями. Ему на смену готовится новый встроенный объект **~Temporal~**: месяцы там с единицы, часовые пояса явные, а даты не меняются на месте. Он уже появляется в браузерах, но пока не во всех, так что {=white.Date} вам ещё долго пригодится.",
+    "eng": "The {=white.Date} object appeared in 1995 and has hardly changed since, quirks and all. A new built-in object, **~Temporal~**, is coming to replace it: months there start at one, time zones are explicit, and dates don’t change in place. It is already appearing in browsers, but not in all of them yet, so {=white.Date} will serve you for a long time still.",
+    "ua": "Об’єкт {=white.Date} з’явився 1995 року і відтоді майже не змінювався, з усіма своїми дивацтвами. Йому на зміну готується новий вбудований об’єкт **~Temporal~**: місяці там з одиниці, часові пояси явні, а дати не змінюються на місці. Він уже з’являється в браузерах, але поки не в усіх, тож {=white.Date} вам ще довго знадобиться."
   },
   "sheet": {
     "ru": "Шпаргалка",
@@ -340,9 +340,9 @@
     "ua": "3"
   },
   "test01Variant1Answer": {
-    "ru": "Неверно. Март — третий месяц для людей, а для **~Date~** месяцы считаются с нуля.",
-    "eng": "Incorrect. March is the third month for people, but **~Date~** counts months from zero.",
-    "ua": "Неправильно. Березень — третій місяць для людей, а для **~Date~** місяці рахуються з нуля."
+    "ru": "Неверно. Март — третий месяц для людей, а для {=white.Date} месяцы считаются с нуля.",
+    "eng": "Incorrect. March is the third month for people, but {=white.Date} counts months from zero.",
+    "ua": "Неправильно. Березень — третій місяць для людей, а для {=white.Date} місяці рахуються з нуля."
   },
   "test01Variant2": {
     "ru": "2",
@@ -520,9 +520,9 @@
     "ua": "object"
   },
   "test05Variant1Answer": {
-    "ru": "Неверно. Объект получился бы с **~new~**. Без него **~Date()~** возвращает строку.",
-    "eng": "Incorrect. You’d get an object with **~new~**. Without it, **~Date()~** returns a string.",
-    "ua": "Неправильно. Об’єкт вийшов би з **~new~**. Без нього **~Date()~** повертає рядок."
+    "ru": "Неверно. Объект получился бы с {=white.new}. Без него **~Date()~** возвращает строку.",
+    "eng": "Incorrect. You’d get an object with {=white.new}. Without it, **~Date()~** returns a string.",
+    "ua": "Неправильно. Об’єкт вийшов би з {=white.new}. Без нього **~Date()~** повертає рядок."
   },
   "test05Variant2": {
     "ru": "string",
@@ -530,9 +530,9 @@
     "ua": "string"
   },
   "test05Variant2Answer": {
-    "ru": "Верно! Без **~new~** движок не создаёт объект, а возвращает текущую дату строкой.",
-    "eng": "That’s right! Without **~new~** the engine creates no object and returns the current date as a string.",
-    "ua": "Правильно! Без **~new~** рушій не створює об’єкт, а повертає поточну дату рядком."
+    "ru": "Верно! Без {=white.new} движок не создаёт объект, а возвращает текущую дату строкой.",
+    "eng": "That’s right! Without {=white.new} the engine creates no object and returns the current date as a string.",
+    "ua": "Правильно! Без {=white.new} рушій не створює об’єкт, а повертає поточну дату рядком."
   },
   "test05Variant3": {
     "ru": "function",
@@ -540,9 +540,9 @@
     "ua": "function"
   },
   "test05Variant3Answer": {
-    "ru": "Неверно. Функция — это сам **~Date~**. А здесь его вызвали, и **~typeof~** смотрит на результат.",
-    "eng": "Incorrect. **~Date~** itself is a function. Here it was called, and **~typeof~** looks at the result.",
-    "ua": "Неправильно. Функція — це сам **~Date~**. А тут його викликали, і **~typeof~** дивиться на результат."
+    "ru": "Неверно. Функция — это сам {=white.Date}. А здесь его вызвали, и {=white.typeof} смотрит на результат.",
+    "eng": "Incorrect. {=white.Date} itself is a function. Here it was called, and {=white.typeof} looks at the result.",
+    "ua": "Неправильно. Функція — це сам {=white.Date}. А тут його викликали, і {=white.typeof} дивиться на результат."
   },
   "test05Variant4": {
     "ru": "date",
@@ -665,9 +665,9 @@
     "ua": "false true"
   },
   "test08Variant2Answer": {
-    "ru": "Верно! Объекты разные, поэтому **~a === b~** — **~false~**. А числа внутри одинаковые.",
-    "eng": "That’s right! The objects are different, so **~a === b~** is **~false~**. But the numbers inside are the same.",
-    "ua": "Правильно! Об’єкти різні, тому **~a === b~** — **~false~**. А числа всередині однакові."
+    "ru": "Верно! Объекты разные, поэтому **~a === b~** — {=white.false}. А числа внутри одинаковые.",
+    "eng": "That’s right! The objects are different, so **~a === b~** is {=white.false}. But the numbers inside are the same.",
+    "ua": "Правильно! Об’єкти різні, тому **~a === b~** — {=white.false}. А числа всередині однакові."
   },
   "test08Variant3": {
     "ru": "false false",
@@ -730,9 +730,9 @@
     "ua": "рік — усі чотири цифри"
   },
   "quest03Task": {
-    "ru": "Функция **~isWeekend~** должна отвечать **~true~** для субботы и воскресенья. Субботу она узнаёт, а воскресенье — нет.",
-    "eng": "The function **~isWeekend~** should answer **~true~** for Saturday and Sunday. It recognises Saturday, but not Sunday.",
-    "ua": "Функція **~isWeekend~** має відповідати **~true~** для суботи й неділі. Суботу вона впізнає, а неділю — ні."
+    "ru": "Функция **~isWeekend~** должна отвечать {=white.true} для субботы и воскресенья. Субботу она узнаёт, а воскресенье — нет.",
+    "eng": "The function **~isWeekend~** should answer {=white.true} for Saturday and Sunday. It recognises Saturday, but not Sunday.",
+    "ua": "Функція **~isWeekend~** має відповідати {=white.true} для суботи й неділі. Суботу вона впізнає, а неділю — ні."
   },
   "quest03Check1": {
     "ru": "воскресенье — выходной",

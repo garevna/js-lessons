@@ -170,7 +170,7 @@ ___
 
 ◇◇ES6 (2015)◇◇
 
-When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **~true~** or **~false~**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.
+When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **_~true~_** or **_~false~_**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.
 As with **~indexOf~**, case matters.
 
 ~~~demo
@@ -190,7 +190,7 @@ ___
 
 ◇◇ES6 (2015)◇◇
 
-They check what a string starts and ends with. The answer is **~true~** or **~false~**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”
+They check what a string starts and ends with. The answer is **_~true~_** or **_~false~_**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”
 
 ~~~demo
 > var url = 'https://js-lessons.pp.ua'
@@ -209,7 +209,7 @@ ___
 
 ### ![ico-20 icon] charAt • at⟪charAt_•_at⟫
 
-**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give **~undefined~**, and **~charAt~** gives an empty string.
+**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give ~_undefined_~, and **~charAt~** gives an empty string.
 
 **~at~** is the new kid ◇◇ES2022◇◇ and does what brackets can’t: negative indexes. **~at(-1)~** is the last character. Farewell, **~str[str.length - 1]~**, you stayed with us too long.
 
@@ -594,16 +594,16 @@ console.log('abc'.charAt(5) === 'abc'[5])
 ~~~
 
 - true
-= Incorrect. Beyond the end of the string **~charAt~** returns an empty string, and brackets return **~undefined~**. Strictly, they are not equal.
+= Incorrect. Beyond the end of the string **~charAt~** returns an empty string, and brackets return ~_undefined_~. Strictly, they are not equal.
 
 + false
-= That’s right! On the left is **~''~**, on the right **~undefined~**. The types differ, so strict comparison gives **~false~**.
+= That’s right! On the left is **~''~**, on the right ~_undefined_~. The types differ, so strict comparison gives **_~false~_**.
 
 - TypeError
-= Incorrect. Going past the end of a string is not an error. The engine just returns an empty string or **~undefined~**.
+= Incorrect. Going past the end of a string is not an error. The engine just returns an empty string or ~_undefined_~.
 
 - undefined
-= Incorrect. The comparison **~===~** always returns **~true~** or **~false~**, never **~undefined~**.
+= Incorrect. The comparison **~===~** always returns **_~true~_** or **_~false~_**, never ~_undefined_~.
 
 ? What will the console print?
 
@@ -618,7 +618,7 @@ console.log('JavaScript'.includes('script'))
 = That’s right! **~includes~** is case-sensitive: **~S~** and **~s~** are different characters.
 
 - 4
-= Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** only answers **~true~** or **~false~**.
+= Incorrect. **~indexOf~** would return an index, and even then **~-1~**. **~includes~** only answers **_~true~_** or **_~false~_**.
 
 - -1
 = Incorrect. **~-1~** is what **~indexOf~** answers. **~includes~** returns a boolean.

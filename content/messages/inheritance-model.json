@@ -700,9 +700,9 @@
     "ua": "А якщо {=white.new} забути, движок виконає {=white.Call} — звичайний виклик. Нового об’єкта він не створить, {=white.this} вкаже на глобальний об’єкт, і властивість піде туди, а функція поверне {=white.undefined}:"
   },
   "see_later": {
-    "ru": "Далее в курсе мы встретим функции, у которых {=white.Construct} нет: вызвать их с {=white.new} нельзя, это закончится **~TypeError~**. И такие, у которых, наоборот, обычный вызов запрещён: их вызывают только с {=white.new}. О каждой — в своём уроке.",
-    "eng": "Further on in the course we shall meet functions that have no {=white.Construct}: they cannot be called with {=white.new}, and trying ends in a **~TypeError~**. And others for which, the other way round, an ordinary call is forbidden: they are called with {=white.new} only. Each of them in its own lesson.",
-    "ua": "Далі за курсом ми зустрінемо функції, у яких {=white.Construct} немає: викликати їх з {=white.new} не можна, це закінчиться **~TypeError~**. І такі, у яких, навпаки, звичайний виклик заборонено: їх викликають лише з {=white.new}. Про кожну — у своєму уроці."
+    "ru": "Далее в курсе мы встретим функции, у которых {=white.Construct} нет: вызвать их с {=white.new} нельзя, это закончится {=white.TypeError}. И такие, у которых, наоборот, обычный вызов запрещён: их вызывают только с {=white.new}. О каждой — в своём уроке.",
+    "eng": "Further on in the course we shall meet functions that have no {=white.Construct}: they cannot be called with {=white.new}, and trying ends in a {=white.TypeError}. And others for which, the other way round, an ordinary call is forbidden: they are called with {=white.new} only. Each of them in its own lesson.",
+    "ua": "Далі за курсом ми зустрінемо функції, у яких {=white.Construct} немає: викликати їх з {=white.new} не можна, це закінчиться {=white.TypeError}. І такі, у яких, навпаки, звичайний виклик заборонено: їх викликають лише з {=white.new}. Про кожну — у своєму уроці."
   },
   "constructExpression": {
     "ru": "**~new User('Ann')~** — это **выражение**. Чтобы получить его значение, движок выполняет последовательность действий: большую часть — сам, одну — поручает нашей функции:",

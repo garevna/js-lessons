@@ -245,9 +245,9 @@
     "ua": "-1"
   },
   "test02Variant3Answer": {
-    "ru": "Неверно. **~-1~** вернул бы **~indexOf~**. **~includes~** отвечает **~true~** или **~false~**.",
-    "eng": "Incorrect. **~indexOf~** would return **~-1~**. **~includes~** answers **~true~** or **~false~**.",
-    "ua": "Неправильно. **~-1~** повернув би **~indexOf~**. **~includes~** відповідає **~true~** або **~false~**."
+    "ru": "Неверно. **~-1~** вернул бы **~indexOf~**. **~includes~** отвечает {=white.true} или {=white.false}.",
+    "eng": "Incorrect. **~indexOf~** would return **~-1~**. **~includes~** answers {=white.true} or {=white.false}.",
+    "ua": "Неправильно. **~-1~** повернув би **~indexOf~**. **~includes~** відповідає {=white.true} або {=white.false}."
   },
   "test02Variant4": {
     "ru": "0",
@@ -255,9 +255,9 @@
     "ua": "0"
   },
   "test02Variant4Answer": {
-    "ru": "Неверно. Индекс вернул бы **~indexOf~**, а **~includes~** отвечает **~true~** или **~false~**.",
-    "eng": "Incorrect. **~indexOf~** would return an index; **~includes~** answers **~true~** or **~false~**.",
-    "ua": "Неправильно. Індекс повернув би **~indexOf~**, а **~includes~** відповідає **~true~** або **~false~**."
+    "ru": "Неверно. Индекс вернул бы **~indexOf~**, а **~includes~** отвечает {=white.true} или {=white.false}.",
+    "eng": "Incorrect. **~indexOf~** would return an index; **~includes~** answers {=white.true} or {=white.false}.",
+    "ua": "Неправильно. Індекс повернув би **~indexOf~**, а **~includes~** відповідає {=white.true} або {=white.false}."
   },
   "test03Question": {
     "ru": "Почему в атаке тег **~img~** с **~onerror~**, а не **~&lt;script>~**?",
