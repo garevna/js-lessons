@@ -80,7 +80,7 @@ class User {
 }
 ~~~
 
-![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without **~_new_~** you get a **_^^TypeError^^_**.
+![ico-20 pin] A class is called only with **~_new_~**. It is a function - but not one that can simply be called: without **~_new_~** you get a **_^^TypeError^^_**.
 
 Why? A class, like a function declared with **~_function_~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **~_new_~**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.
 
