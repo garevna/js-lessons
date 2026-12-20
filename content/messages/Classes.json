@@ -75,9 +75,9 @@
     "ua": "працює: функція спливає"
   },
   "rule_new": {
-    "ru": "![ico-20 pin] **Класс вызывается только через ~new~.** Это функция — но не та, которую можно просто позвать: без {=white.new} будет **_^^TypeError^^_**.",
-    "eng": "![ico-20 pin] **A class is called only with ~new~.** It is a function - but not one that can simply be called: without {=white.new} you get a **_^^TypeError^^_**.",
-    "ua": "![ico-20 pin] **Клас викликається лише через ~new~.** Це функція — але не та, яку можна просто покликати: без {=white.new} буде **_^^TypeError^^_**."
+    "ru": "![ico-20 pin] Класс вызывается только через {=white.new}. Это функция — но не та, которую можно просто позвать: без {=white.new} будет **_^^TypeError^^_**.",
+    "eng": "![ico-20 pin] A class is called only with {=white.new}. It is a function - but not one that can simply be called: without {=white.new} you get a **_^^TypeError^^_**.",
+    "ua": "![ico-20 pin] Клас викликається лише через {=white.new}. Це функція — але не та, яку можна просто покликати: без {=white.new} буде **_^^TypeError^^_**."
   },
   "rule_strict": {
     "ru": "![ico-20 pin] **Тело класса всегда выполняется в строгом режиме** — директиву ~'use strict'~ писать не нужно, она действует сама. Отсюда и поведение {=white.this} при потере контекста, к которому мы ещё вернёмся.",
