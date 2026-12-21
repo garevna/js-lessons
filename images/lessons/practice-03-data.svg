@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 798" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Three arrays as card boxes: posts, comments and users. The post 7891451 has two comments; each comment keeps only the number of its author, and the name is found in users by that number. The result is an array of two objects with the authors Georg and Stephan</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="798" fill="url(#bg)" />
+  <rect width="1200" height="798" fill="url(#grid)" />
+  <rect x="24" y="24" width="320" height="48" rx="8" fill="#67e8f9" fill-opacity="0.18" stroke="#67e8f9" stroke-width="2" />
+  <text x="184.0" y="57" class="mono" text-anchor="middle" style="font-size:26px;fill:#67e8f9;font-weight:700" xml:space="preserve">posts</text>
+  <rect x="440" y="24" width="360" height="48" rx="8" fill="#facc15" fill-opacity="0.18" stroke="#facc15" stroke-width="2" />
+  <text x="620.0" y="57" class="mono" text-anchor="middle" style="font-size:26px;fill:#facc15;font-weight:700" xml:space="preserve">comments</text>
+  <rect x="880" y="24" width="296" height="48" rx="8" fill="#4ade80" fill-opacity="0.18" stroke="#4ade80" stroke-width="2" />
+  <text x="1028.0" y="57" class="mono" text-anchor="middle" style="font-size:26px;fill:#4ade80;font-weight:700" xml:space="preserve">users</text>
+  <g>
+  <rect x="24" y="96" width="320" height="80" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="40" y="134" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891451</tspan></text>
+  <text x="40" y="164" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">14587</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="24" y="192" width="320" height="80" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="40" y="230" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891452</tspan></text>
+  <text x="40" y="260" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">28419</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="24" y="288" width="320" height="80" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="40" y="326" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891453</tspan></text>
+  <text x="40" y="356" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">28419</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="24" y="384" width="320" height="80" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="40" y="422" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891454</tspan></text>
+  <text x="40" y="452" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">14587</tspan></text>
+  </g>
+  <g>
+  <rect x="440" y="96" width="360" height="110" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="456" y="134" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891451</tspan></text>
+  <text x="456" y="164" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">28419</tspan></text>
+  <text x="456" y="194" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan></text>
+  </g>
+  <g>
+  <rect x="440" y="222" width="360" height="110" rx="8" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="456" y="260" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891451</tspan></text>
+  <text x="456" y="290" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">41457</tspan></text>
+  <text x="456" y="320" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="440" y="348" width="360" height="110" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="456" y="386" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891452</tspan></text>
+  <text x="456" y="416" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">41457</tspan></text>
+  <text x="456" y="446" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="440" y="474" width="360" height="110" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="456" y="512" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">7891452</tspan></text>
+  <text x="456" y="542" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">14587</tspan></text>
+  <text x="456" y="572" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan></text>
+  </g>
+  <g opacity="0.4">
+  <rect x="880" y="96" width="296" height="80" rx="8" fill="#0f1d36" stroke="#334a6e" stroke-width="2" />
+  <text x="896" y="134" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">userId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">14587</tspan></text>
+  <text x="896" y="164" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">name</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'Ivan'</tspan></text>
+  </g>
+  <g>
+  <rect x="880" y="192" width="296" height="80" rx="8" fill="#0f1d36" stroke="#4ade80" stroke-width="3" />
+  <text x="896" y="230" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">userId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">28419</tspan></text>
+  <text x="896" y="260" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">name</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'Georg'</tspan></text>
+  </g>
+  <g>
+  <rect x="880" y="288" width="296" height="80" rx="8" fill="#0f1d36" stroke="#4ade80" stroke-width="3" />
+  <text x="896" y="326" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">userId</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#facc15">41457</tspan></text>
+  <text x="896" y="356" class="mono" text-anchor="start" style="font-size:20px" xml:space="preserve"><tspan fill="#e2e8f0">name</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'Stephan'</tspan></text>
+  </g>
+  <path d="M 348 136.0 C 392 136.0, 388 151.0, 432 151.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M 348 136.0 C 392 136.0, 388 277.0, 432 277.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M 804 157 C 840 157, 836 232.0, 872 232.0" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M 804 283 C 840 283, 836 328.0, 872 328.0" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="1028.0" y="414.0" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8" xml:space="preserve">a comment keeps only</text>
+  <text x="1028.0" y="440.0" class="sans" text-anchor="middle" style="font-size:20px;fill:#94a3b8" xml:space="preserve">the author’s number</text>
+  <rect x="24" y="624" width="1152" height="150" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="48" y="666" class="mono" text-anchor="start" style="font-size:22px" xml:space="preserve"><tspan fill="#e2e8f0">getCurrentPostComments</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#facc15">7891451</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <text x="1152" y="666" class="sans" text-anchor="end" style="font-size:20px;fill:#94a3b8" xml:space="preserve">the result</text>
+  <text x="48" y="708" class="mono" text-anchor="start" style="font-size:22px" xml:space="preserve"><tspan fill="#e2e8f0">[</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">{</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'Georg'</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">}</tspan><tspan fill="#e2e8f0">,</tspan></text>
+  <text x="48" y="744" class="mono" text-anchor="start" style="font-size:22px" xml:space="preserve"><tspan fill="#e2e8f0">  </tspan><tspan fill="#e2e8f0">{</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'Stephan'</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#5eead4">'…'</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">}</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">]</tspan></text>
+</svg>

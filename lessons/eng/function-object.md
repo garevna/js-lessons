@@ -14,6 +14,8 @@ ___
 
 Since a function is an object, it has properties. The engine fills in two of them itself when it creates the function: **~name~**, the function’s name, and **~length~**, how many parameters are written in its round brackets.
 
+◘◘![ico-25 cap] **1**◘◘
+
 ~~~js
 function greet (name, greeting) {
   return greeting + ', ' + name + '!'
@@ -37,6 +39,8 @@ ___
 
 Like any object, a function can be given a property of its own. Let **~greet~** count how many times it has been called:
 
+◘◘![ico-25 cap] **2**◘◘
+
 ~~~js
 function greet (name) {
   if (!greet.calls) greet.calls = 0
@@ -57,6 +61,8 @@ function greet (name) {
 Let’s read the second line of the body the way the engine reads it. **~greet.calls~**: the engine finds the variable **~greet~** — it holds a reference to our function object. In that object it looks for the property **~calls~**. On the first call it isn’t there, and the engine gets ~_undefined_~. **~!undefined~** is **_~true~_**, so the engine runs **~greet.calls = 0~** and creates the property. The third line, **~greet.calls++~**, adds one to it. On the second call the property is already there, and the count goes on.
 
 Why not count in a variable inside the function? Because such a variable lives only while the function is running. The next call starts from a clean sheet — the count is lost. A property, though, sits in the function object itself and doesn’t go anywhere. So a function can collect the results of its work in a property:
+
+◘◘![ico-25 cap] **3**◘◘
 
 ~~~js
 function factorial (num) {
@@ -85,6 +91,8 @@ ___
 
 When we call a function, the engine puts everything we passed in the brackets into the ~_arguments_~ object: the first argument at index **~0~**, the second at index **~1~**, and so on. And into its **~length~** property it writes how many arguments came. So a function can take any number of arguments, even if it has no parameters at all:
 
+◘◘![ico-25 cap] **4**◘◘
+
 ~~~js
 function sum () {
   var total = 0
@@ -104,6 +112,8 @@ function sum () {
 
 Don’t mix up the two **~length~**s. **~pair.length~** is how many parameters are written in the function’s declaration. **~arguments.length~** is how many arguments were passed in this call.
 
+◘◘![ico-25 cap] **5**◘◘
+
 ~~~js
 function pair (a, b) {
   return arguments.length
@@ -121,6 +131,8 @@ function pair (a, b) {
 
 ![ico-20 warn] ~_arguments_~ only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets ~_undefined_~ — and ~_undefined_~ can’t be called:
 
+◘◘![ico-25 cap] **6**◘◘
+
 ~~~js
 function last () {
   return arguments.pop()
@@ -133,6 +145,8 @@ function last () {
 ~~~
 
 The method **~Array.from~** ◇◇ES6 (2015)◇◇ makes a real array out of it: it takes an array-like object and returns a new array with the same elements.
+
+◘◘![ico-25 cap] **7**◘◘
 
 ~~~js
 function last () {
@@ -161,6 +175,8 @@ And everything the crew brings along — the medicine case, the tools, the skill
 
 A function can find out its address through the keyword ~_this_~. Inside a function, ~_this_~ is the object it was called on:
 
+◘◘![ico-25 cap] **8**◘◘
+
 ~~~js
 var flat = {
   address: 'Khreshchatyk, 1',
@@ -182,6 +198,8 @@ How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, t
 
 One ambulance goes to different addresses, and one function can work on different objects. ~_this_~ is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
 
+◘◘![ico-25 cap] **9**◘◘
+
 ~~~js
 function whoIsThis () {
   return this
@@ -202,6 +220,8 @@ function whoIsThis () {
 ~~~
 
 ![ico-20 warn] No object and dot before the name — ~_this_~ is **~window~**. Even when the function is called inside a method:
+
+◘◘![ico-25 cap] **10**◘◘
 
 ~~~js
 var human = {
@@ -251,6 +271,8 @@ ___
 
 Step 1 happens **before** the first line of the body. That’s why a variable can be used before the engine has reached its declaration: the box is already there, just empty.
 
+◘◘![ico-25 cap] **11**◘◘
+
 ~~~js
 function snack () {
   console.log('Before assignment: ', fruit)
@@ -279,6 +301,8 @@ Here is how the engine read **~snack()~**:
 From the outside it looks as if the declaration had been “lifted” to the top of the function. Hence the name: **hoisting**.
 
 The engine doesn’t care where the **~_var_~** stands — even at the very end, after **~_return_~**. A harder puzzle: try to guess what the console prints before you open the demo and look at the diagram below it.
+
+◘◘![ico-25 cap] **12**◘◘
 
 ~~~js
 function delegate () {
@@ -347,6 +371,8 @@ The walls of the small rooms are tinted glass, like car windows: from inside you
 
 Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with **~_return_~**: it hands back the value of its own variable **~alex~**.
 
+◘◘![ico-25 cap] **13**◘◘
+
 ~~~js
 function roomA () {
   var alex = 'boy'
@@ -391,6 +417,8 @@ Rooms can nest deeper too, like Russian dolls. The engine simply goes outward un
 
 Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits. Now the same thing in code:
 
+◘◘![ico-25 cap] **14**◘◘
+
 ~~~js
 var apple = 'apple'
 function blueRoom () {
@@ -424,6 +452,8 @@ ___
 
 ![ico-20 warn] An important rule. Through the glass you see the room the function is **written** in. Not the one it was phoned from. Look:
 
+◘◘![ico-25 cap] **15**◘◘
+
 ~~~js
 function askAlex () {
   return alex
@@ -451,6 +481,8 @@ ___
 
 A function can not only read what is outside but also put a new value there:
 
+◘◘![ico-25 cap] **16**◘◘
+
 ~~~js
 var sample = 1
 function changeSample () {
@@ -476,40 +508,43 @@ ___
 **~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:
 
 ~~~js
-function sample () {}
-
-console.dir(sample)
+console.dir(function sample () {})
 ~~~
 
 ~~~console
 ▼ ƒ sample()
-      arguments: null
-      caller: null
-      length: 0
-      name: "sample"
-    ▼ prototype:
-        ▶ constructor: ƒ sample()
-        ▶ [[Prototype]]: Object
-    ▶ [[Prototype]]: ƒ ()
-      [[FunctionLocation]]: VM476:1
-    ▼ [[Scopes]]: Scopes[1]
-        ▶ 0: Global {type: "global", name: "", object: Window}
+    arguments: null
+    caller: null
+    length: 0
+    name: "sample"
+  ▼ prototype:
+      ► constructor: ƒ sample()
+      ► [[Prototype]]: Object
+  ► [[Prototype]]: ƒ ()
+    [[FunctionLocation]]: VM476:1
+  ▼ [[Scopes]]: Scopes[1]
+      ► 0: Global {type: "global", name: "", object: Window}
 ~~~
 
 ![ico-20 pin] You already know **~name~** and **~length~**.
 ![ico-20 pin] ~_arguments_~ and **~caller~** with the value ~_null_~ are leftovers from old versions of the language; there’s no need to use them.
 
+@@@@
+
 ![ico-20 pin] **~_prototype_~** is an object that functions declared with **~_function_~** have. It has a **~_constructor_~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
 
 ![](slogans/function-balls.svg)
 
-![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.
+@@@@
 
-![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.
-
-^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
+@@@@
 
 ![](slogans/reference-is-a-lockpick.svg)
+![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too. <br /><br />![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.
+
+@@@@
+
+^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
 
 ___
 
