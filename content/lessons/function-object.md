@@ -14,6 +14,8 @@ ___
 
 {{obj_1}}
 
+◘◘![ico-25 cap] **1**◘◘
+
 ~~~js
 function greet (name, greeting) {
   return greeting + ', ' + name + '!'
@@ -37,6 +39,8 @@ ___
 
 {{obj_3}}
 
+◘◘![ico-25 cap] **2**◘◘
+
 ~~~js
 function greet (name) {
   if (!greet.calls) greet.calls = 0
@@ -57,6 +61,8 @@ function greet (name) {
 {{obj_4}}
 
 {{obj_5}}
+
+◘◘![ico-25 cap] **3**◘◘
 
 ~~~js
 function factorial (num) {
@@ -85,6 +91,8 @@ ___
 
 {{args_1}}
 
+◘◘![ico-25 cap] **4**◘◘
+
 ~~~js
 function sum () {
   var total = 0
@@ -104,6 +112,8 @@ function sum () {
 
 {{args_2}}
 
+◘◘![ico-25 cap] **5**◘◘
+
 ~~~js
 function pair (a, b) {
   return arguments.length
@@ -121,6 +131,8 @@ function pair (a, b) {
 
 {{args_3}}
 
+◘◘![ico-25 cap] **6**◘◘
+
 ~~~js
 function last () {
   return arguments.pop()
@@ -133,6 +145,8 @@ function last () {
 ~~~
 
 {{args_4}}
+
+◘◘![ico-25 cap] **7**◘◘
 
 ~~~js
 function last () {
@@ -161,6 +175,8 @@ ___
 
 {{call_4}}
 
+◘◘![ico-25 cap] **8**◘◘
+
 ~~~js
 var flat = {
   address: 'Khreshchatyk, 1',
@@ -182,6 +198,8 @@ var flat = {
 
 {{call_7}}
 
+◘◘![ico-25 cap] **9**◘◘
+
 ~~~js
 function whoIsThis () {
   return this
@@ -202,6 +220,8 @@ function whoIsThis () {
 ~~~
 
 {{call_8}}
+
+◘◘![ico-25 cap] **10**◘◘
 
 ~~~js
 var human = {
@@ -251,6 +271,8 @@ ___
 
 {{hoist_1}}
 
+◘◘![ico-25 cap] **11**◘◘
+
 ~~~js
 function snack () {
   console.log('Before assignment: ', fruit)
@@ -279,6 +301,8 @@ function snack () {
 {{hoist_3}}
 
 {{hoist_4}}
+
+◘◘![ico-25 cap] **12**◘◘
 
 ~~~js
 function delegate () {
@@ -347,6 +371,8 @@ ___
 
 {{scope_3}}
 
+◘◘![ico-25 cap] **13**◘◘
+
 ~~~js
 function roomA () {
   var alex = 'boy'
@@ -391,6 +417,8 @@ function getAlex (room) {
 
 {{scope_eyes}}
 
+◘◘![ico-25 cap] **14**◘◘
+
 ~~~js
 var apple = 'apple'
 function blueRoom () {
@@ -424,6 +452,8 @@ ___
 
 {{lex_1}}
 
+◘◘![ico-25 cap] **15**◘◘
+
 ~~~js
 function askAlex () {
   return alex
@@ -451,6 +481,8 @@ ___
 
 {{assign_1}}
 
+◘◘![ico-25 cap] **16**◘◘
+
 ~~~js
 var sample = 1
 function changeSample () {
@@ -476,40 +508,43 @@ ___
 {{dir_1}}
 
 ~~~js
-function sample () {}
-
-console.dir(sample)
+console.dir(function sample () {})
 ~~~
 
 ~~~console
 ▼ ƒ sample()
-      arguments: null
-      caller: null
-      length: 0
-      name: "sample"
-    ▼ prototype:
-        ▶ constructor: ƒ sample()
-        ▶ [[Prototype]]: Object
-    ▶ [[Prototype]]: ƒ ()
-      [[FunctionLocation]]: VM476:1
-    ▼ [[Scopes]]: Scopes[1]
-        ▶ 0: Global {type: "global", name: "", object: Window}
+    arguments: null
+    caller: null
+    length: 0
+    name: "sample"
+  ▼ prototype:
+      ► constructor: ƒ sample()
+      ► [[Prototype]]: Object
+  ► [[Prototype]]: ƒ ()
+    [[FunctionLocation]]: VM476:1
+  ▼ [[Scopes]]: Scopes[1]
+      ► 0: Global {type: "global", name: "", object: Window}
 ~~~
 
 {{dir_2}}
 {{dir_3}}
 
+@@@@
+
 {{dir_4}}
 
 ![](slogans/function-balls.svg)
 
-{{dir_5}}
+@@@@
 
-{{dir_6}}
-
-{{dir_7}}
+@@@@
 
 ![](slogans/reference-is-a-lockpick.svg)
+{{dir_5}} <br /><br />{{dir_6}}
+
+@@@@
+
+{{dir_7}}
 
 ___
 

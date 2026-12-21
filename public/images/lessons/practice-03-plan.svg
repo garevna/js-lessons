@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 920" width="100%" role="img" aria-labelledby="title">
+  <title id="title">The plan as a flowchart: start with an empty array res; while a comment is left, check whether its postId is this post’s; if so, find the author in users by the number and push an object with the name and the text into res; when no comment is left, return res</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="1200" height="920" fill="url(#bg)" />
+  <rect width="1200" height="920" fill="url(#grid)" />
+  <rect x="240.0" y="24.0" width="460" height="64" rx="32.0" fill="#4ade80" fill-opacity="0.16" stroke="#4ade80" stroke-width="3" />
+  <text x="470" y="64" class="mono" text-anchor="middle" style="font-size:22px" xml:space="preserve"><tspan fill="#e2e8f0">getCurrentPostComments</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M 470 88 L 470 124" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="320.0" y="128.0" width="300" height="64" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="470" y="168" class="mono" text-anchor="middle" style="font-size:21px" xml:space="preserve"><tspan fill="#f9a8d4">var</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">res</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">[</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <path d="M 470 192 L 470 232" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <path d="M 470 236.0 L 690.0 316 L 470 396.0 L 250.0 316 Z" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="470" y="312" class="sans" text-anchor="middle" style="font-size:21px;fill:#e2e8f0" xml:space="preserve">a comment left?</text>
+  <text x="470" y="340" class="mono" text-anchor="middle" style="font-size:18px" xml:space="preserve"><tspan fill="#f9a8d4">for</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#f9a8d4">var</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">comment</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#f9a8d4">of</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">comments</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M 470 396 L 470 448" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="486" y="428" class="sans" text-anchor="start" style="font-size:20px;fill:#4ade80;font-weight:700" xml:space="preserve">yes</text>
+  <path d="M 690 316 L 800 316" fill="none" stroke="#fb7185" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="706" y="304" class="sans" text-anchor="start" style="font-size:20px;fill:#fb7185;font-weight:700" xml:space="preserve">no</text>
+  <rect x="800.0" y="284.0" width="300" height="64" rx="32.0" fill="#4ade80" fill-opacity="0.16" stroke="#4ade80" stroke-width="3" />
+  <text x="950" y="324" class="mono" text-anchor="middle" style="font-size:22px" xml:space="preserve"><tspan fill="#f9a8d4">return</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">res</tspan></text>
+  <path d="M 470 452.0 L 690.0 532 L 470 612.0 L 250.0 532 Z" fill="#0f1d36" stroke="#facc15" stroke-width="3" />
+  <text x="470" y="528" class="sans" text-anchor="middle" style="font-size:21px;fill:#e2e8f0" xml:space="preserve">is it this post’s comment?</text>
+  <text x="470" y="556" class="mono" text-anchor="middle" style="font-size:18px" xml:space="preserve"><tspan fill="#e2e8f0">comment</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">postId</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">postId</tspan></text>
+  <path d="M 470 612 L 470 664" fill="none" stroke="#4ade80" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="486" y="644" class="sans" text-anchor="start" style="font-size:20px;fill:#4ade80;font-weight:700" xml:space="preserve">yes</text>
+  <rect x="210.0" y="668.0" width="520" height="88" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="470" y="706" class="sans" text-anchor="middle" style="font-size:19px;fill:#94a3b8" xml:space="preserve">find the author in users</text>
+  <text x="470" y="736" class="mono" text-anchor="middle" style="font-size:21px" xml:space="preserve"><tspan fill="#e2e8f0">user</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">userId</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0">=</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">comment</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">author</tspan></text>
+  <path d="M 470 756 L 470 796" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="150.0" y="800.0" width="640" height="88" rx="8" fill="#0f1d36" stroke="#67e8f9" stroke-width="3" />
+  <text x="470" y="838" class="sans" text-anchor="middle" style="font-size:19px;fill:#94a3b8" xml:space="preserve">put a new object into res</text>
+  <text x="470" y="868" class="mono" text-anchor="middle" style="font-size:21px" xml:space="preserve"><tspan fill="#e2e8f0">res</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">push</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#e2e8f0">{</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">author</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">user</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">name</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0">:</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">comment</tspan><tspan fill="#e2e8f0">.</tspan><tspan fill="#e2e8f0">text</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">}</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <path d="M 250 532 L 60 532" fill="none" stroke="#fb7185" stroke-width="3" />
+  <text x="234" y="520" class="sans" text-anchor="end" style="font-size:20px;fill:#fb7185;font-weight:700" xml:space="preserve">no</text>
+  <path d="M 150 844 L 60 844 L 60 316" fill="none" stroke="#94a3b8" stroke-width="3" />
+  <path d="M 60 316 L 242 316" fill="none" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow)" />
+  <text x="76" y="304" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">the next one</text>
+</svg>

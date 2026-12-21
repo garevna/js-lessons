@@ -31,7 +31,9 @@
     "NaN": "~_NaN_~",
     "window": "**~window~**",
     "ReferenceError": "**~ReferenceError~**",
-    "TypeError": "**~TypeError~**"
+    "TypeError": "**~TypeError~**",
+    "if": "**~_if_~**",
+    "for": "**~_for_~**"
   },
   "black": {
     "Obj": "**_Object_**",
@@ -65,6 +67,8 @@
     "NaN": "**_NaN_**",
     "window": "**_window_**",
     "ReferenceError": "**_ReferenceError_**",
-    "TypeError": "**_TypeError_**"
+    "TypeError": "**_TypeError_**",
+    "if": "**_if_**",
+    "for": "**_for_**"
   }
 }

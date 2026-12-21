@@ -1,67 +1,482 @@
 {
-  "p1": {
-    "ru": "Перейдите по [![ico-20 link] **ссылке**](⟦f0⟧)",
-    "eng": "",
-    "ua": ""
+  "title": {
+    "ru": "Практика: комментарии к посту",
+    "eng": "Practice: a post’s comments",
+    "ua": "Практика: коментарі до посту"
   },
-  "p2": {
-    "ru": "Откройте **~⟦f1⟧~** (вкладка **~⟦f2⟧~**)",
-    "eng": "",
-    "ua": ""
+  "intro_1": {
+    "ru": "Соберём данные из трёх массивов в один: для поста — его комментарии, с именами авторов. Сначала составим план — так, как работу будет делать движок. Потом напишем функцию и пройдём её отладчиком строчка за строчкой.",
+    "eng": "Let’s gather data from three arrays into one: for a post, its comments, with the authors’ names. First we’ll make a plan, the way the engine will do the work. Then we’ll write the function and walk through it with the debugger line by line.",
+    "ua": "Зберемо дані з трьох масивів в один: для посту — його коментарі, з іменами авторів. Спершу складемо план — так, як роботу виконуватиме рушій. Потім напишемо функцію і пройдемо її налагоджувачем рядок за рядком."
   },
-  "p3": {
-    "ru": "В панели навигации откройте папку ![ico-20 dir] **js**",
-    "eng": "",
-    "ua": ""
+  "g_data": {
+    "ru": "Три картотеки",
+    "eng": "Three card boxes",
+    "ua": "Три картотеки"
   },
-  "p4": {
-    "ru": "переключитесь на файл ![ico-20 file] **index05.js**",
-    "eng": "",
-    "ua": ""
+  "data_1": {
+    "ru": "На учебной странице лежат три массива: **~users~** — кто пишет, **~posts~** — посты и **~comments~** — комментарии к ним. Каждый элемент массива — объект, как карточка в картотеке. Вот по одной карточке из каждой:",
+    "eng": "The training page has three arrays: **~users~** — who writes, **~posts~** — the posts, and **~comments~** — the comments on them. Each element of an array is an object, like a card in a card box. Here is one card from each:",
+    "ua": "На навчальній сторінці лежать три масиви: **~users~** — хто пише, **~posts~** — пости і **~comments~** — коментарі до них. Кожен елемент масиву — об’єкт, як картка в картотеці. Ось по одній картці з кожної:"
   },
-  "p5": {
-    "ru": "В панели отображения кода найдите функцию  **getCurrentPostComments**",
-    "eng": "",
-    "ua": ""
+  "data_2": {
+    "ru": "Посмотрите на карточку комментария: имени автора в ней нет. Есть только его номер — **~author: 28419~**. Как в библиотеке: на карточке книги пишут не имя читателя, а номер его билета. Чтобы узнать имя, идём в картотеку **~users~** и ищем карточку, у которой в **~userId~** тот же номер. Это Georg.",
+    "eng": "Look at the comment card: the author’s name isn’t on it. There is only the author’s number — **~author: 28419~**. It’s like a library: a book’s card has the number of the reader’s ticket on it, not the reader’s name. To find out the name, we go to the card box **~users~** and look for the card whose **~userId~** is the same number. That’s Georg.",
+    "ua": "Подивіться на картку коментаря: імені автора на ній немає. Є лише його номер — **~author: 28419~**. Як у бібліотеці: на картці книжки пишуть не ім’я читача, а номер його квитка. Щоб дізнатися ім’я, йдемо в картотеку **~users~** і шукаємо картку, в якої в **~userId~** той самий номер. Це Georg."
   },
-  "p6": {
-    "ru": "Установите точку останова (~⟦f3⟧~)  на первой строке кода функции (_строка 74_)",
-    "eng": "",
-    "ua": ""
+  "data_3": {
+    "ru": "Задача: функция **~getCurrentPostComments~** получает номер поста **~postId~** и возвращает массив его комментариев. В каждом элементе два свойства: **~author~** — имя автора и **~text~** — текст комментария. Нет комментариев — пустой массив. Вот что должно получиться:",
+    "eng": "The task: the function **~getCurrentPostComments~** gets the post’s number **~postId~** and returns an array of its comments. Each element has two properties: **~author~** — the author’s name, and **~text~** — the comment’s text. No comments — an empty array. Here is what we should get:",
+    "ua": "Завдання: функція **~getCurrentPostComments~** отримує номер посту **~postId~** і повертає масив його коментарів. У кожному елементі дві властивості: **~author~** — ім’я автора і **~text~** — текст коментаря. Немає коментарів — порожній масив. Ось що має вийти:"
   },
-  "p7": {
-    "ru": "Перезагрузите страницу (**~⟦f4⟧~**)",
-    "eng": "",
-    "ua": ""
+  "g_plan": {
+    "ru": "План: думаем, как движок",
+    "eng": "The plan: think like the engine",
+    "ua": "План: думаємо, як рушій"
   },
-  "p8": {
-    "ru": "Теперь выполнение кода будет остановлено в нужной точке до того, как функция завершит работу",
-    "eng": "",
-    "ua": ""
+  "plan_1": {
+    "ru": "Прежде чем писать код, разложим работу на шаги — те, что будет делать движок. Нарисуем [блок-схему](Block-diagram): в прямоугольнике — действие, в ромбе — вопрос, на который движок отвечает «да» или «нет».",
+    "eng": "Before writing code, let’s break the work into steps — the ones the engine will take. Let’s draw a [flowchart](Block-diagram): a rectangle holds an action, a diamond holds a question the engine answers “yes” or “no”.",
+    "ua": "Перш ніж писати код, розкладемо роботу на кроки — ті, що виконуватиме рушій. Намалюємо [блок-схему](Block-diagram): у прямокутнику — дія, у ромбі — питання, на яке рушій відповідає «так» або «ні»."
   },
-  "p9": {
-    "ru": "Отредактируйте код функции   **getCurrentPostComments**   таким образом, чтобы она возвращала массив комментариев к посту, идентификатор которого передается аргументом функции  **postId**",
-    "eng": "",
-    "ua": ""
+  "plan_s1": {
+    "ru": "Движок ставит коробку **~res~** и кладёт в неё пустой массив: сюда будем складывать найденное.",
+    "eng": "The engine puts out a box **~res~** with an empty array in it: this is where we’ll put what we find.",
+    "ua": "Рушій ставить коробку **~res~** і кладе в неї порожній масив: сюди складатимемо знайдене."
   },
-  "p10": {
-    "ru": "Сохраните внесенные изменения (_~⟦f5⟧~_)",
-    "eng": "",
-    "ua": ""
+  "plan_s2": {
+    "ru": "Цикл **~for...of~** выдаёт комментарии по одному: на каждом круге в коробке **~comment~** лежит очередная карточка.",
+    "eng": "The loop **~for...of~** hands out the comments one at a time: on each round the box **~comment~** holds the next card.",
+    "ua": "Цикл **~for...of~** видає коментарі по одному: на кожному колі в коробці **~comment~** лежить чергова картка."
   },
-  "p11": {
-    "ru": "Установите наблюдение за переменными, используемыми в коде функции (**~⟦f6⟧~**)",
-    "eng": "",
-    "ua": ""
+  "plan_s3": {
+    "ru": "Вопрос: **~comment.postId === postId~**? Номер поста на карточке тот же, что нам передали? Нет — движок берёт следующую карточку.",
+    "eng": "The question: **~comment.postId === postId~**? Is the post number on the card the one we were given? No — the engine takes the next card.",
+    "ua": "Питання: **~comment.postId === postId~**? Номер посту на картці той самий, що нам передали? Ні — рушій бере наступну картку."
   },
-  "p12": {
-    "ru": "Запустите пошаговое выполнение кода, отслеживая, как меняются значения переменных",
-    "eng": "",
-    "ua": ""
+  "plan_s4": {
+    "ru": "Да — идём в **~users~**. Ещё один цикл **~for...of~** перебирает пользователей и ищет того, у кого **~user.userId === comment.author~**.",
+    "eng": "Yes — we go to **~users~**. Another **~for...of~** loop goes through the users and looks for the one whose **~user.userId === comment.author~**.",
+    "ua": "Так — йдемо в **~users~**. Ще один цикл **~for...of~** перебирає користувачів і шукає того, в кого **~user.userId === comment.author~**."
   },
-  "p13": {
-    "ru": "Результат работы функции **getCurrentPostComments**:",
-    "eng": "",
-    "ua": ""
+  "plan_s5": {
+    "ru": "Нашли — кладём в **~res~** новый объект: **~{ author: user.name, text: comment.text }~**. Метод **~push~** вы помните из урока [Методы массивов](Array-methods).",
+    "eng": "Found — we put a new object into **~res~**: **~{ author: user.name, text: comment.text }~**. You remember the method **~push~** from the lesson [Array methods](Array-methods).",
+    "ua": "Знайшли — кладемо в **~res~** новий об’єкт: **~{ author: user.name, text: comment.text }~**. Метод **~push~** ви пам’ятаєте з уроку [Методи масивів](Array-methods)."
+  },
+  "plan_s6": {
+    "ru": "Карточки кончились — цикл заканчивается, и {=white.return} отдаёт **~res~**.",
+    "eng": "The cards have run out — the loop ends, and {=white.return} hands back **~res~**.",
+    "ua": "Картки скінчилися — цикл закінчується, і {=white.return} віддає **~res~**."
+  },
+  "plan_2": {
+    "ru": "^^Сравниваем через **~===~**. Один знак **~=~** не спрашивает, а кладёт значение в коробку — и «нашими» окажутся все комментарии. Проверьте себя во втором тесте.^^",
+    "eng": "^^We compare with **~===~**. A single **~=~** doesn’t ask; it puts a value into the box — and every comment turns out to be “ours”. Check yourself in the second test.^^",
+    "ua": "^^Порівнюємо через **~===~**. Один знак **~=~** не питає, а кладе значення в коробку — і «нашими» виявляться всі коментарі. Перевірте себе в другому тесті.^^"
+  },
+  "g_debug": {
+    "ru": "Практика: отладчик",
+    "eng": "Practice: the debugger",
+    "ua": "Практика: налагоджувач"
+  },
+  "debug_1": {
+    "ru": "Теперь напишем функцию и посмотрим на её работу изнутри. Сниппеты, **~Watch~** и точки останова мы разбирали в уроке [Chrome DevTools](Chrome-dev-tools).",
+    "eng": "Now let’s write the function and watch it work from the inside. We went through snippets, **~Watch~** and breakpoints in the lesson [Chrome DevTools](Chrome-dev-tools).",
+    "ua": "Тепер напишемо функцію і подивимося на її роботу зсередини. Сніпети, **~Watch~** і точки зупину ми розбирали в уроці [Chrome DevTools](Chrome-dev-tools)."
+  },
+  "step_1": {
+    "ru": "[![ico-20 link] Откройте учебную страницу](⟦f0⟧) и DevTools (**~F12~**). На вкладке **~Sources~** откройте файл **~js/index05.js~**: три массива и функция **~getCurrentPostComments~**, которая пока возвращает пустой массив. Поэтому в консоли **~[]~**.",
+    "eng": "[![ico-20 link] Open the training page](⟦f0⟧) and DevTools (**~F12~**). On the **~Sources~** tab, open the file **~js/index05.js~**: three arrays and the function **~getCurrentPostComments~**, which returns an empty array for now. That’s why the console shows **~[]~**.",
+    "ua": "[![ico-20 link] Відкрийте навчальну сторінку](⟦f0⟧) і DevTools (**~F12~**). На вкладці **~Sources~** відкрийте файл **~js/index05.js~**: три масиви і функція **~getCurrentPostComments~**, яка поки повертає порожній масив. Тому в консолі **~[]~**."
+  },
+  "step_2": {
+    "ru": "Выделите весь код файла (**~Ctrl + A~**) и скопируйте его (**~Ctrl + C~**).",
+    "eng": "Select all the code in the file (**~Ctrl + A~**) and copy it (**~Ctrl + C~**).",
+    "ua": "Виділіть увесь код файлу (**~Ctrl + A~**) і скопіюйте його (**~Ctrl + C~**)."
+  },
+  "step_3": {
+    "ru": "Слева в панели навигации откройте **~Snippets~** (кнопка **~>>~**), создайте сниппет (**~+ New snippet~**) с именем **~comments~** и вставьте в него код (**~Ctrl + V~**).",
+    "eng": "In the navigation panel on the left, open **~Snippets~** (the **~>>~** button), create a snippet (**~+ New snippet~**) named **~comments~** and paste the code into it (**~Ctrl + V~**).",
+    "ua": "Ліворуч у панелі навігації відкрийте **~Snippets~** (кнопка **~>>~**), створіть сніпет (**~+ New snippet~**) з іменем **~comments~** і вставте в нього код (**~Ctrl + V~**)."
+  },
+  "step_4": {
+    "ru": "Напишите тело функции по плану выше и сохраните сниппет (**~Ctrl + S~**).",
+    "eng": "Write the body of the function following the plan above and save the snippet (**~Ctrl + S~**).",
+    "ua": "Напишіть тіло функції за планом вище і збережіть сніпет (**~Ctrl + S~**)."
+  },
+  "step_5": {
+    "ru": "Кликните по номеру строки с **~if (comment.postId === postId)~** — появится синяя метка, точка останова.",
+    "eng": "Click the number of the line with **~if (comment.postId === postId)~** — a blue mark appears: a breakpoint.",
+    "ua": "Клацніть по номеру рядка з **~if (comment.postId === postId)~** — з’явиться синя мітка, точка зупину."
+  },
+  "step_6": {
+    "ru": "В секции **~Watch~** нажмите **~+~** и добавьте три выражения: **~comment.postId~**, **~comment.author~** и **~res.length~**.",
+    "eng": "In the **~Watch~** section, press **~+~** and add three expressions: **~comment.postId~**, **~comment.author~** and **~res.length~**.",
+    "ua": "У секції **~Watch~** натисніть **~+~** і додайте три вирази: **~comment.postId~**, **~comment.author~** і **~res.length~**."
+  },
+  "step_7": {
+    "ru": "Запустите сниппет (**~Ctrl + Enter~**). Движок замрёт **перед** строкой с {=white.if}. Нажимайте **~F8~**: движок доходит до следующего комментария и снова останавливается. Следите, как меняется **~comment.postId~** и когда растёт **~res.length~**.",
+    "eng": "Run the snippet (**~Ctrl + Enter~**). The engine freezes **before** the line with {=white.if}. Keep pressing **~F8~**: the engine reaches the next comment and stops again. Watch how **~comment.postId~** changes and when **~res.length~** grows.",
+    "ua": "Запустіть сніпет (**~Ctrl + Enter~**). Рушій завмре **перед** рядком з {=white.if}. Натискайте **~F8~**: рушій доходить до наступного коментаря і знову зупиняється. Стежте, як змінюється **~comment.postId~** і коли зростає **~res.length~**."
+  },
+  "step_8": {
+    "ru": "Хотите видеть каждую строку — нажимайте **~F10~**: движок выполнит одну строку и остановится на следующей. Так видно, на каком комментарии он заходит внутрь {=white.if}, а на каком сразу берёт следующий.",
+    "eng": "To see every line, press **~F10~**: the engine runs one line and stops at the next. That way you see on which comment it goes inside the {=white.if}, and on which it takes the next one straight away.",
+    "ua": "Хочете бачити кожен рядок — натискайте **~F10~**: рушій виконає один рядок і зупиниться на наступному. Так видно, на якому коментарі він заходить усередину {=white.if}, а на якому одразу бере наступний."
+  },
+  "step_9": {
+    "ru": "Когда комментарии кончатся, консоль покажет **~(2) [{…}, {…}]~**. Раскройте массив — там Georg и Stephan.",
+    "eng": "When the comments run out, the console shows **~(2) [{…}, {…}]~**. Open the array — Georg and Stephan are there.",
+    "ua": "Коли коментарі скінчаться, консоль покаже **~(2) [{…}, {…}]~**. Розгорніть масив — там Georg і Stephan."
+  },
+  "debug_2": {
+    "ru": "^^Сниппет хранится в браузере, пока вы его не удалите, а файл на сервере не меняется. Свою функцию можно проверить в первом задании ниже.^^",
+    "eng": "^^The snippet stays in the browser until you delete it, and the file on the server doesn’t change. You can check your function in the first task below.^^",
+    "ua": "^^Сніпет зберігається в браузері, доки ви його не видалите, а файл на сервері не змінюється. Свою функцію можна перевірити в першому завданні нижче.^^"
+  },
+  "test01Question": {
+    "ru": "Что карточка комментария хранит об авторе?",
+    "eng": "What does a comment card keep about its author?",
+    "ua": "Що картка коментаря зберігає про автора?"
+  },
+  "test01Variant1": {
+    "ru": "Имя автора",
+    "eng": "The author’s name",
+    "ua": "Ім’я автора"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Имени в карточке нет — за ним приходится идти в **~users~**.",
+    "eng": "Incorrect. There’s no name on the card — you have to go to **~users~** for it.",
+    "ua": "Неправильно. Імені на картці немає — по нього доводиться йти в **~users~**."
+  },
+  "test01Variant2": {
+    "ru": "Номер автора — тот же, что в **~userId~**",
+    "eng": "The author’s number — the same one as in **~userId~**",
+    "ua": "Номер автора — той самий, що в **~userId~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Верно! По этому номеру имя и находится в **~users~**.",
+    "eng": "That’s right! That number is how the name is found in **~users~**.",
+    "ua": "Правильно! За цим номером ім’я і знаходиться в **~users~**."
+  },
+  "test01Variant3": {
+    "ru": "Email автора",
+    "eng": "The author’s email",
+    "ua": "Email автора"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. Email лежит в карточке пользователя, а не комментария.",
+    "eng": "Incorrect. The email is on the user’s card, not the comment’s.",
+    "ua": "Неправильно. Email лежить у картці користувача, а не коментаря."
+  },
+  "test01Variant4": {
+    "ru": "Весь объект пользователя",
+    "eng": "The whole user object",
+    "ua": "Увесь об’єкт користувача"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. Только число. Карточки связаны тем, что номера совпадают.",
+    "eng": "Incorrect. Only a number. The cards are linked by their numbers matching.",
+    "ua": "Неправильно. Лише число. Картки пов’язані тим, що номери збігаються."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "только 7",
+    "eng": "only 7",
+    "ua": "лише 7"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. Семёрки в коробке уже нет: один знак **~=~** положил туда пятёрку.",
+    "eng": "Incorrect. The seven is no longer in the box: a single **~=~** put a five there.",
+    "ua": "Неправильно. Сімки в коробці вже немає: один знак **~=~** поклав туди п’ятірку."
+  },
+  "test02Variant2": {
+    "ru": "**~ours~** и 5",
+    "eng": "**~ours~** and 5",
+    "ua": "**~ours~** і 5"
+  },
+  "test02Variant2Answer": {
+    "ru": "Верно! **~=~** не сравнивает, а присваивает: в **~postId~** ложится **~5~**, и всё выражение равно **~5~**. Пятёрка — правдивое значение, и движок заходит внутрь {=white.if}.",
+    "eng": "That’s right! **~=~** doesn’t compare, it assigns: **~5~** goes into **~postId~**, and the whole expression equals **~5~**. Five is a truthy value, so the engine goes inside the {=white.if}.",
+    "ua": "Правильно! **~=~** не порівнює, а присвоює: у **~postId~** лягає **~5~**, і весь вираз дорівнює **~5~**. П’ятірка — правдиве значення, і рушій заходить усередину {=white.if}."
+  },
+  "test02Variant3": {
+    "ru": "**~ours~** и 7",
+    "eng": "**~ours~** and 7",
+    "ua": "**~ours~** і 7"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. Внутрь движок зашёл, это верно. Но **~=~** успел положить в **~postId~** пятёрку.",
+    "eng": "Incorrect. The engine did go inside, that’s right. But **~=~** had already put a five into **~postId~**.",
+    "ua": "Неправильно. Усередину рушій зайшов, це правда. Але **~=~** встиг покласти в **~postId~** п’ятірку."
+  },
+  "test02Variant4": {
+    "ru": "только 5",
+    "eng": "only 5",
+    "ua": "лише 5"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Пятёрка выведется, но перед ней — **~ours~**: **~5~** — правдивое значение, условие выполнено.",
+    "eng": "Incorrect. The five gets printed, but **~ours~** comes before it: **~5~** is a truthy value, so the condition holds.",
+    "ua": "Неправильно. П’ятірка виведеться, але перед нею — **~ours~**: **~5~** — правдиве значення, умову виконано."
+  },
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "[1, 2, 3]",
+    "eng": "[1, 2, 3]",
+    "ua": "[1, 2, 3]"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. Чтобы дошло до тройки, {=white.return} должен стоять после цикла.",
+    "eng": "Incorrect. To get as far as the three, {=white.return} has to stand after the loop.",
+    "ua": "Неправильно. Щоб дійшло до трійки, {=white.return} має стояти після циклу."
+  },
+  "test03Variant2": {
+    "ru": "[1]",
+    "eng": "[1]",
+    "ua": "[1]"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! {=white.return} внутри цикла: на первом же круге движок кладёт единицу и выходит из функции — вместе со всем циклом.",
+    "eng": "That’s right! {=white.return} is inside the loop: on the very first round the engine puts in the one and leaves the function — loop and all.",
+    "ua": "Правильно! {=white.return} усередині циклу: на першому ж колі рушій кладе одиницю і виходить з функції — разом з усім циклом."
+  },
+  "test03Variant3": {
+    "ru": "[]",
+    "eng": "[]",
+    "ua": "[]"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Пустым массив был только до **~push~**, а {=white.return} стоит после него.",
+    "eng": "Incorrect. The array was empty only before **~push~**, and {=white.return} comes after it.",
+    "ua": "Неправильно. Порожнім масив був лише до **~push~**, а {=white.return} стоїть після нього."
+  },
+  "test03Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. {=white.undefined} было бы, если бы движок дошёл до конца функции без {=white.return}. Но {=white.return} он встречает на первом круге.",
+    "eng": "Incorrect. It would be {=white.undefined} if the engine reached the end of the function without a {=white.return}. But it meets {=white.return} on the first round.",
+    "ua": "Неправильно. {=white.undefined} було б, якби рушій дійшов до кінця функції без {=white.return}. Але {=white.return} він зустрічає на першому колі."
+  },
+  "test04Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What will the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test04Variant1": {
+    "ru": "[1, 2, 3]",
+    "eng": "[1, 2, 3]",
+    "ua": "[1, 2, 3]"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. На каждом круге строка с {=white.var} кладёт в коробку **~res~** новый пустой массив, и старый пропадает вместе с числами.",
+    "eng": "Incorrect. On every round the line with {=white.var} puts a new empty array into the box **~res~**, and the old one is lost along with its numbers.",
+    "ua": "Неправильно. На кожному колі рядок з {=white.var} кладе в коробку **~res~** новий порожній масив, і старий пропадає разом із числами."
+  },
+  "test04Variant2": {
+    "ru": "[3]",
+    "eng": "[3]",
+    "ua": "[3]"
+  },
+  "test04Variant2Answer": {
+    "ru": "Верно! Коробка **~res~** одна на всю комнату функции — помните подъём? Но на каждом круге в неё кладут новый пустой массив. Остаётся последний, с тройкой.",
+    "eng": "That’s right! There is one box **~res~** for the whole room of the function — remember hoisting? But on every round a new empty array is put into it. The last one stays, with the three.",
+    "ua": "Правильно! Коробка **~res~** одна на всю кімнату функції — пам’ятаєте підняття? Але на кожному колі в неї кладуть новий порожній масив. Лишається останній, із трійкою."
+  },
+  "test04Variant3": {
+    "ru": "ReferenceError",
+    "eng": "ReferenceError",
+    "ua": "ReferenceError"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. {=white.var} виден во всей функции, а не только в цикле: коробку движок поставил ещё на шаге 1.",
+    "eng": "Incorrect. {=white.var} is visible in the whole function, not only in the loop: the engine put out the box back at step 1.",
+    "ua": "Неправильно. {=white.var} видно в усій функції, а не лише в циклі: коробку рушій поставив ще на кроці 1."
+  },
+  "test04Variant4": {
+    "ru": "undefined",
+    "eng": "undefined",
+    "ua": "undefined"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Коробка не пустая: на последнем круге в неё лёг массив с тройкой.",
+    "eng": "Incorrect. The box isn’t empty: on the last round an array with the three went into it.",
+    "ua": "Неправильно. Коробка не порожня: на останньому колі в неї ліг масив із трійкою."
+  },
+  "test05Question": {
+    "ru": "Точка останова стоит на строке с {=white.if} внутри цикла по **~comments~**, а комментариев четыре. Сколько раз движок остановится на ней, если нажимать **~F8~**?",
+    "eng": "A breakpoint is on the line with {=white.if} inside the loop over **~comments~**, and there are four comments. How many times will the engine stop there if you keep pressing **~F8~**?",
+    "ua": "Точка зупину стоїть на рядку з {=white.if} усередині циклу по **~comments~**, а коментарів чотири. Скільки разів рушій зупиниться на ній, якщо натискати **~F8~**?"
+  },
+  "test05Variant1": {
+    "ru": "1",
+    "eng": "1",
+    "ua": "1"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. Точка срабатывает каждый раз, когда движок доходит до строки, а в цикле он доходит до неё на каждом круге.",
+    "eng": "Incorrect. A breakpoint fires every time the engine reaches the line, and in a loop it reaches the line on every round.",
+    "ua": "Неправильно. Точка спрацьовує щоразу, коли рушій доходить до рядка, а в циклі він доходить до нього на кожному колі."
+  },
+  "test05Variant2": {
+    "ru": "2",
+    "eng": "2",
+    "ua": "2"
+  },
+  "test05Variant2Answer": {
+    "ru": "Неверно. Два — это сколько комментариев у поста. Но движок останавливается перед {=white.if}, то есть до проверки, — на каждом комментарии.",
+    "eng": "Incorrect. Two is how many comments the post has. But the engine stops before the {=white.if}, that is, before the check — on every comment.",
+    "ua": "Неправильно. Два — це скільки коментарів у посту. Але рушій зупиняється перед {=white.if}, тобто до перевірки, — на кожному коментарі."
+  },
+  "test05Variant3": {
+    "ru": "4",
+    "eng": "4",
+    "ua": "4"
+  },
+  "test05Variant3Answer": {
+    "ru": "Верно! Строка с {=white.if} выполняется на каждом круге, а кругов столько, сколько комментариев.",
+    "eng": "That’s right! The line with {=white.if} runs on every round, and there are as many rounds as comments.",
+    "ua": "Правильно! Рядок з {=white.if} виконується на кожному колі, а кіл стільки, скільки коментарів."
+  },
+  "test05Variant4": {
+    "ru": "0",
+    "eng": "0",
+    "ua": "0"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Остановится: строка выполняется, и точка на ней срабатывает.",
+    "eng": "Incorrect. It will stop: the line runs, and the breakpoint on it fires.",
+    "ua": "Неправильно. Зупиниться: рядок виконується, і точка на ньому спрацьовує."
+  },
+  "test06Question": {
+    "ru": "Движок стоит на точке останова. Что сделает **~F10~**?",
+    "eng": "The engine is stopped at a breakpoint. What does **~F10~** do?",
+    "ua": "Рушій стоїть на точці зупину. Що зробить **~F10~**?"
+  },
+  "test06Variant1": {
+    "ru": "Выполнит текущую строку и остановится на следующей",
+    "eng": "Runs the current line and stops at the next one",
+    "ua": "Виконає поточний рядок і зупиниться на наступному"
+  },
+  "test06Variant1Answer": {
+    "ru": "Верно! Так и идут по коду строчка за строчкой.",
+    "eng": "That’s right! That’s how you walk through code line by line.",
+    "ua": "Правильно! Так і йдуть кодом рядок за рядком."
+  },
+  "test06Variant2": {
+    "ru": "Продолжит до следующей точки останова",
+    "eng": "Carries on to the next breakpoint",
+    "ua": "Продовжить до наступної точки зупину"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Это **~F8~**.",
+    "eng": "Incorrect. That’s **~F8~**.",
+    "ua": "Неправильно. Це **~F8~**."
+  },
+  "test06Variant3": {
+    "ru": "Запустит сниппет заново",
+    "eng": "Runs the snippet again",
+    "ua": "Запустить сніпет заново"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. Сниппет запускают **~Ctrl + Enter~**.",
+    "eng": "Incorrect. A snippet is run with **~Ctrl + Enter~**.",
+    "ua": "Неправильно. Сніпет запускають **~Ctrl + Enter~**."
+  },
+  "test06Variant4": {
+    "ru": "Снимет точку останова",
+    "eng": "Removes the breakpoint",
+    "ua": "Зніме точку зупину"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Точку снимают кликом по номеру строки.",
+    "eng": "Incorrect. A breakpoint is removed by clicking the line number.",
+    "ua": "Неправильно. Точку знімають кліком по номеру рядка."
+  },
+  "quest01Task": {
+    "ru": "Напишите **~getCurrentPostComments~** по плану из урока: она получает номер поста и возвращает массив его комментариев — объектов с именем автора **~author~** и текстом **~text~**.",
+    "eng": "Write **~getCurrentPostComments~** following the plan from the lesson: it gets a post’s number and returns an array of its comments — objects with the author’s name **~author~** and the text **~text~**.",
+    "ua": "Напишіть **~getCurrentPostComments~** за планом з уроку: вона отримує номер посту і повертає масив його коментарів — об’єктів з іменем автора **~author~** і текстом **~text~**."
+  },
+  "quest01Check1": {
+    "ru": "у поста 10 два комментария",
+    "eng": "post 10 has two comments",
+    "ua": "у посту 10 два коментарі"
+  },
+  "quest01Check2": {
+    "ru": "вместо номеров — имена авторов",
+    "eng": "the authors’ names instead of numbers",
+    "ua": "замість номерів — імена авторів"
+  },
+  "quest01Check3": {
+    "ru": "текст на месте",
+    "eng": "the text is there",
+    "ua": "текст на місці"
+  },
+  "quest01Check4": {
+    "ru": "нет комментариев — пустой массив",
+    "eng": "no comments — an empty array",
+    "ua": "немає коментарів — порожній масив"
+  },
+  "quest02Task": {
+    "ru": "Функция почти готова, но врёт: для поста **~10~** находит один комментарий, а для поста **~30~**, у которого комментариев нет, — тоже один. А ещё после неё в **~comments~** портятся номера постов. Найдите две ошибки.",
+    "eng": "The function is almost ready, but it lies: for post **~10~** it finds one comment, and for post **~30~**, which has no comments, one as well. And after it runs, the post numbers in **~comments~** get spoiled. Find the two mistakes.",
+    "ua": "Функція майже готова, але бреше: для посту **~10~** знаходить один коментар, а для посту **~30~**, у якого коментарів немає, — теж один. А ще після неї в **~comments~** псуються номери постів. Знайдіть дві помилки."
+  },
+  "quest02Check1": {
+    "ru": "у поста 10 два комментария",
+    "eng": "post 10 has two comments",
+    "ua": "у посту 10 два коментарі"
+  },
+  "quest02Check2": {
+    "ru": "у поста 30 их нет",
+    "eng": "post 30 has none",
+    "ua": "у посту 30 їх немає"
+  },
+  "quest02Check3": {
+    "ru": "номера постов не портятся",
+    "eng": "the post numbers aren’t spoiled",
+    "ua": "номери постів не псуються"
+  },
+  "quest02Check4": {
+    "ru": "текст на месте",
+    "eng": "the text is there",
+    "ua": "текст на місці"
+  },
+  "quest03Task": {
+    "ru": "Теперь наоборот: **~getPostTexts~** получает имя автора и должна вернуть тексты его постов. Сейчас она всегда возвращает пустой массив: на карточке поста лежит номер автора, а не имя. Сначала найдите номер в **~users~**.",
+    "eng": "Now the other way round: **~getPostTexts~** gets an author’s name and should return the texts of their posts. Right now it always returns an empty array: a post card holds the author’s number, not the name. Find the number in **~users~** first.",
+    "ua": "Тепер навпаки: **~getPostTexts~** отримує ім’я автора і має повернути тексти його постів. Зараз вона завжди повертає порожній масив: на картці посту лежить номер автора, а не ім’я. Спершу знайдіть номер у **~users~**."
+  },
+  "quest03Check1": {
+    "ru": "у Georg два поста",
+    "eng": "Georg has two posts",
+    "ua": "у Georg два пости"
+  },
+  "quest03Check2": {
+    "ru": "тексты в том же порядке",
+    "eng": "the texts in the same order",
+    "ua": "тексти в тому самому порядку"
+  },
+  "quest03Check3": {
+    "ru": "у Ivan один пост",
+    "eng": "Ivan has one post",
+    "ua": "в Ivan один пост"
+  },
+  "quest03Check4": {
+    "ru": "незнакомое имя — пустой массив",
+    "eng": "an unknown name — an empty array",
+    "ua": "незнайоме ім’я — порожній масив"
   }
 }
