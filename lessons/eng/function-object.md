@@ -274,9 +274,9 @@ The engine sees this coming. Before **~blueRoom~** is even called, it notices: a
 
 ___
 
-### ![ico-20 icon] The glass looks where the function is written⟪The_glass_looks_where_the_function_is_written⟫
+### ![ico-20 icon] You see out but not in⟪You_see_out_but_not_in⟫
 
-![ico-20 warn] An important rule. Through the glass you see the room the function is **written** in. Not the one it was phoned from. Look:
+![ico-20 warn] An important rule. A function sees everything outside itself: the rooms it is **written** inside in the code. But from outside, every function is a black box: you can’t look into it. Looking from the inside out works; looking from the outside in doesn’t. Look:
 
 ◘◘![ico-25 cap] **10**◘◘
 
@@ -295,9 +295,9 @@ function roomA () {
 ! ReferenceError: alex is not defined
 ~~~
 
-Alex the boy sits in **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, and its glass looks into the big room. There is no Alex there. And the room **~roomA~** can’t be seen from outside — not even by the one phoned from it. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer itself. **~askAlex~** tries to make out **~alex~** through the glass — and can’t.
+Alex the boy sits inside **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, not inside **~roomA~**. To it, **~roomA~** is a black box: it can’t look inside, even though the call came from right there. Outside **~askAlex~** there is only the big room, and there is no Alex there. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer from inside. **~askAlex~** tries to look inside by itself — and can’t.
 
-That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside — that is where its glass looks. The engine remembers this place when it creates the function object.
+That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside: it sees everything in those braces and in all the braces around them. But it can’t look into someone else’s braces, inside other functions. The engine remembers this place when it creates the function object.
 
 ___
 
@@ -324,6 +324,8 @@ function changeSample () {
 The line **~sample = 10~**: the engine looks for the box **~sample~** in the room **~changeSample~**. It isn’t there. It looks through the glass, finds the box in the big room and puts **~10~** there.
 
 ![ico-20 warn] And if there is no box anywhere, the engine doesn’t complain. It quietly creates a new property of the global object **~window~**. One typo in a name — and **~window~** has a new property while your variable stays the same. So always declare your variables.
+
+[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)
 
 ___
 
@@ -835,9 +837,3 @@ user.greet() === 'Hi, Ann!'
 ? 4 | a borrowed method greets its new owner
 ({ name: 'Bob', greet: user.greet }).greet() === 'Hi, Bob!'
 ♠♠♠♠
-
-___
-
-## [![ico-30 hw] Exercises](test/functionObject)⟪Exercises⟫
-
-[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)

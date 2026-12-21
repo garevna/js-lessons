@@ -6,8 +6,9 @@
  * данных, из которых нарисована карта, и просит её перерисоваться. Что
  * видно во время правки, то и будет на сайте.
  *
- * Записывает сервер из этого репозитория: npm start или npm run map-edit —
- * оба принимают PUT на maps/course.json. Если открыть карту как файл с
+ * Правит любую карту, открытую на странице: курс или урок — они одного
+ * устройства. Записывает сервер из этого репозитория: npm start или
+ * npm run map-edit — оба принимают PUT на maps/<карта>.json. Если открыть карту как файл с
  * диска или с чужого сервера, кнопка сохранения честно скажет, что писать
  * некуда.
  *
@@ -111,7 +112,8 @@
     const rings = map.rings;
     const orbit = map.outerOrbit;
 
-    if (kind === "ring") return { node: rings[i[0]], angle: "headerAngle", offset: "headerOffset", base: rings[i[0]].r };
+    // Название кольца идёт по самому кольцу — его двигают только вдоль.
+    if (kind === "ring") return { node: rings[i[0]], angle: "headerAngle", offset: null, base: rings[i[0]].r };
     if (kind === "branch") return { node: rings[i[0]].branches[i[1]], angle: "angle", offset: "rOffset", base: rings[i[0]].r };
     if (kind === "item") return { node: rings[i[0]].branches[i[1]].items[i[2]], angle: "angle", offset: "rOffset", base: rings[i[0]].r };
     if (kind === "sat") return { node: orbit.satellites[i[0]], angle: "angle", offset: "rOffset", base: orbit.r };
@@ -125,6 +127,7 @@
   const restore = (text) => {
     const was = JSON.parse(text);
     map.rings.forEach((ring, i) => Object.assign(ring, was.rings[i]));
+    // У карт уроков орбиты нет — пустой список, и восстанавливать нечего.
     map.outerOrbit.satellites.forEach((sat, i) => Object.assign(sat, was.outerOrbit.satellites[i]));
     map.render();
   };
@@ -189,7 +192,7 @@
     const { node, angle: angleField, offset: offsetField, base } = dragging;
     node[angleField] = Math.round(angle * 10) / 10;
 
-    if (!event.shiftKey) {
+    if (!event.shiftKey && offsetField) {
       const offset = Math.round(Math.hypot(dx, dy) - base);
       if (offset) node[offsetField] = offset;
       else delete node[offsetField];
@@ -198,8 +201,9 @@
     moved = true;
     dirty = true;
     refresh();
-    say(`${node.title} — угол ${node[angleField]}°` +
-      (node[offsetField] ? `, смещение ${node[offsetField]}` : ", на окружности"), "важно");
+    const title = typeof node.title === "string" ? node.title : (node.title.ru || node.title.eng);
+    say(`${title} — угол ${node[angleField]}°` +
+      (offsetField && node[offsetField] ? `, смещение ${node[offsetField]}` : ", на окружности"), "важно");
     map.render();
   }, true);
 
@@ -239,18 +243,20 @@
     return text || ("ответ " + status);
   };
 
-  /** Записать карту как есть. Всё, что знает о сервере, — здесь. */
+  /**
+   * Записать карту как есть. Всё, что знает о сервере, — здесь.
+   *
+   * Файл целиком, а не выборка полей: у карты урока есть heading, center,
+   * view, которых нет у карты курса, и выборка тихо их бы теряла. Орбиту
+   * пишем, только если она была в файле.
+   */
   const write = () => {
-    const whole = map.data || {};
-    return fetch("course.json", {
+    const whole = Object.assign({}, map.data || {}, { rings: map.rings });
+    if (map.data && map.data.outerOrbit) whole.outerOrbit = map.outerOrbit;
+    return fetch(`${map.name}.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        _: whole._,
-        titles: whole.titles,
-        rings: map.rings,
-        outerOrbit: map.outerOrbit
-      }, null, 2)
+      body: JSON.stringify(whole, null, 2)
     })
       .then(response => response.text()
         .catch(() => "")
@@ -272,7 +278,7 @@
         dirty = false;
         history.length = 0;
         refresh();
-        say("сохранено в course.json");
+        say(`сохранено в ${map.name}.json`);
       })
       .catch(error => say("НЕ СОХРАНИЛОСЬ: " + error.message, "плохо"));
   };
@@ -292,7 +298,7 @@
     say("выкладываю…");
     publishButton.disabled = true;
 
-    fetch("publish", { method: "POST" })
+    fetch(`publish?map=${encodeURIComponent(map.name)}`, { method: "POST" })
       .then(response => response.text()
         .catch(() => "")
         .then(text => {

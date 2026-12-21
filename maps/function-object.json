@@ -1,0 +1,670 @@
+{
+  "_": [
+    "Карта урока «Функция» — кольца, как у карты курса.",
+    "",
+    "Кольцо — глубина: от ядра наружу. Ветка стоит на окружности по углу",
+    "(0 — верх, по часовой), пункт — по углу и смещению rOffset от неё.",
+    "Двигать — мышью: на локальном сервере кнопка «Редактировать»."
+  ],
+  "heading": {
+    "ru": "Карта урока: Функция",
+    "ua": "Карта уроку: Функція",
+    "eng": "Lesson map: Function"
+  },
+  "center": {
+    "x": 910,
+    "y": 910,
+    "icon": "</>",
+    "title": {
+      "ru": "Функция",
+      "ua": "Функція",
+      "eng": "Function"
+    }
+  },
+  "viewBox": "0 0 1820 1820",
+  "rings": [
+    {
+      "id": "r1",
+      "level": {
+        "ru": "Кольцо 1",
+        "ua": "Кільце 1",
+        "eng": "Ring 1"
+      },
+      "title": {
+        "ru": "1. Функция — объект",
+        "ua": "1. Функція — об’єкт",
+        "eng": "1. A function is an object"
+      },
+      "r": 220,
+      "headerAngle": 0,
+      "color": "#EA580C",
+      "fill": "rgba(234, 88, 12, 0.08)",
+      "branches": [
+        {
+          "id": "r1b1",
+          "title": {
+            "ru": "Свойства",
+            "ua": "Властивості",
+            "eng": "Properties"
+          },
+          "angle": 90,
+          "w": 112,
+          "items": [
+            {
+              "title": {
+                "ru": "name • length",
+                "ua": "name • length",
+                "eng": "name • length"
+              },
+              "w": 116,
+              "angle": 82.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Два свойства движок заполняет сам: имя функции и сколько параметров написано в скобках.",
+                "ua": "Дві властивості рушій заповнює сам: ім’я функції і скільки параметрів написано в дужках.",
+                "eng": "The engine fills in two properties itself: the function’s name and how many parameters are written in the brackets."
+              },
+              "code": "function greet (name, greeting) {}\n\ngreet.name    // 'greet'\ngreet.length  // 2",
+              "refs": [
+                "function-object#name_•_length"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Журнал бригады",
+                "ua": "Журнал бригади",
+                "eng": "The crew’s log"
+              },
+              "w": 124,
+              "angle": 97.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Функции можно добавить своё свойство. Счётчик greet.calls — как журнал бригады: живёт в объекте функции и между вызовами не пропадает.",
+                "ua": "Функції можна додати свою властивість. Лічильник greet.calls — як журнал бригади: живе в об’єкті функції і між викликами не зникає.",
+                "eng": "You can give a function a property of your own. The counter greet.calls is like the crew’s log: it lives in the function object and doesn’t vanish between calls."
+              },
+              "code": "greet.calls = 0\n\nfunction greet (name) {\n  greet.calls++\n  return 'Hi, ' + name\n}",
+              "refs": [
+                "function-object#Properties_of_its_own"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1b2",
+          "title": {
+            "ru": "Объект с суперсилой",
+            "ua": "Об’єкт із суперсилою",
+            "eng": "A superpowered object"
+          },
+          "angle": 180,
+          "w": 188,
+          "items": [
+            {
+              "title": {
+                "ru": "typeof → 'function'",
+                "ua": "typeof → 'function'",
+                "eng": "typeof → 'function'"
+              },
+              "w": 156,
+              "angle": 180,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Функция — объект, который можно вызвать. Поэтому typeof отвечает не object, а function.",
+                "ua": "Функція — об’єкт, який можна викликати. Тому typeof відповідає не object, а function.",
+                "eng": "A function is an object you can call. That is why typeof says function, not object."
+              },
+              "code": "typeof greet  // 'function'\ntypeof []     // 'object'",
+              "refs": [
+                "function-object#A_function_is_an_object"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Под лупой",
+                "ua": "Під лупою",
+                "eng": "Under the magnifier"
+              },
+              "w": 156,
+              "angle": 180,
+              "rOffset": 50,
+              "desc": {
+                "ru": "console.dir показывает функцию как объект: её свойства и то, что она видит сквозь стекло.",
+                "ua": "console.dir показує функцію як об’єкт: її властивості й те, що вона бачить крізь скло.",
+                "eng": "console.dir shows the function as an object: its properties and what it sees through its glass."
+              },
+              "code": "console.dir(greet)",
+              "refs": [
+                "function-object#A_function_under_the_magnifying_glass"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r1b3",
+          "title": {
+            "ru": "Что передали",
+            "ua": "Що передали",
+            "eng": "What was passed"
+          },
+          "angle": -90,
+          "w": 144,
+          "items": [
+            {
+              "title": {
+                "ru": "Все аргументы",
+                "ua": "Усі аргументи",
+                "eng": "All the arguments"
+              },
+              "w": 144,
+              "angle": -97.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "В arguments попадает всё, что передали при вызове, даже если параметров не написано.",
+                "ua": "В arguments потрапляє все, що передали під час виклику, навіть якщо параметрів не написано.",
+                "eng": "arguments gets everything passed in the call, even when no parameters are written."
+              },
+              "code": "function count () {\n  return arguments.length\n}\n\ncount(1, 2, 3)  // 3",
+              "refs": [
+                "function-object#The_arguments_object"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Параметры ≠ аргументы",
+                "ua": "Параметри ≠ аргументи",
+                "eng": "Parameters ≠ arguments"
+              },
+              "w": 176,
+              "angle": -105,
+              "rOffset": 50,
+              "desc": {
+                "ru": "length функции считает параметры в объявлении, а arguments.length — аргументы в вызове.",
+                "ua": "length функції рахує параметри в оголошенні, а arguments.length — аргументи у виклику.",
+                "eng": "A function’s length counts the parameters in the declaration; arguments.length counts the arguments in the call."
+              },
+              "code": "function pair (a, b) {\n  return arguments.length\n}\n\npair.length    // 2\npair(1, 2, 3)  // 3",
+              "refs": [
+                "function-object#The_arguments_object"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "level": {
+        "ru": "Кольцо 2",
+        "ua": "Кільце 2",
+        "eng": "Ring 2"
+      },
+      "title": {
+        "ru": "2. Область видимости",
+        "ua": "2. Область видимості",
+        "eng": "2. Scope"
+      },
+      "r": 390,
+      "headerAngle": 0,
+      "color": "#0D9488",
+      "fill": "rgba(13, 148, 136, 0.06)",
+      "branches": [
+        {
+          "id": "r2b1",
+          "title": {
+            "ru": "Комнаты и стекло",
+            "ua": "Кімнати і скло",
+            "eng": "Rooms and glass"
+          },
+          "angle": 160,
+          "w": 152,
+          "items": [
+            {
+              "title": {
+                "ru": "Тонированное стекло",
+                "ua": "Тоноване скло",
+                "eng": "Tinted glass"
+              },
+              "w": 156,
+              "angle": 160,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Изнутри комнаты видно всё снаружи, а снаружи внутрь — ничего. Оба Алекса видят наблюдателя, но не друг друга.",
+                "ua": "Зсередини кімнати видно все назовні, а ззовні всередину — нічого. Обидва Алекси бачать спостерігача, але не одне одного.",
+                "eng": "From inside a room you see everything outside; from outside you see nothing inside. Both Alexes see the observer, but not each other."
+              },
+              "code": "function roomA () {\n  var alex = 'boy'\n}\n\nalex  // ReferenceError",
+              "refs": [
+                "function-object#Scope"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Что ты видишь?",
+                "ua": "Що ти бачиш?",
+                "eng": "What do you see?"
+              },
+              "w": 136,
+              "angle": 160,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Чем глубже комната, тем больше фруктов видно: свой и все, что снаружи.",
+                "ua": "Що глибша кімната, то більше фруктів видно: свій і всі, що назовні.",
+                "eng": "The deeper the room, the more fruit it sees: its own and all the ones outside."
+              },
+              "code": "blueRoom('fruits')  // ['apple', 'pear']\nyellow('fruits')    // ['apple', 'pear', 'orange']",
+              "refs": [
+                "function-object#Scope"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Наружу, не внутрь",
+                "ua": "Назовні, не всередину",
+                "eng": "Out, not in"
+              },
+              "w": 172,
+              "angle": 161.5,
+              "rOffset": 80,
+              "desc": {
+                "ru": "Функция видит всё снаружи себя — там, где она написана в коде. А внутрь другой функции заглянуть нельзя, даже если позвонили оттуда: снаружи каждая функция — чёрный ящик.",
+                "ua": "Функція бачить усе назовні від себе — там, де її написано в коді. А всередину іншої функції зазирнути неможливо, навіть якщо подзвонили звідти: ззовні кожна функція — чорна скринька.",
+                "eng": "A function sees everything outside itself — where it is written in the code. But it can’t look inside another function, even if the call came from there: from outside, every function is a black box."
+              },
+              "code": "function askAlex () {\n  return alex\n}\nfunction roomA () {\n  var alex = 'boy'\n  return askAlex()\n}\n\nroomA()  // ReferenceError",
+              "refs": [
+                "function-object#You_see_out_but_not_in"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Менять сквозь стекло",
+                "ua": "Змінювати крізь скло",
+                "eng": "Changing through it"
+              },
+              "w": 164,
+              "angle": 148,
+              "rOffset": -60,
+              "desc": {
+                "ru": "Функция может не только прочитать то, что снаружи, но и положить туда новое значение.",
+                "ua": "Функція може не лише прочитати те, що назовні, а й покласти туди нове значення.",
+                "eng": "A function can not only read what is outside but also put a new value there."
+              },
+              "code": "var sample = 1\n\nfunction changeSample () {\n  sample = 10\n}",
+              "refs": [
+                "function-object#Through_the_glass_you_can_change_things_too"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r2b2",
+          "title": {
+            "ru": "Замыкание",
+            "ua": "Замикання",
+            "eng": "Closure"
+          },
+          "angle": -80,
+          "w": 100,
+          "items": [
+            {
+              "title": {
+                "ru": "Груша осталась",
+                "ua": "Груша лишилася",
+                "eng": "The pear stays"
+              },
+              "w": 124,
+              "angle": -75.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "blueRoom уже ушла со сцены, а груша видна: жёлтая комната держит на неё ссылку, и сборщик мусора её не уберёт.",
+                "ua": "blueRoom уже пішла зі сцени, а груша видна: жовта кімната тримає на неї посилання, і збирач сміття її не прибере.",
+                "eng": "blueRoom has left the stage, yet the pear is in sight: the yellow room holds a reference to it, so the garbage collector won’t clear it away."
+              },
+              "code": "var yellow = blueRoom()\n\nyellow('fruits')  // the pear is still there",
+              "refs": [
+                "function-object#Scope"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "level": {
+        "ru": "Кольцо 3",
+        "ua": "Кільце 3",
+        "eng": "Ring 3"
+      },
+      "title": {
+        "ru": "3. Вызов и исполнение",
+        "ua": "3. Виклик і виконання",
+        "eng": "3. Calling and running"
+      },
+      "r": 560,
+      "headerAngle": 0,
+      "color": "#8B5CF6",
+      "fill": "rgba(139, 92, 246, 0.05)",
+      "branches": [
+        {
+          "id": "r3b1",
+          "title": {
+            "ru": "this — адрес вызова",
+            "ua": "this — адреса виклику",
+            "eng": "this is the address"
+          },
+          "angle": 72,
+          "w": 188,
+          "items": [
+            {
+              "title": {
+                "ru": "Ссылка, а не дом",
+                "ua": "Посилання, а не дім",
+                "eng": "A reference"
+              },
+              "w": 156,
+              "angle": 75,
+              "rOffset": -50,
+              "desc": {
+                "ru": "this — ссылка на объект, из которого функцию вызвали. Бригада знает адрес, но дом с собой не везёт.",
+                "ua": "this — посилання на об’єкт, з якого функцію викликали. Бригада знає адресу, але дім із собою не везе.",
+                "eng": "this is a reference to the object the function was called from. The crew knows the address but doesn’t carry the house along."
+              },
+              "code": "var cat = {\n  nick: 'Tom',\n  hi: function () {\n    return this.nick\n  }\n}\n\ncat.hi()  // 'Tom'",
+              "refs": [
+                "function-object#The_call_context_and_this"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Нет точки — window",
+                "ua": "Немає крапки — window",
+                "eng": "No dot — window"
+              },
+              "w": 172,
+              "angle": 69,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Вызвали без объекта перед точкой — this ведёт к глобальному объекту window.",
+                "ua": "Викликали без об’єкта перед крапкою — this веде до глобального об’єкта window.",
+                "eng": "Called with no object before the dot — this leads to the global object window."
+              },
+              "code": "function who () {\n  return this\n}\n\nwho()  // window",
+              "refs": [
+                "function-object#The_call_context_and_this"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3b2",
+          "title": {
+            "ru": "Скорая",
+            "ua": "Швидка",
+            "eng": "The ambulance"
+          },
+          "angle": 144,
+          "w": 128,
+          "items": [
+            {
+              "title": {
+                "ru": "Пустая машина",
+                "ua": "Порожня машина",
+                "eng": "The empty car"
+              },
+              "w": 124,
+              "angle": 144,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Пока вызова нет, машина стоит на станции пустая: есть только код функции, контекста нет.",
+                "ua": "Поки виклику немає, машина стоїть на станції порожня: є лише код функції, контексту немає.",
+                "eng": "Until there is a call, the car stands empty at the station: there is only the function’s code, no context."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Бригада = код",
+                "ua": "Бригада = код",
+                "eng": "The crew = the code"
+              },
+              "w": 156,
+              "angle": 141,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Бригада со своими навыками — то, что функция умеет делать: её код.",
+                "ua": "Бригада зі своїми навичками — те, що функція вміє робити: її код.",
+                "eng": "The crew with its skills is what the function can do: its code."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Разгрузка",
+                "ua": "Розвантаження",
+                "eng": "Unloading"
+              },
+              "w": 116,
+              "angle": 148.5,
+              "rOffset": 60,
+              "desc": {
+                "ru": "Вызов закончен — машину разгружают. Поэтому локальная переменная не может считать вызовы, а журнал greet.calls остаётся у бригады.",
+                "ua": "Виклик закінчено — машину розвантажують. Тому локальна змінна не може рахувати виклики, а журнал greet.calls лишається в бригади.",
+                "eng": "The call is over — the car is unloaded. That is why a local variable can’t count calls, while the log greet.calls stays with the crew."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3b3",
+          "title": {
+            "ru": "Шкафчик",
+            "ua": "Шафка",
+            "eng": "The locker"
+          },
+          "angle": -144,
+          "w": 104,
+          "items": [
+            {
+              "title": {
+                "ru": "1. arguments",
+                "ua": "1. arguments",
+                "eng": "1. arguments"
+              },
+              "w": 112,
+              "angle": -144,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Полочка 1: то, что нужно именно для этого вызова, — аргументы.",
+                "ua": "Поличка 1: те, що потрібно саме для цього виклику, — аргументи.",
+                "eng": "Shelf 1: what is needed for this very call — the arguments."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            },
+            {
+              "title": {
+                "ru": "2. var и function",
+                "ua": "2. var і function",
+                "eng": "2. var and function"
+              },
+              "w": 156,
+              "angle": -144,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Полочка 2: свои лекарства и инструменты — переменные и функции, объявленные внутри.",
+                "ua": "Поличка 2: свої ліки й інструменти — змінні й функції, оголошені всередині.",
+                "eng": "Shelf 2: its own medicines and tools — the variables and functions declared inside."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            },
+            {
+              "title": {
+                "ru": "3. this",
+                "ua": "3. this",
+                "eng": "3. this"
+              },
+              "w": 76,
+              "angle": -139.5,
+              "rOffset": -60,
+              "desc": {
+                "ru": "Полочка 3: адрес вызова — ссылка на контекст вызова. Снаружи шкафчик не открыть.",
+                "ua": "Поличка 3: адреса виклику — посилання на контекст виклику. Ззовні шафку не відкрити.",
+                "eng": "Shelf 3: the call address — a reference to the call context. Nobody outside can open the locker."
+              },
+              "refs": [
+                "function-object#The_execution_context"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "r3b4",
+          "title": {
+            "ru": "Сборы и выезд",
+            "ua": "Збори і виїзд",
+            "eng": "Packing and off"
+          },
+          "angle": -72,
+          "w": 144,
+          "items": [
+            {
+              "title": {
+                "ru": "Сборы = hoisting",
+                "ua": "Збори = hoisting",
+                "eng": "Packing = hoisting"
+              },
+              "w": 152,
+              "angle": -69,
+              "rOffset": 50,
+              "desc": {
+                "ru": "До первой строки движок укладывает всё объявленное: функции — сразу готовыми, для var — пустые коробки undefined.",
+                "ua": "До першого рядка рушій укладає все оголошене: функції — одразу готовими, для var — порожні коробки undefined.",
+                "eng": "Before the first line the engine packs everything declared: functions ready-made, empty undefined boxes for var."
+              },
+              "code": "console.log(fruit)  // undefined\nvar fruit = 'apple'",
+              "refs": [
+                "function-object#hoisting"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Выезд",
+                "ua": "Виїзд",
+                "eng": "Off it goes"
+              },
+              "w": 104,
+              "angle": -78,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Функция не начнёт выполняться, пока её шкафчик не укомплектован. Потом — код строка за строкой.",
+                "ua": "Функція не почне виконуватися, поки її шафку не укомплектовано. Потім — код рядок за рядком.",
+                "eng": "The function won’t start running until its locker is fully packed. Then — the code line by line."
+              },
+              "refs": [
+                "function-object#hoisting"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "level": {
+        "ru": "Кольцо 4",
+        "ua": "Кільце 4",
+        "eng": "Ring 4"
+      },
+      "title": {
+        "ru": "4. Стек вызовов",
+        "ua": "4. Стек викликів",
+        "eng": "4. The call stack"
+      },
+      "r": 730,
+      "headerAngle": 0,
+      "color": "#0284C7",
+      "fill": "rgba(2, 132, 199, 0.05)",
+      "branches": [
+        {
+          "id": "r4b1",
+          "title": {
+            "ru": "Сцена",
+            "ua": "Сцена",
+            "eng": "The stage"
+          },
+          "angle": -120,
+          "w": 100,
+          "items": [
+            {
+              "title": {
+                "ru": "Работает верхний",
+                "ua": "Працює верхній",
+                "eng": "The top one works"
+              },
+              "w": 144,
+              "angle": -118.5,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Чтобы работать, нужно попасть в стек. Работает тот, кто на сцене сверху; остальные ждут.",
+                "ua": "Щоб працювати, треба потрапити в стек. Працює той, хто на сцені згори; решта чекають.",
+                "eng": "To work, you have to get onto the stack. The one on top of the stage works; the rest wait."
+              },
+              "refs": [
+                "function-object#The_call_stack"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Последний — первым",
+                "ua": "Останній — першим",
+                "eng": "Last in, first out"
+              },
+              "w": 152,
+              "angle": -121.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "Кто вышел на сцену последним, тот уходит первым.",
+                "ua": "Хто вийшов на сцену останнім, той іде першим.",
+                "eng": "Whoever came on stage last leaves first."
+              },
+              "code": "function welcome (name) {\n  return greet(name) + ' Come in.'\n}\n// greet leaves first, then welcome",
+              "refs": [
+                "function-object#The_call_stack"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Call Stack",
+                "ua": "Call Stack",
+                "eng": "Call Stack"
+              },
+              "w": 96,
+              "angle": -124.5,
+              "rOffset": 50,
+              "desc": {
+                "ru": "В отладчике панель Call Stack показывает башню вызовов: сверху — кто работает сейчас.",
+                "ua": "У налагоджувачі панель Call Stack показує вежу викликів: згори — хто працює зараз.",
+                "eng": "In the debugger the Call Stack panel shows the tower of calls: on top, whoever is working now."
+              },
+              "refs": [
+                "function-object#The_call_stack"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
