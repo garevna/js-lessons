@@ -1,7 +1,20 @@
 const svgNS = "http://www.w3.org/2000/svg";
 const viewport = document.getElementById("viewport");
 
-const CX = 1220, CY = 1100;
+/**
+ * Какую карту рисовать — из адреса: course.html?map=function-object.
+ *
+ * Страница одна на все карты: курс и уроки рисуются одинаково, кольцами,
+ * и правятся одинаково. Без map (или с чем-то, что не похоже на имя файла)
+ * — карта курса.
+ */
+const MAP = (() => {
+  const asked = new URLSearchParams(location.search).get("map") || "";
+  return /^[\w-]+$/.test(asked) ? asked : "course";
+})();
+
+// Центр рисунка. Свой у каждой карты — приходит из её файла (center.x/y).
+let CX = 1220, CY = 1100;
 const state = {}; // Состояние свёрнутости колец и веток
 let showSatellites = true;
 
@@ -22,8 +35,12 @@ const look = {
     dash: "6,6",           // пунктир свёрнутого (у развёрнутого линия сплошная)
     opacity: 0.85,
     collapsedOpacity: 0.45,
-    headerWidth: 2,        // рамка подписи кольца
-    branchWidth: 1.3,      // рамка блока ветки
+    headerWidth: 2,        // рамка блока ветки на окружности
+    labelSize: 40,         // название кольца — по контуру, как водяной знак
+    labelInset: 14,        // отступ надписи от линии кольца внутрь
+    labelOpacity: 0.5,
+    labelSpan: 85,         // на сколько градусов в каждую сторону хватает дуги
+    branchWidth: 1.3,      // рамка блока пункта
     lineWidth: 1.6,        // линия от кольца к ветке
     lineOpacity: 0.65
   },
@@ -116,6 +133,8 @@ const WORDS = {
     centre: "Центрировать",
     core: "Курс JavaScript",
     orbit: "Внешний контур",
+    read: "Читать в уроке →",
+    course: "Карта курса",
     legend: [
       "Кольцо 1 (Ядро): Основы",
       "Кольцо 2: Прототипное наследование",
@@ -133,6 +152,8 @@ const WORDS = {
     centre: "Центрувати",
     core: "Курс JavaScript",
     orbit: "Зовнішній контур",
+    read: "Читати в уроці →",
+    course: "Карта курсу",
     legend: [
       "Кільце 1 (Ядро): Основи",
       "Кільце 2: Прототипне успадкування",
@@ -150,6 +171,8 @@ const WORDS = {
     centre: "Centre it",
     core: "JavaScript course",
     orbit: "Outer ring",
+    read: "Read it in the lesson →",
+    course: "Course map",
     legend: [
       "Ring 1 (the core): the basics",
       "Ring 2: prototypal inheritance",
@@ -167,6 +190,57 @@ function createEl(tag, attrs = {}) {
   const el = document.createElementNS(svgNS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   return el;
+}
+
+/**
+ * Название кольца — по его контуру, изнутри, крупно и полупрозрачно.
+ *
+ * Надпись идёт по дуге (textPath) с серединой там, где headerAngle. В
+ * верхней половине круга дуга идёт по часовой, и буквы смотрят наружу; в
+ * нижней — против часовой, и буквы смотрят к центру. Так надпись нигде не
+ * оказывается вверх ногами. В обоих случаях она стоит внутри кольца,
+ * отступив от линии на labelInset.
+ *
+ * Это и ручка кольца: щелчок сворачивает его, правая кнопка открывает
+ * карточку, а в правке надпись двигают вдоль окружности.
+ */
+function ringLabel(ring, ri) {
+  const size = look.ring.labelSize;
+  const angle = ((ring.headerAngle || 0) % 360 + 540) % 360 - 180;   // -180…180
+  const top = Math.abs(angle) <= 90;
+  const radius = ring.r + (ring.headerOffset || 0) - look.ring.labelInset - (top ? size * 0.75 : 0);
+
+  const from = polar(angle + (top ? -1 : 1) * look.ring.labelSpan, radius);
+  const to = polar(angle + (top ? 1 : -1) * look.ring.labelSpan, radius);
+  const arc = `M ${from.x} ${from.y} A ${radius} ${radius} 0 0 ${top ? 1 : 0} ${to.x} ${to.y}`;
+
+  const collapsed = !!state[ring.id];
+  const g = createEl("g", { class: "ring-label", "data-at": `ring:${ri}` });
+  g.appendChild(createEl("path", { id: `ring-arc-${ri}`, d: arc, fill: "none" }));
+
+  const text = createEl("text", {
+    fill: ring.color,
+    "fill-opacity": look.ring.labelOpacity,
+    "font-size": size,
+    "font-weight": 800,
+    "letter-spacing": 2,
+    "text-anchor": "middle"
+  });
+  const along = createEl("textPath", { href: `#ring-arc-${ri}`, startOffset: "50%" });
+  along.textContent = collapsed ? `${speak(ring.title)} +` : speak(ring.title);
+  text.appendChild(along);
+  g.appendChild(text);
+
+  g.onclick = (e) => {
+    e.stopPropagation();
+    state[ring.id] = !state[ring.id];
+    render();
+  };
+  g.oncontextmenu = (e) => {
+    e.preventDefault();
+    showPanel(speak(ring.level), speak(ring.title), speak(ring.desc), ring.color, ring.refs);
+  };
+  return g;
 }
 
 function render() {
@@ -191,8 +265,13 @@ function render() {
     viewport.appendChild(gRing);
   });
 
-  // 2. Внешняя орбита 5 (Спутники)
-  if (showSatellites) {
+  // 1а. Названия колец — по контуру, изнутри, под всеми блоками.
+  const labels = createEl("g");
+  rings.forEach((ring, ri) => labels.appendChild(ringLabel(ring, ri)));
+  viewport.appendChild(labels);
+
+  // 2. Внешняя орбита 5 (Спутники). У карт уроков её нет.
+  if (showSatellites && outerOrbit.satellites.length) {
     const satLayer = createEl("g");
     satLayer.appendChild(createEl("circle", {
       cx: CX, cy: CY, r: outerOrbit.r,
@@ -207,7 +286,7 @@ function render() {
 
       if (!sCollapsed && !leaf) {
         sat.items.forEach((it, ii) => {
-          const ipos = polar(it.angle, outerOrbit.r + it.rOffset);
+          const ipos = polar(it.angle, outerOrbit.r + (it.rOffset || 0));
           satLayer.appendChild(createEl("line", {
             x1: pos.x, y1: pos.y, x2: ipos.x, y2: ipos.y,
             stroke: sat.color, "stroke-width": look.orbit.lineWidth, opacity: look.orbit.lineOpacity
@@ -226,7 +305,7 @@ function render() {
           ig.appendChild(itxt);
           ig.onclick = (e) => {
             e.stopPropagation();
-            showPanel(speak(sat.title), speak(it.title), speak(it.desc), sat.color, it.refs);
+            showPanel(speak(sat.title), speak(it.title), speak(it.desc), sat.color, it.refs, it.code);
           };
           satLayer.appendChild(ig);
         });
@@ -278,7 +357,7 @@ function render() {
 
         if (!bCollapsed && !leaf) {
           br.items.forEach((item, ii) => {
-            const iPos = polar(item.angle, ring.r + item.rOffset);
+            const iPos = polar(item.angle, ring.r + (item.rOffset || 0));
             layer.appendChild(createEl("line", {
               x1: bPos.x, y1: bPos.y, x2: iPos.x, y2: iPos.y,
               stroke: ring.color, "stroke-width": look.ring.lineWidth, opacity: look.ring.lineOpacity
@@ -297,7 +376,7 @@ function render() {
             g3.appendChild(t3);
             g3.onclick = (e) => {
               e.stopPropagation();
-              showPanel(`${speak(ring.title)} → ${speak(br.title)}`, speak(item.title), speak(item.desc), ring.color, item.refs);
+              showPanel(`${speak(ring.title)} → ${speak(br.title)}`, speak(item.title), speak(item.desc), ring.color, item.refs, item.code);
             };
             layer.appendChild(g3);
           });
@@ -319,12 +398,11 @@ function render() {
         g2.appendChild(t2);
         g2.onclick = (e) => {
           e.stopPropagation();
-          // У темы бывает своя подробная схема урока. Рисует её приложение,
-          // в котором эта карта открыта во фрейме, — ему и сообщаем. Если
-          // фрейма нет (карту открыли отдельной страницей), открывать нечем,
-          // и остаётся карточка со ссылками.
-          if (leaf && br.map && window.parent !== window) {
-            window.parent.postMessage({ courseMap: "lesson-map", page: br.map }, "*");
+          // У темы бывает своя карта урока. Рисует её эта же страница —
+          // карты курса и уроков одного устройства, — так что это просто
+          // другой адрес, и «назад» в браузере возвращает к курсу.
+          if (leaf && br.map) {
+            go(br.map);
             return;
           }
           if (leaf) {
@@ -345,31 +423,6 @@ function render() {
       });
     }
 
-    // Заголовок самого кольца (сверху на окружности)
-    const hPos = polar(ring.headerAngle, ring.r + (ring.headerOffset || 0));
-    const hw = speak(ring.title).length * 8.2 + 44;
-    const gHeader = createEl("g", { class: "ring-header", "data-at": `ring:${ri}` });
-    gHeader.appendChild(createEl("rect", {
-      x: hPos.x - hw / 2, y: hPos.y - 19, width: hw, height: 38, rx: 19,
-      fill: ring.color, filter: "url(#glow)"
-    }));
-    const tHeader = createEl("text", {
-      x: hPos.x, y: hPos.y, fill: "#FFFFFF", "font-size": 14, "font-weight": 700,
-      "text-anchor": "middle", "dominant-baseline": "central"
-    });
-    tHeader.textContent = `${speak(ring.title)} ${rCollapsed ? "+" : "−"}`;
-    gHeader.appendChild(tHeader);
-    gHeader.onclick = (e) => {
-      e.stopPropagation();
-      state[ring.id] = !state[ring.id];
-      render();
-    };
-    gHeader.oncontextmenu = (e) => {
-      e.preventDefault();
-      showPanel(speak(ring.level), speak(ring.title), speak(ring.desc), ring.color, ring.refs);
-    };
-    layer.appendChild(gHeader);
-
     viewport.appendChild(layer);
   });
 
@@ -378,12 +431,13 @@ function render() {
   centerG.appendChild(createEl("circle", { cx: CX, cy: CY, r: look.core.r, fill: "#0F172A", stroke: "#38BDF8", "stroke-width": look.core.width, filter: "url(#glow)" }));
   centerG.appendChild(createEl("circle", { cx: CX, cy: CY, r: look.core.inner, fill: "#1E293B" }));
   
+  const centre = (mapData && mapData.center) || {};
   const icon = createEl("text", { x: CX, y: CY - 15, fill: "#38BDF8", "font-family": "monospace", "font-size": 22, "font-weight": 700, "text-anchor": "middle" });
-  icon.textContent = "{ JS }";
+  icon.textContent = centre.icon || "{ JS }";
   centerG.appendChild(icon);
 
   const title = createEl("text", { x: CX, y: CY + 16, fill: "#FFFFFF", "font-size": 16, "font-weight": 700, "text-anchor": "middle" });
-  title.textContent = words.core;
+  title.textContent = speak(centre.title) || words.core;
   centerG.appendChild(title);
 
   viewport.appendChild(centerG);
@@ -422,7 +476,7 @@ function fitBoxes() {
   }
 }
 
-function showPanel(tag, title, desc, color, refs = []) {
+function showPanel(tag, title, desc, color, refs = [], code = "") {
   const panel = document.getElementById("info-panel");
   const tagEl = document.getElementById("panel-tag");
   tagEl.textContent = tag;
@@ -430,6 +484,11 @@ function showPanel(tag, title, desc, color, refs = []) {
   tagEl.style.color = "#FFFFFF";
   document.getElementById("panel-title").textContent = title;
   document.getElementById("panel-desc").textContent = desc;
+
+  // Несколько строк кода — у пунктов карт уроков.
+  const codeEl = document.getElementById("panel-code");
+  codeEl.textContent = code || "";
+  codeEl.style.display = code ? "block" : "none";
 
   const refsBox = document.getElementById("panel-refs");
   refsBox.innerHTML = "";
@@ -452,8 +511,20 @@ function showPanel(tag, title, desc, color, refs = []) {
       a.target = "_top";
 
       // Имя файла урока студенту ни о чём не говорит: подписи берутся из
-      // меню курса и лежат в course.json. Чего там нет — то имя файла.
-      a.textContent = speak(titles[r]) || r.split("#")[0];
+      // меню курса и лежат в course.json. Ссылка карты урока на раздел
+      // того же урока — «читать в уроке». Чего нигде нет — то имя файла.
+      const [page, anchor] = r.split("#");
+      a.textContent = speak(titles[r]) ||
+        (page === MAP && anchor ? words.read : speak(titles[page]) || page);
+
+      // Во фрейме переход делает приложение: оно закроет карту и, если
+      // урок тот же, просто доедет до раздела, не перезагружаясь.
+      if (window.parent !== window) {
+        a.onclick = (event) => {
+          event.preventDefault();
+          window.parent.postMessage({ courseMap: "go", ref: r }, "*");
+        };
+      }
       refsBox.appendChild(a);
     });
     refsBox.style.display = "flex";
@@ -496,13 +567,50 @@ function toggleSatellites() {
   render();
 }
 
-let scale = 0.54, panX = 180, panY = 15, isDragging = false, startX, startY;
+// Исходный вид — свой у каждой карты (view в её файле).
+const home = { scale: 0.54, x: 180, y: 15 };
+let scale = home.scale, panX = home.x, panY = home.y, isDragging = false, startX, startY;
 const container = document.getElementById("canvas-container");
 
 function updateTransform() {
   viewport.setAttribute("transform", `translate(${panX}, ${panY}) scale(${scale})`);
 }
-function resetView() { scale = 0.54; panX = 180; panY = 15; updateTransform(); }
+function resetView() {
+  if (home.fit) fitWhole();
+  scale = home.scale; panX = home.x; panY = home.y; updateTransform();
+}
+
+/**
+ * Весь рисунок в окне, по центру — исходный вид карт уроков.
+ *
+ * SVG здесь берёт высоту из пропорций viewBox, а не из окна, и квадратная
+ * карта выходит выше окна: «масштаб 1» показал бы её верхнюю половину.
+ * Поэтому мерим, как рисунок на самом деле лёг на страницу (getScreenCTM),
+ * и подбираем сдвиг и масштаб под видимую часть. Карта курса этим не
+ * пользуется: у неё свой вид, подобранный руками.
+ */
+function fitWhole() {
+  const svg = document.getElementById("mindmap");
+  const [, , vw, vh] = svg.getAttribute("viewBox").split(/\s+/).map(Number);
+  // Видимая часть — не сам контейнер: он растёт вместе с SVG и уходит
+  // под нижний край окна, а body его обрезает.
+  const box = container.getBoundingClientRect();
+  const width = Math.min(box.right, innerWidth) - box.left;
+  const height = Math.min(box.bottom, innerHeight) - box.top;
+  const m = svg.getScreenCTM();
+  const ox = m.e - box.left, oy = m.f - box.top;
+
+  home.scale = 0.96 * Math.min(width / (m.a * vw), height / (m.a * vh));
+  home.x = (width / 2 - ox) / m.a - home.scale * vw / 2;
+  home.y = (height / 2 - oy) / m.a - home.scale * vh / 2;
+}
+
+/** Другая карта — другой адрес той же страницы. Язык остаётся в адресе. */
+function go(name) {
+  const query = new URLSearchParams({ lang: speaking });
+  if (name !== "course") query.set("map", name);
+  location.search = "?" + query;
+}
 
 container.addEventListener("mousedown", e => { isDragging = true; startX = e.clientX - panX; startY = e.clientY - panY; });
 window.addEventListener("mousemove", e => {
@@ -537,8 +645,9 @@ const local = ["127.0.0.1", "localhost", "::1"].includes(location.hostname);
 
 if (local) {
   window.courseMap = {
-    CX,
-    CY,
+    name: MAP,
+    get CX () { return CX; },
+    get CY () { return CY; },
     polar,
     render,
     get rings () { return rings; },
@@ -553,30 +662,76 @@ if (local) {
 
 /** Подписи самой страницы — на языке читателя, до первой отрисовки. */
 function dress() {
-  document.title = words.title;
-  document.getElementById("map-title").textContent = words.title;
   document.getElementById("btn-centre").textContent = words.centre;
   document.getElementById("btn-satellites").textContent = showSatellites ? words.orbitOn : words.orbitOff;
 
-  const legend = document.querySelectorAll("#legend .legend-item span:last-child");
-  words.legend.forEach((line, i) => { if (legend[i]) legend[i].textContent = line; });
+  const back = document.getElementById("btn-course");
+  back.textContent = words.course;
+  back.style.display = MAP === "course" ? "none" : "";
 
   document.documentElement.lang = speaking === "eng" ? "en" : speaking === "ua" ? "uk" : "ru";
+}
+
+/**
+ * То, что зависит от самой карты: заголовок, легенда, орбита, размер.
+ *
+ * Легенда карты курса — своими словами (WORDS), у карт уроков — названия
+ * колец: у них нет ничего, чего не было бы на самом рисунке.
+ */
+function dressMap(data) {
+  const heading = speak(data.heading) || words.title;
+  document.title = heading;
+  document.getElementById("map-title").textContent = heading;
+
+  const center = data.center || {};
+  if (center.x !== undefined) { CX = center.x; CY = center.y; }
+  if (data.viewBox) document.getElementById("mindmap").setAttribute("viewBox", data.viewBox);
+  // Свой вид — если записан в файле; у карт уроков его нет, и они
+  // вписываются целиком.
+  if (data.view) Object.assign(home, data.view);
+  else if (MAP !== "course") home.fit = true;
+  resetView();
+
+  const hasOrbit = outerOrbit.satellites.length > 0;
+  document.getElementById("btn-satellites").style.display = hasOrbit ? "" : "none";
+
+  const lines = MAP === "course"
+    ? rings.map((ring, i) => [ring.color, words.legend[i]])
+    : rings.map(ring => [ring.color, speak(ring.title)]);
+  if (hasOrbit) lines.push(["#F59E0B", MAP === "course" ? words.legend[rings.length] : words.orbit]);
+
+  const legend = document.getElementById("legend");
+  legend.innerHTML = "";
+  for (const [color, text] of lines) {
+    const row = document.createElement("div");
+    row.className = "legend-item";
+    const dot = document.createElement("span");
+    dot.className = "dot";
+    dot.style.background = color;
+    const label = document.createElement("span");
+    label.textContent = text || "";
+    row.append(dot, label);
+    legend.appendChild(row);
+  }
 }
 
 dress();
 updateTransform();
 
-// Данные приходят из course.json, а не живут в коде: их пишет правка
+// Данные приходят из файла карты, а не живут в коде: его пишет правка
 // (кнопка «Редактировать» локально), и рисунок читает тот же файл.
-fetch("course.json")
-  .then(response => response.json())
+fetch(`${MAP}.json`)
+  .then(response => {
+    if (!response.ok) throw new Error(`${MAP}.json: ${response.status}`);
+    return response.json();
+  })
   .then(data => {
     mapData = data;
     rings = data.rings;
-    outerOrbit = data.outerOrbit;
+    outerOrbit = data.outerOrbit || { r: 0, satellites: [] };
     titles = data.titles || {};
+    dressMap(data);
     render();
     window.dispatchEvent(new Event("course-map-ready"));
   })
-  .catch(error => console.error("course.json не прочитан:", error));
+  .catch(error => console.error(`${MAP}.json не прочитан:`, error));

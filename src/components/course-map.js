@@ -1,19 +1,22 @@
 /**
- * The whole course in one picture, opened over whatever page is being read.
+ * The mind maps — the course's and the lessons' — opened over whatever page
+ * is being read.
  *
- * The lesson map (mind-map.js) answers "what is this lesson made of". This
- * one answers "where am I in the course": four concentric rings from the
- * core outwards, the topics that sit on the boundaries between them, and
- * the satellites that belong to no single ring. It is wanted on every page,
- * the start page included, so it hangs off the body rather than off a
- * lesson, and it opens from the main menu - which is where everything
- * course-wide already lives.
+ * The course map answers "where am I in the course": four concentric rings
+ * from the core outwards, the topics that sit on the boundaries between
+ * them, and the satellites that belong to no single ring. A lesson map is
+ * the same kind of drawing for one subject: rings of depth around it. It
+ * opens from the main menu (the course) or from the head of the lesson's
+ * contents (the lesson), and it hangs off the body, because the start page
+ * wants it too.
  *
- * The drawing itself is public/maps/course.html: a page of its own, with
- * its own geometry and its own small renderer, drawn by hand. It is shown
- * in a frame rather than ported into a component, because porting would
- * mean a second copy of the same picture - and the one thing a map must
- * never be is two maps that disagree.
+ * The drawing itself is public/maps/course.html: one page for every map,
+ * with its own small renderer and, on a local server, its own editor. Which
+ * map it draws is in its address (?map=Classes). It is shown in a frame
+ * rather than ported into a component, because porting would mean a second
+ * copy of the same picture — and the one thing a map must never be is two
+ * maps that disagree. There used to be a second renderer for the lessons;
+ * there is not any more, for exactly that reason.
  *
  * The frame is given its address only on the first open. A 35 KB document
  * that draws two hundred boxes should not be built on a page nobody asked
@@ -122,22 +125,65 @@ class CourseMap extends HTMLElement {
     this.sheet.onclick = event => { if (event.target === this.sheet) this.close() }
     this.escape = event => { if (event.key === 'Escape') this.close() }
 
-    // A topic on the course map can have a map of its own — Classes does.
-    // The drawing inside the frame cannot open it: the lesson map is a
-    // component of this page, not of that document. So the frame asks, and
-    // this is where the asking arrives.
+    // "Read it in the lesson" inside the frame. The frame cannot take the
+    // reader there itself without reloading the whole application around
+    // it, so it asks, and this is where the asking arrives.
     this.listen = event => {
       if (event.source !== this.frame.contentWindow) return
-      const { courseMap, page } = event.data || {}
-      if (courseMap !== 'lesson-map' || !page) return
-
-      const map = document.querySelector('mind-map')
-      if (!map) return
+      const { courseMap, ref } = event.data || {}
+      if (courseMap !== 'go' || typeof ref !== 'string') return
 
       this.close()
-      map.open(page)
+      this.goTo(ref)
     }
     window.addEventListener('message', this.listen)
+  }
+
+  /**
+   * The lessons that have a map, from lessons/index.json — the registry the
+   * build writes. Fetched once per page load; null when it cannot be read.
+   */
+  static listed () {
+    if (!CourseMap.registry) {
+      CourseMap.registry = fetch('lessons/index.json', { headers: { Accept: 'application/json' } })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => data && Array.isArray(data.maps) ? data.maps : null)
+        .catch(() => null)
+    }
+    return CourseMap.registry
+  }
+
+  /**
+   * Whether a lesson has a map. The contents panel asks before offering the
+   * way in, because a line that opens an apology is worse than no line.
+   * Without the registry the file itself is asked: not knowing is not the
+   * same as knowing there is none.
+   */
+  async has (page) {
+    if (!/^[\w-]+$/.test(page || '')) return false
+    const listed = await CourseMap.listed()
+    if (listed) return listed.includes(page)
+    try {
+      return (await fetch(`maps/${page}.json`, { method: 'HEAD' })).ok
+    } catch {
+      return false
+    }
+  }
+
+  /** page#Anchor: the same lesson is scrolled, another one is opened. */
+  goTo (ref) {
+    const [page, anchor] = ref.split('#')
+    const here = location.search.slice(1) || 'start-page'
+
+    if (page !== here) {
+      location.href = `${location.pathname}?${page}${anchor ? `#${anchor}` : ''}`
+      return
+    }
+
+    const target = anchor && document.getElementById(anchor)
+    if (!target) return
+    history.replaceState(null, '', `${location.pathname}${location.search}#${anchor}`)
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   disconnectedCallback () {
@@ -145,7 +191,8 @@ class CourseMap extends HTMLElement {
     window.removeEventListener('message', this.listen)
   }
 
-  open () {
+  /** Without a name, the course map; with one, that lesson's map. */
+  open (map) {
     // Подписи и язык — каждый раз заново.
     //
     // Переключатель языка не перезагружает страницу: он пишет выбор в
@@ -166,8 +213,20 @@ class CourseMap extends HTMLElement {
     close.setAttribute('title', words.close)
     close.setAttribute('aria-label', words.close)
 
-    const address = `maps/course.html?${lang()}`
-    if (this.frame.getAttribute('src') !== address) this.frame.setAttribute('src', address)
+    const query = new URLSearchParams({ lang: lang() })
+    if (map && map !== 'course') query.set('map', map)
+    const address = `maps/course.html?${query}`
+
+    // Not the src attribute: inside the frame the reader can go from a
+    // lesson map to the course map and back, and the attribute still says
+    // where the frame started. What it shows now is its own location.
+    const wanted = new URL(address, location.href)
+    let shown = null
+    try {
+      const { pathname, search } = this.frame.contentWindow.location
+      shown = pathname + search
+    } catch {}
+    if (shown !== wanted.pathname + wanted.search) this.frame.setAttribute('src', address)
 
     this.sheet.classList.add('shown')
     document.addEventListener('keydown', this.escape)

@@ -325,6 +325,8 @@ function changeSample () {
 
 {{assign_3}}
 
+[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)
+
 ___
 
 ## ![ico-25 icon] {{g_call}}
@@ -835,9 +837,3 @@ user.greet() === 'Hi, Ann!'
 ? 4 | {{quest03Check2}}
 ({ name: 'Bob', greet: user.greet }).greet() === 'Hi, Bob!'
 ♠♠♠♠
-
-___
-
-## {{exercises}}
-
-[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)

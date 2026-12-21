@@ -1,53 +1,54 @@
 {
   "_": [
-    "Карта урока «Классы» — рисунок, а не вычисленная раскладка.",
+    "Карта урока «Классы в JS» — кольца, как у карты курса.",
     "",
-    "Координаты x/y, ширины w и кривые path взяты из схемы, нарисованной",
-    "руками: content/js-classes-mindmap-v2.html. Их не трогает никакой",
-    "алгоритм, и переносить узел означает поменять здесь число.",
-    "",
-    "Подписи и описания — на трёх языках; код один на всех. anchor — якорь",
-    "раздела урока, он даёт в карточке ссылку «читать в уроке».",
-    "",
-    "viewBox тот же, что в рисунке."
+    "Кольцо — глубина: от ядра наружу. Ветка стоит на окружности по углу",
+    "(0 — верх, по часовой), пункт — по углу и смещению rOffset от неё.",
+    "Двигать — мышью: на локальном сервере кнопка «Редактировать»."
   ],
-  "viewBox": "0 0 1600 1060",
+  "heading": {
+    "ru": "Карта урока: Классы в JS",
+    "ua": "Карта уроку: Класи в JS",
+    "eng": "Lesson map: Classes in JS"
+  },
   "center": {
-    "x": 800,
-    "y": 530,
+    "x": 910,
+    "y": 910,
+    "icon": "</>",
     "title": {
       "ru": "Классы в JS",
       "ua": "Класи в JS",
       "eng": "Classes in JS"
     }
   },
-  "branches": [
+  "viewBox": "0 0 1820 1820",
+  "rings": [
     {
-      "id": "b1",
+      "id": "r1",
+      "level": {
+        "ru": "Кольцо 1",
+        "ua": "Кільце 1",
+        "eng": "Ring 1"
+      },
       "title": {
         "ru": "1. Создание",
         "ua": "1. Створення",
         "eng": "1. Creating"
       },
-      "x": 560,
-      "y": 290,
-      "w": 160,
-      "path": "M 730 465 C 680 370, 640 290, 560 290",
-      "colour": "#EA580C",
-      "tint": "#FFF7ED",
-      "line": "#FDBA74",
-      "groups": [
+      "r": 220,
+      "headerAngle": 0,
+      "color": "#EA580C",
+      "fill": "rgba(234, 88, 12, 0.08)",
+      "branches": [
         {
-          "id": "b1-1",
+          "id": "r1b1",
           "title": {
             "ru": "Формы записи",
             "ua": "Форми запису",
             "eng": "Ways to write it"
           },
-          "x": 375,
-          "y": 170,
-          "w": 140,
-          "path": "M 480 290 C 450 290, 465 170, 445 170",
+          "angle": 120,
+          "w": 152,
           "items": [
             {
               "title": {
@@ -55,17 +56,18 @@
                 "ua": "Class Declaration",
                 "eng": "Class Declaration"
               },
-              "x": 185,
-              "y": 100,
-              "w": 185,
-              "path": "M 305 170 C 285 170, 290 100, 278 100",
-              "code": "class User {\n  constructor(name) {\n    this.name = name;\n  }\n}",
+              "w": 144,
+              "angle": 123,
+              "rOffset": 50,
               "desc": {
                 "ru": "Классическое объявление класса через ключевое слово class.",
                 "ua": "Класичне оголошення класу через ключове слово class.",
                 "eng": "The classic class declaration, with the class keyword."
               },
-              "anchor": "Syntax"
+              "code": "class User {\n  constructor(name) {\n    this.name = name;\n  }\n}",
+              "refs": [
+                "Classes#Syntax"
+              ]
             },
             {
               "title": {
@@ -73,69 +75,68 @@
                 "ua": "Class Expression",
                 "eng": "Class Expression"
               },
-              "x": 185,
-              "y": 190,
-              "w": 185,
-              "path": "M 305 170 C 285 170, 290 190, 278 190",
-              "code": "function makeClass(phrase) {\n  return class {\n    sayHi() { alert(phrase); }\n  };\n}",
+              "w": 136,
+              "angle": 132,
+              "rOffset": 50,
               "desc": {
                 "ru": "Класс как часть выражения: можно присвоить переменной или передать в функцию.",
                 "ua": "Клас як частина виразу: можна присвоїти змінній або передати у функцію.",
                 "eng": "A class as part of an expression: it can be assigned to a variable or passed to a function."
               },
-              "anchor": "Class_expression",
-              "subItems": [
-                {
-                  "title": {
-                    "ru": "Анонимное",
-                    "ua": "Анонімне",
-                    "eng": "Anonymous"
-                  },
-                  "x": 20,
-                  "y": 162,
-                  "w": 115,
-                  "path": "M 92 190 C 85 190, 85 162, 78 162",
-                  "code": "const User = class {\n  sayHi() { return 'Hi'; }\n};\nconsole.log(User.name); // 'User'",
-                  "desc": {
-                    "ru": "Анонимное Class Expression — имя класса после слова class не указывается.",
-                    "ua": "Анонімне Class Expression — ім'я класу після слова class не вказується.",
-                    "eng": "An anonymous class expression - no name is given after the word class."
-                  },
-                  "anchor": "Anonymous_class_expression"
-                },
-                {
-                  "title": {
-                    "ru": "Именованное",
-                    "ua": "Іменоване",
-                    "eng": "Named"
-                  },
-                  "x": 20,
-                  "y": 218,
-                  "w": 115,
-                  "path": "M 92 190 C 85 190, 85 218, 78 218",
-                  "code": "const Picture = class Canvas {\n  getName() { return Canvas.name; }\n};\n// Canvas снаружи не доступен",
-                  "desc": {
-                    "ru": "Именованное Class Expression (NCE) — внутреннее имя видно только внутри самого класса.",
-                    "ua": "Іменоване Class Expression (NCE) — внутрішнє ім'я видно лише всередині самого класу.",
-                    "eng": "A named class expression (NCE) - the inner name is visible only inside the class itself."
-                  },
-                  "anchor": "Named_class_expression"
-                }
+              "code": "function makeClass(phrase) {\n  return class {\n    sayHi() { alert(phrase); }\n  };\n}",
+              "refs": [
+                "Classes#Class_expression"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Анонимное",
+                "ua": "Анонімне",
+                "eng": "Anonymous"
+              },
+              "w": 92,
+              "angle": 115.5,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Анонимное Class Expression — имя класса после слова class не указывается.",
+                "ua": "Анонімне Class Expression — ім'я класу після слова class не вказується.",
+                "eng": "An anonymous class expression - no name is given after the word class."
+              },
+              "code": "const User = class {\n  sayHi() { return 'Hi'; }\n};\nconsole.log(User.name); // 'User'",
+              "refs": [
+                "Classes#Anonymous_class_expression"
+              ]
+            },
+            {
+              "title": {
+                "ru": "Именованное",
+                "ua": "Іменоване",
+                "eng": "Named"
+              },
+              "w": 104,
+              "angle": 103.5,
+              "rOffset": -50,
+              "desc": {
+                "ru": "Именованное Class Expression (NCE) — внутреннее имя видно только внутри самого класса.",
+                "ua": "Іменоване Class Expression (NCE) — внутрішнє ім'я видно лише всередині самого класу.",
+                "eng": "A named class expression (NCE) - the inner name is visible only inside the class itself."
+              },
+              "code": "const Picture = class Canvas {\n  getName() { return Canvas.name; }\n};\n// Canvas снаружи не доступен",
+              "refs": [
+                "Classes#Named_class_expression"
               ]
             }
           ]
         },
         {
-          "id": "b1-2",
+          "id": "r1b2",
           "title": {
             "ru": "Правила",
             "ua": "Правила",
             "eng": "The rules"
           },
-          "x": 395,
-          "y": 365,
-          "w": 115,
-          "path": "M 480 290 C 460 290, 470 365, 452 365",
+          "angle": -120,
+          "w": 100,
           "items": [
             {
               "title": {
@@ -143,17 +144,18 @@
                 "ua": "Немає спливання (TDZ)",
                 "eng": "No hoisting (TDZ)"
               },
-              "x": 185,
-              "y": 310,
-              "w": 185,
-              "path": "M 338 365 C 310 365, 310 310, 278 310",
-              "code": "new User(); // ReferenceError!\nclass User {}",
+              "w": 172,
+              "angle": -123,
+              "rOffset": 50,
               "desc": {
                 "ru": "Классы не всплывают (hoisting). Обращение до объявления вызывает ReferenceError.",
                 "ua": "Класи не спливають (hoisting). Звернення до оголошення спричиняє ReferenceError.",
                 "eng": "Classes do not hoist. Reaching for one before its declaration is a ReferenceError."
               },
-              "anchor": "The_rules"
+              "code": "new User(); // ReferenceError!\nclass User {}",
+              "refs": [
+                "Classes#The_rules"
+              ]
             },
             {
               "title": {
@@ -161,17 +163,18 @@
                 "ua": "Завжди 'use strict'",
                 "eng": "Always 'use strict'"
               },
-              "x": 185,
-              "y": 365,
-              "w": 185,
-              "path": "M 338 365 L 278 365",
-              "code": "class Test {\n  fn() { x = 10; } // ReferenceError\n}",
+              "w": 156,
+              "angle": -105,
+              "rOffset": 50,
               "desc": {
                 "ru": "Весь код внутри тела класса автоматически выполняется в строгом режиме.",
                 "ua": "Увесь код усередині тіла класу автоматично виконується в суворому режимі.",
                 "eng": "All the code inside a class body runs in strict mode automatically."
               },
-              "anchor": "The_rules"
+              "code": "class Test {\n  fn() { x = 10; } // ReferenceError\n}",
+              "refs": [
+                "Classes#The_rules"
+              ]
             },
             {
               "title": {
@@ -179,48 +182,49 @@
                 "ua": "Лише через new",
                 "eng": "Only with new"
               },
-              "x": 185,
-              "y": 420,
-              "w": 185,
-              "path": "M 338 365 C 310 365, 310 420, 278 420",
-              "code": "class User {}\nUser(); // TypeError: Class constructor...",
+              "w": 136,
+              "angle": -133.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "Вызов класса без оператора new выбросит ошибку TypeError.",
                 "ua": "Виклик класу без оператора new викине помилку TypeError.",
                 "eng": "Calling a class without the new operator throws a TypeError."
               },
-              "anchor": "The_rules"
+              "code": "class User {}\nUser(); // TypeError: Class constructor...",
+              "refs": [
+                "Classes#The_rules"
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "b2",
+      "id": "r2",
+      "level": {
+        "ru": "Кольцо 2",
+        "ua": "Кільце 2",
+        "eng": "Ring 2"
+      },
       "title": {
         "ru": "2. Структура",
         "ua": "2. Структура",
         "eng": "2. Structure"
       },
-      "x": 1040,
-      "y": 290,
-      "w": 160,
-      "path": "M 870 465 C 920 370, 960 290, 1040 290",
-      "colour": "#0D9488",
-      "tint": "#F0FDFA",
-      "line": "#5EEAD4",
-      "groups": [
+      "r": 390,
+      "headerAngle": 0,
+      "color": "#0D9488",
+      "fill": "rgba(13, 148, 136, 0.06)",
+      "branches": [
         {
-          "id": "b2-1",
+          "id": "r2b1",
           "title": {
             "ru": "Данные",
             "ua": "Дані",
             "eng": "Data"
           },
-          "x": 1215,
-          "y": 105,
-          "w": 115,
-          "path": "M 1120 290 C 1140 290, 1130 105, 1158 105",
+          "angle": 96,
+          "w": 76,
           "items": [
             {
               "title": {
@@ -228,17 +232,18 @@
                 "ua": "constructor()",
                 "eng": "constructor()"
               },
-              "x": 1445,
-              "y": 78,
-              "w": 195,
-              "path": "M 1272 105 C 1300 105, 1300 78, 1348 78",
-              "code": "class User {\n  constructor(name) {\n    this.name = name;\n  }\n}",
+              "w": 116,
+              "angle": 100.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "Специальный метод, автоматически вызываемый при создании объекта через new.",
                 "ua": "Спеціальний метод, який автоматично викликається при створенні об'єкта через new.",
                 "eng": "The special method called automatically when an object is made with new."
               },
-              "anchor": "Class_properties_and_methods"
+              "code": "class User {\n  constructor(name) {\n    this.name = name;\n  }\n}",
+              "refs": [
+                "Classes#Class_properties_and_methods"
+              ]
             },
             {
               "title": {
@@ -246,31 +251,30 @@
                 "ua": "Поля екземпляра",
                 "eng": "Instance fields"
               },
-              "x": 1445,
-              "y": 132,
-              "w": 195,
-              "path": "M 1272 105 C 1300 105, 1300 132, 1348 132",
-              "code": "class User {\n  role = 'guest'; // в экземпляре\n}",
+              "w": 132,
+              "angle": 90,
+              "rOffset": -50,
               "desc": {
                 "ru": "Записываются напрямую в каждый созданный объект, а не в прототип.",
                 "ua": "Записуються напряму в кожен створений об'єкт, а не в прототип.",
                 "eng": "Written straight into every object made, not onto the prototype."
               },
-              "anchor": "Class_properties_and_methods"
+              "code": "class User {\n  role = 'guest'; // в экземпляре\n}",
+              "refs": [
+                "Classes#Class_properties_and_methods"
+              ]
             }
           ]
         },
         {
-          "id": "b2-2",
+          "id": "r2b2",
           "title": {
             "ru": "Поведение",
             "ua": "Поведінка",
             "eng": "Behaviour"
           },
-          "x": 1220,
-          "y": 225,
-          "w": 125,
-          "path": "M 1120 290 C 1140 290, 1135 225, 1158 225",
+          "angle": 168,
+          "w": 100,
           "items": [
             {
               "title": {
@@ -278,17 +282,18 @@
                 "ua": "Методи прототипу",
                 "eng": "Prototype methods"
               },
-              "x": 1445,
-              "y": 198,
-              "w": 195,
-              "path": "M 1282 225 C 1305 225, 1305 198, 1348 198",
-              "code": "class User {\n  login() { console.log('In'); }\n}",
+              "w": 144,
+              "angle": 168,
+              "rOffset": -50,
               "desc": {
                 "ru": "Сохраняются в User.prototype и разделяются между всеми экземплярами.",
                 "ua": "Зберігаються в User.prototype і спільні для всіх екземплярів.",
                 "eng": "Kept on User.prototype and shared by every instance."
               },
-              "anchor": "Class_properties_and_methods"
+              "code": "class User {\n  login() { console.log('In'); }\n}",
+              "refs": [
+                "Classes#Class_properties_and_methods"
+              ]
             },
             {
               "title": {
@@ -296,31 +301,30 @@
                 "ua": "get / set",
                 "eng": "get / set"
               },
-              "x": 1445,
-              "y": 252,
-              "w": 195,
-              "path": "M 1282 225 C 1305 225, 1305 252, 1348 252",
-              "code": "class Box {\n  get size() { return this._s; }\n  set size(v) { if (v > 0) this._s = v; }\n}",
+              "w": 92,
+              "angle": 168,
+              "rOffset": 50,
               "desc": {
                 "ru": "Геттеры и сеттеры для вычисляемых свойств или валидации при записи.",
                 "ua": "Гетери й сетери для обчислюваних властивостей або перевірки при записі.",
                 "eng": "Getters and setters, for computed properties or for checking what is written."
               },
-              "anchor": "get_&_set"
+              "code": "class Box {\n  get size() { return this._s; }\n  set size(v) { if (v > 0) this._s = v; }\n}",
+              "refs": [
+                "Classes#get_&_set"
+              ]
             }
           ]
         },
         {
-          "id": "b2-3",
+          "id": "r2b3",
           "title": {
             "ru": "Модификаторы",
             "ua": "Модифікатори",
             "eng": "Modifiers"
           },
-          "x": 1228,
-          "y": 345,
-          "w": 140,
-          "path": "M 1120 290 C 1140 290, 1135 345, 1158 345",
+          "angle": -120,
+          "w": 120,
           "items": [
             {
               "title": {
@@ -328,17 +332,18 @@
                 "ua": "static",
                 "eng": "static"
               },
-              "x": 1445,
-              "y": 318,
-              "w": 195,
-              "path": "M 1298 345 C 1320 345, 1320 318, 1348 318",
-              "code": "class MathHelper {\n  static sum(a, b) { return a + b; }\n}\nMathHelper.sum(2, 3); // 5",
+              "w": 72,
+              "angle": -123,
+              "rOffset": 50,
               "desc": {
                 "ru": "Свойства и методы самого класса, недоступные у экземпляров.",
                 "ua": "Властивості й методи самого класу, недоступні в екземплярах.",
                 "eng": "Properties and methods of the class itself, out of reach of the instances."
               },
-              "anchor": "static"
+              "code": "class MathHelper {\n  static sum(a, b) { return a + b; }\n}\nMathHelper.sum(2, 3); // 5",
+              "refs": [
+                "Classes#static"
+              ]
             },
             {
               "title": {
@@ -346,31 +351,30 @@
                 "ua": "#private",
                 "eng": "#private"
               },
-              "x": 1445,
-              "y": 372,
-              "w": 195,
-              "path": "M 1298 345 C 1320 345, 1320 372, 1348 372",
-              "code": "class Wallet {\n  #balance = 0;\n  getBalance() { return this.#balance; }\n}",
+              "w": 84,
+              "angle": -129,
+              "rOffset": 50,
               "desc": {
                 "ru": "Настоящая инкапсуляция на уровне движка JS: доступ только внутри класса.",
                 "ua": "Справжня інкапсуляція на рівні рушія JS: доступ лише всередині класу.",
                 "eng": "Real encapsulation at the engine level: reachable only inside the class."
               },
-              "anchor": "Private_class_fields"
+              "code": "class Wallet {\n  #balance = 0;\n  getBalance() { return this.#balance; }\n}",
+              "refs": [
+                "Classes#Private_class_fields"
+              ]
             }
           ]
         },
         {
-          "id": "b2-4",
+          "id": "r2b4",
           "title": {
             "ru": "Порядок инициализации",
             "ua": "Порядок ініціалізації",
             "eng": "Initialisation order"
           },
-          "x": 1255,
-          "y": 465,
-          "w": 195,
-          "path": "M 1120 290 C 1140 290, 1130 465, 1158 465",
+          "angle": -48,
+          "w": 188,
           "items": [
             {
               "title": {
@@ -378,17 +382,18 @@
                 "ua": "Поля до конструктора",
                 "eng": "Fields before the body"
               },
-              "x": 1475,
-              "y": 438,
-              "w": 210,
-              "path": "M 1352 465 C 1362 465, 1362 438, 1370 438",
-              "code": "class User {\n  role = 'user'; // 1-й шаг\n  constructor() {\n    console.log(this.role); // 'user' (2-й шаг)\n  }\n}",
+              "w": 176,
+              "angle": -49.5,
+              "rOffset": -50,
               "desc": {
                 "ru": "В базовом классе поля экземпляра инициализируются строго до выполнения тела constructor().",
                 "ua": "У базовому класі поля екземпляра ініціалізуються строго до виконання тіла constructor().",
                 "eng": "In a base class the instance fields are initialised strictly before the body of constructor() runs."
               },
-              "anchor": "Initialisation_process"
+              "code": "class User {\n  role = 'user'; // 1-й шаг\n  constructor() {\n    console.log(this.role); // 'user' (2-й шаг)\n  }\n}",
+              "refs": [
+                "Classes#Initialisation_process"
+              ]
             },
             {
               "title": {
@@ -396,48 +401,49 @@
                 "ua": "У нащадка — після super()",
                 "eng": "In an heir, after super()"
               },
-              "x": 1475,
-              "y": 492,
-              "w": 210,
-              "path": "M 1352 465 C 1362 465, 1362 492, 1370 492",
-              "code": "class Admin extends User {\n  level = 1; // 2-й шаг (после super)\n  constructor() {\n    super(); // 1-й шаг\n    console.log(this.level); // 1 (3-й шаг)\n  }\n}",
+              "w": 204,
+              "angle": -46.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "В дочернем классе собственные поля создаются сразу после завершения super(), но до оставшегося кода constructor().",
                 "ua": "У дочірньому класі власні поля створюються одразу після завершення super(), але до решти коду constructor().",
                 "eng": "In a subclass its own fields are made as soon as super() returns, but before the rest of constructor()."
               },
-              "anchor": "Initialisation_process"
+              "code": "class Admin extends User {\n  level = 1; // 2-й шаг (после super)\n  constructor() {\n    super(); // 1-й шаг\n    console.log(this.level); // 1 (3-й шаг)\n  }\n}",
+              "refs": [
+                "Classes#Initialisation_process"
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "b3",
+      "id": "r3",
+      "level": {
+        "ru": "Кольцо 3",
+        "ua": "Кільце 3",
+        "eng": "Ring 3"
+      },
       "title": {
         "ru": "3. Наследование",
         "ua": "3. Успадкування",
         "eng": "3. Inheritance"
       },
-      "x": 1040,
-      "y": 740,
-      "w": 180,
-      "path": "M 870 595 C 920 680, 960 740, 1040 740",
-      "colour": "#7C3AED",
-      "tint": "#F5F3FF",
-      "line": "#C4B5FD",
-      "groups": [
+      "r": 560,
+      "headerAngle": 0,
+      "color": "#8B5CF6",
+      "fill": "rgba(139, 92, 246, 0.05)",
+      "branches": [
         {
-          "id": "b3-1",
+          "id": "r3b1",
           "title": {
             "ru": "Связь",
             "ua": "Зв'язок",
             "eng": "The link"
           },
-          "x": 1215,
-          "y": 665,
-          "w": 105,
-          "path": "M 1130 740 C 1150 740, 1145 665, 1162 665",
+          "angle": 120,
+          "w": 92,
           "items": [
             {
               "title": {
@@ -445,17 +451,18 @@
                 "ua": "extends",
                 "eng": "extends"
               },
-              "x": 1425,
-              "y": 638,
-              "w": 180,
-              "path": "M 1268 665 C 1295 665, 1295 638, 1335 638",
-              "code": "class Animal {}\nclass Dog extends Animal {}",
+              "w": 76,
+              "angle": 118.5,
+              "rOffset": -50,
               "desc": {
                 "ru": "Устанавливает цепочку прототипов от дочернего класса к родительскому.",
                 "ua": "Встановлює ланцюжок прототипів від дочірнього класу до батьківського.",
                 "eng": "Sets up the prototype chain from the child class to the parent."
               },
-              "anchor": "extends"
+              "code": "class Animal {}\nclass Dog extends Animal {}",
+              "refs": [
+                "Classes#extends"
+              ]
             },
             {
               "title": {
@@ -463,31 +470,30 @@
                 "ua": "instanceof",
                 "eng": "instanceof"
               },
-              "x": 1425,
-              "y": 692,
-              "w": 180,
-              "path": "M 1268 665 C 1295 665, 1295 692, 1335 692",
-              "code": "const d = new Dog();\nd instanceof Animal; // true",
+              "w": 96,
+              "angle": 121.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "Проверяет, принадлежит ли объект классу или любому его родителю.",
                 "ua": "Перевіряє, чи належить об'єкт класу або будь-якому його батькові.",
                 "eng": "Checks whether an object belongs to a class or to any of its ancestors."
               },
-              "anchor": "instanceof"
+              "code": "const d = new Dog();\nd instanceof Animal; // true",
+              "refs": [
+                "Classes#instanceof"
+              ]
             }
           ]
         },
         {
-          "id": "b3-2",
+          "id": "r3b2",
           "title": {
             "ru": "Контекст super",
             "ua": "Контекст super",
             "eng": "The super context"
           },
-          "x": 1235,
-          "y": 815,
-          "w": 150,
-          "path": "M 1130 740 C 1150 740, 1145 815, 1160 815",
+          "angle": -120,
+          "w": 156,
           "items": [
             {
               "title": {
@@ -495,17 +501,18 @@
                 "ua": "super() до this",
                 "eng": "super() before this"
               },
-              "x": 1425,
-              "y": 788,
-              "w": 180,
-              "path": "M 1310 815 C 1322 815, 1322 788, 1335 788",
-              "code": "constructor(name, breed) {\n  super(name);\n  this.breed = breed;\n}",
+              "w": 156,
+              "angle": -121.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "В конструкторе наследника super() обязан вызываться раньше обращения к this.",
                 "ua": "У конструкторі нащадка super() має бути викликаний раніше за звернення до this.",
                 "eng": "In a subclass constructor, super() must be called before this is used."
               },
-              "anchor": "super_2"
+              "code": "constructor(name, breed) {\n  super(name);\n  this.breed = breed;\n}",
+              "refs": [
+                "Classes#super_2"
+              ]
             },
             {
               "title": {
@@ -513,48 +520,49 @@
                 "ua": "super.method()",
                 "eng": "super.method()"
               },
-              "x": 1425,
-              "y": 842,
-              "w": 180,
-              "path": "M 1310 815 C 1322 815, 1322 842, 1335 842",
-              "code": "speak() {\n  super.speak();\n  console.log('Woof!');\n}",
+              "w": 124,
+              "angle": -124.5,
+              "rOffset": 60,
               "desc": {
                 "ru": "Позволяет вызвать метод родителя при его переопределении.",
                 "ua": "Дозволяє викликати метод батька при його перевизначенні.",
                 "eng": "Lets you call the parent's method when you have overridden it."
               },
-              "anchor": "super"
+              "code": "speak() {\n  super.speak();\n  console.log('Woof!');\n}",
+              "refs": [
+                "Classes#super"
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "b4",
+      "id": "r4",
+      "level": {
+        "ru": "Кольцо 4",
+        "ua": "Кільце 4",
+        "eng": "Ring 4"
+      },
       "title": {
         "ru": "4. Под капотом",
         "ua": "4. Під капотом",
         "eng": "4. Under the bonnet"
       },
-      "x": 560,
-      "y": 740,
-      "w": 170,
-      "path": "M 730 595 C 680 680, 640 740, 560 740",
-      "colour": "#0284C7",
-      "tint": "#F0F9FF",
-      "line": "#7DD3FC",
-      "groups": [
+      "r": 730,
+      "headerAngle": 0,
+      "color": "#0284C7",
+      "fill": "rgba(2, 132, 199, 0.05)",
+      "branches": [
         {
-          "id": "b4-1",
+          "id": "r4b1",
           "title": {
             "ru": "Природа",
             "ua": "Природа",
             "eng": "What it is"
           },
-          "x": 385,
-          "y": 615,
-          "w": 115,
-          "path": "M 475 740 C 455 740, 460 615, 442 615",
+          "angle": 120,
+          "w": 104,
           "items": [
             {
               "title": {
@@ -562,17 +570,18 @@
                 "ua": "typeof === 'function'",
                 "eng": "typeof === 'function'"
               },
-              "x": 185,
-              "y": 588,
-              "w": 195,
-              "path": "M 328 615 C 305 615, 305 588, 282 588",
-              "code": "class User {}\ntypeof User; // 'function'",
+              "w": 172,
+              "angle": 121.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "С технической точки зрения класс — это функция-конструктор.",
                 "ua": "З технічного погляду клас — це функція-конструктор.",
                 "eng": "Technically speaking, a class is a constructor function."
               },
-              "anchor": "A_class_is_a_function"
+              "code": "class User {}\ntypeof User; // 'function'",
+              "refs": [
+                "Classes#A_class_is_a_function"
+              ]
             },
             {
               "title": {
@@ -580,31 +589,30 @@
                 "ua": "Неперелічувані методи",
                 "eng": "Non-enumerable methods"
               },
-              "x": 185,
-              "y": 642,
-              "w": 195,
-              "path": "M 328 615 C 305 615, 305 642, 282 642",
-              "code": "Object.keys(User.prototype); // []",
+              "w": 176,
+              "angle": 124.5,
+              "rOffset": 50,
               "desc": {
                 "ru": "Методы класса имеют флаг enumerable: false и не попадают в цикл for..in.",
                 "ua": "Методи класу мають прапорець enumerable: false і не потрапляють у цикл for..in.",
                 "eng": "Class methods carry enumerable: false and do not turn up in a for..in loop."
               },
-              "anchor": "Methods_are_not_enumerable"
+              "code": "Object.keys(User.prototype); // []",
+              "refs": [
+                "Classes#Methods_are_not_enumerable"
+              ]
             }
           ]
         },
         {
-          "id": "b4-2",
+          "id": "r4b2",
           "title": {
             "ru": "Прототипы",
             "ua": "Прототипи",
             "eng": "Prototypes"
           },
-          "x": 380,
-          "y": 755,
-          "w": 125,
-          "path": "M 475 740 C 455 740, 460 755, 442 755",
+          "angle": -150,
+          "w": 104,
           "items": [
             {
               "title": {
@@ -612,17 +620,18 @@
                 "ua": "Екземплярів (prototype)",
                 "eng": "Of instances (prototype)"
               },
-              "x": 185,
-              "y": 728,
-              "w": 195,
-              "path": "M 318 755 C 300 755, 300 728, 282 728",
-              "code": "const u = new User();\nu.__proto__ === User.prototype; // true",
+              "w": 192,
+              "angle": -150,
+              "rOffset": 50,
               "desc": {
                 "ru": "Свойство [[Prototype]] экземпляра ссылается на Class.prototype.",
                 "ua": "Властивість [[Prototype]] екземпляра посилається на Class.prototype.",
                 "eng": "An instance's [[Prototype]] points at Class.prototype."
               },
-              "anchor": "A_class_is_a_function"
+              "code": "const u = new User();\nu.__proto__ === User.prototype; // true",
+              "refs": [
+                "Classes#A_class_is_a_function"
+              ]
             },
             {
               "title": {
@@ -630,31 +639,30 @@
                 "ua": "Статики (__proto__)",
                 "eng": "Of statics (__proto__)"
               },
-              "x": 185,
-              "y": 782,
-              "w": 195,
-              "path": "M 318 755 C 300 755, 300 782, 282 782",
-              "code": "Dog.__proto__ === Animal; // true",
+              "w": 176,
+              "angle": -150,
+              "rOffset": -50,
               "desc": {
                 "ru": "Наследование статических методов работает через прототип самой функции-класса.",
                 "ua": "Успадкування статичних методів працює через прототип самої функції-класу.",
                 "eng": "Static methods are inherited through the prototype of the class function itself."
               },
-              "anchor": "Statics_inherit_by_a_chain_of_their_own"
+              "code": "Dog.__proto__ === Animal; // true",
+              "refs": [
+                "Classes#Statics_inherit_by_a_chain_of_their_own"
+              ]
             }
           ]
         },
         {
-          "id": "b4-3",
+          "id": "r4b3",
           "title": {
             "ru": "Контекст",
             "ua": "Контекст",
             "eng": "Context"
           },
-          "x": 385,
-          "y": 880,
-          "w": 115,
-          "path": "M 475 740 C 455 740, 460 880, 442 880",
+          "angle": -60,
+          "w": 92,
           "items": [
             {
               "title": {
@@ -662,22 +670,22 @@
                 "ua": "Втрата контексту",
                 "eng": "A lost context"
               },
-              "x": 185,
-              "y": 880,
-              "w": 195,
-              "path": "M 328 880 L 282 880",
-              "code": "class Btn {\n  val = 'OK';\n  click() { console.log(this.val); }\n  arrowClick = () => console.log(this.val);\n}\nconst b = new Btn();\nsetTimeout(b.click, 100);      // TypeError (this === undefined)\nsetTimeout(b.arrowClick, 100); // 'OK'",
+              "w": 136,
+              "angle": -61.5,
+              "rOffset": -50,
               "desc": {
                 "ru": "При передаче метода отдельно (например, в коллбэк) this становится undefined из-за строгого режима. Решается через bind() или поля-стрелки.",
                 "ua": "При передаванні методу окремо (наприклад, у колбек) this стає undefined через суворий режим. Розв'язується через bind() або поля-стрілки.",
                 "eng": "Passed on its own - into a callback, say - a method loses this, and strict mode makes it undefined. Cured with bind() or an arrow field."
               },
-              "anchor": "Loss_of_context"
+              "code": "class Btn {\n  val = 'OK';\n  click() { console.log(this.val); }\n  arrowClick = () => console.log(this.val);\n}\nconst b = new Btn();\nsetTimeout(b.click, 100);      // TypeError (this === undefined)\nsetTimeout(b.arrowClick, 100); // 'OK'",
+              "refs": [
+                "Classes#Loss_of_context"
+              ]
             }
           ]
         }
       ]
     }
-  ],
-  "links": []
+  ]
 }

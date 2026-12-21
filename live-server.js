@@ -174,10 +174,10 @@ var params = {
 	//
 	// Regexes rather than names: chokidar matches against the full path.
 	//
-	// course.json — по той же причине, но с другой стороны: его пишет сама
-	// открытая страница, и перезагрузка в ответ на собственное сохранение
-	// стирала бы правку, которая ещё в работе.
-	ignore: [/versions\.json$/, /lessons[\/]index\.json$/, /[\\/]\.cache[\\/]/, /maps[\\/]course\.json$/],
+	// maps/*.json — по той же причине, но с другой стороны: карту (курса или
+	// урока) пишет сама открытая страница, и перезагрузка в ответ на
+	// собственное сохранение стирала бы правку, которая ещё в работе.
+	ignore: [/versions\.json$/, /lessons[\/]index\.json$/, /[\\/]\.cache[\\/]/, /maps[\\/][\w-]+\.json$/],
 
 	logLevel: 2,
 	middleware: [mapServer]

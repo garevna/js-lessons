@@ -51,8 +51,9 @@
     }
     #canvas-container:active { cursor: grabbing; }
     svg { width: 100%; height: 100%; display: block; }
-    .node-group, .ring-header { cursor: pointer; }
-    .node-group:hover rect, .ring-header:hover rect { filter: brightness(1.12); }
+    .node-group, .ring-label { cursor: pointer; }
+    .node-group:hover rect { filter: brightness(1.12); }
+    .ring-label:hover text { fill-opacity: .8; }
 
     #info-panel {
       position: fixed;
@@ -81,6 +82,18 @@
     }
     #info-panel h3 { font-size: 15px; color: #FFFFFF; margin-bottom: 6px; padding-right: 22px; }
     #info-panel p { font-size: 13px; color: #CBD5E1; line-height: 1.5; margin-bottom: 10px; }
+    #info-panel pre {
+      display: none;
+      margin-bottom: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #0F172A;
+      color: #A7F3D0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      overflow-x: auto;
+    }
     .refs-box {
       display: flex;
       flex-wrap: wrap;
@@ -138,14 +151,16 @@
 </head>
 <body>
 
-<!-- Подписи здесь пустые: их ставит course.js на языке, который читатель
-     выбрал в приложении. Написанные в разметке, они на мгновение
+<!-- Одна страница на все карты: course.html — курс, course.html?map=Classes —
+     карта урока. Подписи здесь пустые: их ставит course.js на языке, который
+     читатель выбрал в приложении. Написанные в разметке, они на мгновение
      показались бы по-русски украинцу и англичанину. -->
 <header>
   <div>
     <h1 id="map-title"></h1>
   </div>
   <div class="controls">
+    <button id="btn-course" style="display:none" onclick="go('course')"></button>
     <button id="btn-all" onclick="toggleAll()"></button>
     <button id="btn-satellites" class="active-sat" onclick="toggleSatellites()"></button>
     <button id="btn-centre" onclick="resetView()"></button>
@@ -164,19 +179,15 @@
   </svg>
 </div>
 
-<div class="legend" id="legend">
-  <div class="legend-item"><span class="dot" style="background:#EA580C"></span> <span></span></div>
-  <div class="legend-item"><span class="dot" style="background:#0D9488"></span> <span></span></div>
-  <div class="legend-item"><span class="dot" style="background:#8B5CF6"></span> <span></span></div>
-  <div class="legend-item"><span class="dot" style="background:#0284C7"></span> <span></span></div>
-  <div class="legend-item"><span class="dot" style="background:#F59E0B"></span> <span></span></div>
-</div>
+<!-- Строки легенды — по кольцам карты, их строит course.js. -->
+<div class="legend" id="legend"></div>
 
 <div id="info-panel">
   <button id="close-panel" onclick="closePanel()">✕</button>
   <div id="panel-tag" class="tag"></div>
   <h3 id="panel-title"></h3>
   <p id="panel-desc"></p>
+  <pre id="panel-code"></pre>
   <div id="panel-refs" class="refs-box"></div>
 </div>
 

@@ -430,24 +430,24 @@
     "ua": "^^Мораль: що глибше сидиш, то більше фруктів дістається.^^"
   },
   "lex_title": {
-    "ru": "Стекло смотрит туда, где функция написана",
-    "eng": "The glass looks where the function is written",
-    "ua": "Скло дивиться туди, де функцію написано"
+    "ru": "Видно наружу, но не внутрь",
+    "eng": "You see out but not in",
+    "ua": "Видно назовні, але не всередину"
   },
   "lex_1": {
-    "ru": "![ico-20 warn] Важное правило. Сквозь стекло видна та комната, внутри которой функция **написана** в коде. Не та, откуда ей позвонили. Посмотрите:",
-    "eng": "![ico-20 warn] An important rule. Through the glass you see the room the function is **written** in. Not the one it was phoned from. Look:",
-    "ua": "![ico-20 warn] Важливе правило. Крізь скло видно ту кімнату, всередині якої функцію **написано** в коді. Не ту, звідки їй подзвонили. Подивіться:"
+    "ru": "![ico-20 warn] Важное правило. Функция видит всё, что снаружи неё: комнаты, внутри которых она **написана** в коде. А снаружи каждая функция — чёрный ящик: заглянуть в неё нельзя. Взгляд изнутри наружу работает, снаружи внутрь — нет. Посмотрите:",
+    "eng": "![ico-20 warn] An important rule. A function sees everything outside itself: the rooms it is **written** inside in the code. But from outside, every function is a black box: you can’t look into it. Looking from the inside out works; looking from the outside in doesn’t. Look:",
+    "ua": "![ico-20 warn] Важливе правило. Функція бачить усе, що назовні від неї: кімнати, всередині яких її **написано** в коді. А ззовні кожна функція — чорна скринька: зазирнути в неї неможливо. Погляд зсередини назовні працює, ззовні всередину — ні. Подивіться:"
   },
   "lex_2": {
-    "ru": "Алекс-парень сидит в **~roomA~**, и звонок в **~askAlex~** идёт оттуда. Но **~askAlex~** написана в большой комнате, и её стекло смотрит в большую комнату. Там Алекса нет. А комнату **~roomA~** снаружи не видно — даже тому, кому оттуда позвонили. **~getAlex~** справлялась, потому что звонила: вызывала функцию комнаты, и та сама отдавала ответ. А **~askAlex~** пытается разглядеть **~alex~** сквозь стекло — и не может.",
-    "eng": "Alex the boy sits in **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, and its glass looks into the big room. There is no Alex there. And the room **~roomA~** can’t be seen from outside — not even by the one phoned from it. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer itself. **~askAlex~** tries to make out **~alex~** through the glass — and can’t.",
-    "ua": "Алекс-хлопець сидить у **~roomA~**, і дзвінок до **~askAlex~** іде звідти. Але **~askAlex~** написано у великій кімнаті, і її скло дивиться у велику кімнату. Там Алекса немає. А кімнату **~roomA~** ззовні не видно — навіть тому, кому звідти подзвонили. **~getAlex~** впоралася, бо дзвонила: викликала функцію кімнати, і та сама віддавала відповідь. А **~askAlex~** намагається роздивитися **~alex~** крізь скло — і не може."
+    "ru": "Алекс-парень сидит внутри **~roomA~**, и звонок в **~askAlex~** идёт оттуда. Но **~askAlex~** написана в большой комнате, а не внутри **~roomA~**. Для неё **~roomA~** — чёрный ящик: заглянуть внутрь нельзя, даже если позвонили именно оттуда. Снаружи от **~askAlex~** только большая комната, а Алекса там нет. **~getAlex~** справлялась, потому что звонила: вызывала функцию комнаты, и та сама отдавала ответ изнутри. А **~askAlex~** пытается заглянуть внутрь сама — и не может.",
+    "eng": "Alex the boy sits inside **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, not inside **~roomA~**. To it, **~roomA~** is a black box: it can’t look inside, even though the call came from right there. Outside **~askAlex~** there is only the big room, and there is no Alex there. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer from inside. **~askAlex~** tries to look inside by itself — and can’t.",
+    "ua": "Алекс-хлопець сидить усередині **~roomA~**, і дзвінок до **~askAlex~** іде звідти. Але **~askAlex~** написано у великій кімнаті, а не всередині **~roomA~**. Для неї **~roomA~** — чорна скринька: зазирнути всередину неможливо, навіть якщо подзвонили саме звідти. Назовні від **~askAlex~** лише велика кімната, а Алекса там немає. **~getAlex~** впоралася, бо дзвонила: викликала функцію кімнати, і та сама віддавала відповідь зсередини. А **~askAlex~** намагається зазирнути всередину сама — і не може."
   },
   "lex_3": {
-    "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция, — туда и смотрит её стекло. Движок запоминает это место, когда создаёт объект функции.",
-    "eng": "That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside — that is where its glass looks. The engine remembers this place when it creates the function object.",
-    "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію, — туди й дивиться її скло. Рушій запам’ятовує це місце, коли створює об’єкт функції."
+    "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция: всё, что лежит в этих скобках и во всех скобках снаружи них, она видит. А в чужие скобки, внутрь других функций, заглянуть не может. Движок запоминает это место, когда создаёт объект функции.",
+    "eng": "That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside: it sees everything in those braces and in all the braces around them. But it can’t look into someone else’s braces, inside other functions. The engine remembers this place when it creates the function object.",
+    "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію: усе, що лежить у цих дужках і в усіх дужках назовні від них, вона бачить. А в чужі дужки, всередину інших функцій, зазирнути не може. Рушій запам’ятовує це місце, коли створює об’єкт функції."
   },
   "assign_title": {
     "ru": "Сквозь стекло можно и менять",
@@ -1013,10 +1013,5 @@
     "ru": "одолженный метод здоровается с новым хозяином",
     "eng": "a borrowed method greets its new owner",
     "ua": "позичений метод вітається з новим господарем"
-  },
-  "exercises": {
-    "ru": "[![ico-30 hw] Упражнения](⟦f0⟧)",
-    "eng": "[![ico-30 hw] Exercises](⟦f0⟧)",
-    "ua": "[![ico-30 hw] Вправи](⟦f0⟧)"
   }
 }

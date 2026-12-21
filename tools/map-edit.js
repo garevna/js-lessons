@@ -2,8 +2,9 @@
 /**
  * Карта курса с правкой — без всего остального приложения.
  *
- *   npm run map-edit           открыть карту (http://127.0.0.1:8187/maps/course.html)
- *   npm run map-edit -- 9000   на другом порту
+ *   npm run map-edit                    карта курса (http://127.0.0.1:8187/maps/course.html)
+ *   npm run map-edit -- function-object карта урока
+ *   npm run map-edit -- 9000            на другом порту
  *
  * Правит карту сама страница: на 127.0.0.1 у неё есть кнопка «Редактировать»
  * (public/maps/course-edit.js), блок тянется мышью, Ctrl+S шлёт PUT на
@@ -28,7 +29,14 @@ const { mapServer, FILE: DATA } = require('./map-server')
 const root = path.join(__dirname, '..')
 const PUBLIC = path.join(root, 'public')
 
-const port = Number(process.argv[2]) || 8187
+// Номер — порт, слово — какая карта: npm run map-edit -- function-object 9000
+const args = process.argv.slice(2)
+const port = Number(args.find(arg => /^\d+$/.test(arg))) || 8187
+const map = args.find(arg => /^[\w-]+$/.test(arg) && !/^\d+$/.test(arg)) || 'course'
+if (!fs.existsSync(path.join(PUBLIC, 'maps', `${map}.json`))) {
+  console.log(`нет такой карты: public/maps/${map}.json`)
+  process.exit(1)
+}
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -80,10 +88,10 @@ const server = http.createServer((request, response) => {
 })
 
 server.listen(port, '127.0.0.1', () => {
-  const address = `http://127.0.0.1:${port}/maps/course.html`
-  console.log(`карта курса: ${address}`)
+  const address = `http://127.0.0.1:${port}/maps/course.html${map === 'course' ? '' : `?map=${map}`}`
+  console.log(`карта ${map === 'course' ? 'курса' : `урока ${map}`}: ${address}`)
   console.log('кнопка «Редактировать» — в правом верхнем углу')
-  console.log(`пишет в: ${path.relative(root, DATA).replace(/\\/g, '/')}`)
+  console.log(`пишет в: ${map === 'course' ? path.relative(root, DATA).replace(/\\/g, '/') : `public/maps/${map}.json`}`)
   console.log('Ctrl+C — закончить\n')
 
   // Открыть браузер, если получится; если нет — адрес напечатан выше.

@@ -54,7 +54,6 @@
     "animation:construct": "node tools/constructor-animation.js",
     "animation:this": "node tools/call-context-animation.js",
     "animation:intrinsics": "node tools/intrinsics-animation.js",
-    "map:inheritance": "node tools/inheritance-map.js",
     "scheme:new": "node tools/block-scheme-new.js",
     "map-edit": "node tools/map-edit.js",
     "animation": "node tools/microtasks-animation.js",
@@ -84,5 +83,8 @@
     "style-loader": "^3.3.4",
     "webpack": "^5.90.3",
     "webpack-cli": "^5.1.4"
+  },
+  "resolutions": {
+    "live-server/chokidar": "^3.6.0"
   }
 }

@@ -135,10 +135,11 @@ class MenuComponent extends HTMLElement {
     // worse than no line. Put in first and taken out if the file is not
     // there, because the contents are built before anything can be fetched
     // and this panel is shut at the time anyway.
-    const owner = document.querySelector('page-element')
-    const map = owner && owner.map
-    map && map.exists
-      ? map.exists().then(yes => { if (!yes) first.remove() })
+    // The lesson maps are drawn by the same window as the course map.
+    const atlas = document.querySelector('course-map')
+    const lesson = location.search.slice(1)
+    atlas && atlas.has
+      ? atlas.has(lesson).then(yes => { if (!yes) first.remove() })
       : first.remove()
 
     // No href: this goes nowhere, it opens something. A "#" would put a
@@ -149,8 +150,7 @@ class MenuComponent extends HTMLElement {
       onclick: event => {
         event.preventDefault()
         this.hide()
-        const page = document.querySelector('page-element')
-        page && page.map && page.map.open()
+        atlas && atlas.open(lesson)
       }
     })
 

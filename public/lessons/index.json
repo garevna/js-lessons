@@ -521,6 +521,7 @@
 	],
 	"maps": [
 		"Classes",
+		"function-object",
 		"inheritance-model"
 	]
 }
