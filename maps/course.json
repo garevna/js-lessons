@@ -416,6 +416,11 @@
       "ua": "Функції",
       "eng": "Functions"
     },
+    "stack-and-heap": {
+      "ru": "Стек и куча",
+      "ua": "Стек і купа",
+      "eng": "The stack and the heap"
+    },
     "function-object": {
       "ru": "Функция как объект",
       "ua": "Функція як об'єкт",
@@ -819,7 +824,8 @@
               },
               "refs": [
                 "global-object-and-memory",
-                "JS-heap-memory-allocation"
+                "JS-heap-memory-allocation",
+                "stack-and-heap"
               ],
               "rOffset": -101
             },
@@ -949,7 +955,8 @@
                 "eng": "Why an object, an array and a function are passed by reference and not by copy."
               },
               "refs": [
-                "data-structures"
+                "data-structures",
+                "stack-and-heap"
               ]
             },
             {
@@ -1994,10 +2001,10 @@
           "items": [
             {
               "title": {
-          "ru": "yield и yield*",
-          "ua": "yield і yield*",
-          "eng": "yield and yield*"
-        },
+                "ru": "yield и yield*",
+                "ua": "yield і yield*",
+                "eng": "yield and yield*"
+              },
               "angle": -27.4,
               "rOffset": 83,
               "w": 127,
