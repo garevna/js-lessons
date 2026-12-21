@@ -163,11 +163,177 @@ function last () {
 
 ___
 
+## ![ico-25 icon] {{g_scope}}
+
+{{scope_1}}
+
+{{scope_2}}
+
+{{scope_see}}
+
+![](illustrations/alex-rooms.svg)
+
+{{scope_3}}
+
+◘◘![ico-25 cap] **8**◘◘
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return alex
+}
+function roomB () {
+  var alex = 'girl'
+  return alex
+}
+function getAlex (room) {
+  if (room === 'A') return roomA()
+  if (room === 'B') return roomB()
+}
+~~~
+
+~~~demo
+> getAlex('A')
+< 'boy'
+> getAlex('B')
+< 'girl'
+> alex
+! ReferenceError: alex is not defined
+~~~
+
+{{scope_4}}
+
+{{scope_call}}
+{{scope_5}}
+{{scope_7}}
+
+{{scope_8}}
+
+{{{scope-rooms.js}}}
+
+••••
+{{scope_9}}
+••••
+
+{{scope_10}}
+
+![](illustrations/scope-nested.svg)
+
+{{scope_eyes}}
+
+{{scope_ask}}
+
+◘◘![ico-25 cap] **9**◘◘
+
+~~~js
+var apple = 'apple'
+
+function blueRoom (arg) {
+  var pear = 'pear'
+  // {{scope_hoist}}
+  return arg === 'fruits' ? [apple, pear] : yellowRoom
+
+  function yellowRoom (arg) {
+    var orange = 'orange'
+    return arg === 'fruits' ? [apple, pear, orange] : pinkRoom
+
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+  }
+}
+~~~
+
+~~~demo
+> blueRoom('fruits')
+< (2) ['apple', 'pear']
+> var yellow = blueRoom()
+< undefined
+> yellow('fruits')
+< (3) ['apple', 'pear', 'orange']
+> var pink = yellow()
+< undefined
+> pink()
+< (4) ['apple', 'pear', 'orange', 'grapes']
+> grapes
+! ReferenceError: grapes is not defined
+~~~
+
+{{scope_11}}
+
+{{scope_closure}}
+
+{{closure_2}}
+
+{{closure_3}}
+
+{{closure_4}}
+
+{{scope_12}}
+
+___
+
+### ![ico-20 icon] {{lex_title}}
+
+{{lex_1}}
+
+◘◘![ico-25 cap] **10**◘◘
+
+~~~js
+function askAlex () {
+  return alex
+}
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+}
+~~~
+
+~~~demo
+> roomA()
+! ReferenceError: alex is not defined
+~~~
+
+{{lex_2}}
+
+{{lex_3}}
+
+___
+
+### ![ico-20 icon] {{assign_title}}
+
+{{assign_1}}
+
+◘◘![ico-25 cap] **11**◘◘
+
+~~~js
+var sample = 1
+function changeSample () {
+  sample = 10
+}
+~~~
+
+~~~demo
+> changeSample()
+< undefined
+> sample
+< 10
+~~~
+
+{{assign_2}}
+
+{{assign_3}}
+
+___
+
 ## ![ico-25 icon] {{g_call}}
 
 {{call_1}}
 
 {{call_2}}
+
+{{call_ref}}
 
 {{call_3}}
 
@@ -175,7 +341,7 @@ ___
 
 {{call_4}}
 
-◘◘![ico-25 cap] **8**◘◘
+◘◘![ico-25 cap] **12**◘◘
 
 ~~~js
 var flat = {
@@ -198,7 +364,7 @@ var flat = {
 
 {{call_7}}
 
-◘◘![ico-25 cap] **9**◘◘
+◘◘![ico-25 cap] **13**◘◘
 
 ~~~js
 function whoIsThis () {
@@ -221,7 +387,7 @@ function whoIsThis () {
 
 {{call_8}}
 
-◘◘![ico-25 cap] **10**◘◘
+◘◘![ico-25 cap] **14**◘◘
 
 ~~~js
 var human = {
@@ -250,13 +416,25 @@ ___
 
 {{exec_2}}
 
+{{exec_pic}}
+
 {{exec_3}}
 
 {{exec_4}}
-{{exec_5}}
+{{exec_locker}}
 {{exec_6}}
+{{exec_5}}
+{{exec_this}}
 
-![](illustrations/execution-context.svg)
+{{exec_ready}}
+
+{{exec_borrow}}
+
+{{exec_back}}
+
+{{exec_heap}}
+
+{{exec_log}}
 
 {{exec_7}}
 
@@ -271,7 +449,7 @@ ___
 
 {{hoist_1}}
 
-◘◘![ico-25 cap] **11**◘◘
+◘◘![ico-25 cap] **15**◘◘
 
 ~~~js
 function snack () {
@@ -302,7 +480,7 @@ function snack () {
 
 {{hoist_4}}
 
-◘◘![ico-25 cap] **12**◘◘
+◘◘![ico-25 cap] **16**◘◘
 
 ~~~js
 function delegate () {
@@ -361,148 +539,6 @@ ___
 
 ___
 
-## ![ico-25 icon] {{g_scope}}
-
-{{scope_1}}
-
-{{scope_2}}
-
-![](illustrations/alex-rooms.svg)
-
-{{scope_3}}
-
-◘◘![ico-25 cap] **13**◘◘
-
-~~~js
-function roomA () {
-  var alex = 'boy'
-  return alex
-}
-function roomB () {
-  var alex = 'girl'
-  return alex
-}
-function getAlex (room) {
-  if (room === 'A') return roomA()
-  if (room === 'B') return roomB()
-}
-~~~
-
-~~~demo
-> getAlex('A')
-< 'boy'
-> getAlex('B')
-< 'girl'
-> alex
-! ReferenceError: alex is not defined
-~~~
-
-{{scope_4}}
-
-{{scope_call}}
-{{scope_5}}
-{{scope_7}}
-
-{{scope_8}}
-
-{{{scope-rooms.js}}}
-
-••••
-{{scope_9}}
-••••
-
-{{scope_10}}
-
-![](illustrations/scope-nested.svg)
-
-{{scope_eyes}}
-
-◘◘![ico-25 cap] **14**◘◘
-
-~~~js
-var apple = 'apple'
-function blueRoom () {
-  var pear = 'pear'
-  function yellowRoom () {
-    var orange = 'orange'
-    function pinkRoom () {
-      var grapes = 'grapes'
-      return [apple, pear, orange, grapes]
-    }
-    return pinkRoom()
-  }
-  return yellowRoom()
-}
-~~~
-
-~~~demo
-> blueRoom()
-< (4) ['apple', 'pear', 'orange', 'grapes']
-> grapes
-! ReferenceError: grapes is not defined
-~~~
-
-{{scope_11}}
-
-{{scope_12}}
-
-___
-
-### ![ico-20 icon] {{lex_title}}
-
-{{lex_1}}
-
-◘◘![ico-25 cap] **15**◘◘
-
-~~~js
-function askAlex () {
-  return alex
-}
-function roomA () {
-  var alex = 'boy'
-  return askAlex()
-}
-~~~
-
-~~~demo
-> roomA()
-! ReferenceError: alex is not defined
-~~~
-
-{{lex_2}}
-
-{{lex_3}}
-
-{{lex_4}}
-
-___
-
-### ![ico-20 icon] {{assign_title}}
-
-{{assign_1}}
-
-◘◘![ico-25 cap] **16**◘◘
-
-~~~js
-var sample = 1
-function changeSample () {
-  sample = 10
-}
-~~~
-
-~~~demo
-> changeSample()
-< undefined
-> sample
-< 10
-~~~
-
-{{assign_2}}
-
-{{assign_3}}
-
-___
-
 ## ![ico-25 icon] {{g_dir}}
 
 {{dir_1}}
@@ -552,11 +588,12 @@ ___
 
 | {{sh_1_k}} | {{sh_1_v}} |
 | {{sh_2_k}} | {{sh_2_v}} |
+| {{sh_7_k}} | {{sh_7_v}} |
+| {{sh_9_k}} | {{sh_9_v}} |
 | {{sh_3_k}} | {{sh_3_v}} |
 | {{sh_4_k}} | {{sh_4_v}} |
 | {{sh_5_k}} | {{sh_5_v}} |
 | {{sh_6_k}} | {{sh_6_v}} |
-| {{sh_7_k}} | {{sh_7_v}} |
 
 ___
 

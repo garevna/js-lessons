@@ -10,9 +10,9 @@
     "ua": "В уроці [Функції](function) ми дізналися: обчислюючи function expression, рушій створює **об’єкт функції** і віддає нам посилання на нього. Об’єкт — отже, функція, як і будь-який об’єкт, має властивості. Але є в неї й те, чого немає в жодного іншого об’єкта: її можна викликати."
   },
   "intro_3": {
-    "ru": "Сегодня разберём три вещи: что лежит в функции-объекте, что движок делает, когда мы её вызываем, и как функция находит нужные ей переменные.",
-    "eng": "Today we’ll work out three things: what is inside a function object, what the engine does when we call it, and how a function finds the variables it needs.",
-    "ua": "Сьогодні розберемо три речі: що лежить у функції-об’єкті, що робить рушій, коли ми її викликаємо, і як функція знаходить потрібні їй змінні."
+    "ru": "Где функция работает и где живёт, мы уже знаем из урока [Стек и куча](stack-and-heap). Сегодня разберём три вещи: что лежит в функции-объекте, что движок делает, когда мы её вызываем, и как функция находит нужные ей переменные.",
+    "eng": "Where a function works and where it lives, we already know from the lesson [The stack and the heap](stack-and-heap). Today we will sort out three things: what is inside the function object, what the engine does when we call it, and how the function finds the variables it needs.",
+    "ua": "Де функція працює і де живе, ми вже знаємо з уроку [Стек і купа](stack-and-heap). Сьогодні розберемо три речі: що лежить у функції-об’єкті, що рушій робить, коли ми її викликаємо, і як функція знаходить потрібні їй змінні."
   },
   "intro_2": {
     "ru": "^^Функция — это объект с суперспособностью: его можно вызвать. Попробуйте вызвать массив — движок обидится и скажет {=white.TypeError}.^^",
@@ -100,9 +100,14 @@
     "ua": "В уроці [Методи](methods) ми з’ясували: якщо під час виклику перед ім’ям функції стоять об’єкт і крапка, цей об’єкт — її господар. Якщо не стоять — господар глобальний об’єкт {=white.window}."
   },
   "call_2": {
-    "ru": "Представьте скорую помощь ![ico-30 ambulance]. Её вызывают то на одну улицу, то на другую. Приехав, бригада должна узнать, куда попала: какой этаж, есть ли лифт, кто заболел. Объект, на котором вызвали функцию, — это её адрес вызова, или **контекст вызова**.",
-    "eng": "Picture an ambulance ![ico-30 ambulance]. It is called now to one street, now to another. On arrival the crew has to find out where it is: which floor, whether there is a lift, who is ill. The object a function is called on is its call address, or **call context**.",
-    "ua": "Уявіть швидку допомогу ![ico-30 ambulance]. Її викликають то на одну вулицю, то на іншу. Приїхавши, бригада має дізнатися, куди потрапила: який поверх, чи є ліфт, хто захворів. Об’єкт, на якому викликали функцію, — це її адреса виклику, або **контекст виклику**."
+    "ru": "Представьте скорую помощь ![ico-30 ambulance]. Её вызывают то на одну улицу, то на другую. Вызов принимает диспетчер и обязательно расспрашивает: что случилось — авария, сердечный приступ, высокая температура; сколько лет больному, есть ли у него хронические болезни; и, конечно, адрес. Поэтому бригада выезжает, уже зная, куда едет и что её там ждёт. Объект, на котором вызвали функцию, — это её адрес вызова, или **контекст вызова**.",
+    "eng": "Picture an ambulance ![ico-30 ambulance]. It is called out to one street, then to another. A dispatcher takes the call and always asks: what has happened — a car crash, a heart attack, a high temperature; how old the patient is, whether they have a chronic illness; and, of course, the address. So the crew sets off already knowing where it is going and what is waiting for it there. The object a function was called on is its call address, or **call context**.",
+    "ua": "Уявіть швидку допомогу ![ico-30 ambulance]. Її викликають то на одну вулицю, то на іншу. Виклик приймає диспетчер і обов’язково розпитує: що сталося — аварія, серцевий напад, висока температура; скільки років хворому, чи має він хронічні хвороби; і, звісно, адресу. Тож бригада виїжджає, вже знаючи, куди їде і що на неї там чекає. Об’єкт, на якому викликали функцію, — це її адреса виклику, або **контекст виклику**."
+  },
+  "call_ref": {
+    "ru": "Заметьте: бригада получает не саму квартиру — квартиру в машину не погрузишь, она в другом месте. Бригада получает **адрес**, то есть ссылку на квартиру. Так и функция получает не сам объект вызова, а **ссылку** на него.",
+    "eng": "Notice: the crew isn’t given the flat itself — you can’t load a flat into a car, it is somewhere else. The crew is given the **address**, that is, a reference to the flat. In the same way a function gets not the call object itself but a **reference** to it.",
+    "ua": "Зверніть увагу: бригада отримує не саму квартиру — квартиру в машину не завантажиш, вона в іншому місці. Бригада отримує **адресу**, тобто посилання на квартиру. Так і функція отримує не сам об’єкт виклику, а **посилання** на нього."
   },
   "call_3": {
     "ru": "А всё, что бригада везёт с собой — чемоданчик с лекарствами, инструменты, умения, — это **контекст исполнения**. О нём — в следующем разделе.",
@@ -110,9 +115,9 @@
     "ua": "А все, що бригада везе із собою, — валізка з ліками, інструменти, уміння, — це **контекст виконання**. Про нього — в наступному розділі."
   },
   "call_4": {
-    "ru": "Узнать свой адрес функция может через ключевое слово {=white.this}. Внутри функции {=white.this} — объект, на котором её вызвали:",
-    "eng": "A function can find out its address through the keyword {=white.this}. Inside a function, {=white.this} is the object it was called on:",
-    "ua": "Дізнатися свою адресу функція може через ключове слово {=white.this}. Усередині функції {=white.this} — об’єкт, на якому її викликали:"
+    "ru": "Эта ссылка — ключевое слово {=white.this}. Внутри функции {=white.this} — ссылка на объект, на котором её вызвали:",
+    "eng": "That reference is the keyword {=white.this}. Inside a function, {=white.this} is a reference to the object it was called on:",
+    "ua": "Це посилання — ключове слово {=white.this}. Усередині функції {=white.this} — посилання на об’єкт, на якому її викликали:"
   },
   "call_5": {
     "ru": "Как движок читает **~flat.emergency()~**: находит переменную **~flat~**, в объекте — свойство **~emergency~**, видит в нём функцию и вызывает её. Перед точкой стоит **~flat~** — значит, в этом вызове {=white.this} — это **~flat~**. И когда движок дойдёт до **~this.address~**, он возьмёт адрес из **~flat~**.",
@@ -145,54 +150,94 @@
     "ua": "Контекст виконання"
   },
   "exec_1": {
-    "ru": "Чемоданчик скорой — хорошая картинка для {=white.this}. А чтобы понять, как функция обращается с переменными, нам пригодится другая картинка — **комната**.",
-    "eng": "The ambulance’s case is a good picture for {=white.this}. But to understand how a function deals with variables, another picture will serve us better — a **room**.",
-    "ua": "Валізка швидкої — гарна картинка для {=white.this}. А щоб зрозуміти, як функція поводиться зі змінними, нам знадобиться інша картинка — **кімната**."
+    "ru": "Пока вызова нет, машина скорой стоит на станции пустой. В ней никто не сидит: водитель и медики отдыхают в комнате отдыха. Лекарства, инструменты и приборы в машине тоже не держат — иначе их могут украсть. Так и функция, пока её не вызвали: есть только её код, а контекста исполнения нет.",
+    "eng": "While there is no call, the ambulance stands empty at the station. Nobody sits in it: the driver and the medics rest in the rest room. Medicines, instruments and devices aren’t kept in the car either — they could be stolen. It’s the same with a function nobody has called: there is only its code, and no execution context.",
+    "ua": "Поки виклику немає, машина швидкої стоїть на станції порожня. У ній ніхто не сидить: водій і медики відпочивають у кімнаті відпочинку. Ліки, інструменти й прилади в машині теж не тримають — їх можуть украсти. Так і функція, поки її не викликали: є лише її код, а контексту виконання немає."
   },
   "exec_2": {
-    "ru": "Код функции — это чертёж комнаты. Пока функцию не вызвали, комнаты нет, есть только чертёж. Каждый вызов — и движок строит по чертежу новую комнату. Эта комната и называется **контекстом исполнения**. Функция закончила работу — движок комнату разбирает. Вызвали снова — строит новую, пустую. Вот почему переменная внутри **~greet~** не смогла бы считать вызовы: у каждого вызова своя новая комната.",
-    "eng": "A function’s code is the blueprint of a room. Until the function is called there is no room, only the blueprint. With every call the engine builds a new room from the blueprint. That room is what we call an **execution context**. When the function finishes, the engine pulls the room down. Call it again — and it builds a new, empty one. That is why a variable inside **~greet~** couldn’t count the calls: every call gets a new room of its own.",
-    "ua": "Код функції — це креслення кімнати. Поки функцію не викликали, кімнати немає, є лише креслення. Кожен виклик — і рушій будує за кресленням нову кімнату. Ця кімната й називається **контекстом виконання**. Функція закінчила роботу — рушій кімнату розбирає. Викликали знову — будує нову, порожню. Ось чому змінна всередині **~greet~** не змогла б рахувати виклики: кожен виклик має власну нову кімнату."
+    "ru": "Поступил вызов — бригада собирает и грузит в машину всё, что понадобится, садится сама и только потом выезжает. Эти сборы и есть **контекст исполнения**. Движок собирает его на каждый вызов функции — **до** того, как выполнит первую строку её кода.",
+    "eng": "A call comes in — the crew gathers everything it will need, loads it into the car, gets in itself, and only then sets off. This loading is the **execution context**. The engine puts one together for every call of a function — **before** it runs the first line of its code.",
+    "ua": "Надійшов виклик — бригада збирає й вантажить у машину все, що знадобиться, сідає сама і лише потім виїжджає. Ці збори і є **контекст виконання**. Рушій збирає його на кожен виклик функції — **до** того, як виконає перший рядок її коду."
+  },
+  "exec_pic": {
+    "ru": "![](illustrations/ambulance-context-ru.svg)",
+    "eng": "![](illustrations/ambulance-context-eng.svg)",
+    "ua": "![](illustrations/ambulance-context-ua.svg)"
   },
   "exec_3": {
-    "ru": "Что в комнате:",
-    "eng": "What is in the room:",
-    "ua": "Що в кімнаті:"
+    "ru": "Что движок грузит в машину:",
+    "eng": "What the engine loads into the car:",
+    "ua": "Що рушій вантажить у машину:"
   },
   "exec_4": {
-    "ru": "![ico-20 green-ok] **коробки с переменными**: параметры (в них сразу лежат аргументы), {=white.arguments}, переменные {=white.var} и функции, объявленные внутри;",
-    "eng": "![ico-20 green-ok] **boxes with the variables**: the parameters (holding the arguments from the start), {=white.arguments}, the {=white.var} variables and the functions declared inside;",
-    "ua": "![ico-20 green-ok] **коробки зі змінними**: параметри (у них одразу лежать аргументи), {=white.arguments}, змінні {=white.var} і функції, оголошені всередині;"
+    "ru": "![ico-20 green-ok] **бригаду с её навыками** — то, что функция умеет делать: её код;",
+    "eng": "![ico-20 green-ok] **the crew with its skills** — what the function can do: its code;",
+    "ua": "![ico-20 green-ok] **бригаду з її навичками** — те, що функція вміє робити: її код;"
+  },
+  "exec_locker": {
+    "ru": "![ico-20 green-ok] **шкафчик для личных вещей** функции. Он закрыт для всех снаружи: ни другой код, ни мы из консоли не можем ни заглянуть в него, ни что-то туда положить. В нём три полочки:",
+    "eng": "![ico-20 green-ok] **a locker for the function’s own things**. It is shut to everyone outside: no other code, and not we from the console, can look into it or put anything in. It has three shelves:",
+    "ua": "![ico-20 green-ok] **шафку для особистих речей** функції. Вона закрита для всіх ззовні: ні інший код, ні ми з консолі не можемо ані зазирнути в неї, ані щось туди покласти. У ній три полички:"
   },
   "exec_5": {
-    "ru": "![ico-20 green-ok] **стеклянные стены**: сквозь них видно комнату снаружи — ту, где функция написана в коде (об этом — в разделе «Область видимости»);",
-    "eng": "![ico-20 green-ok] **glass walls**: through them you can see the room outside — the one where the function is written in the code (more on this in the section “Scope”);",
-    "ua": "![ico-20 green-ok] **скляні стіни**: крізь них видно кімнату назовні — ту, де функцію написано в коді (про це — в розділі «Область видимості»);"
+    "ru": "**полочка 2** — свои лекарства, инструменты, приборы, то, чем бригада работает: переменные и функции, объявленные внутри функции через {=white.var} и {=white.function};",
+    "eng": "**shelf 2** — its own medicines, instruments and devices, what the crew works with: the variables and functions declared inside the function with {=white.var} and {=white.function};",
+    "ua": "**поличка 2** — свої ліки, інструменти, прилади, те, чим бригада працює: змінні й функції, оголошені всередині функції через {=white.var} і {=white.function};"
   },
   "exec_6": {
-    "ru": "![ico-20 green-ok] **табличка this**: на каком объекте функцию вызвали.",
-    "eng": "![ico-20 green-ok] **the this plate**: which object the function was called on.",
-    "ua": "![ico-20 green-ok] **табличка this**: на якому об’єкті функцію викликали."
+    "ru": "**полочка 1** — то, что нужно именно для этого вызова: аргументы. Ребёнку и старику нужны разные препараты, при сердечном приступе и аллергическом шоке — тоже разные. Аргументы попадают в параметры, а все вместе — в {=white.arguments};",
+    "eng": "**shelf 1** — what is needed for this very call: the arguments. A child and an old man need different drugs; so do a heart attack and an allergic shock. The arguments go into the parameters, and all of them together into {=white.arguments};",
+    "ua": "**поличка 1** — те, що потрібно саме для цього виклику: аргументи. Дитині й старому потрібні різні препарати, при серцевому нападі й алергічному шоці — теж різні. Аргументи потрапляють у параметри, а всі разом — в {=white.arguments};"
+  },
+  "exec_this": {
+    "ru": "**полочка 3** — адрес вызова: {=white.this}, ссылка на контекст вызова.",
+    "eng": "**shelf 3** — the call address: {=white.this}, a reference to the call context.",
+    "ua": "**поличка 3** — адреса виклику: {=white.this}, посилання на контекст виклику."
+  },
+  "exec_ready": {
+    "ru": "![ico-20 warn] Главное: функция не начнёт выполняться, пока её шкафчик не укомплектован полностью. Сначала сборы — потом выезд.",
+    "eng": "![ico-20 warn] The main thing: the function won’t start running until its locker is fully packed. Packing first, then off it goes.",
+    "ua": "![ico-20 warn] Головне: функція не почне виконуватися, поки її шафку не укомплектовано повністю. Спочатку збори — потім виїзд."
+  },
+  "exec_borrow": {
+    "ru": "А если нужной вещи в своём шкафчике нет? Тогда функция не постесняется «позаимствовать» её из внешнего шкафчика — того, что в комнате, где она написана. Это тот самый путь сквозь стекло из раздела об области видимости.",
+    "eng": "And if something isn’t in its own locker? Then the function won’t hesitate to “borrow” it from the outer locker — the one in the room where it is written. That is the same path through the glass from the section on scope.",
+    "ua": "А якщо потрібної речі у своїй шафці немає? Тоді функція не посоромиться «позичити» її із зовнішньої шафки — тієї, що в кімнаті, де її написано. Це той самий шлях крізь скло з розділу про область видимості."
+  },
+  "exec_back": {
+    "ru": "Вызов закончен — машина возвращается на станцию, её разгружают, и она снова пустая. Следующий вызов — всё грузят заново. Вот почему переменная внутри **~greet~** не смогла бы считать вызовы: после каждого вызова машину разгружают.",
+    "eng": "The call is over — the car returns to the station, gets unloaded and is empty again. The next call — everything is loaded anew. That’s why a variable inside **~greet~** couldn’t count the calls: after every call the car is unloaded.",
+    "ua": "Виклик закінчено — машина повертається на станцію, її розвантажують, і вона знову порожня. Наступний виклик — усе вантажать заново. Ось чому змінна всередині **~greet~** не змогла б рахувати виклики: після кожного виклику машину розвантажують."
+  },
+  "exec_heap": {
+    "ru": "^^А если внутри функции написана другая функция и она смотрит на что-то из шкафчика? Тогда это движок кладёт не в машину, а в кучу — помните грушу из примера 9. Снаружи до неё всё равно не добраться: ссылка на неё есть только у внутренней функции.^^",
+    "eng": "^^And if another function is written inside and looks at something from the locker? Then the engine puts that thing not in the car but in the heap — remember the pear from example 9. Still, nobody outside can reach it: only the inner function has a reference to it.^^",
+    "ua": "^^А якщо всередині функції написано іншу функцію і вона дивиться на щось із шафки? Тоді це рушій кладе не в машину, а в купу — пам’ятаєте грушу з прикладу 9. Ззовні до неї однаково не дістатися: посилання на неї є лише у внутрішньої функції.^^"
+  },
+  "exec_log": {
+    "ru": "^^А счётчик **~greet.calls~** — как журнал бригады: сколько вызовов она обслужила за смену. Он хранится не в машине, а у самой бригады, в объекте функции, и между вызовами не пропадает. Диспетчер на него смотрит: если свободны две бригады и у одной уже было четыре вызова, а у другой — два, поедет, скорее всего, вторая.^^",
+    "eng": "^^And the counter **~greet.calls~** is like the crew’s log: how many calls it has handled this shift. It isn’t kept in the car but with the crew itself, in the function object, and it doesn’t vanish between calls. The dispatcher checks it: if two crews are free and one has had four calls already and the other two, the second one will most likely go.^^",
+    "ua": "^^А лічильник **~greet.calls~** — як журнал бригади: скільки викликів вона обслужила за зміну. Він зберігається не в машині, а в самої бригади, в об’єкті функції, і між викликами не зникає. Диспетчер на нього дивиться: якщо вільні дві бригади і в однієї вже було чотири виклики, а в іншої — два, поїде, найімовірніше, друга.^^"
   },
   "exec_7": {
-    "ru": "В книгах и спецификации вы встретите другие слова. Список коробок называют **^^Environment Record^^** (запись окружения), а коробки вместе со стеклом наружу — **^^Lexical Environment^^** (лексическое окружение). В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в комнату можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](practice-with-XSS).",
-    "eng": "In books and in the specification you’ll meet other words. The list of boxes is called an **^^Environment Record^^**, and the boxes together with the glass looking out a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the room in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](practice-with-XSS).",
-    "ua": "У книжках і специфікації трапляться інші слова. Список коробок називають **^^Environment Record^^** (запис оточення), а коробки разом зі склом назовні — **^^Lexical Environment^^** (лексичне оточення). У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути до кімнати можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](practice-with-XSS)."
+    "ru": "В книгах и спецификации вы встретите другие слова. Список переменных называют **^^Environment Record^^** (запись окружения), а его вместе со связью наружу — **^^Lexical Environment^^** (лексическое окружение). В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в машину можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](practice-with-XSS).",
+    "eng": "In books and in the specification you’ll meet other words. The list of variables is called an **^^Environment Record^^**, and the list together with the reference to the outer one a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](practice-with-XSS).",
+    "ua": "У книжках і специфікації трапляться інші слова. Список змінних називають **^^Environment Record^^** (запис оточення), а його разом зі зв’язком назовні — **^^Lexical Environment^^** (лексичне оточення). У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути в машину можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](practice-with-XSS)."
   },
   "exec_8": {
-    "ru": "Движок работает с комнатой в два шага:",
-    "eng": "The engine deals with the room in two steps:",
-    "ua": "Рушій працює з кімнатою у два кроки:"
+    "ru": "Движок работает с контекстом в два шага:",
+    "eng": "The engine deals with the context in two steps:",
+    "ua": "Рушій працює з контекстом у два кроки:"
   },
   "exec_9": {
-    "ru": "Движок строит комнату и расставляет коробки. Параметры сразу получают аргументы. Функции, объявленные через {=white.function}, попадают в комнату сразу готовыми. А для каждой переменной {=white.var} движок ставит пустую коробку с её именем: значение пока {=white.undefined}. Ни одна строка тела ещё не выполнена.",
-    "eng": "The engine builds the room and sets out the boxes. The parameters get the arguments straight away. Functions declared with {=white.function} go into the room ready-made. And for every {=white.var} variable the engine puts out an empty box with its name: its value is {=white.undefined} for now. Not a single line of the body has run yet.",
-    "ua": "Рушій будує кімнату й розставляє коробки. Параметри одразу отримують аргументи. Функції, оголошені через {=white.function}, потрапляють до кімнати одразу готовими. А для кожної змінної {=white.var} рушій ставить порожню коробку з її ім’ям: значення поки {=white.undefined}. Жоден рядок тіла ще не виконано."
+    "ru": "**Сборы.** Движок грузит всё в машину. Параметры сразу получают аргументы. Функции, объявленные через {=white.function}, грузятся сразу готовыми — как приборы. А для каждой переменной {=white.var} движок ставит пустую коробку с её именем: значение пока {=white.undefined}. Ни одна строка кода ещё не выполнена.",
+    "eng": "**Loading.** The engine loads everything into the car. The parameters get the arguments straight away. Functions declared with {=white.function} go in ready-made, like devices. And for every {=white.var} variable the engine puts in an empty box with its name: its value is {=white.undefined} for now. Not a single line of the code has run yet.",
+    "ua": "**Збори.** Рушій вантажить усе в машину. Параметри одразу отримують аргументи. Функції, оголошені через {=white.function}, вантажаться одразу готовими — як прилади. А для кожної змінної {=white.var} рушій ставить порожню коробку з її ім’ям: значення поки {=white.undefined}. Жоден рядок коду ще не виконано."
   },
   "exec_10": {
-    "ru": "Движок выполняет тело строка за строкой. Только теперь коробки наполняются: каждое присваивание кладёт в свою коробку значение.",
-    "eng": "The engine runs the body line by line. Only now do the boxes fill up: every assignment puts a value into its box.",
-    "ua": "Рушій виконує тіло рядок за рядком. Тільки тепер коробки наповнюються: кожне присвоєння кладе у свою коробку значення."
+    "ru": "**Выезд.** Движок выполняет код строка за строкой. Только теперь коробки наполняются: каждое присваивание кладёт в свою коробку значение.",
+    "eng": "**On the way.** The engine runs the code line by line. Only now do the boxes fill up: every assignment puts a value into its box.",
+    "ua": "**Виїзд.** Рушій виконує код рядок за рядком. Тільки тепер коробки наповнюються: кожне присвоєння кладе у свою коробку значення."
   },
   "hoist_1": {
     "ru": "Шаг 1 случается **до** первой строки тела. Поэтому переменной можно воспользоваться раньше, чем движок дошёл до её объявления: коробка уже стоит, просто пустая.",
@@ -205,9 +250,9 @@
     "ua": "Ось як рушій прочитав **~snack()~**:"
   },
   "snack_step_1": {
-    "ru": "Шаг 1: движок строит комнату _snack_, находит в теле **_var fruit_** и ставит пустую коробку _fruit_.",
-    "eng": "Step 1: the engine builds the room _snack_, finds **_var fruit_** in the body and puts out an empty box _fruit_.",
-    "ua": "Крок 1: рушій будує кімнату _snack_, знаходить у тілі **_var fruit_** і ставить порожню коробку _fruit_."
+    "ru": "Шаг 1: движок собирает контекст _snack_, находит в теле **_var fruit_** и ставит пустую коробку _fruit_.",
+    "eng": "Step 1: the engine puts together the context of _snack_, finds **_var fruit_** in the body and puts out an empty box _fruit_.",
+    "ua": "Крок 1: рушій збирає контекст _snack_, знаходить у тілі **_var fruit_** і ставить порожню коробку _fruit_."
   },
   "snack_step_2": {
     "ru": "Строка 2, **_console.log('Before assignment: ', fruit)_**: движок ищет _fruit_ — коробка есть, но пустая. Выводит {=black.undefined}.",
@@ -235,9 +280,9 @@
     "ua": "Рушію байдуже, де стоїть {=white.var} — хоч у самому кінці, після {=white.return}. Задачка складніша: спробуйте вгадати, що виведе консоль, перш ніж відкрити демо й дивитися схему під ним."
   },
   "hoist_5": {
-    "ru": "Теперь вернём долг из урока [Функции](function): там мы обещали объяснить, чем _function declaration_ отличается от _function expression_. Вся разница — в шаге 1. _Function declaration_ движок ставит в комнату сразу готовой функцией. А при _function expression_ на шаге 1 появляется только пустая коробка {=black.var}. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
-    "eng": "Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine puts a _function declaration_ into the room as a ready-made function. With an _function expression_, step 1 brings only an empty {=black.var} box. The function gets into it at step 2, when the engine reaches that line.",
-    "ua": "Тепер повернімо борг з уроку [^^Функції^^](function): там ми обіцяли пояснити, чим _function declaration_ відрізняється від _function expression_. Уся різниця — у кроці 1. _Function declaration_ рушій ставить до кімнати одразу готовою функцією. А за _function expression_ на кроці 1 з’являється лише порожня коробка {=black.var}. Функція потрапить у неї на кроці 2, коли рушій дійде до цього рядка."
+    "ru": "Теперь вернём долг из урока [Функции](function): там мы обещали объяснить, чем _function declaration_ отличается от _function expression_. Вся разница — в шаге 1. _Function declaration_ движок грузит в машину сразу готовой функцией. А при _function expression_ на шаге 1 появляется только пустая коробка {=black.var}. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
+    "eng": "Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty {=black.var} box. The function gets into it at step 2, when the engine reaches that line.",
+    "ua": "Тепер повернімо борг з уроку [^^Функції^^](function): там ми обіцяли пояснити, чим _function declaration_ відрізняється від _function expression_. Уся різниця — у кроці 1. _Function declaration_ рушій вантажить у машину одразу готовою функцією. А за _function expression_ на кроці 1 з’являється лише порожня коробка {=black.var}. Функція потрапить у неї на кроці 2, коли рушій дійде до цього рядка."
   },
   "hoist_6": {
     "ru": "Движок дошёл до **~bye()~**, когда коробка **~bye~** была ещё пустой: в ней {=white.undefined}. А вызвать {=white.undefined} нельзя — отсюда {=white.TypeError}.",
@@ -250,34 +295,34 @@
     "ua": "Стек викликів"
   },
   "stack_1": {
-    "ru": "Функции часто вызывают друг друга. Пока вызванная работает, та, что её вызвала, ждёт ответа. Комнаты движок ставит одну на другую, как кубики в башне: новую — сверху, и убирает тоже сверху. Эта башня называется **стеком вызовов**. Последним пришёл — первым ушёл.",
-    "eng": "Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the rooms one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.",
-    "ua": "Функції часто викликають одна одну. Поки викликана працює, та, що її викликала, чекає на відповідь. Кімнати рушій ставить одну на одну, як кубики в башті: нову — згори, і знімає теж згори. Ця башта називається **стеком викликів**. Останнім прийшов — першим пішов."
+    "ru": "Помните сцену из урока [Стек и куча](stack-and-heap)? Теперь посмотрим на неё поближе. Функции часто вызывают друг друга. Пока вызванная работает, та, что её вызвала, ждёт ответа. Контексты движок ставит один на другой, как кубики в башне: новый — сверху, и убирает тоже сверху. Эта башня называется **стеком вызовов**. Последним пришёл — первым ушёл.",
+    "eng": "Remember the stage from the lesson [The stack and the heap](stack-and-heap)? Now let’s take a closer look. Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the contexts one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.",
+    "ua": "Пам’ятаєте сцену з уроку [Стек і купа](stack-and-heap)? Тепер подивімося на неї ближче. Функції часто викликають одна одну. Поки викликана працює, та, що її викликала, чекає на відповідь. Контексти рушій ставить один на одний, як кубики в башті: новий — згори, і знімає теж згори. Ця башта називається **стеком викликів**. Останнім прийшов — першим пішов."
   },
   "stack_2": {
-    "ru": "Работает всегда только верхняя комната. Под ней — комната той функции, что её вызвала и ждёт. В самом низу — **глобальный контекст**: большая комната для кода, написанного вне всех функций. Её движок строит первой, ещё до первой строки программы.",
-    "eng": "Only the top room is ever working. Under it is the room of the function that called it and is waiting. At the very bottom is the **global context**: the big room for the code written outside all functions. The engine builds it first, before the first line of the program.",
-    "ua": "Працює завжди лише верхня кімната. Під нею — кімната тієї функції, що її викликала й чекає. У самому низу — **глобальний контекст**: велика кімната для коду, написаного поза всіма функціями. Її рушій будує першою, ще до першого рядка програми."
+    "ru": "Работает всегда только верхний контекст. Под ним — контекст той функции, что её вызвала и ждёт. В самом низу — **глобальный контекст**: для кода большой комнаты, написанного вне всех функций. Его движок собирает первым, ещё до первой строки программы.",
+    "eng": "Only the top context is ever working. Under it is the context of the function that called it and is waiting. At the very bottom is the **global context**: for the code of the big room, written outside all functions. The engine puts it together first, before the first line of the program.",
+    "ua": "Працює завжди лише верхній контекст. Під ним — контекст тієї функції, що її викликала й чекає. У самому низу — **глобальний контекст**: для коду великої кімнати, написаного поза всіма функціями. Його рушій збирає першим, ще до першого рядка програми."
   },
   "stack_3": {
-    "ru": "В отладчике башня видна в панели **~Call Stack~**: верхняя строка — верхняя комната. Поставьте точку останова внутри **~fifth~** — и увидите всю башню:",
-    "eng": "In the debugger the tower is shown in the **~Call Stack~** panel: the top row is the top room. Set a breakpoint inside **~fifth~** and you’ll see the whole tower:",
-    "ua": "У налагоджувачі башту видно на панелі **~Call Stack~**: верхній рядок — верхня кімната. Поставте точку зупинки всередині **~fifth~** — і побачите всю башту:"
+    "ru": "В отладчике башня видна в панели **~Call Stack~**: верхняя строка — верхний контекст. Поставьте точку останова внутри **~fifth~** — и увидите всю башню:",
+    "eng": "In the debugger the tower is shown in the **~Call Stack~** panel: the top row is the top context. Set a breakpoint inside **~fifth~** and you’ll see the whole tower:",
+    "ua": "У налагоджувачі башту видно на панелі **~Call Stack~**: верхній рядок — верхній контекст. Поставте точку зупинки всередині **~fifth~** — і побачите всю башту:"
   },
   "stack_4": {
-    "ru": "^^**~(anonymous)~** внизу — глобальный код, который вызвал **~first()~**. Кликните по любой строке стека: отладчик покажет, на какой строке эта функция ждёт, а в разделе **~Scope~** — что лежит в её комнате.^^",
-    "eng": "^^**~(anonymous)~** at the bottom is the global code that called **~first()~**. Click any row of the stack: the debugger shows the line where that function is waiting, and in the **~Scope~** section, what is in its room.^^",
-    "ua": "^^**~(anonymous)~** унизу — глобальний код, який викликав **~first()~**. Клацніть по будь-якому рядку стека: налагоджувач покаже, на якому рядку ця функція чекає, а в розділі **~Scope~** — що лежить у її кімнаті.^^"
+    "ru": "^^**~(anonymous)~** внизу — глобальный код, который вызвал **~first()~**. Кликните по любой строке стека: отладчик покажет, на какой строке эта функция ждёт, а в разделе **~Scope~** — что лежит в её контексте.^^",
+    "eng": "^^**~(anonymous)~** at the bottom is the global code that called **~first()~**. Click any row of the stack: the debugger shows the line where that function is waiting, and in the **~Scope~** section, what is in its context.^^",
+    "ua": "^^**~(anonymous)~** унизу — глобальний код, який викликав **~first()~**. Клацніть по будь-якому рядку стека: налагоджувач покаже, на якому рядку ця функція чекає, а в розділі **~Scope~** — що лежить в її контексті.^^"
   },
   "stack_5": {
-    "ru": "А теперь пройдите программу по шагам вместе с движком. Следите за башней: какая комната сверху и что лежит в её коробках.",
-    "eng": "Now step through a program together with the engine. Watch the tower: which room is on top and what is in its boxes.",
-    "ua": "А тепер пройдіть програму крок за кроком разом із рушієм. Стежте за баштою: яка кімната згори і що лежить у її коробках."
+    "ru": "А теперь пройдите программу по шагам вместе с движком. Следите за башней: какой контекст сверху и что лежит в её коробках.",
+    "eng": "Now step through a program together with the engine. Watch the tower: which context is on top and what is in its boxes.",
+    "ua": "А тепер пройдіть програму крок за кроком разом із рушієм. Стежте за баштою: який контекст згори і що лежить у її коробках."
   },
   "stack_6": {
-    "ru": "^^Присмотритесь к шагу 6. Внутри **~makeLine~** движок искал **~greeting~** в большой комнате, а не в комнате **~welcome~**, хотя **~welcome~** стоит в башне прямо под **~makeLine~**. Почему так — в следующем разделе.^^",
-    "eng": "^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**’s room, even though **~welcome~** stands right under **~makeLine~** in the tower. Why — in the next section.^^",
-    "ua": "^^Придивіться до кроку 6. Усередині **~makeLine~** рушій шукав **~greeting~** у великій кімнаті, а не в кімнаті **~welcome~**, хоча **~welcome~** стоїть у башті просто під **~makeLine~**. Чому так — у наступному розділі.^^"
+    "ru": "^^Присмотритесь к шагу 6. Внутри **~makeLine~** движок искал **~greeting~** в большой комнате, а не у **~welcome~**, хотя контекст **~welcome~** стоит в башне прямо под **~makeLine~**. Помните правило стекла? **~makeLine~** написана в большой комнате — туда и смотрит. Где контекст стоит в башне — это про то, кто кого ждёт. А куда смотрит стекло — про то, где функция написана.^^",
+    "eng": "^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**, even though **~welcome~**’s context stands right under **~makeLine~** in the tower. Remember the rule of the glass? **~makeLine~** is written in the big room, so that’s where it looks. Where a context stands in the tower is about who is waiting for whom. Where the glass looks is about where the function is written.^^",
+    "ua": "^^Придивіться до кроку 6. Усередині **~makeLine~** рушій шукав **~greeting~** у великій кімнаті, а не у **~welcome~**, хоча контекст **~welcome~** стоїть у башті просто під **~makeLine~**. Пам’ятаєте правило скла? **~makeLine~** написано у великій кімнаті — туди вона й дивиться. Де контекст стоїть у башті — це про те, хто на кого чекає. А куди дивиться скло — про те, де функцію написано.^^"
   },
   "g_scope": {
     "ru": "Область видимости",
@@ -294,6 +339,11 @@
     "eng": "The walls of the small rooms are tinted glass, like car windows: from inside you see everything outside, but from outside you can’t see what is inside. The observer can’t see either Alex. To find out who Alex is, the observer dials a room’s number. And in each room a different Alex answers.",
     "ua": "Стіни маленьких кімнат — з тонованого скла, як вікна в машині: зсередини видно все, що назовні, а ззовні не видно, що всередині. Спостерігач не бачить жодного Алекса. Хоче дізнатися, хто такий Алекс, — набирає номер кімнати. І в кожній кімнаті йому відповідає свій Алекс."
   },
+  "scope_see": {
+    "ru": "Зато оба Алекса видят наблюдателя: он снаружи, в большой комнате. А друг друга не видят: чтобы увидеть соседа, Алексу пришлось бы заглянуть в чужую комнату снаружи — а снаружи стекло тёмное.",
+    "eng": "But both Alexes can see the observer: the observer is outside, in the big room. They can’t see each other, though: to see the other one, an Alex would have to look into someone else’s room from outside — and from outside the glass is dark.",
+    "ua": "Зате обидва Алекси бачать спостерігача: він назовні, у великій кімнаті. А одне одного не бачать: щоб побачити сусіда, Алексові довелося б зазирнути в чужу кімнату ззовні — а ззовні скло темне."
+  },
   "scope_3": {
     "ru": "Теперь то же самое в коде. Большая комната — глобальный код. Маленькие комнаты — функции **~roomA~** и **~roomB~**. Телефон наблюдателя — глобальная функция **~getAlex~**. Ей передают номер комнаты, **~'A'~** или **~'B'~**, и она звонит в нужную комнату — вызывает её функцию. А комната отвечает через {=white.return}: отдаёт значение своей переменной **~alex~**.",
     "eng": "Now the same thing in code. The big room is the global code. The small rooms are the functions **~roomA~** and **~roomB~**. The observer’s phone is the global function **~getAlex~**. It is given a room’s number, **~'A'~** or **~'B'~**, and it phones that room — calls its function. And the room answers with {=white.return}: it hands back the value of its own variable **~alex~**.",
@@ -305,9 +355,9 @@
     "ua": "Що зробив рушій:"
   },
   "scope_call": {
-    "ru": "![ico-20 pin] Движок вызывает **~getAlex('A')~** и строит для неё комнату. В коробку **~room~** кладёт **~'A'~**. Условие **~room === 'A'~** — {=white.true}, и движок вызывает **~roomA()~**. То, что вернёт **~roomA~**, **~getAlex~** отдаст наблюдателю.",
-    "eng": "![ico-20 pin] The engine calls **~getAlex('A')~** and builds a room for it. It puts **~'A'~** into the box **~room~**. The condition **~room === 'A'~** is {=white.true}, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.",
-    "ua": "![ico-20 pin] Рушій викликає **~getAlex('A')~** і будує для неї кімнату. У коробку **~room~** кладе **~'A'~**. Умова **~room === 'A'~** — {=white.true}, і рушій викликає **~roomA()~**. Те, що поверне **~roomA~**, **~getAlex~** віддасть спостерігачу."
+    "ru": "![ico-20 pin] Движок вызывает **~getAlex('A')~**, и в её комнате появляется коробка **~room~** со значением **~'A'~**. Условие **~room === 'A'~** — {=white.true}, и движок вызывает **~roomA()~**. То, что вернёт **~roomA~**, **~getAlex~** отдаст наблюдателю.",
+    "eng": "![ico-20 pin] The engine calls **~getAlex('A')~**, and a box **~room~** holding **~'A'~** appears in its room. The condition **~room === 'A'~** is {=white.true}, so the engine calls **~roomA()~**. Whatever **~roomA~** returns, **~getAlex~** hands to the observer.",
+    "ua": "![ico-20 pin] Рушій викликає **~getAlex('A')~**, і в її кімнаті з’являється коробка **~room~** зі значенням **~'A'~**. Умова **~room === 'A'~** — {=white.true}, і рушій викликає **~roomA()~**. Те, що поверне **~roomA~**, **~getAlex~** віддасть спостерігачу."
   },
   "scope_5": {
     "ru": "![ico-20 pin] Внутри **~roomA~** движок ищет **~alex~** сначала в своей комнате — и находит парня. В **~roomB~** — девушку. Свой Алекс нашёлся — дальше движок не ищет. Одно имя, два разных Алекса, и друг другу они не мешают.",
@@ -335,14 +385,44 @@
     "ua": "Кімнати бувають вкладені й глибше, як матрьошки. Рушій просто йде назовні, доки не знайде:"
   },
   "scope_eyes": {
-    "ru": "Здесь четыре комнаты, одна в другой. У каждой свой цвет, свой жилец и свой фрукт на полке. Облачко над жильцом показывает, до каких фруктов он может дотянуться: до своего и до всех, что лежат снаружи. Зелёному из самой большой комнаты достаётся только яблоко. А розовому из самой маленькой — все четыре фрукта. Теперь то же самое в коде:",
-    "eng": "Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits. Now the same thing in code:",
-    "ua": "Тут чотири кімнати, одна в одній. Кожна має свій колір, свого мешканця і свій фрукт на полиці. Хмаринка над мешканцем показує, до яких фруктів він може дотягнутися: до свого й до всіх, що лежать назовні. Зеленому з найбільшої кімнати дістається лише яблуко. А рожевому з найменшої — усі чотири фрукти. Тепер те саме в коді:"
+    "ru": "Здесь четыре комнаты, одна в другой. У каждой свой цвет, свой жилец и свой фрукт на полке. Облачко над жильцом показывает, до каких фруктов он может дотянуться: до своего и до всех, что лежат снаружи. Зелёному из самой большой комнаты достаётся только яблоко. А розовому из самой маленькой — все четыре фрукта.",
+    "eng": "Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits.",
+    "ua": "Тут чотири кімнати, одна в одній. Кожна має свій колір, свого мешканця і свій фрукт на полиці. Хмаринка над мешканцем показує, до яких фруктів він може дотягнутися: до свого й до всіх, що лежать назовні. Зеленому з найбільшої кімнати дістається лише яблуко. А рожевому з найменшої — усі чотири фрукти."
+  },
+  "scope_ask": {
+    "ru": "В коде каждая комната — функция, и её можно спросить: «Что ты видишь?» — вызвать с аргументом **~'fruits'~**. Комната отвечает списком фруктов, до которых дотягивается. А без вопроса она отдаёт функцию следующей комнаты. Так мы и попадаем внутрь, комната за комнатой: сначала синяя, потом жёлтая, потом розовая.",
+    "eng": "In code each room is a function, and it can be asked: “What do you see?” — called with the argument **~'fruits'~**. The room answers with the list of fruits it can reach. Asked nothing, it hands over the function of the next room. That is how we get inside, room after room: blue first, then yellow, then pink.",
+    "ua": "У коді кожна кімната — функція, і її можна спитати: «Що ти бачиш?» — викликати з аргументом **~'fruits'~**. Кімната відповідає списком фруктів, до яких дотягується. А без питання вона віддає функцію наступної кімнати. Так ми й потрапляємо всередину, кімната за кімнатою: спершу синя, потім жовта, потім рожева."
+  },
+  "scope_hoist": {
+    "ru": "yellowRoom объявлена ниже, но уже готова: это hoisting, о нём — ниже в уроке",
+    "eng": "yellowRoom is declared below, yet it is ready: that is hoisting, more on it later in the lesson",
+    "ua": "yellowRoom оголошена нижче, але вже готова: це hoisting, про нього — нижче в уроці"
   },
   "scope_11": {
-    "ru": "Строка **~return [apple, pear, orange, grapes]~** в комнате **~pinkRoom~**. **~grapes~** движок находит у себя. **~orange~** — на шаг наружу, в **~yellowRoom~**. **~pear~** — ещё на шаг, в **~blueRoom~**. **~apple~** — в большой комнате. А из большой комнаты **~grapes~** не видно: снаружи внутрь не заглянуть — {=white.ReferenceError}.",
-    "eng": "The line **~return [apple, pear, orange, grapes]~** in the room **~pinkRoom~**. The engine finds **~grapes~** in its own room. **~orange~** one step out, in **~yellowRoom~**. **~pear~** one more step, in **~blueRoom~**. **~apple~** in the big room. But **~grapes~** can’t be seen from the big room: you can’t look in from outside — {=white.ReferenceError}.",
-    "ua": "Рядок **~return [apple, pear, orange, grapes]~** у кімнаті **~pinkRoom~**. **~grapes~** рушій знаходить у себе. **~orange~** — на крок назовні, у **~yellowRoom~**. **~pear~** — ще на крок, у **~blueRoom~**. **~apple~** — у великій кімнаті. А з великої кімнати **~grapes~** не видно: ззовні всередину не зазирнути — {=white.ReferenceError}."
+    "ru": "Синяя комната видит два фрукта: свою грушу и яблоко из большой комнаты. Жёлтая — уже три, розовая — все четыре. Возьмём строку **~return [apple, pear, orange, grapes]~** в комнате **~pinkRoom~**. **~grapes~** движок находит у себя. **~orange~** — на шаг наружу, в **~yellowRoom~**. **~pear~** — ещё на шаг, в **~blueRoom~**. **~apple~** — в большой комнате. А из большой комнаты **~grapes~** не видно: снаружи внутрь не заглянуть — {=white.ReferenceError}.",
+    "eng": "The blue room sees two fruits: its own pear and the apple from the big room. The yellow one sees three, the pink one all four. Take the line **~return [apple, pear, orange, grapes]~** in the room **~pinkRoom~**. The engine finds **~grapes~** in its own room. **~orange~** one step out, in **~yellowRoom~**. **~pear~** one more step, in **~blueRoom~**. **~apple~** in the big room. But **~grapes~** can’t be seen from the big room: you can’t look in from outside — {=white.ReferenceError}.",
+    "ua": "Синя кімната бачить два фрукти: свою грушу і яблуко з великої кімнати. Жовта — уже три, рожева — усі чотири. Візьмімо рядок **~return [apple, pear, orange, grapes]~** у кімнаті **~pinkRoom~**. **~grapes~** рушій знаходить у себе. **~orange~** — на крок назовні, у **~yellowRoom~**. **~pear~** — ще на крок, у **~blueRoom~**. **~apple~** — у великій кімнаті. А з великої кімнати **~grapes~** не видно: ззовні всередину не зазирнути — {=white.ReferenceError}."
+  },
+  "scope_closure": {
+    "ru": "Заметили? Когда мы спрашиваем **~yellow~**, функция **~blueRoom~** уже сыграла свою роль и ушла со сцены. Всё, что она брала с собой, должно было уйти вместе с ней. Но груша по-прежнему видна. Почему?",
+    "eng": "Noticed? When we ask **~yellow~**, the function **~blueRoom~** has already played its part and left the stage. Everything it took with it should have left too. Yet the pear is still in sight. Why?",
+    "ua": "Помітили? Коли ми питаємо **~yellow~**, функція **~blueRoom~** уже зіграла свою роль і пішла зі сцени. Усе, що вона брала з собою, мало піти разом із нею. Але груша досі видна. Чому?"
+  },
+  "closure_2": {
+    "ru": "Функция **~yellow~** — объект в куче, и ссылка на неё лежит у нас в глобальной переменной. А сквозь стекло **~yellow~** смотрит в комнату **~blueRoom~** — значит, держит ссылку и на грушу. Вспомните правило из урока [Стек и куча](stack-and-heap): пока на объект есть ссылка, сборщик мусора его не удалит. Вот груша и осталась.",
+    "eng": "The function **~yellow~** is an object in the heap, and a reference to it sits in our global variable. And through its glass **~yellow~** looks into the room **~blueRoom~** — so it holds a reference to the pear as well. Remember the rule from the lesson [The stack and the heap](stack-and-heap): while there is a reference to an object, the garbage collector won’t remove it. That is why the pear stayed.",
+    "ua": "Функція **~yellow~** — об’єкт у купі, і посилання на неї лежить у нас у глобальній змінній. А крізь скло **~yellow~** дивиться в кімнату **~blueRoom~** — отже, тримає посилання й на грушу. Згадайте правило з уроку [Стек і купа](stack-and-heap): поки на об’єкт є посилання, збирач сміття його не видалить. Ось груша й лишилася."
+  },
+  "closure_3": {
+    "ru": "Движок понимает это заранее. Ещё до вызова **~blueRoom~** он видит: внутри написана функция, которая смотрит на **~pear~**. Значит, груша может понадобиться и после того, как **~blueRoom~** уйдёт со сцены. Поэтому движок держит её не на сцене, а в куче.",
+    "eng": "The engine sees this coming. Before **~blueRoom~** is even called, it notices: a function is written inside that looks at **~pear~**. So the pear may be needed after **~blueRoom~** has left the stage. That is why the engine keeps it not on stage but in the heap.",
+    "ua": "Рушій розуміє це заздалегідь. Ще до виклику **~blueRoom~** він бачить: усередині написано функцію, яка дивиться на **~pear~**. Отже, груша може знадобитися й після того, як **~blueRoom~** піде зі сцени. Тому рушій тримає її не на сцені, а в купі."
+  },
+  "closure_4": {
+    "ru": "![ico-20 warn] Этот эффект называется **замыканием**: функция уносит с собой всё, что видит сквозь стекло, и оно живёт, пока жива она сама. Груша исчезнет, только когда на неё не останется ни одной ссылки: ни через **~yellow~**, ни через **~pink~** — розовая комната ведь тоже её видит.",
+    "eng": "![ico-20 warn] This effect is called a **closure**: a function carries along everything it sees through its glass, and that lives as long as the function itself. The pear will be gone only when no reference to it is left: neither through **~yellow~** nor through **~pink~** — the pink room sees it too, after all.",
+    "ua": "![ico-20 warn] Цей ефект називається **замиканням**: функція забирає з собою все, що бачить крізь скло, і воно живе, поки жива вона сама. Груша зникне, лише коли на неї не лишиться жодного посилання: ні через **~yellow~**, ні через **~pink~** — рожева кімната ж теж її бачить."
   },
   "scope_12": {
     "ru": "^^Мораль: чем глубже сидишь, тем больше фруктов достаётся.^^",
@@ -368,11 +448,6 @@
     "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция, — туда и смотрит её стекло. Движок запоминает это место, когда создаёт объект функции.",
     "eng": "That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside — that is where its glass looks. The engine remembers this place when it creates the function object.",
     "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію, — туди й дивиться її скло. Рушій запам’ятовує це місце, коли створює об’єкт функції."
-  },
-  "lex_4": {
-    "ru": "Теперь понятен и шаг 6 в демо со стеком. **~makeLine~** написана в большой комнате, поэтому **~greeting~** движок искал там, а не в комнате **~welcome~**. Где комната стоит в башне стека — это про то, кто кого ждёт. А куда смотрит её стекло — про то, где функция написана.",
-    "eng": "Now step 6 of the stack demo makes sense too. **~makeLine~** is written in the big room, so the engine looked for **~greeting~** there, not in **~welcome~**’s room. Where a room stands in the stack tower is about who is waiting for whom. Where its glass looks is about where the function is written.",
-    "ua": "Тепер зрозумілий і крок 6 у демо зі стеком. **~makeLine~** написано у великій кімнаті, тому **~greeting~** рушій шукав там, а не в кімнаті **~welcome~**. Де кімната стоїть у башті стека — це про те, хто на кого чекає. А куди дивиться її скло — про те, де функцію написано."
   },
   "assign_title": {
     "ru": "Сквозь стекло можно и менять",
@@ -465,9 +540,9 @@
     "ua": "{=white.this}"
   },
   "sh_3_v": {
-    "ru": "объект перед точкой при вызове; нет его — {=white.window}",
-    "eng": "the object before the dot in the call; none — {=white.window}",
-    "ua": "об’єкт перед крапкою під час виклику; немає його — {=white.window}"
+    "ru": "ссылка на объект перед точкой при вызове; нет его — {=white.window}",
+    "eng": "a reference to the object before the dot in the call; none — {=white.window}",
+    "ua": "посилання на об’єкт перед крапкою під час виклику; немає його — {=white.window}"
   },
   "sh_4_k": {
     "ru": "Контекст исполнения",
@@ -475,9 +550,9 @@
     "ua": "Контекст виконання"
   },
   "sh_4_v": {
-    "ru": "комната, которую движок строит на каждый вызов: коробки с переменными, стекло наружу, {=white.this}",
-    "eng": "a room the engine builds for every call: boxes with the variables, glass looking out, {=white.this}",
-    "ua": "кімната, яку рушій будує на кожен виклик: коробки зі змінними, скло назовні, {=white.this}"
+    "ru": "скорая, которую движок загружает на каждый вызов: бригада (код) и шкафчик с тремя полочками — аргументы, свои переменные и функции, {=white.this} — адрес вызова",
+    "eng": "the ambulance the engine loads for every call: the crew (the code) and a locker with three shelves — the arguments, its own variables and functions, {=white.this} — the call address",
+    "ua": "швидка, яку рушій завантажує на кожен виклик: бригада (код) і шафка з трьома поличками — аргументи, свої змінні й функції, {=white.this} — адреса виклику"
   },
   "sh_5_k": {
     "ru": "hoisting",
@@ -485,9 +560,9 @@
     "ua": "hoisting"
   },
   "sh_5_v": {
-    "ru": "шаг 1: пустые коробки {=white.var} и готовые функции; шаг 2: код строка за строкой",
-    "eng": "step 1: empty {=white.var} boxes and ready-made functions; step 2: the code line by line",
-    "ua": "крок 1: порожні коробки {=white.var} і готові функції; крок 2: код рядок за рядком"
+    "ru": "сборы: пустые коробки {=white.var} и готовые функции; выезд: код строка за строкой",
+    "eng": "loading: empty {=white.var} boxes and ready-made functions; on the way: the code line by line",
+    "ua": "збори: порожні коробки {=white.var} і готові функції; виїзд: код рядок за рядком"
   },
   "sh_6_k": {
     "ru": "Стек вызовов",
@@ -495,9 +570,9 @@
     "ua": "Стек викликів"
   },
   "sh_6_v": {
-    "ru": "башня комнат: сверху — та, что работает; внизу — большая комната",
-    "eng": "a tower of rooms: the working one on top, the big room at the bottom",
-    "ua": "башта кімнат: згори — та, що працює; унизу — велика кімната"
+    "ru": "башня контекстов: сверху — тот, что работает; внизу — глобальный",
+    "eng": "a tower of contexts: the working one on top, the global one at the bottom",
+    "ua": "башта контекстів: згори — той, що працює; унизу — глобальний"
   },
   "sh_7_k": {
     "ru": "Область видимости",
@@ -508,6 +583,16 @@
     "ru": "сначала у себя, потом сквозь стекло наружу; стекло смотрит туда, где функция написана",
     "eng": "first in its own room, then out through the glass; the glass looks where the function is written",
     "ua": "спершу в себе, потім крізь скло назовні; скло дивиться туди, де функцію написано"
+  },
+  "sh_9_k": {
+    "ru": "Замыкание",
+    "eng": "Closure",
+    "ua": "Замикання"
+  },
+  "sh_9_v": {
+    "ru": "функция держит ссылку на то, что видит сквозь стекло, — и оно живёт, пока жива она",
+    "eng": "a function holds a reference to what it sees through its glass — and that lives as long as the function does",
+    "ua": "функція тримає посилання на те, що бачить крізь скло, — і воно живе, поки жива вона"
   },
   "test01Question": {
     "ru": "Что выведет консоль?",
@@ -780,9 +865,9 @@
     "ua": "Неправильно. Ім’я знайшлося по ланцюжку, помилки немає."
   },
   "test07Question": {
-    "ru": "**~first~** вызывает **~second~**, а **~second~** вызывает **~third~**. Чья комната на вершине стека, пока выполняется тело **~third~**?",
-    "eng": "**~first~** calls **~second~**, and **~second~** calls **~third~**. Whose room is on top of the stack while the body of **~third~** runs?",
-    "ua": "**~first~** викликає **~second~**, а **~second~** викликає **~third~**. Чия кімната на вершині стека, поки виконується тіло **~third~**?"
+    "ru": "**~first~** вызывает **~second~**, а **~second~** вызывает **~third~**. Чей контекст на вершине стека, пока выполняется тело **~third~**?",
+    "eng": "**~first~** calls **~second~**, and **~second~** calls **~third~**. Whose context is on top of the stack while the body of **~third~** runs?",
+    "ua": "**~first~** викликає **~second~**, а **~second~** викликає **~third~**. Чий контекст на вершині стека, поки виконується тіло **~third~**?"
   },
   "test07Variant1": {
     "ru": "**~first~**",
@@ -790,9 +875,9 @@
     "ua": "**~first~**"
   },
   "test07Variant1Answer": {
-    "ru": "Неверно. **~first~** пришла первой из трёх, значит, её комната стоит ниже двух других.",
-    "eng": "Incorrect. **~first~** came first of the three, so its room stands below the other two.",
-    "ua": "Неправильно. **~first~** прийшла першою з трьох, отже, її кімната стоїть нижче за дві інші."
+    "ru": "Неверно. **~first~** пришла первой из трёх, значит, её контекст стоит ниже двух других.",
+    "eng": "Incorrect. **~first~** came first of the three, so its context stands below the other two.",
+    "ua": "Неправильно. **~first~** прийшла першою з трьох, отже, її контекст стоїть нижче за два інші."
   },
   "test07Variant2": {
     "ru": "**~second~**",
@@ -800,9 +885,9 @@
     "ua": "**~second~**"
   },
   "test07Variant2Answer": {
-    "ru": "Неверно. **~second~** ждёт, пока **~third~** закончит, и её комната стоит под комнатой **~third~**.",
-    "eng": "Incorrect. **~second~** is waiting for **~third~** to finish, and its room stands under **~third~**’s.",
-    "ua": "Неправильно. **~second~** чекає, поки **~third~** закінчить, і її кімната стоїть під кімнатою **~third~**."
+    "ru": "Неверно. **~second~** ждёт, пока **~third~** закончит, и её контекст стоит под контекстом **~third~**.",
+    "eng": "Incorrect. **~second~** is waiting for **~third~** to finish, and its context stands under **~third~**’s.",
+    "ua": "Неправильно. **~second~** чекає, поки **~third~** закінчить, і її контекст стоїть під контекстом **~third~**."
   },
   "test07Variant3": {
     "ru": "**~third~**",
@@ -810,19 +895,19 @@
     "ua": "**~third~**"
   },
   "test07Variant3Answer": {
-    "ru": "Верно! Сверху всегда комната той функции, что работает прямо сейчас.",
-    "eng": "That’s right! On top is always the room of the function working right now.",
-    "ua": "Правильно! Згори завжди кімната тієї функції, що працює просто зараз."
+    "ru": "Верно! Сверху всегда контекст той функции, что работает прямо сейчас.",
+    "eng": "That’s right! On top is always the context of the function working right now.",
+    "ua": "Правильно! Згори завжди контекст тієї функції, що працює просто зараз."
   },
   "test07Variant4": {
-    "ru": "большая комната",
-    "eng": "the big room",
-    "ua": "велика кімната"
+    "ru": "глобальный контекст",
+    "eng": "the global context",
+    "ua": "глобальний контекст"
   },
   "test07Variant4Answer": {
-    "ru": "Неверно. Большая комната — в самом низу башни.",
-    "eng": "Incorrect. The big room is at the very bottom of the tower.",
-    "ua": "Неправильно. Велика кімната — у самому низу башти."
+    "ru": "Неверно. Глобальный контекст — в самом низу башни.",
+    "eng": "Incorrect. The global context is at the very bottom of the tower.",
+    "ua": "Неправильно. Глобальний контекст — у самому низу башти."
   },
   "test08Question": {
     "ru": "Что вернёт **~typeof arguments~** внутри функции?",

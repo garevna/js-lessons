@@ -3,7 +3,7 @@
 // The reader steps through a small program the way the engine runs it. On the
 // left is the code with the running line lit up and the lines where callers
 // are waiting shown dimmer. On the right is the call stack: one card per
-// execution context — a room the engine builds for the call — newest on top,
+// execution context — what the engine loads for the call — newest on top,
 // each with its boxes of variables, the room it sees through its glass and its this. Every step says who did what.
 
 const section = document.body
@@ -32,17 +32,17 @@ const texts = {
     next: 'Next ▶',
     again: '⟲ From the start',
     outer: 'through the glass',
-    global: 'the big room',
+    global: 'the global context',
     steps: [
-      "The engine hasn’t run a single line yet, but the big room — the global context — is already built. The engine has put into it everything declared: the functions ready-made, and for greeting an empty box: undefined. That is hoisting.",
+      "The engine hasn’t run a single line yet, but the global context is already put together. The engine has loaded into it everything declared in the big room: the functions ready-made, and for greeting an empty box: undefined. That is hoisting.",
       "Line 1. The engine runs the assignment: it puts 'Hi' into the box greeting.",
-      "Line 13. The engine finds welcome in the big room and calls it with 'Ann'. For the call it builds a new room — an execution context — and puts it on top of the stack. In the room: name = 'Ann' and an empty box line. Through the glass the room sees the big room: welcome is written there.",
-      "Line 4. To call makeLine(name), the engine looks for name in welcome’s room: 'Ann'. Then it builds a room for makeLine and puts it on top. welcome freezes on line 4 and waits.",
-      "Line 9. The engine puts '!' into the box mark in makeLine’s room.",
-      "Line 10. The engine looks for greeting. It isn’t in makeLine’s room. Through the glass makeLine sees the big room — not welcome’s room! — because makeLine is written in the big room. greeting = 'Hi' there, and the expression gives 'Hi, Ann!'.",
-      "return: the engine hands 'Hi, Ann!' back and takes makeLine’s room off the stack. welcome carries on from where it froze: line gets the answer.",
-      "Line 5. The engine finds line in welcome’s room and calls console.log, a method the browser gives us. The string appears in the console.",
-      "welcome is done. The engine takes its room off the stack, and the big room is alone again."
+      "Line 13. The engine finds welcome in the big room and calls it with 'Ann'. For the call it puts together a new execution context and sets it on top of the stack. In it: name = 'Ann' and an empty box line. Through the glass it sees the big room: welcome is written there.",
+      "Line 4. To call makeLine(name), the engine looks for name in welcome’s context: 'Ann'. Then it puts together a context for makeLine and sets it on top. welcome freezes on line 4 and waits.",
+      "Line 9. The engine puts '!' into the box mark in makeLine’s context.",
+      "Line 10. The engine looks for greeting. It isn’t in makeLine’s context. Through the glass makeLine sees the big room — not welcome! — because makeLine is written in the big room. greeting = 'Hi' there, and the expression gives 'Hi, Ann!'.",
+      "return: the engine hands 'Hi, Ann!' back and takes makeLine’s context off the stack. welcome carries on from where it froze: line gets the answer.",
+      "Line 5. The engine finds line in welcome’s context and calls console.log, a method the browser gives us. The string appears in the console.",
+      "welcome is done. The engine takes its context off the stack, and the global context is alone again."
     ]
   },
   ru: {
@@ -52,17 +52,17 @@ const texts = {
     next: 'Дальше ▶',
     again: '⟲ Сначала',
     outer: 'сквозь стекло',
-    global: 'большая комната',
+    global: 'глобальный контекст',
     steps: [
-      "Движок ещё не выполнил ни одной строки, а большая комната — глобальный контекст — уже построена. Движок поставил в неё всё объявленное: функции — сразу готовыми, а для greeting — пустую коробку: undefined. Это и есть hoisting.",
+      "Движок ещё не выполнил ни одной строки, а глобальный контекст уже собран. Движок погрузил в него всё, что объявлено в большой комнате: функции — сразу готовыми, а для greeting — пустую коробку: undefined. Это и есть hoisting.",
       "Строка 1. Движок выполняет присваивание: кладёт 'Hi' в коробку greeting.",
-      "Строка 13. Движок находит welcome в большой комнате и вызывает её с 'Ann'. Для вызова он строит новую комнату — контекст исполнения — и ставит её на стек сверху. В комнате: name = 'Ann' и пустая коробка line. Сквозь стекло видна большая комната: welcome написана там.",
-      "Строка 4. Чтобы вызвать makeLine(name), движок ищет name в комнате welcome: 'Ann'. Потом строит комнату для makeLine и ставит сверху. welcome замирает на строке 4 и ждёт.",
-      "Строка 9. Движок кладёт '!' в коробку mark в комнате makeLine.",
-      "Строка 10. Движок ищет greeting. В комнате makeLine его нет. Сквозь стекло makeLine видит большую комнату — а не комнату welcome! — потому что makeLine написана в большой комнате. Там greeting = 'Hi', и выражение даёт 'Hi, Ann!'.",
-      "return: движок отдаёт 'Hi, Ann!' и снимает комнату makeLine со стека. welcome продолжает с того места, где замерла: line получает ответ.",
-      "Строка 5. Движок находит line в комнате welcome и вызывает console.log — метод, который даёт нам браузер. Строка появляется в консоли.",
-      "welcome закончила. Движок снимает её комнату со стека, и большая комната снова одна."
+      "Строка 13. Движок находит welcome в большой комнате и вызывает её с 'Ann'. Для вызова он собирает новый контекст исполнения и ставит его на стек сверху. В нём: name = 'Ann' и пустая коробка line. Сквозь стекло видна большая комната: welcome написана там.",
+      "Строка 4. Чтобы вызвать makeLine(name), движок ищет name в контексте welcome: 'Ann'. Потом собирает контекст для makeLine и ставит сверху. welcome замирает на строке 4 и ждёт.",
+      "Строка 9. Движок кладёт '!' в коробку mark в контексте makeLine.",
+      "Строка 10. Движок ищет greeting. В контексте makeLine его нет. Сквозь стекло makeLine видит большую комнату — а не welcome! — потому что makeLine написана в большой комнате. Там greeting = 'Hi', и выражение даёт 'Hi, Ann!'.",
+      "return: движок отдаёт 'Hi, Ann!' и снимает контекст makeLine со стека. welcome продолжает с того места, где замерла: line получает ответ.",
+      "Строка 5. Движок находит line в контексте welcome и вызывает console.log — метод, который даёт нам браузер. Строка появляется в консоли.",
+      "welcome закончила. Движок снимает её контекст со стека, и глобальный контекст снова один."
     ]
   },
   ua: {
@@ -72,17 +72,17 @@ const texts = {
     next: 'Далі ▶',
     again: '⟲ Спочатку',
     outer: 'крізь скло',
-    global: 'велика кімната',
+    global: 'глобальний контекст',
     steps: [
-      "Рушій ще не виконав жодного рядка, а велика кімната — глобальний контекст — уже збудована. Рушій поставив у неї все оголошене: функції — одразу готовими, а для greeting — порожню коробку: undefined. Це і є hoisting.",
+      "Рушій ще не виконав жодного рядка, а глобальний контекст уже зібрано. Рушій завантажив у нього все, що оголошено у великій кімнаті: функції — одразу готовими, а для greeting — порожню коробку: undefined. Це і є hoisting.",
       "Рядок 1. Рушій виконує присвоєння: кладе 'Hi' в коробку greeting.",
-      "Рядок 13. Рушій знаходить welcome у великій кімнаті й викликає її з 'Ann'. Для виклику він будує нову кімнату — контекст виконання — і ставить її на стек згори. У кімнаті: name = 'Ann' і порожня коробка line. Крізь скло видно велику кімнату: welcome написано там.",
-      "Рядок 4. Щоб викликати makeLine(name), рушій шукає name у кімнаті welcome: 'Ann'. Потім будує кімнату для makeLine і ставить згори. welcome завмирає на рядку 4 і чекає.",
-      "Рядок 9. Рушій кладе '!' в коробку mark у кімнаті makeLine.",
-      "Рядок 10. Рушій шукає greeting. У кімнаті makeLine її немає. Крізь скло makeLine бачить велику кімнату — а не кімнату welcome! — бо makeLine написано у великій кімнаті. Там greeting = 'Hi', і вираз дає 'Hi, Ann!'.",
-      "return: рушій віддає 'Hi, Ann!' і знімає кімнату makeLine зі стека. welcome продовжує з того місця, де завмерла: line отримує відповідь.",
-      "Рядок 5. Рушій знаходить line у кімнаті welcome і викликає console.log — метод, який дає нам браузер. Рядок з’являється в консолі.",
-      "welcome закінчила. Рушій знімає її кімнату зі стека, і велика кімната знову сама."
+      "Рядок 13. Рушій знаходить welcome у великій кімнаті й викликає її з 'Ann'. Для виклику він збирає новий контекст виконання і ставить його на стек згори. У ньому: name = 'Ann' і порожня коробка line. Крізь скло видно велику кімнату: welcome написано там.",
+      "Рядок 4. Щоб викликати makeLine(name), рушій шукає name у контексті welcome: 'Ann'. Потім збирає контекст для makeLine і ставить згори. welcome завмирає на рядку 4 і чекає.",
+      "Рядок 9. Рушій кладе '!' в коробку mark у контексті makeLine.",
+      "Рядок 10. Рушій шукає greeting. У контексті makeLine її немає. Крізь скло makeLine бачить велику кімнату — а не welcome! — бо makeLine написано у великій кімнаті. Там greeting = 'Hi', і вираз дає 'Hi, Ann!'.",
+      "return: рушій віддає 'Hi, Ann!' і знімає контекст makeLine зі стека. welcome продовжує з того місця, де завмерла: line отримує відповідь.",
+      "Рядок 5. Рушій знаходить line у контексті welcome і викликає console.log — метод, який дає нам браузер. Рядок з’являється в консолі.",
+      "welcome закінчила. Рушій знімає її контекст зі стека, і глобальний контекст знову сам."
     ]
   }
 }

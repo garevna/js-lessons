@@ -31,6 +31,7 @@ export const keywords = {
   'for-of-for-in': ['cycle', 'iterable', 'loop', 'iteration', 'traversal', 'array', 'object', 'property', 'element'],
   'default-param-values': ['default parameter values', 'function', 'parameters', 'values', 'arguments', 'call', 'null', 'undefined'],
   'function-object': ['arguments', 'object', 'function', 'callee', 'arguments.callee', 'context', 'call context', 'execution context', 'this', 'lexical environment', 'scope chain', 'hoisting', 'call stack', 'global object'],
+  'stack-and-heap': ['stack', 'call stack', 'heap', 'memory', 'garbage collector', 'reference', 'reference type', 'primitive', 'copy', 'stack overflow', 'RangeError', 'Maximum call stack size exceeded'],
   'practice-03': ['devtools', 'chrome devtools', 'breakpoint', 'watch', 'array'],
   'hw-03': [],
   'native-and-host-objects': ['native objects', 'host objects', 'object literal', 'own property', 'public', 'private', 'property', 'inherited property', 'enumerable', 'non-enumerable', 'encapsulation', 'inheritance', 'prototype', 'constructor', 'instance', 'this'],

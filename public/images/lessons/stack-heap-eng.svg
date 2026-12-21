@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 704" width="100%" role="img" aria-labelledby="title">
+  <title id="title">The stack is a stage: the function on it works and holds a reference to an object in the heap below. In the heap objects live; the garbage collector sweeps away an object nothing refers to.</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    .mid { text-anchor: middle; }
+    .code { font-size: 34px; fill: #e2e8f0; }
+    .char { font-size: 40px; font-weight: 600; fill: #e2e8f0; dominant-baseline: central; }
+    .idx { font-size: 24px; font-weight: 700; }
+    .note { font-size: 26px; fill: #cbd5e1; }
+    .cell { fill: #0f1d36; stroke: #334a6e; stroke-width: 2; }
+    .take { fill: #13324f; stroke: #facc15; stroke-width: 3; }
+    .pad { fill: #2a1a0b; stroke: #fb923c; stroke-width: 3; stroke-dasharray: 8 6; }
+    .cut { fill: #2b0f1a; stroke: #fb7185; stroke-width: 3; }
+    .ghost { fill: none; stroke: #fb7185; stroke-width: 3; stroke-dasharray: 8 6; }
+    .str { fill: #5eead4; }
+    .kw { fill: #f9a8d4; }
+    .num { fill: #fde047; }
+  </style>
+  <rect width="640" height="704" fill="url(#bg)" />
+  <rect width="640" height="704" fill="url(#grid)" />
+  <rect x="16" y="16" width="608" height="300" rx="8" fill="#0f1d36" fill-opacity="0.7" stroke="#67e8f9" stroke-width="3" />
+  <text x="40" y="58" class="sans" text-anchor="start" style="font-size:26px;fill:#e2e8f0;font-weight:600" xml:space="preserve">The stack is the stage</text>
+  <text x="40" y="88" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">only the one on stage works</text>
+  <path d="M 40 108 H 600 V 128 H 40 Z" fill="#b91c1c" />
+  <path d="M 40 128 Q 70 206 56 278 H 40 Z" fill="#dc2626" />
+  <path d="M 600 128 Q 570 206 584 278 H 600 Z" fill="#dc2626" />
+  <rect x="40" y="278" width="560" height="18" rx="3" fill="#a16207" />
+  <path d="M 230 128 L 170 278 H 470 L 410 128 Z" fill="#fde68a" fill-opacity="0.12" />
+  <g transform="translate(320 278) scale(0.7)">
+  <path d="M -30 -164 Q -38 -116 -26 -102 L 26 -102 Q 38 -116 30 -164 Z" fill="#b45309" />
+  <rect x="-22" y="-70" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="4" y="-70" width="18" height="70" rx="8" fill="#334155" />
+  <path d="M -26 -130 L 26 -130 L 44 -50 L -44 -50 Z" fill="#16a34a" stroke="#16a34a" stroke-width="10" stroke-linejoin="round" />
+  <path d="M -28 -120 L -44 -72" stroke="#16a34a" stroke-width="16" stroke-linecap="round" />
+  <circle cx="-45" cy="-66" r="8" fill="#f5c9a5" />
+  <rect x="-8" y="-142" width="16" height="16" fill="#e8b48c" />
+  <circle cx="0" cy="-160" r="28" fill="#f5c9a5" />
+  <path d="M -30 -158 Q -30 -196 0 -194 Q 30 -196 30 -158 Q 8 -186 -30 -158 Z" fill="#b45309" />
+  <circle cx="22" cy="-184" r="7" fill="#f472b6" />
+  <circle cx="-10" cy="-162" r="3.5" fill="#1e293b" />
+  <circle cx="10" cy="-162" r="3.5" fill="#1e293b" />
+  <path d="M -9 -150 Q 0 -143 9 -150" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 28 -120 L 44 -72" stroke="#16a34a" stroke-width="16" stroke-linecap="round" />
+  <circle cx="45" cy="-66" r="8" fill="#f5c9a5" />
+  </g>
+  <rect x="16" y="348" width="608" height="340" rx="8" fill="#0f1d36" fill-opacity="0.7" stroke="#4ade80" stroke-width="3" />
+  <text x="40" y="390" class="sans" text-anchor="start" style="font-size:26px;fill:#e2e8f0;font-weight:600" xml:space="preserve">The heap</text>
+  <text x="40" y="420" class="sans" text-anchor="start" style="font-size:20px;fill:#94a3b8" xml:space="preserve">objects live here</text>
+  <rect x="360" y="432" width="120" height="84" rx="8" fill="#fde68a" stroke="#0f172a" stroke-width="2" />
+  <path d="M 376 456 h 88 M 376 474 h 72 M 376 492 h 80" stroke="#0f172a" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+  <rect x="176" y="458" width="120" height="84" rx="8" fill="#bae6fd" stroke="#0f172a" stroke-width="2" />
+  <path d="M 192 482 h 88 M 192 500 h 72 M 192 518 h 80" stroke="#0f172a" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+  <path d="M 296 498 H 344" stroke="#94a3b8" stroke-width="3" />
+  <path d="M 342 490 L 356 498 L 342 506 Z" fill="#94a3b8" />
+  <g opacity="0.55">
+  <rect x="56" y="572" width="110" height="76" rx="8" fill="#fbcfe8" stroke="#0f172a" stroke-width="2" />
+  <path d="M 72 596 h 78 M 72 614 h 62 M 72 632 h 70" stroke="#0f172a" stroke-opacity="0.5" stroke-width="4" stroke-linecap="round" />
+  </g>
+  <g transform="translate(232 668) scale(0.62)">
+  <rect x="-22" y="-70" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="4" y="-70" width="18" height="70" rx="8" fill="#334155" />
+  <rect x="-32" y="-134" width="64" height="76" rx="16" fill="#64748b" />
+  <path d="M -28 -120 L -44 -72" stroke="#64748b" stroke-width="16" stroke-linecap="round" />
+  <circle cx="-45" cy="-66" r="8" fill="#f5c9a5" />
+  <rect x="-8" y="-142" width="16" height="16" fill="#e8b48c" />
+  <circle cx="0" cy="-160" r="28" fill="#f5c9a5" />
+  <path d="M -28 -166 Q -22 -194 0 -192 Q 22 -194 28 -166 Q 0 -180 -28 -166 Z" fill="#64748b" />
+  <circle cx="-10" cy="-162" r="3.5" fill="#1e293b" />
+  <circle cx="10" cy="-162" r="3.5" fill="#1e293b" />
+  <circle cx="-10" cy="-162" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+  <circle cx="10" cy="-162" r="9" fill="none" stroke="#1e293b" stroke-width="2.5" />
+  <line x1="-1" y1="-162" x2="1" y2="-162" stroke="#1e293b" stroke-width="2.5" />
+  <path d="M -9 -150 Q 0 -143 9 -150" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 28 -120 L 44 -72" stroke="#64748b" stroke-width="16" stroke-linecap="round" />
+  <circle cx="45" cy="-66" r="8" fill="#f5c9a5" />
+  </g>
+  <path d="M 262 584 L 196 648" stroke="#a16207" stroke-width="6" stroke-linecap="round" />
+  <path d="M 196 648 l -26 6 l 6 14 l 32 -2 z" fill="#facc15" stroke="#a16207" stroke-width="2" />
+  <rect x="300" y="584" width="304" height="72" rx="8" fill="#f8fafc" />
+  <path d="M 300 610 l -14 8 l 14 6 z" fill="#f8fafc" />
+  <text x="452" y="614" class="sans" text-anchor="middle" style="font-size:20px;fill:#0f172a" xml:space="preserve">no references to this —</text>
+  <text x="452" y="640" class="sans" text-anchor="middle" style="font-size:20px;fill:#0f172a;font-weight:700" xml:space="preserve">out it goes</text>
+  <text x="452" y="678" class="sans" text-anchor="middle" style="font-size:18px;fill:#94a3b8" xml:space="preserve">garbage collector</text>
+  <path d="M 352 216 C 470 246, 470 346, 424 412" fill="none" stroke="#facc15" stroke-width="4" stroke-dasharray="10 8" />
+  <path d="M 412 400 L 420 426 L 438 408 Z" fill="#facc15" />
+  <text x="470" y="252" class="sans" text-anchor="start" style="font-size:20px;fill:#facc15;font-weight:600" xml:space="preserve">a reference</text>
+</svg>

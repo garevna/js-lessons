@@ -2,9 +2,10 @@
 //
 // The reader picks what to evaluate — getAlex('A'), getAlex('B') or alex —
 // and steps through it with the engine, line by line. The picture shows the big
-// room (the global code) with the function rooms inside it. A room is only a
-// blueprint until it is called; on a call the engine builds it, puts the boxes
-// in and pulls it down after return. On every step the trail shows where the
+// room (the global code) with the function rooms inside it. A room is always
+// there: it is where the function is written. It stands empty until the
+// function is called; on a call its boxes appear, and after return it is
+// empty again. On every step the trail shows where the
 // engine looks for a name: first in its own room, then out through the glass.
 
 const section = document.body
@@ -30,7 +31,7 @@ const texts = {
   eng: {
     pick: 'What shall the engine evaluate?',
     big: 'global — the big room',
-    blueprint: 'blueprint',
+    blueprint: 'empty',
     console: 'Console',
     search: 'search',
     nowhere: 'nowhere else to look',
@@ -38,25 +39,25 @@ const texts = {
     next: 'Next ▶',
     again: '⟲ From the start',
     call: (L, r, kind) => [
-      `The observer types getAlex('${L}'): dials room ${L}. The engine finds getAlex in the big room and calls it. It builds a room for the call and puts '${L}', the number dialled, into the box room.`,
+      `The observer types getAlex('${L}'): dials room ${L}. The engine finds getAlex in the big room and calls it. In the getAlex room a box room appears, holding '${L}', the number dialled.`,
       ...(L === 'B'
         ? ["Line 12. The engine evaluates room === 'A'. It finds room in its own room: 'B'. 'B' === 'A' is false, so this line doesn’t call anyone.",
             "Line 13. room === 'B': 'B' === 'B' is true. The engine runs return roomB() — it phones room B."]
         : ["Line 12. The engine evaluates room === 'A'. It finds room in its own room: 'A'. 'A' === 'A' is true, so the engine runs return roomA() — it phones room A."]),
-      `The engine builds the room ${r} and straight away puts an empty box alex into it: undefined. The getAlex room waits for the answer.`,
+      `The phone rings in the room ${r}. The engine straight away puts an empty box alex into it: undefined. The getAlex room waits for the answer.`,
       `Line ${L === 'A' ? 2 : 7}. The engine puts '${kind}' into the box alex. Now Alex the ${kind} is in the room.`,
-      `Line ${L === 'A' ? 3 : 8}: return alex. The engine looks for alex in its own room, ${r} — found it: '${kind}'. return hands the answer back down the phone, and the engine pulls down the room ${r}.`,
-      `The answer '${kind}' is back in getAlex, and its return passes it straight on to the observer. The engine pulls down the getAlex room too. The console shows '${kind}'.`
+      `Line ${L === 'A' ? 3 : 8}: return alex. The engine looks for alex in its own room, ${r} — found it: '${kind}'. return hands the answer back down the phone, and the room ${r} is empty again.`,
+      `The answer '${kind}' is back in getAlex, and its return passes it straight on to the observer. The getAlex room is empty again too. The console shows '${kind}'.`
     ],
     global: [
       'The observer types alex right in the big room. The engine looks for alex there: roomA is there, roomB is there, getAlex is there — no alex.',
-      'The engine can’t look into the small rooms: from outside the glass is dark. Besides, the rooms aren’t there right now — they are built only for the time of a call. There is nowhere else to look, and the engine reports ReferenceError: alex is not defined.'
+      'The engine can’t look into the small rooms: from outside the glass is dark. Besides, the rooms are empty right now — boxes appear in them only for the time of a call. There is nowhere else to look, and the engine reports ReferenceError: alex is not defined.'
     ]
   },
   ru: {
     pick: 'Что вычислить движку?',
     big: 'global — большая комната',
-    blueprint: 'чертёж',
+    blueprint: 'пусто',
     console: 'Консоль',
     search: 'поиск',
     nowhere: 'дальше искать негде',
@@ -64,25 +65,25 @@ const texts = {
     next: 'Дальше ▶',
     again: '⟲ Сначала',
     call: (L, r, kind) => [
-      `Наблюдатель набирает getAlex('${L}') — номер комнаты ${L}. Движок находит getAlex в большой комнате и вызывает её. Для вызова он строит комнату и кладёт в коробку room значение '${L}' — набранный номер.`,
+      `Наблюдатель набирает getAlex('${L}') — номер комнаты ${L}. Движок находит getAlex в большой комнате и вызывает её. В комнате getAlex появляется коробка room со значением '${L}' — набранный номер.`,
       ...(L === 'B'
         ? ["Строка 12. Движок вычисляет room === 'A'. Ищет room в своей комнате: 'B'. 'B' === 'A' — false, и эта строка никуда не звонит.",
             "Строка 13. room === 'B': 'B' === 'B' — true. Движок выполняет return roomB() — звонит в комнату B."]
         : ["Строка 12. Движок вычисляет room === 'A'. Ищет room в своей комнате: 'A'. 'A' === 'A' — true, и движок выполняет return roomA() — звонит в комнату A."]),
-      `Движок строит комнату ${r} и сразу ставит в неё пустую коробку alex: undefined. Комната getAlex ждёт ответа.`,
+      `В комнате ${r} звонит телефон. Движок сразу ставит в неё пустую коробку alex: undefined. Комната getAlex ждёт ответа.`,
       `Строка ${L === 'A' ? 2 : 7}. Движок кладёт '${kind}' в коробку alex. В комнате появился ${kind === 'boy' ? 'Алекс-парень' : 'Алекс-девушка'}.`,
-      `Строка ${L === 'A' ? 3 : 8}: return alex. Движок ищет alex в своей комнате, ${r}, — нашёл: '${kind}'. return отдаёт ответ в трубку, и движок разбирает комнату ${r}.`,
-      `Ответ '${kind}' вернулся в getAlex, и её return сразу передаёт его наблюдателю. Движок разбирает и комнату getAlex. В консоли — '${kind}'.`
+      `Строка ${L === 'A' ? 3 : 8}: return alex. Движок ищет alex в своей комнате, ${r}, — нашёл: '${kind}'. return отдаёт ответ в трубку, и комната ${r} снова пустеет.`,
+      `Ответ '${kind}' вернулся в getAlex, и её return сразу передаёт его наблюдателю. Комната getAlex тоже пустеет. В консоли — '${kind}'.`
     ],
     global: [
       'Наблюдатель набирает alex прямо в большой комнате. Движок ищет alex там: roomA есть, roomB есть, getAlex есть, а alex — нет.',
-      'Заглянуть в маленькие комнаты движок не может: снаружи стекло тёмное. Да и комнат сейчас нет — их строят только на время звонка. Искать больше негде, и движок сообщает: ReferenceError: alex is not defined.'
+      'Заглянуть в маленькие комнаты движок не может: снаружи стекло тёмное. Да и пусто там сейчас — коробки появляются в комнатах только на время звонка. Искать больше негде, и движок сообщает: ReferenceError: alex is not defined.'
     ]
   },
   ua: {
     pick: 'Що обчислити рушію?',
     big: 'global — велика кімната',
-    blueprint: 'креслення',
+    blueprint: 'порожньо',
     console: 'Консоль',
     search: 'пошук',
     nowhere: 'далі шукати ніде',
@@ -90,19 +91,19 @@ const texts = {
     next: 'Далі ▶',
     again: '⟲ Спочатку',
     call: (L, r, kind) => [
-      `Спостерігач набирає getAlex('${L}') — номер кімнати ${L}. Рушій знаходить getAlex у великій кімнаті й викликає її. Для виклику він будує кімнату і кладе в коробку room значення '${L}' — набраний номер.`,
+      `Спостерігач набирає getAlex('${L}') — номер кімнати ${L}. Рушій знаходить getAlex у великій кімнаті й викликає її. У кімнаті getAlex з’являється коробка room зі значенням '${L}' — набраний номер.`,
       ...(L === 'B'
         ? ["Рядок 12. Рушій обчислює room === 'A'. Шукає room у своїй кімнаті: 'B'. 'B' === 'A' — false, і цей рядок нікуди не дзвонить.",
             "Рядок 13. room === 'B': 'B' === 'B' — true. Рушій виконує return roomB() — дзвонить у кімнату B."]
         : ["Рядок 12. Рушій обчислює room === 'A'. Шукає room у своїй кімнаті: 'A'. 'A' === 'A' — true, і рушій виконує return roomA() — дзвонить у кімнату A."]),
-      `Рушій будує кімнату ${r} і одразу ставить у неї порожню коробку alex: undefined. Кімната getAlex чекає на відповідь.`,
+      `У кімнаті ${r} дзвонить телефон. Рушій одразу ставить у неї порожню коробку alex: undefined. Кімната getAlex чекає на відповідь.`,
       `Рядок ${L === 'A' ? 2 : 7}. Рушій кладе '${kind}' у коробку alex. У кімнаті з’явився ${kind === 'boy' ? 'Алекс-хлопець' : 'Алекс-дівчина'}.`,
-      `Рядок ${L === 'A' ? 3 : 8}: return alex. Рушій шукає alex у своїй кімнаті, ${r}, — знайшов: '${kind}'. return віддає відповідь у слухавку, і рушій розбирає кімнату ${r}.`,
-      `Відповідь '${kind}' повернулася в getAlex, і її return одразу передає її спостерігачу. Рушій розбирає й кімнату getAlex. У консолі — '${kind}'.`
+      `Рядок ${L === 'A' ? 3 : 8}: return alex. Рушій шукає alex у своїй кімнаті, ${r}, — знайшов: '${kind}'. return віддає відповідь у слухавку, і кімната ${r} знову порожніє.`,
+      `Відповідь '${kind}' повернулася в getAlex, і її return одразу передає її спостерігачу. Кімната getAlex теж порожніє. У консолі — '${kind}'.`
     ],
     global: [
       'Спостерігач набирає alex просто у великій кімнаті. Рушій шукає alex там: roomA є, roomB є, getAlex є, а alex — немає.',
-      'Зазирнути в маленькі кімнати рушій не може: ззовні скло темне. Та й кімнат зараз немає — їх будують лише на час дзвінка. Шукати більше ніде, і рушій повідомляє: ReferenceError: alex is not defined.'
+      'Зазирнути в маленькі кімнати рушій не може: ззовні скло темне. Та й порожньо там зараз — коробки з’являються в кімнатах лише на час дзвінка. Шукати більше ніде, і рушій повідомляє: ReferenceError: alex is not defined.'
     ]
   }
 }

@@ -82,6 +82,7 @@ export const mainMenu = [
     eng: 'Function as an object',
     ru: 'Функция как объект',
     items: [
+      { ref: 'stack-and-heap', ua: 'Стек і купа', eng: 'The stack and the heap', ru: 'Стек и куча' },
       { ref: 'function-object', ua: 'Функція як об\'єкт', eng: 'Function as an object', ru: 'Функция как объект' },
       { ref: 'practice-03', ua: 'Практика', eng: 'Practice', ru: 'Практика' },
       { ref: 'hw-03', ua: 'Homework', eng: 'Homework', ru: 'Homework', hidden: true }

@@ -220,6 +220,7 @@ export const rings = {
     'shorthand-object-literal': ['r2', 'r2-classes'],
     slots: ['r2', 'r2-host', 'r2-host.2'],
     SOLID: ['sat-solid'],
+    'stack-and-heap': ['r1', 'r1-env', 'r1-env.1', 'r1-types', 'r1-types.4'],
     'strict-mode': ['r2', 'r2-classes'],
     'String-fromCharCode': ['r1', 'r1-types', 'r1-types.2'],
     'String-methods': ['r1', 'r1-types', 'r1-types.2'],
