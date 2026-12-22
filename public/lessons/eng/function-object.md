@@ -1,8 +1,11 @@
 # ![ico-30 study] Function as an object⟪Function_as_an_object⟫
 
-In the lesson [Functions](function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.
+•••• none
+{{pre_1}}
 
-Where a function works and where it lives, we already know from the lesson [The stack and the heap](stack-and-heap). Today we will sort out three things: what is inside the function object, what the engine does when we call it, and how the function finds the variables it needs.
+In the lesson [Functions](page/function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.
+Where a function works and where it lives, we already know from the lesson [The stack and the heap](page/stack-and-heap). Today we will sort out three things: what is inside the function object, what the engine does when we call it, and how the function finds the variables it needs.
+••••
 
 ^^A function is an object with a superpower: it can be called. Try calling an array — the engine takes offence and says **~TypeError~**.^^
 
@@ -84,6 +87,47 @@ function factorial (num) {
 ~~~
 
 ^^A function with a diary of its own. Unlike us, it writes down everything and embellishes nothing.^^
+
+**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:
+
+~~~js
+console.dir(function sample () {})
+~~~
+
+~~~console
+▼ ƒ sample()
+    arguments: null
+    caller: null
+    length: 0
+    name: "sample"
+  ▼ prototype:
+      ► constructor: ƒ sample()
+      ► [[Prototype]]: Object
+  ► [[Prototype]]: ƒ ()
+    [[FunctionLocation]]: VM476:1
+  ▼ [[Scopes]]: Scopes[1]
+      ► 0: Global {type: "global", name: "", object: Window}
+~~~
+
+![ico-20 pin] You already know **~name~** and **~length~**.
+![ico-20 pin] ~_arguments_~ and **~caller~** with the value ~_null_~ are leftovers from old versions of the language; there’s no need to use them. The ~_arguments_~ object that appears inside a function when it is called is in the next section.
+
+@@@@
+
+![ico-20 pin] **~_prototype_~** is an object that functions declared with **~_function_~** have. It has a **~_constructor_~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
+
+![](slogans/function-balls.svg)
+
+@@@@
+
+@@@@
+
+![](slogans/reference-is-a-lockpick.svg)
+![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too. <br /><br />![ico-20 pin] **~[[Scopes]]~** are the scopes the function can see. The engine remembers them when it creates the function. There is only **~Global~** here: **~sample~** is declared in the global scope. What a scope is — in the [Scope](page/function-object#Scope) section below.
+
+@@@@
+
+^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
 
 ___
 
@@ -264,7 +308,7 @@ The blue room sees two fruits: its own pear and the apple from the big room. The
 
 Noticed? When we ask **~yellow~**, the function **~blueRoom~** has already played its part and left the stage. Everything it took with it should have left too. Yet the pear is still in sight. Why?
 
-The function **~yellow~** is an object in the heap, and a reference to it sits in our global variable. And through its glass **~yellow~** looks into the room **~blueRoom~** — so it holds a reference to the pear as well. Remember the rule from the lesson [The stack and the heap](stack-and-heap): while there is a reference to an object, the garbage collector won’t remove it. That is why the pear stayed.
+The function **~yellow~** is an object in the heap, and a reference to it sits in our global variable. And through its glass **~yellow~** looks into the room **~blueRoom~** — so it holds a reference to the pear as well. Remember the rule from the lesson [The stack and the heap](page/stack-and-heap): while there is a reference to an object, the garbage collector won’t remove it. That is why the pear stayed.
 
 The engine sees this coming. Before **~blueRoom~** is even called, it notices: a function is written inside that looks at **~pear~**. So the pear may be needed after **~blueRoom~** has left the stage. That is why the engine keeps it not on stage but in the heap.
 
@@ -274,7 +318,7 @@ The engine sees this coming. Before **~blueRoom~** is even called, it notices: a
 
 ___
 
-### ![ico-20 icon] You see out but not in⟪You_see_out_but_not_in⟫
+### ![ico-20 icon] Lexical scope⟪Lexical_scope⟫
 
 ![ico-20 warn] An important rule. A function sees everything outside itself: the rooms it is **written** inside in the code. But from outside, every function is a black box: you can’t look into it. Looking from the inside out works; looking from the outside in doesn’t. Look:
 
@@ -295,13 +339,31 @@ function roomA () {
 ! ReferenceError: alex is not defined
 ~~~
 
-Alex the boy sits inside **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, not inside **~roomA~**. To it, **~roomA~** is a black box: it can’t look inside, even though the call came from right there. Outside **~askAlex~** there is only the big room, and there is no Alex there. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer from inside. **~askAlex~** tries to look inside by itself — and can’t.
+The functions **~roomA~** and **~askAlex~** are declared in the global scope. Neither of them can look inside the other. But move **~askAlex~** inside **~roomA~** — and everything inside **~roomA~** becomes available to **~askAlex~**: it joins its scope chain.
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+
+  function askAlex () {
+    return alex
+  }
+}
+~~~
+
+~~~demo
+> roomA()
+< 'boy'
+~~~
+
+Now **~askAlex~** is written inside **~roomA~**, and **~alex~** is outside it. The call works.
 
 That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside: it sees everything in those braces and in all the braces around them. But it can’t look into someone else’s braces, inside other functions. The engine remembers this place when it creates the function object.
 
 ___
 
-### ![ico-20 icon] Through the glass you can change things too⟪Through_the_glass_you_can_change_things_too⟫
+### ![ico-20 icon] Access to outer variables⟪Access_to_outer_variables⟫
 
 A function can not only read what is outside but also put a new value there:
 
@@ -331,7 +393,7 @@ ___
 
 ## ![ico-25 icon] The call context and this⟪The_call_context_and_this⟫
 
-In the lesson [Methods](methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object **~window~**.
+In the lesson [Methods](page/methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object **~window~**.
 
 Picture an ambulance ![ico-30 ambulance]. It is called out to one street, then to another. A dispatcher takes the call and always asks: what has happened — a car crash, a heart attack, a high temperature; how old the patient is, whether they have a chronic illness; and, of course, the address. So the crew sets off already knowing where it is going and what is waiting for it there. The object a function was called on is its call address, or **call context**.
 
@@ -438,7 +500,7 @@ The call is over — the car returns to the station, gets unloaded and is empty 
 
 ^^And the counter **~greet.calls~** is like the crew’s log: how many calls it has handled this shift. It isn’t kept in the car but with the crew itself, in the function object, and it doesn’t vanish between calls. The dispatcher checks it: if two crews are free and one has had four calls already and the other two, the second one will most likely go.^^
 
-In books and in the specification you’ll meet other words. The list of variables is called an **^^Environment Record^^**, and the list together with the reference to the outer one a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](practice-with-XSS).
+In books and in the specification you’ll meet other words. The list of variables is called an **^^Environment Record^^**, and the list together with the reference to the outer one a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](page/practice-with-XSS).
 
 The engine deals with the context in two steps:
 
@@ -507,7 +569,7 @@ function delegate () {
 ![](illustrations/hoisting-delegate.svg)
 
 •••• none
-Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty **_var_** box. The function gets into it at step 2, when the engine reaches that line.
+Now we can pay off a debt from the lesson [Functions](page/function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty **_var_** box. The function gets into it at step 2, when the engine reaches that line.
 ••••
 
 ~~~demo
@@ -523,7 +585,7 @@ ___
 
 ## ![ico-25 icon] The call stack⟪The_call_stack⟫
 
-Remember the stage from the lesson [The stack and the heap](stack-and-heap)? Now let’s take a closer look. Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the contexts one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.
+Remember the stage from the lesson [The stack and the heap](page/stack-and-heap)? Now let’s take a closer look. Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the contexts one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.
 
 Only the top context is ever working. Under it is the context of the function that called it and is waiting. At the very bottom is the **global context**: for the code of the big room, written outside all functions. The engine puts it together first, before the first line of the program.
 
@@ -538,51 +600,6 @@ Now step through a program together with the engine. Watch the tower: which cont
 {{{call-stack.js}}}
 
 ^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**, even though **~welcome~**’s context stands right under **~makeLine~** in the tower. Remember the rule of the glass? **~makeLine~** is written in the big room, so that’s where it looks. Where a context stands in the tower is about who is waiting for whom. Where the glass looks is about where the function is written.^^
-
-___
-
-## ![ico-25 icon] A function under the magnifying glass⟪A_function_under_the_magnifying_glass⟫
-
-**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:
-
-~~~js
-console.dir(function sample () {})
-~~~
-
-~~~console
-▼ ƒ sample()
-    arguments: null
-    caller: null
-    length: 0
-    name: "sample"
-  ▼ prototype:
-      ► constructor: ƒ sample()
-      ► [[Prototype]]: Object
-  ► [[Prototype]]: ƒ ()
-    [[FunctionLocation]]: VM476:1
-  ▼ [[Scopes]]: Scopes[1]
-      ► 0: Global {type: "global", name: "", object: Window}
-~~~
-
-![ico-20 pin] You already know **~name~** and **~length~**.
-![ico-20 pin] ~_arguments_~ and **~caller~** with the value ~_null_~ are leftovers from old versions of the language; there’s no need to use them.
-
-@@@@
-
-![ico-20 pin] **~_prototype_~** is an object that functions declared with **~_function_~** have. It has a **~_constructor_~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
-
-![](slogans/function-balls.svg)
-
-@@@@
-
-@@@@
-
-![](slogans/reference-is-a-lockpick.svg)
-![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too. <br /><br />![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.
-
-@@@@
-
-^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
 
 ___
 

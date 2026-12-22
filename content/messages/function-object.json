@@ -5,14 +5,14 @@
     "ua": "Функція як об’єкт"
   },
   "intro_1": {
-    "ru": "В уроке [Функции](function) мы узнали: вычисляя function expression, движок создаёт **объект функции** и отдаёт нам ссылку на него. Объект — значит, у функции, как у любого объекта, есть свойства. Но есть у неё и то, чего нет ни у одного другого объекта: её можно вызвать.",
-    "eng": "In the lesson [Functions](function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.",
-    "ua": "В уроці [Функції](function) ми дізналися: обчислюючи function expression, рушій створює **об’єкт функції** і віддає нам посилання на нього. Об’єкт — отже, функція, як і будь-який об’єкт, має властивості. Але є в неї й те, чого немає в жодного іншого об’єкта: її можна викликати."
+    "ru": "В уроке [Функции](page/function) мы узнали: вычисляя function expression, движок создаёт **объект функции** и отдаёт нам ссылку на него. Объект — значит, у функции, как у любого объекта, есть свойства. Но есть у неё и то, чего нет ни у одного другого объекта: её можно вызвать.",
+    "eng": "In the lesson [Functions](page/function) we learned that when the engine evaluates a function expression, it creates a **function object** and gives us a reference to it. An object — so a function, like any object, has properties. But it also has something no other object has: it can be called.",
+    "ua": "В уроці [Функції](page/function) ми дізналися: обчислюючи function expression, рушій створює **об’єкт функції** і віддає нам посилання на нього. Об’єкт — отже, функція, як і будь-який об’єкт, має властивості. Але є в неї й те, чого немає в жодного іншого об’єкта: її можна викликати."
   },
   "intro_3": {
-    "ru": "Где функция работает и где живёт, мы уже знаем из урока [Стек и куча](stack-and-heap). Сегодня разберём три вещи: что лежит в функции-объекте, что движок делает, когда мы её вызываем, и как функция находит нужные ей переменные.",
-    "eng": "Where a function works and where it lives, we already know from the lesson [The stack and the heap](stack-and-heap). Today we will sort out three things: what is inside the function object, what the engine does when we call it, and how the function finds the variables it needs.",
-    "ua": "Де функція працює і де живе, ми вже знаємо з уроку [Стек і купа](stack-and-heap). Сьогодні розберемо три речі: що лежить у функції-об’єкті, що рушій робить, коли ми її викликаємо, і як функція знаходить потрібні їй змінні."
+    "ru": "Где функция работает и где живёт, мы уже знаем из урока [Стек и куча](page/stack-and-heap). Сегодня разберём три вещи: что лежит в функции-объекте, что движок делает, когда мы её вызываем, и как функция находит нужные ей переменные.",
+    "eng": "Where a function works and where it lives, we already know from the lesson [The stack and the heap](page/stack-and-heap). Today we will sort out three things: what is inside the function object, what the engine does when we call it, and how the function finds the variables it needs.",
+    "ua": "Де функція працює і де живе, ми вже знаємо з уроку [Стек і купа](page/stack-and-heap). Сьогодні розберемо три речі: що лежить у функції-об’єкті, що рушій робить, коли ми її викликаємо, і як функція знаходить потрібні їй змінні."
   },
   "intro_2": {
     "ru": "^^Функция — это объект с суперспособностью: его можно вызвать. Попробуйте вызвать массив — движок обидится и скажет {=white.TypeError}.^^",
@@ -59,6 +59,41 @@
     "eng": "^^A function with a diary of its own. Unlike us, it writes down everything and embellishes nothing.^^",
     "ua": "^^Функція з особистим щоденником. На відміну від нас, вона записує все й нічого не прикрашає.^^"
   },
+  "dir_1": {
+    "ru": "**~console.log~** показывает функцию как текст её кода. Чтобы увидеть функцию как **объект**, со всеми свойствами, нужен **~console.dir~**:",
+    "eng": "**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:",
+    "ua": "**~console.log~** показує функцію як текст її коду. Щоб побачити функцію як **об’єкт**, з усіма властивостями, потрібен **~console.dir~**:"
+  },
+  "dir_2": {
+    "ru": "![ico-20 pin] **~name~** и **~length~** вы уже знаете.",
+    "eng": "![ico-20 pin] You already know **~name~** and **~length~**.",
+    "ua": "![ico-20 pin] **~name~** і **~length~** ви вже знаєте."
+  },
+  "dir_3": {
+    "ru": "![ico-20 pin] {=white.arguments} и **~caller~** со значением {=white.null} — пережитки старых версий языка, пользоваться ими не нужно. Об объекте {=white.arguments}, который появляется внутри функции при вызове, — в следующем разделе.",
+    "ua": "![ico-20 pin] {=white.arguments} і **~caller~** зі значенням {=white.null} — пережитки старих версій мови, користуватися ними не треба. Про об’єкт {=white.arguments}, який з’являється всередині функції під час виклику, — у наступному розділі.",
+    "eng": "![ico-20 pin] {=white.arguments} and **~caller~** with the value {=white.null} are leftovers from old versions of the language; there’s no need to use them. The {=white.arguments} object that appears inside a function when it is called is in the next section."
+  },
+  "dir_4": {
+    "ru": "![ico-20 pin] {=white.prototype} — объект, который есть у функций, объявленных через {=white.function}. В нём свойство {=white.constructor} — ссылка на саму функцию. Зачем это нужно, узнаем в уроках о прототипном наследовании.",
+    "eng": "![ico-20 pin] {=white.prototype} is an object that functions declared with {=white.function} have. It has a {=white.constructor} property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.",
+    "ua": "![ico-20 pin] {=white.prototype} — об’єкт, який мають функції, оголошені через {=white.function}. У ньому властивість {=white.constructor} — посилання на саму функцію. Навіщо це потрібно, дізнаємося в уроках про прототипне успадкування."
+  },
+  "dir_5": {
+    "ru": "![ico-20 pin] **~[[Prototype]]~** — откуда функция берёт свои встроенные свойства и методы. У всех функций они общие, от встроенной функции **~Function~**. Ещё одно доказательство, что функция — объект. Подробнее — тоже в уроках о прототипах.",
+    "eng": "![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.",
+    "ua": "![ico-20 pin] **~[[Prototype]]~** — звідки функція бере свої вбудовані властивості й методи. В усіх функцій вони спільні, від вбудованої функції **~Function~**. Ще один доказ, що функція — об’єкт. Докладніше — теж в уроках про прототипи."
+  },
+  "dir_6": {
+    "ru": "![ico-20 pin] **~[[Scopes]]~** — области видимости, которые видит функция. Движок запоминает их, когда создаёт функцию. Здесь только **~Global~**: **~sample~** объявлена в глобальной области. Что такое область видимости — в разделе [Область видимости](page/function-object#Scope) ниже.",
+    "ua": "![ico-20 pin] **~[[Scopes]]~** — області видимості, які бачить функція. Рушій запам’ятовує їх, коли створює функцію. Тут лише **~Global~**: **~sample~** оголошено в глобальній області. Що таке область видимості — у розділі [Область видимості](page/function-object#Scope) нижче.",
+    "eng": "![ico-20 pin] **~[[Scopes]]~** are the scopes the function can see. The engine remembers them when it creates the function. There is only **~Global~** here: **~sample~** is declared in the global scope. What a scope is — in the [Scope](page/function-object#Scope) section below."
+  },
+  "dir_7": {
+    "ru": "^^**~[[FunctionLocation]]~** (где функция написана) и **~[[Scopes]]~** в таком виде показывает Chrome DevTools, для отладки.^^",
+    "eng": "^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^",
+    "ua": "^^**~[[FunctionLocation]]~** (де функцію написано) і **~[[Scopes]]~** у такому вигляді показує Chrome DevTools, для налагодження.^^"
+  },
   "g_args": {
     "ru": "Объект arguments",
     "eng": "The arguments object",
@@ -95,9 +130,9 @@
     "ua": "Контекст виклику і this"
   },
   "call_1": {
-    "ru": "В уроке [Методы](methods) мы выяснили: если при вызове перед именем функции стоят объект и точка, этот объект — её хозяин. Если не стоят — хозяин глобальный объект {=white.window}.",
-    "eng": "In the lesson [Methods](methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object {=white.window}.",
-    "ua": "В уроці [Методи](methods) ми з’ясували: якщо під час виклику перед ім’ям функції стоять об’єкт і крапка, цей об’єкт — її господар. Якщо не стоять — господар глобальний об’єкт {=white.window}."
+    "ru": "В уроке [Методы](page/methods) мы выяснили: если при вызове перед именем функции стоят объект и точка, этот объект — её хозяин. Если не стоят — хозяин глобальный объект {=white.window}.",
+    "eng": "In the lesson [Methods](page/methods) we found out that if an object and a dot stand before a function’s name in a call, that object is its owner. If they don’t, the owner is the global object {=white.window}.",
+    "ua": "В уроці [Методи](page/methods) ми з’ясували: якщо під час виклику перед ім’ям функції стоять об’єкт і крапка, цей об’єкт — її господар. Якщо не стоять — господар глобальний об’єкт {=white.window}."
   },
   "call_2": {
     "ru": "Представьте скорую помощь ![ico-30 ambulance]. Её вызывают то на одну улицу, то на другую. Вызов принимает диспетчер и обязательно расспрашивает: что случилось — авария, сердечный приступ, высокая температура; сколько лет больному, есть ли у него хронические болезни; и, конечно, адрес. Поэтому бригада выезжает, уже зная, куда едет и что её там ждёт. Объект, на котором вызвали функцию, — это её адрес вызова, или **контекст вызова**.",
@@ -220,9 +255,9 @@
     "ua": "^^А лічильник **~greet.calls~** — як журнал бригади: скільки викликів вона обслужила за зміну. Він зберігається не в машині, а в самої бригади, в об’єкті функції, і між викликами не зникає. Диспетчер на нього дивиться: якщо вільні дві бригади і в однієї вже було чотири виклики, а в іншої — два, поїде, найімовірніше, друга.^^"
   },
   "exec_7": {
-    "ru": "В книгах и спецификации вы встретите другие слова. Список переменных называют **^^Environment Record^^** (запись окружения), а его вместе со связью наружу — **^^Lexical Environment^^** (лексическое окружение). В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в машину можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](practice-with-XSS).",
-    "eng": "In books and in the specification you’ll meet other words. The list of variables is called an **^^Environment Record^^**, and the list together with the reference to the outer one a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](practice-with-XSS).",
-    "ua": "У книжках і специфікації трапляться інші слова. Список змінних називають **^^Environment Record^^** (запис оточення), а його разом зі зв’язком назовні — **^^Lexical Environment^^** (лексичне оточення). У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути в машину можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](practice-with-XSS)."
+    "ru": "В книгах и спецификации вы встретите другие слова. Список переменных называют **^^Environment Record^^** (запись окружения), а его вместе со связью наружу — **^^Lexical Environment^^** (лексическое окружение). В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в машину можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](page/practice-with-XSS).",
+    "eng": "In books and in the specification you’ll meet other words. The list of variables is called an **^^Environment Record^^**, and the list together with the reference to the outer one a **^^Lexical Environment^^**. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](page/practice-with-XSS).",
+    "ua": "У книжках і специфікації трапляться інші слова. Список змінних називають **^^Environment Record^^** (запис оточення), а його разом зі зв’язком назовні — **^^Lexical Environment^^** (лексичне оточення). У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути в машину можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](page/practice-with-XSS)."
   },
   "exec_8": {
     "ru": "Движок работает с контекстом в два шага:",
@@ -280,9 +315,9 @@
     "ua": "Рушію байдуже, де стоїть {=white.var} — хоч у самому кінці, після {=white.return}. Задачка складніша: спробуйте вгадати, що виведе консоль, перш ніж відкрити демо й дивитися схему під ним."
   },
   "hoist_5": {
-    "ru": "Теперь вернём долг из урока [Функции](function): там мы обещали объяснить, чем _function declaration_ отличается от _function expression_. Вся разница — в шаге 1. _Function declaration_ движок грузит в машину сразу готовой функцией. А при _function expression_ на шаге 1 появляется только пустая коробка {=black.var}. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
-    "eng": "Now we can pay off a debt from the lesson [Functions](function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty {=black.var} box. The function gets into it at step 2, when the engine reaches that line.",
-    "ua": "Тепер повернімо борг з уроку [^^Функції^^](function): там ми обіцяли пояснити, чим _function declaration_ відрізняється від _function expression_. Уся різниця — у кроці 1. _Function declaration_ рушій вантажить у машину одразу готовою функцією. А за _function expression_ на кроці 1 з’являється лише порожня коробка {=black.var}. Функція потрапить у неї на кроці 2, коли рушій дійде до цього рядка."
+    "ru": "Теперь вернём долг из урока [Функции](page/function): там мы обещали объяснить, чем _function declaration_ отличается от _function expression_. Вся разница — в шаге 1. _Function declaration_ движок грузит в машину сразу готовой функцией. А при _function expression_ на шаге 1 появляется только пустая коробка {=black.var}. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
+    "eng": "Now we can pay off a debt from the lesson [Functions](page/function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty {=black.var} box. The function gets into it at step 2, when the engine reaches that line.",
+    "ua": "Тепер повернімо борг з уроку [^^Функції^^](page/function): там ми обіцяли пояснити, чим _function declaration_ відрізняється від _function expression_. Уся різниця — у кроці 1. _Function declaration_ рушій вантажить у машину одразу готовою функцією. А за _function expression_ на кроці 1 з’являється лише порожня коробка {=black.var}. Функція потрапить у неї на кроці 2, коли рушій дійде до цього рядка."
   },
   "hoist_6": {
     "ru": "Движок дошёл до **~bye()~**, когда коробка **~bye~** была ещё пустой: в ней {=white.undefined}. А вызвать {=white.undefined} нельзя — отсюда {=white.TypeError}.",
@@ -295,9 +330,9 @@
     "ua": "Стек викликів"
   },
   "stack_1": {
-    "ru": "Помните сцену из урока [Стек и куча](stack-and-heap)? Теперь посмотрим на неё поближе. Функции часто вызывают друг друга. Пока вызванная работает, та, что её вызвала, ждёт ответа. Контексты движок ставит один на другой, как кубики в башне: новый — сверху, и убирает тоже сверху. Эта башня называется **стеком вызовов**. Последним пришёл — первым ушёл.",
-    "eng": "Remember the stage from the lesson [The stack and the heap](stack-and-heap)? Now let’s take a closer look. Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the contexts one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.",
-    "ua": "Пам’ятаєте сцену з уроку [Стек і купа](stack-and-heap)? Тепер подивімося на неї ближче. Функції часто викликають одна одну. Поки викликана працює, та, що її викликала, чекає на відповідь. Контексти рушій ставить один на одний, як кубики в башті: новий — згори, і знімає теж згори. Ця башта називається **стеком викликів**. Останнім прийшов — першим пішов."
+    "ru": "Помните сцену из урока [Стек и куча](page/stack-and-heap)? Теперь посмотрим на неё поближе. Функции часто вызывают друг друга. Пока вызванная работает, та, что её вызвала, ждёт ответа. Контексты движок ставит один на другой, как кубики в башне: новый — сверху, и убирает тоже сверху. Эта башня называется **стеком вызовов**. Последним пришёл — первым ушёл.",
+    "eng": "Remember the stage from the lesson [The stack and the heap](page/stack-and-heap)? Now let’s take a closer look. Functions often call each other. While the called one works, the one that called it waits for the answer. The engine stacks the contexts one on another, like blocks in a tower: a new one on top, and it takes them off the top too. This tower is called the **call stack**. Last in, first out.",
+    "ua": "Пам’ятаєте сцену з уроку [Стек і купа](page/stack-and-heap)? Тепер подивімося на неї ближче. Функції часто викликають одна одну. Поки викликана працює, та, що її викликала, чекає на відповідь. Контексти рушій ставить один на одний, як кубики в башті: новий — згори, і знімає теж згори. Ця башта називається **стеком викликів**. Останнім прийшов — першим пішов."
   },
   "stack_2": {
     "ru": "Работает всегда только верхний контекст. Под ним — контекст той функции, что её вызвала и ждёт. В самом низу — **глобальный контекст**: для кода большой комнаты, написанного вне всех функций. Его движок собирает первым, ещё до первой строки программы.",
@@ -410,9 +445,9 @@
     "ua": "Помітили? Коли ми питаємо **~yellow~**, функція **~blueRoom~** уже зіграла свою роль і пішла зі сцени. Усе, що вона брала з собою, мало піти разом із нею. Але груша досі видна. Чому?"
   },
   "closure_2": {
-    "ru": "Функция **~yellow~** — объект в куче, и ссылка на неё лежит у нас в глобальной переменной. А сквозь стекло **~yellow~** смотрит в комнату **~blueRoom~** — значит, держит ссылку и на грушу. Вспомните правило из урока [Стек и куча](stack-and-heap): пока на объект есть ссылка, сборщик мусора его не удалит. Вот груша и осталась.",
-    "eng": "The function **~yellow~** is an object in the heap, and a reference to it sits in our global variable. And through its glass **~yellow~** looks into the room **~blueRoom~** — so it holds a reference to the pear as well. Remember the rule from the lesson [The stack and the heap](stack-and-heap): while there is a reference to an object, the garbage collector won’t remove it. That is why the pear stayed.",
-    "ua": "Функція **~yellow~** — об’єкт у купі, і посилання на неї лежить у нас у глобальній змінній. А крізь скло **~yellow~** дивиться в кімнату **~blueRoom~** — отже, тримає посилання й на грушу. Згадайте правило з уроку [Стек і купа](stack-and-heap): поки на об’єкт є посилання, збирач сміття його не видалить. Ось груша й лишилася."
+    "ru": "Функция **~yellow~** — объект в куче, и ссылка на неё лежит у нас в глобальной переменной. А сквозь стекло **~yellow~** смотрит в комнату **~blueRoom~** — значит, держит ссылку и на грушу. Вспомните правило из урока [Стек и куча](page/stack-and-heap): пока на объект есть ссылка, сборщик мусора его не удалит. Вот груша и осталась.",
+    "eng": "The function **~yellow~** is an object in the heap, and a reference to it sits in our global variable. And through its glass **~yellow~** looks into the room **~blueRoom~** — so it holds a reference to the pear as well. Remember the rule from the lesson [The stack and the heap](page/stack-and-heap): while there is a reference to an object, the garbage collector won’t remove it. That is why the pear stayed.",
+    "ua": "Функція **~yellow~** — об’єкт у купі, і посилання на неї лежить у нас у глобальній змінній. А крізь скло **~yellow~** дивиться в кімнату **~blueRoom~** — отже, тримає посилання й на грушу. Згадайте правило з уроку [Стек і купа](page/stack-and-heap): поки на об’єкт є посилання, збирач сміття його не видалить. Ось груша й лишилася."
   },
   "closure_3": {
     "ru": "Движок понимает это заранее. Ещё до вызова **~blueRoom~** он видит: внутри написана функция, которая смотрит на **~pear~**. Значит, груша может понадобиться и после того, как **~blueRoom~** уйдёт со сцены. Поэтому движок держит её не на сцене, а в куче.",
@@ -430,9 +465,9 @@
     "ua": "^^Мораль: що глибше сидиш, то більше фруктів дістається.^^"
   },
   "lex_title": {
-    "ru": "Видно наружу, но не внутрь",
-    "eng": "You see out but not in",
-    "ua": "Видно назовні, але не всередину"
+    "ru": "Лексическая область видимости",
+    "eng": "Lexical scope",
+    "ua": "Лексична область видимості"
   },
   "lex_1": {
     "ru": "![ico-20 warn] Важное правило. Функция видит всё, что снаружи неё: комнаты, внутри которых она **написана** в коде. А снаружи каждая функция — чёрный ящик: заглянуть в неё нельзя. Взгляд изнутри наружу работает, снаружи внутрь — нет. Посмотрите:",
@@ -440,9 +475,14 @@
     "ua": "![ico-20 warn] Важливе правило. Функція бачить усе, що назовні від неї: кімнати, всередині яких її **написано** в коді. А ззовні кожна функція — чорна скринька: зазирнути в неї неможливо. Погляд зсередини назовні працює, ззовні всередину — ні. Подивіться:"
   },
   "lex_2": {
-    "ru": "Алекс-парень сидит внутри **~roomA~**, и звонок в **~askAlex~** идёт оттуда. Но **~askAlex~** написана в большой комнате, а не внутри **~roomA~**. Для неё **~roomA~** — чёрный ящик: заглянуть внутрь нельзя, даже если позвонили именно оттуда. Снаружи от **~askAlex~** только большая комната, а Алекса там нет. **~getAlex~** справлялась, потому что звонила: вызывала функцию комнаты, и та сама отдавала ответ изнутри. А **~askAlex~** пытается заглянуть внутрь сама — и не может.",
-    "eng": "Alex the boy sits inside **~roomA~**, and the call to **~askAlex~** comes from there. But **~askAlex~** is written in the big room, not inside **~roomA~**. To it, **~roomA~** is a black box: it can’t look inside, even though the call came from right there. Outside **~askAlex~** there is only the big room, and there is no Alex there. **~getAlex~** managed because it phoned: it called the room’s function, and the room handed over the answer from inside. **~askAlex~** tries to look inside by itself — and can’t.",
-    "ua": "Алекс-хлопець сидить усередині **~roomA~**, і дзвінок до **~askAlex~** іде звідти. Але **~askAlex~** написано у великій кімнаті, а не всередині **~roomA~**. Для неї **~roomA~** — чорна скринька: зазирнути всередину неможливо, навіть якщо подзвонили саме звідти. Назовні від **~askAlex~** лише велика кімната, а Алекса там немає. **~getAlex~** впоралася, бо дзвонила: викликала функцію кімнати, і та сама віддавала відповідь зсередини. А **~askAlex~** намагається зазирнути всередину сама — і не може."
+    "ru": "Функции **~roomA~** и **~askAlex~** объявлены в глобальной области видимости. Ни одна из них не может заглянуть внутрь другой. Но стоит перенести **~askAlex~** внутрь **~roomA~** — и всё, что внутри **~roomA~**, станет доступно функции **~askAlex~**: оно попадёт в её цепочку областей видимости.",
+    "eng": "The functions **~roomA~** and **~askAlex~** are declared in the global scope. Neither of them can look inside the other. But move **~askAlex~** inside **~roomA~** — and everything inside **~roomA~** becomes available to **~askAlex~**: it joins its scope chain.",
+    "ua": "Функції **~roomA~** і **~askAlex~** оголошено в глобальній області видимості. Жодна з них не може зазирнути всередину іншої. Але варто перенести **~askAlex~** всередину **~roomA~** — і все, що всередині **~roomA~**, стане доступним функції **~askAlex~**: воно потрапить до її ланцюжка областей видимості."
+  },
+  "lex_4": {
+    "ru": "Теперь **~askAlex~** написана внутри **~roomA~**, и **~alex~** для неё — снаружи. Вызов сработал.",
+    "ua": "Тепер **~askAlex~** написано всередині **~roomA~**, і **~alex~** для неї — назовні. Виклик спрацював.",
+    "eng": "Now **~askAlex~** is written inside **~roomA~**, and **~alex~** is outside it. The call works."
   },
   "lex_3": {
     "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция: всё, что лежит в этих скобках и во всех скобках снаружи них, она видит. А в чужие скобки, внутрь других функций, заглянуть не может. Движок запоминает это место, когда создаёт объект функции.",
@@ -450,9 +490,9 @@
     "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію: усе, що лежить у цих дужках і в усіх дужках назовні від них, вона бачить. А в чужі дужки, всередину інших функцій, зазирнути не може. Рушій запам’ятовує це місце, коли створює об’єкт функції."
   },
   "assign_title": {
-    "ru": "Сквозь стекло можно и менять",
-    "eng": "Through the glass you can change things too",
-    "ua": "Крізь скло можна й змінювати"
+    "ru": "Доступ к переменным внешнего окружения",
+    "eng": "Access to outer variables",
+    "ua": "Доступ до змінних зовнішнього оточення"
   },
   "assign_1": {
     "ru": "Функция может не только прочитать то, что снаружи, но и положить туда новое значение:",
@@ -468,46 +508,6 @@
     "ru": "![ico-20 warn] А если коробки нет нигде, движок не ругается. Он молча заводит новое свойство у глобального объекта {=white.window}. Опечатались в имени — и у {=white.window} появилось новое свойство, а ваша переменная осталась прежней. Поэтому всегда объявляйте переменные.",
     "eng": "![ico-20 warn] And if there is no box anywhere, the engine doesn’t complain. It quietly creates a new property of the global object {=white.window}. One typo in a name — and {=white.window} has a new property while your variable stays the same. So always declare your variables.",
     "ua": "![ico-20 warn] А якщо коробки немає ніде, рушій не свариться. Він мовчки заводить нову властивість у глобального об’єкта {=white.window}. Помилилися в імені — і у {=white.window} з’явилася нова властивість, а ваша змінна лишилася такою самою. Тому завжди оголошуйте змінні."
-  },
-  "g_dir": {
-    "ru": "Функция под лупой",
-    "eng": "A function under the magnifying glass",
-    "ua": "Функція під лупою"
-  },
-  "dir_1": {
-    "ru": "**~console.log~** показывает функцию как текст её кода. Чтобы увидеть функцию как **объект**, со всеми свойствами, нужен **~console.dir~**:",
-    "eng": "**~console.log~** shows a function as the text of its code. To see a function as an **object**, with all its properties, you need **~console.dir~**:",
-    "ua": "**~console.log~** показує функцію як текст її коду. Щоб побачити функцію як **об’єкт**, з усіма властивостями, потрібен **~console.dir~**:"
-  },
-  "dir_2": {
-    "ru": "![ico-20 pin] **~name~** и **~length~** вы уже знаете.",
-    "eng": "![ico-20 pin] You already know **~name~** and **~length~**.",
-    "ua": "![ico-20 pin] **~name~** і **~length~** ви вже знаєте."
-  },
-  "dir_3": {
-    "ru": "![ico-20 pin] {=white.arguments} и **~caller~** со значением {=white.null} — пережитки старых версий языка, пользоваться ими не нужно.",
-    "eng": "![ico-20 pin] {=white.arguments} and **~caller~** with the value {=white.null} are leftovers from old versions of the language; there’s no need to use them.",
-    "ua": "![ico-20 pin] {=white.arguments} і **~caller~** зі значенням {=white.null} — пережитки старих версій мови, користуватися ними не треба."
-  },
-  "dir_4": {
-    "ru": "![ico-20 pin] {=white.prototype} — объект, который есть у функций, объявленных через {=white.function}. В нём свойство {=white.constructor} — ссылка на саму функцию. Зачем это нужно, узнаем в уроках о прототипном наследовании.",
-    "eng": "![ico-20 pin] {=white.prototype} is an object that functions declared with {=white.function} have. It has a {=white.constructor} property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.",
-    "ua": "![ico-20 pin] {=white.prototype} — об’єкт, який мають функції, оголошені через {=white.function}. У ньому властивість {=white.constructor} — посилання на саму функцію. Навіщо це потрібно, дізнаємося в уроках про прототипне успадкування."
-  },
-  "dir_5": {
-    "ru": "![ico-20 pin] **~[[Prototype]]~** — откуда функция берёт свои встроенные свойства и методы. У всех функций они общие, от встроенной функции **~Function~**. Ещё одно доказательство, что функция — объект. Подробнее — тоже в уроках о прототипах.",
-    "eng": "![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.",
-    "ua": "![ico-20 pin] **~[[Prototype]]~** — звідки функція бере свої вбудовані властивості й методи. В усіх функцій вони спільні, від вбудованої функції **~Function~**. Ще один доказ, що функція — об’єкт. Докладніше — теж в уроках про прототипи."
-  },
-  "dir_6": {
-    "ru": "![ico-20 pin] **~[[Scopes]]~** — куда смотрит стекло функции. Движок запомнил это, когда создавал функцию. Здесь только **~Global~**: **~sample~** написана в большой комнате.",
-    "eng": "![ico-20 pin] **~[[Scopes]]~** is where the function’s glass looks. The engine remembered it when it created the function. There is only **~Global~** here: **~sample~** is written in the big room.",
-    "ua": "![ico-20 pin] **~[[Scopes]]~** — куди дивиться скло функції. Рушій запам’ятав це, коли створював функцію. Тут лише **~Global~**: **~sample~** написано у великій кімнаті."
-  },
-  "dir_7": {
-    "ru": "^^**~[[FunctionLocation]]~** (где функция написана) и **~[[Scopes]]~** в таком виде показывает Chrome DevTools, для отладки.^^",
-    "eng": "^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^",
-    "ua": "^^**~[[FunctionLocation]]~** (де функцію написано) і **~[[Scopes]]~** у такому вигляді показує Chrome DevTools, для налагодження.^^"
   },
   "sheet": {
     "ru": "Шпаргалка",

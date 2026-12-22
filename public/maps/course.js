@@ -214,7 +214,7 @@ function ringLabel(ring, ri) {
   const to = polar(angle + (top ? 1 : -1) * look.ring.labelSpan, radius);
   const arc = `M ${from.x} ${from.y} A ${radius} ${radius} 0 0 ${top ? 1 : 0} ${to.x} ${to.y}`;
 
-  const collapsed = !!state[ring.id];
+  const collapsed = !!state[ring.id] && !!(ring.branches && ring.branches.length);
   const g = createEl("g", { class: "ring-label", "data-at": `ring:${ri}` });
   g.appendChild(createEl("path", { id: `ring-arc-${ri}`, d: arc, fill: "none" }));
 
@@ -231,8 +231,15 @@ function ringLabel(ring, ri) {
   text.appendChild(along);
   g.appendChild(text);
 
+  // Кольцо без веток — само понятие: сворачивать нечего, щелчок открывает
+  // карточку.
+  const bare = !ring.branches || !ring.branches.length;
   g.onclick = (e) => {
     e.stopPropagation();
+    if (bare) {
+      showPanel(speak(ring.level), speak(ring.title), speak(ring.desc), ring.color, ring.refs, ring.code);
+      return;
+    }
     state[ring.id] = !state[ring.id];
     render();
   };
@@ -406,7 +413,7 @@ function render() {
             return;
           }
           if (leaf) {
-            showPanel(speak(ring.title), speak(br.title), speak(br.desc), ring.color, br.refs);
+            showPanel(speak(ring.title), speak(br.title), speak(br.desc), ring.color, br.refs, br.code);
             return;
           }
           state[br.id] = !state[br.id];
@@ -417,7 +424,7 @@ function render() {
         g2.oncontextmenu = (e) => {
           if (!br.refs || (leaf && !br.map)) return;
           e.preventDefault();
-          showPanel(speak(ring.title), speak(br.title), speak(br.desc), ring.color, br.refs);
+          showPanel(speak(ring.title), speak(br.title), speak(br.desc), ring.color, br.refs, br.code);
         };
         layer.appendChild(g2);
       });

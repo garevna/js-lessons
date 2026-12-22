@@ -31,9 +31,9 @@
         "eng": "Ring 1"
       },
       "title": {
-        "ru": "1. Создание",
-        "ua": "1. Створення",
-        "eng": "1. Creating"
+        "ru": "Создание",
+        "ua": "Створення",
+        "eng": "Creating"
       },
       "r": 220,
       "headerAngle": 0,
@@ -207,9 +207,9 @@
         "eng": "Ring 2"
       },
       "title": {
-        "ru": "2. Структура",
-        "ua": "2. Структура",
-        "eng": "2. Structure"
+        "ru": "Структура",
+        "ua": "Структура",
+        "eng": "Structure"
       },
       "r": 390,
       "headerAngle": 0,
@@ -426,9 +426,9 @@
         "eng": "Ring 3"
       },
       "title": {
-        "ru": "3. Наследование",
-        "ua": "3. Успадкування",
-        "eng": "3. Inheritance"
+        "ru": "Наследование",
+        "ua": "Успадкування",
+        "eng": "Inheritance"
       },
       "r": 560,
       "headerAngle": 0,
@@ -545,9 +545,9 @@
         "eng": "Ring 4"
       },
       "title": {
-        "ru": "4. Под капотом",
-        "ua": "4. Під капотом",
-        "eng": "4. Under the bonnet"
+        "ru": "Под капотом",
+        "ua": "Під капотом",
+        "eng": "Under the bonnet"
       },
       "r": 730,
       "headerAngle": 0,

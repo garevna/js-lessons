@@ -54,6 +54,16 @@ self.addEventListener('install', event => {
   self.skipWaiting()
 })
 
-self.addEventListener('fetch', event => event.respondWith(searchInCache(event)))
+/**
+ * Only GET is this worker's business. Everything else — the map editor's PUT
+ * that saves a map, its POST that publishes one — goes to the network as it
+ * was sent. Handled here, it was answered from the cache or re-fetched as a
+ * GET of the same address: the save never reached the server, and the editor
+ * got the map back instead of "ok" and said it had not been saved.
+ */
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return
+  event.respondWith(searchInCache(event))
+})
 
 self.addEventListener('error', console.warn)

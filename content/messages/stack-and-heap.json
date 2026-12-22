@@ -5,9 +5,9 @@
     "ua": "Стек і купа"
   },
   "intro_1": {
-    "ru": "В уроке [Глобальный объект. Память](global-object-and-memory) мы видели: память — это огромное количество ячеек. Свою память движок делит на две части: **стек** и **кучу**. На стеке функции работают, в куче живут объекты. Разберёмся, кто где и почему: без этого не понять, что происходит, когда мы вызываем функцию.",
-    "eng": "In the lesson [Global object. Memory](global-object-and-memory) we saw that memory is a huge number of cells. The engine splits its memory into two parts: the **stack** and the **heap**. Functions work on the stack; objects live in the heap. Let’s sort out who is where and why: without it, what happens when we call a function makes no sense.",
-    "ua": "В уроці [Глобальний об’єкт. Пам’ять](global-object-and-memory) ми бачили: пам’ять — це величезна кількість комірок. Свою пам’ять рушій ділить на дві частини: **стек** і **купу**. На стеку функції працюють, у купі живуть об’єкти. Розберімося, хто де і чому: без цього не зрозуміти, що відбувається, коли ми викликаємо функцію."
+    "ru": "В уроке [Глобальный объект. Память](page/global-object-and-memory) мы видели: память — это огромное количество ячеек. Свою память движок делит на две части: **стек** и **кучу**. На стеке функции работают, в куче живут объекты. Разберёмся, кто где и почему: без этого не понять, что происходит, когда мы вызываем функцию.",
+    "eng": "In the lesson [Global object. Memory](page/global-object-and-memory) we saw that memory is a huge number of cells. The engine splits its memory into two parts: the **stack** and the **heap**. Functions work on the stack; objects live in the heap. Let’s sort out who is where and why: without it, what happens when we call a function makes no sense.",
+    "ua": "В уроці [Глобальний об’єкт. Пам’ять](page/global-object-and-memory) ми бачили: пам’ять — це величезна кількість комірок. Свою пам’ять рушій ділить на дві частини: **стек** і **купу**. На стеку функції працюють, у купі живуть об’єкти. Розберімося, хто де і чому: без цього не зрозуміти, що відбувається, коли ми викликаємо функцію."
   },
   "intro_pic": {
     "ru": "![](illustrations/stack-heap-ru.svg)",
@@ -65,9 +65,9 @@
     "ua": "Функція **~echo~** помилково викликає саму себе. Та — знову себе, і так без кінця. Кожна нова **~echo~** виходить на сцену, а піти не може жодна: жодна не дограла, усі чекають на відповідь від наступної."
   },
   "over_2": {
-    "ru": "Сцена переполняется, и движок останавливает спектакль: {=white.RangeError} с сообщением **~Maximum call stack size exceeded~** — «превышен максимальный размер стека вызовов». Функции, которые вызывают сами себя, бывают очень полезны — о них урок [Рекурсия](recursion). Но у такой функции обязательно должен быть момент, когда она перестаёт себя вызывать.",
-    "eng": "The stage overflows, and the engine stops the show: {=white.RangeError} with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](recursion) is about them. But such a function must always have a moment when it stops calling itself.",
-    "ua": "Сцена переповнюється, і рушій зупиняє виставу: {=white.RangeError} із повідомленням **~Maximum call stack size exceeded~** — «перевищено максимальний розмір стека викликів». Функції, які викликають самі себе, бувають дуже корисні — про них урок [Рекурсія](recursion). Але в такої функції обов’язково має бути момент, коли вона перестає себе викликати."
+    "ru": "Сцена переполняется, и движок останавливает спектакль: {=white.RangeError} с сообщением **~Maximum call stack size exceeded~** — «превышен максимальный размер стека вызовов». Функции, которые вызывают сами себя, бывают очень полезны — о них урок [Рекурсия](page/recursion). Но у такой функции обязательно должен быть момент, когда она перестаёт себя вызывать.",
+    "eng": "The stage overflows, and the engine stops the show: {=white.RangeError} with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.",
+    "ua": "Сцена переповнюється, і рушій зупиняє виставу: {=white.RangeError} із повідомленням **~Maximum call stack size exceeded~** — «перевищено максимальний розмір стека викликів». Функції, які викликають самі себе, бувають дуже корисні — про них урок [Рекурсія](page/recursion). Але в такої функції обов’язково має бути момент, коли вона перестає себе викликати."
   },
   "g_heap": {
     "ru": "Куча",
@@ -90,9 +90,9 @@
     "ua": "А **локальні змінні** — ті, що оголошені всередині функції, — живуть на сцені. Функція вийшла — вони з’явилися, функція пішла — зникли разом із нею."
   },
   "heap_4": {
-    "ru": "Функция — тоже объект, и живёт она тоже в куче. Что лежит в этом объекте и почему локальные переменные иногда переживают свою функцию — в уроке [Функция как объект](function-object).",
-    "eng": "A function is an object too, and it lives in the heap as well. What is inside that object, and why local variables sometimes outlive their function — in the lesson [Function as an object](function-object).",
-    "ua": "Функція — теж об’єкт, і живе вона теж у купі. Що лежить у цьому об’єкті і чому локальні змінні іноді переживають свою функцію — в уроці [Функція як об’єкт](function-object)."
+    "ru": "Функция — тоже объект, и живёт она тоже в куче. Что лежит в этом объекте и почему локальные переменные иногда переживают свою функцию — в уроке [Функция как объект](page/function-object).",
+    "eng": "A function is an object too, and it lives in the heap as well. What is inside that object, and why local variables sometimes outlive their function — in the lesson [Function as an object](page/function-object).",
+    "ua": "Функція — теж об’єкт, і живе вона теж у купі. Що лежить у цьому об’єкті і чому локальні змінні іноді переживають свою функцію — в уроці [Функція як об’єкт](page/function-object)."
   },
   "g_ref": {
     "ru": "Значение и ссылка",
@@ -100,9 +100,9 @@
     "ua": "Значення і посилання"
   },
   "ref_1": {
-    "ru": "В уроке [Структуры данных](data-structures) мы говорили: передавая список студентов, вы передаёте не сам список, а ссылку на него. Теперь видно, почему так: список — объект, он живёт в куче, а в переменной лежит только ссылка. Это и есть **ссылочный тип данных**. Сравним его с примитивом.",
-    "eng": "In the lesson [Data structures](data-structures) we said: when you pass on a list of students, you pass not the list itself but a reference to it. Now we can see why: the list is an object, it lives in the heap, and the variable holds only a reference. That is what the **reference data type** is. Let’s compare it with a primitive.",
-    "ua": "В уроці [Структури даних](data-structures) ми казали: передаючи список студентів, ви передаєте не сам список, а посилання на нього. Тепер видно, чому так: список — об’єкт, він живе в купі, а в змінній лежить лише посилання. Це і є **посилальний тип даних**. Порівняймо його з примітивом."
+    "ru": "В уроке [Структуры данных](page/data-structures) мы говорили: передавая список студентов, вы передаёте не сам список, а ссылку на него. Теперь видно, почему так: список — объект, он живёт в куче, а в переменной лежит только ссылка. Это и есть **ссылочный тип данных**. Сравним его с примитивом.",
+    "eng": "In the lesson [Data structures](page/data-structures) we said: when you pass on a list of students, you pass not the list itself but a reference to it. Now we can see why: the list is an object, it lives in the heap, and the variable holds only a reference. That is what the **reference data type** is. Let’s compare it with a primitive.",
+    "ua": "В уроці [Структури даних](page/data-structures) ми казали: передаючи список студентів, ви передаєте не сам список, а посилання на нього. Тепер видно, чому так: список — об’єкт, він живе в купі, а в змінній лежить лише посилання. Це і є **посилальний тип даних**. Порівняймо його з примітивом."
   },
   "ref_2": {
     "ru": "Примитив копируется целиком. **~copy~** получила своё собственное число 100, и что бы мы с ней ни делали, **~price~** это не касается.",

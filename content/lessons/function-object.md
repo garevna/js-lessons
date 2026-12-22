@@ -1,8 +1,11 @@
 # ![ico-30 study] {{title}}
 
-{{intro_1}}
+•••• none
+{{pre_1}}
 
+{{intro_1}}
 {{intro_3}}
+••••
 
 {{intro_2}}
 
@@ -84,6 +87,47 @@ function factorial (num) {
 ~~~
 
 {{obj_6}}
+
+{{dir_1}}
+
+~~~js
+console.dir(function sample () {})
+~~~
+
+~~~console
+▼ ƒ sample()
+    arguments: null
+    caller: null
+    length: 0
+    name: "sample"
+  ▼ prototype:
+      ► constructor: ƒ sample()
+      ► [[Prototype]]: Object
+  ► [[Prototype]]: ƒ ()
+    [[FunctionLocation]]: VM476:1
+  ▼ [[Scopes]]: Scopes[1]
+      ► 0: Global {type: "global", name: "", object: Window}
+~~~
+
+{{dir_2}}
+{{dir_3}}
+
+@@@@
+
+{{dir_4}}
+
+![](slogans/function-balls.svg)
+
+@@@@
+
+@@@@
+
+![](slogans/reference-is-a-lockpick.svg)
+{{dir_5}} <br /><br />{{dir_6}}
+
+@@@@
+
+{{dir_7}}
 
 ___
 
@@ -296,6 +340,24 @@ function roomA () {
 ~~~
 
 {{lex_2}}
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+
+  function askAlex () {
+    return alex
+  }
+}
+~~~
+
+~~~demo
+> roomA()
+< 'boy'
+~~~
+
+{{lex_4}}
 
 {{lex_3}}
 
@@ -538,51 +600,6 @@ ___
 {{{call-stack.js}}}
 
 {{stack_6}}
-
-___
-
-## ![ico-25 icon] {{g_dir}}
-
-{{dir_1}}
-
-~~~js
-console.dir(function sample () {})
-~~~
-
-~~~console
-▼ ƒ sample()
-    arguments: null
-    caller: null
-    length: 0
-    name: "sample"
-  ▼ prototype:
-      ► constructor: ƒ sample()
-      ► [[Prototype]]: Object
-  ► [[Prototype]]: ƒ ()
-    [[FunctionLocation]]: VM476:1
-  ▼ [[Scopes]]: Scopes[1]
-      ► 0: Global {type: "global", name: "", object: Window}
-~~~
-
-{{dir_2}}
-{{dir_3}}
-
-@@@@
-
-{{dir_4}}
-
-![](slogans/function-balls.svg)
-
-@@@@
-
-@@@@
-
-![](slogans/reference-is-a-lockpick.svg)
-{{dir_5}} <br /><br />{{dir_6}}
-
-@@@@
-
-{{dir_7}}
 
 ___
 

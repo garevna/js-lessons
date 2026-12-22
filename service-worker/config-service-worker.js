@@ -82,6 +82,15 @@ if (doVersions) {
     }
   }
 
+  // The mind maps: the page that draws them, its editor, and every map. Not
+  // versioned, the worker had no way to know a cached copy was old and kept
+  // it for good — an edited map, or a fixed course.js, never reached a
+  // browser that had seen the previous one.
+  const MAPS = path.join(root, 'public/maps')
+  for (const file of fs.readdirSync(MAPS)) {
+    if (/\.(html|js|json)$/.test(file)) versions[`maps/${file}`] = hashOf(path.join(MAPS, file))
+  }
+
   for (const name of ASSETS) {
     const file = path.join(root, 'public', name)
     if (!fs.existsSync(file)) {
