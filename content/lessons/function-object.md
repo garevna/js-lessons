@@ -3,92 +3,36 @@
 •••• none
 {{pre_1}}
 
-{{intro_1}}
-{{intro_3}}
+{{pre_2}}
+
 ••••
 
-{{intro_2}}
+☼☼☼ {{slogan_1}} ☼☼☼
 
+•••• none
+
+{{pre_3}}
+
+{{pre_4}}
+••••
+
+☼☼☼ {{slogan_2}} ☼☼☼
+
+{{pre_5}}
+{{pre_6}}
 ___
 
-## ![ico-25 icon] {{g_obj}}
+## ![ico-25 icon] {{func_obj}}
 
-### ![ico-20 icon] name • length
-
-{{obj_1}}
-
-◘◘![ico-25 cap] **1**◘◘
+{{intro}}
 
 ~~~js
-function greet (name, greeting) {
-  return greeting + ', ' + name + '!'
-}
+console.log(function sample () {})
 ~~~
 
-~~~demo
-> greet.name
-< 'greet'
-> greet.length
-< 2
-> typeof greet
-< 'function'
+~~~console
+ƒ sample () {}
 ~~~
-
-{{obj_2}}
-
-___
-
-### ![ico-20 icon] {{own_title}}
-
-{{obj_3}}
-
-◘◘![ico-25 cap] **2**◘◘
-
-~~~js
-function greet (name) {
-  if (!greet.calls) greet.calls = 0
-  greet.calls++
-  return 'Hi, ' + name + '!'
-}
-~~~
-
-~~~demo
-> greet('Ann')
-< 'Hi, Ann!'
-> greet('Bob')
-< 'Hi, Bob!'
-> greet.calls
-< 2
-~~~
-
-{{obj_4}}
-
-{{obj_5}}
-
-◘◘![ico-25 cap] **3**◘◘
-
-~~~js
-function factorial (num) {
-  var result = 1
-  for (var n = 2; n <= num; n++) result *= n
-  if (!factorial.history) factorial.history = []
-  factorial.history.push(num + '! = ' + result)
-  return result
-}
-~~~
-
-~~~demo
-> factorial(5)
-< 120
-> factorial(10)
-< 3628800
-> factorial.history
-< (2) ['5! = 120', '10! = 3628800']
-~~~
-
-{{obj_6}}
-
-{{dir_1}}
 
 ~~~js
 console.dir(function sample () {})
@@ -104,13 +48,110 @@ console.dir(function sample () {})
       ► constructor: ƒ sample()
       ► [[Prototype]]: Object
   ► [[Prototype]]: ƒ ()
-    [[FunctionLocation]]: VM476:1
-  ▼ [[Scopes]]: Scopes[1]
-      ► 0: Global {type: "global", name: "", object: Window}
 ~~~
 
-{{dir_2}}
-{{dir_3}}
+### ![ico-20 icon] {{props}}
+
+{{obj}}
+
+{{obj_1}}
+{{obj_2}}
+
+◘◘![ico-25 cap] **1**◘◘
+
+~~~js
+function calc (num1, num2, num3) {
+  return (num1 + num2) / num3
+}
+~~~
+
+~~~demo
+> calc.name
+< 'calc'
+> calc.length
+< 3
+> typeof calc
+< 'function'
+~~~
+
+{{typeof}}
+
+___
+
+### ![ico-20 icon] {{own_title}}
+
+{{own_1}}
+
+◘◘![ico-25 cap] **2**◘◘
+
+~~~js
+function calc (num) {
+  if (!calc.history) calc.history = []
+  if (!calc.sum) calc.sum = 0
+  if (typeof num === 'number') {
+    calc.history.push(num)
+    calc.sum += num
+  }
+  return calc.sum
+}
+~~~
+
+~~~demo
+> calc(5)
+< 5
+> calc(2)
+< 7
+> calc(8)
+< 15
+> calc(4)
+< 19
+~~~
+
+~~~js
+console.dir(calc)
+~~~
+
+~~~console
+ƒ calc(num)
+  ► history: (4) [5, 2, 8, 4]
+    sum: 19
+    length: 1
+    name: "calc"
+  ► prototype: {}
+    arguments: null
+    caller: null
+  ► [[Prototype]]: ƒ ()
+~~~
+
+{{own_2}}
+
+{{own_3}}
+
+◘◘![ico-25 cap] **3**◘◘
+
+~~~js
+function logging (message) {
+  if (!logging.log) logging.log = {}
+  var timestamp = Date.now()
+  logging.log[timestamp] = message
+  return logging.log
+}
+~~~
+
+{{own_4}}
+
+~~~demo
+> logging('Server error')
+< ► {1797933410698: 'Server error'}
+> logging('Data not saved')
+< ► {1797933410698: 'Server error', 1797933429379: 'Data not saved'}
+> logging('Failed to load data')
+< ► {1797933410698: 'Server error', 1797933429379: 'Data not saved', 1797933454978: 'Failed to load data'}
+~~~
+
+___
+
+### ![ico-20 icon] prototype
 
 @@@@
 
@@ -123,7 +164,7 @@ console.dir(function sample () {})
 @@@@
 
 ![](slogans/reference-is-a-lockpick.svg)
-{{dir_5}} <br /><br />{{dir_6}}
+{{dir_5}}
 
 @@@@
 
@@ -131,11 +172,180 @@ console.dir(function sample () {})
 
 ___
 
+### ![ico-20 icon] {{first_class_object}}
+
+••••
+{{first_class_object_1}}
+{{first_class_object_2}}
+{{first_class_object_3}}
+{{first_class_object_4}}
+••••
+
+{{first_class_object_5}}
+{{first_class_object_6}}
+{{first_class_object_7}}
+
+{{first_class_object_8}}
+
+◘◘![ico-25 cap] **4**◘◘
+
+~~~js
+var funcs = [
+  function (title, message) {
+    console.log(`${title}: ${message}`)
+  },
+  function (dozens) {
+    if (typeof dozens !== 'number') return 0
+    return Math.round(Math.random() * dozens)
+  },
+  function (num) {
+    if (typeof num !== 'number') return 0
+    var result = 1
+    for (var n = 1; n <= num; n++) {
+      result *= n
+    }
+    return result
+  }
+]
+~~~
+
+~~~demo
+> funcs[0].name
+< ''
+> funcs[0].length
+< 2
+> funcs[2](5)
+< 120
+> funcs[2](7)
+< 5040
+> funcs[0]('Error', 'Access denied.')
+< Error: Access denied.
+~~~
+
+~~~js
+console.log(funcs)
+~~~
+
+~~~console
+▼ (3) [ƒ, ƒ, ƒ]
+  ► 0: ƒ (title, message)
+  ► 1: ƒ (dozens)
+  ► 2: ƒ (num)
+    length: 3
+  ► [[Prototype]]: Array(0)
+~~~
+
+~~~demo
+> funcs.pop()(5)
+< 120
+~~~
+
+~~~js
+var factorial = funcs[2]
+~~~
+
+~~~demo
+> factorial(5)
+< 120
+~~~
+
+___
+
+{{first_class_object_9}}
+
+◘◘![ico-25 cap] **5**◘◘
+
+~~~js
+var funcs = [
+  function showMessage (title, message) {
+    console.log(`${title}: ${message}`)
+  },
+  function getRandom (dozens) {
+    if (typeof dozens !== 'number') return 0
+    return Math.round(Math.random() * dozens)
+  },
+  function factorial (num) {
+    if (typeof num !== 'number') return 0
+    var result = 1
+    for (var n = 1; n <= num; n++) {
+      result *= n
+    }
+    return result
+  }
+]
+
+function select (name) {
+  for (var func of funcs) {
+    if (func.name === name) return func
+  }
+  return function () {}
+}
+~~~
+
+~~~demo
+> select('sum')
+< ƒ () {}
+> select('factorial')(5)
+< 120
+> select('showMessage')('System', 'Success!')
+< System: Success!
+~~~
+
+___
+
+{{first_class_object_10}}
+
+◘◘![ico-25 cap] **6**◘◘
+
+~~~js
+function execute (func, arg1, arg2, arg3) {
+  if (typeof func !== 'function') return null
+  if (!func.calls) func.calls = 0
+  func.calls++
+  return func(arg1, arg2, arg3)
+}
+~~~
+
+~~~demo
+> execute(funcs[2], 5)
+< 120
+> execute(funcs[2], 4)
+< 24
+> funcs[2].calls
+< 2
+~~~
+
+___
+
 ## ![ico-25 icon] {{g_args}}
 
 {{args_1}}
 
-◘◘![ico-25 cap] **4**◘◘
+{{args_1a}}
+
+{{args_1b}}
+
+◘◘![ico-25 cap] **7**◘◘
+
+~~~js
+function betta (arg) {
+  console.log(arg)
+}
+~~~
+
+~~~demo
+> betta(5, 4, 9, 7)
+< 5
+< undefined
+~~~
+
+{{args_1c}}
+
+{{args_1d}}
+
+{{args_1e}}
+
+◘◘![ico-25 cap] **8**◘◘
 
 ~~~js
 function sum () {
@@ -156,7 +366,7 @@ function sum () {
 
 {{args_2}}
 
-◘◘![ico-25 cap] **5**◘◘
+◘◘![ico-25 cap] **9**◘◘
 
 ~~~js
 function pair (a, b) {
@@ -175,7 +385,7 @@ function pair (a, b) {
 
 {{args_3}}
 
-◘◘![ico-25 cap] **6**◘◘
+◘◘![ico-25 cap] **10**◘◘
 
 ~~~js
 function last () {
@@ -190,7 +400,7 @@ function last () {
 
 {{args_4}}
 
-◘◘![ico-25 cap] **7**◘◘
+◘◘![ico-25 cap] **11**◘◘
 
 ~~~js
 function last () {
@@ -204,190 +414,6 @@ function last () {
 ~~~
 
 {{args_5}}
-
-___
-
-## ![ico-25 icon] {{g_scope}}
-
-{{scope_1}}
-
-{{scope_2}}
-
-{{scope_see}}
-
-![](illustrations/alex-rooms.svg)
-
-{{scope_3}}
-
-◘◘![ico-25 cap] **8**◘◘
-
-~~~js
-function roomA () {
-  var alex = 'boy'
-  return alex
-}
-function roomB () {
-  var alex = 'girl'
-  return alex
-}
-function getAlex (room) {
-  if (room === 'A') return roomA()
-  if (room === 'B') return roomB()
-}
-~~~
-
-~~~demo
-> getAlex('A')
-< 'boy'
-> getAlex('B')
-< 'girl'
-> alex
-! ReferenceError: alex is not defined
-~~~
-
-{{scope_4}}
-
-{{scope_call}}
-{{scope_5}}
-{{scope_7}}
-
-{{scope_8}}
-
-{{{scope-rooms.js}}}
-
-••••
-{{scope_9}}
-••••
-
-{{scope_10}}
-
-![](illustrations/scope-nested.svg)
-
-{{scope_eyes}}
-
-{{scope_ask}}
-
-◘◘![ico-25 cap] **9**◘◘
-
-~~~js
-var apple = 'apple'
-
-function blueRoom (arg) {
-  var pear = 'pear'
-  // {{scope_hoist}}
-  return arg === 'fruits' ? [apple, pear] : yellowRoom
-
-  function yellowRoom (arg) {
-    var orange = 'orange'
-    return arg === 'fruits' ? [apple, pear, orange] : pinkRoom
-
-    function pinkRoom () {
-      var grapes = 'grapes'
-      return [apple, pear, orange, grapes]
-    }
-  }
-}
-~~~
-
-~~~demo
-> blueRoom('fruits')
-< (2) ['apple', 'pear']
-> var yellow = blueRoom()
-< undefined
-> yellow('fruits')
-< (3) ['apple', 'pear', 'orange']
-> var pink = yellow()
-< undefined
-> pink()
-< (4) ['apple', 'pear', 'orange', 'grapes']
-> grapes
-! ReferenceError: grapes is not defined
-~~~
-
-{{scope_11}}
-
-{{scope_closure}}
-
-{{closure_2}}
-
-{{closure_3}}
-
-{{closure_4}}
-
-{{scope_12}}
-
-___
-
-### ![ico-20 icon] {{lex_title}}
-
-{{lex_1}}
-
-◘◘![ico-25 cap] **10**◘◘
-
-~~~js
-function askAlex () {
-  return alex
-}
-function roomA () {
-  var alex = 'boy'
-  return askAlex()
-}
-~~~
-
-~~~demo
-> roomA()
-! ReferenceError: alex is not defined
-~~~
-
-{{lex_2}}
-
-~~~js
-function roomA () {
-  var alex = 'boy'
-  return askAlex()
-
-  function askAlex () {
-    return alex
-  }
-}
-~~~
-
-~~~demo
-> roomA()
-< 'boy'
-~~~
-
-{{lex_4}}
-
-{{lex_3}}
-
-___
-
-### ![ico-20 icon] {{assign_title}}
-
-{{assign_1}}
-
-◘◘![ico-25 cap] **11**◘◘
-
-~~~js
-var sample = 1
-function changeSample () {
-  sample = 10
-}
-~~~
-
-~~~demo
-> changeSample()
-< undefined
-> sample
-< 10
-~~~
-
-{{assign_2}}
-
-{{assign_3}}
-
-[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)
 
 ___
 
@@ -474,6 +500,336 @@ var human = {
 
 ___
 
+## ![ico-25 icon] {{g_scope}}
+
+{{scope_1}}
+
+{{scope_2}}
+
+![](illustrations/alex-rooms.svg)
+
+{{scope_3}}
+
+◘◘![ico-25 cap] **15**◘◘
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return alex
+}
+function roomB () {
+  var alex = 'girl'
+  return alex
+}
+function getAlex (room) {
+  if (room === 'A') return roomA()
+  if (room === 'B') return roomB()
+}
+~~~
+
+~~~demo
+> getAlex('A')
+< 'boy'
+> getAlex('B')
+< 'girl'
+> alex
+! ReferenceError: alex is not defined
+~~~
+
+{{scope_4}}
+
+{{scope_5}}
+
+{{{scope-rooms.js}}}
+
+___
+
+### ![ico-20 icon] {{scope_chain}}
+
+{{scope_8}}
+
+••••
+{{scope_7}}
+••••
+
+![](illustrations/scope-nested.svg)
+
+{{scope_9}}
+
+◘◘![ico-25 cap] **16**◘◘
+
+~~~js
+var apple = 'apple'
+
+function blueRoom (arg) {
+  var pear = 'pear'
+  return arg === 'fruits' ? [apple, pear] : yellowRoom
+
+  function yellowRoom (arg) {
+    var orange = 'orange'
+    return arg === 'fruits' ? [apple, pear, orange] : pinkRoom
+
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+  }
+}
+~~~
+
+~~~demo
+> blueRoom('fruits')
+< (2) ['apple', 'pear']
+> var yellow = blueRoom()
+< undefined
+> yellow('fruits')
+< (3) ['apple', 'pear', 'orange']
+> var pink = yellow()
+< undefined
+> pink()
+< (4) ['apple', 'pear', 'orange', 'grapes']
+> grapes
+! ReferenceError: grapes is not defined
+~~~
+
+{{scope_10}}
+
+{{scope_12}}
+
+{{assign_1}}
+
+◘◘![ico-25 cap] **17**◘◘
+
+~~~js
+var sample = 1
+function changeSample () {
+  sample = 10
+}
+~~~
+
+~~~demo
+> changeSample()
+< undefined
+> sample
+< 10
+~~~
+
+{{assign_2}}
+
+{{assign_3}}
+
+[![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)
+
+___
+
+### ![ico-20 icon] {{encapsulation}}
+
+•••• none
+{{encapsulation_1}}
+••••
+
+☼☼☼ {{slogan_1}} ☼☼☼
+
+{{encapsulation_2}}
+
+◘◘![ico-25 cap] **18**◘◘
+
+~~~js
+function card (pincode) {
+  var pin = '5555'
+  var sum = 10000
+  return pincode === pin ? sum : 'Invalid pin'
+}
+~~~
+
+~~~demo
+> card('4444')
+< 'Invalid pin'
+> card('5555')
+< 10000
+~~~
+
+^^{{encapsulation_3}}^^
+
+___
+
+{{encapsulation_4}}
+
+◘◘![ico-25 cap] **19**◘◘
+
+~~~js
+function askAlex () {
+  return alex
+}
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+}
+~~~
+
+~~~demo
+> roomA()
+! ReferenceError: alex is not defined
+~~~
+
+{{encapsulation_5}}
+
+~~~js
+function roomA () {
+  var alex = 'boy'
+  return askAlex()
+
+  function askAlex () {
+    return alex
+  }
+}
+~~~
+
+~~~demo
+> roomA()
+< 'boy'
+~~~
+
+{{lex_4}}
+
+{{lex_3}}
+
+___
+
+### ![ico-20 icon] {{le_title}}
+
+{{le_1}}
+
+{{le_2}}
+
+1. {{le_rec_1}}
+2. {{le_rec_2}}
+3. {{le_rec_3}}
+4. {{le_rec_4}}
+5. {{le_rec_5}}
+
+{{le_3}}
+
+{{le_4}}
+
+{{le_5}}
+
+{{le_6}}
+
+{{le_pic}}
+
+{{le_7}}
+
+{{le_d_0}}
+
+| {{le_d_1_k}} | {{le_d_1_v}} |
+| {{le_d_2_k}} | {{le_d_2_v}} |
+| {{le_d_3_k}} | {{le_d_3_v}} |
+| {{le_d_4_k}} | {{le_d_4_v}} |
+
+{{le_8}}
+
+___
+
+### ![ico-20 icon] {{closure_title}}
+
+•••• warn
+{{closure_1}}
+••••
+
+{{closure_2}}
+{{closure_3}}
+{{closure_4}}
+{{closure_5}}
+{{closure_6}}
+
+^^^[Closure]
+{{closure_7}}
+^^^
+
+◘◘![ico-25 cap] **20**◘◘
+
+{{closure_8}}
+
+~~~js
+function initCard () {
+  var pin = '0000'
+  var sum = 0
+
+  function setPin () {
+    pin = prompt('Set pincode for card:')
+  }
+
+  function showSum () {
+    return testPin() ? sum : 0
+  }
+
+  function addMoney (cash) {
+    sum += cash > 0 ? cash : 0
+  }
+
+  function testPin () {
+    var test = prompt('Enter pincode:') === pin
+    if (!test) console.error('Invalid pin')
+
+    return test
+  }
+
+  function getMoney (cash) {
+    if (!testPin()) return 0
+    if (cash > sum || cash < 0) {
+      console.error('Invalid sum')
+      return 0
+    }
+    sum -= cash
+    return cash
+  }
+
+  return {
+    setPin: setPin,
+    showSum: showSum,
+    addMoney: addMoney,
+    getMoney: getMoney
+  }
+}
+~~~
+
+~~~demo
+> var card = initCard()
+< undefined
+> card.setPin()
+< undefined
+> card.showSum()
+< 0
+> card.addMoney(10000)
+< undefined
+> card.showSum()
+< 10000
+> card.getMoney(2000)
+< 2000
+> card.showSum()
+< 8000
+~~~
+
+{{closure_9}}
+
+{{closure_10}}
+
+~~~console
+▼ {setPin: ƒ, showSum: ƒ, addMoney: ƒ, getMoney: ƒ}
+  ► addMoney: ƒ addMoney(cash)
+  ► getMoney: ƒ getMoney(cash)
+  ► setPin: ƒ setPin()
+  ► showSum: ƒ showSum()
+  ► [[Prototype]]: Object
+~~~
+
+{{closure_11}}
+
+{{closure_12}}
+
+___
+
 ## ![ico-25 icon] {{g_exec}}
 
 {{exec_1}}
@@ -513,7 +869,7 @@ ___
 
 {{hoist_1}}
 
-◘◘![ico-25 cap] **15**◘◘
+◘◘![ico-25 cap] **21**◘◘
 
 ~~~js
 function snack () {
@@ -544,7 +900,7 @@ function snack () {
 
 {{hoist_4}}
 
-◘◘![ico-25 cap] **16**◘◘
+◘◘![ico-25 cap] **22**◘◘
 
 ~~~js
 function delegate () {
@@ -605,14 +961,22 @@ ___
 
 ## ![ico-25 icon] {{sheet}}
 
-| {{sh_1_k}} | {{sh_1_v}} |
-| {{sh_2_k}} | {{sh_2_v}} |
-| {{sh_7_k}} | {{sh_7_v}} |
-| {{sh_9_k}} | {{sh_9_v}} |
-| {{sh_3_k}} | {{sh_3_v}} |
-| {{sh_4_k}} | {{sh_4_v}} |
-| {{sh_5_k}} | {{sh_5_v}} |
-| {{sh_6_k}} | {{sh_6_v}} |
+| {{gl_1_k}} | {{gl_1_v}} | {{gl_1_s}} |
+| {{gl_2_k}} | {{gl_2_v}} | {{gl_2_s}} |
+| {{gl_3_k}} | {{gl_3_v}} | {{gl_3_s}} |
+| {{gl_4_k}} | {{gl_4_v}} | {{gl_4_s}} |
+| {{gl_5_k}} | {{gl_5_v}} | {{gl_5_s}} |
+| {{gl_6_k}} | {{gl_6_v}} | {{gl_6_s}} |
+| {{gl_7_k}} | {{gl_7_v}} | {{gl_7_s}} |
+| {{gl_8_k}} | {{gl_8_v}} | {{gl_8_s}} |
+| {{gl_9_k}} | {{gl_9_v}} | {{gl_9_s}} |
+| {{gl_10_k}} | {{gl_10_v}} | {{gl_10_s}} |
+| {{gl_11_k}} | {{gl_11_v}} | {{gl_11_s}} |
+| {{gl_12_k}} | {{gl_12_v}} | {{gl_12_s}} |
+| {{gl_13_k}} | {{gl_13_v}} | {{gl_13_s}} |
+| {{gl_14_k}} | {{gl_14_v}} | {{gl_14_s}} |
+| {{gl_15_k}} | {{gl_15_v}} | {{gl_15_s}} |
+| {{gl_16_k}} | {{gl_16_v}} | {{gl_16_s}} |
 
 ___
 
