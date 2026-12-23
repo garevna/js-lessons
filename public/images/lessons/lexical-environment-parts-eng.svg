@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="100%" role="img" aria-labelledby="title">
+  <title id="title">A Lexical Environment is created on every call of a function and has two parts. The Environment Record holds names and their values: parameters, arguments, var, function, this. [[OuterEnv]] is a reference to the Lexical Environment where the function is declared.</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+      <circle cx="0" cy="0" r="1.2" fill="#2b4e80" opacity="0.6" />
+    </pattern>
+    <filter id="glowBlue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowYellow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <radialGradient id="leGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#132d4a" />
+      <stop offset="100%" stop-color="#0a1324" />
+    </radialGradient>
+    <radialGradient id="charGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#eab308" />
+    </radialGradient>
+    <radialGradient id="bandanaGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#be123c" />
+    </radialGradient>
+    <marker id="arrowMagenta" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 10 6 L 1 10 z" fill="#e879f9" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+
+  <rect width="640" height="800" fill="url(#bgGrad)" />
+  <rect width="640" height="800" fill="url(#gridPattern)" />
+
+  <text x="320" y="56" class="sans" text-anchor="middle" style="font-size:28px;fill:#e2e8f0;font-weight:700">What is inside a Lexical Environment</text>
+
+  <g transform="translate(300, 336)">
+    <circle r="234" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="8 6" opacity="0.5" />
+    <circle r="220" fill="url(#leGrad)" stroke="#60a5fa" stroke-width="3.6" filter="url(#glowBlue)" />
+    <text y="-168" class="sans" text-anchor="middle" style="font-size:22px;fill:#e0f2fe;font-weight:700">Lexical Environment</text>
+    <text y="-140" class="sans" text-anchor="middle" style="font-size:15px;fill:#93c5fd">created on every call of a function</text>
+
+    <!-- 1. Environment Record -->
+    <rect x="-172" y="-120" width="344" height="152" rx="16" fill="#091b30" stroke="#22d3ee" stroke-width="2" />
+    <text y="-88" class="sans" text-anchor="middle" style="font-size:18px;fill:#e0f2fe;font-weight:700">Environment Record</text>
+    <text y="-62" class="sans" text-anchor="middle" style="font-size:15px;fill:#67e8f9">names and their values</text>
+      <rect x="-153.5" y="-44" width="124" height="28" rx="8" fill="#0b2a3d" stroke="#22d3ee" stroke-width="1" />
+      <text x="-91.5" y="-25" class="sans" text-anchor="middle" style="font-size:15px;fill:#a5f3fc">parameters</text>
+      <rect x="-21.5" y="-44" width="111" height="28" rx="8" fill="#0b2a3d" stroke="#22d3ee" stroke-width="1" />
+      <text x="34" y="-25" class="mono" text-anchor="middle" style="font-size:15px;fill:#a5f3fc">arguments</text>
+      <rect x="97.5" y="-44" width="56" height="28" rx="8" fill="#0b2a3d" stroke="#22d3ee" stroke-width="1" />
+      <text x="125.5" y="-25" class="mono" text-anchor="middle" style="font-size:15px;fill:#a5f3fc">var</text>
+      <rect x="-87.5" y="-8" width="102" height="28" rx="8" fill="#0b2a3d" stroke="#22d3ee" stroke-width="1" />
+      <text x="-36.5" y="11" class="mono" text-anchor="middle" style="font-size:15px;fill:#a5f3fc">function</text>
+      <rect x="22.5" y="-8" width="65" height="28" rx="8" fill="#0b2a3d" stroke="#22d3ee" stroke-width="1" />
+      <text x="55" y="11" class="mono" text-anchor="middle" style="font-size:15px;fill:#a5f3fc">this</text>
+
+    <!-- 2. [[OuterEnv]] -->
+    <rect x="-140" y="48" width="280" height="96" rx="16" fill="#1b0d2e" stroke="#e879f9" stroke-width="2" />
+    <text y="84" class="mono" text-anchor="middle" style="font-size:19px;fill:#f5d0fe;font-weight:700">[[OuterEnv]]</text>
+    <text y="112" class="sans" text-anchor="middle" style="font-size:15px;fill:#f0abfc">a reference</text>
+    <circle cy="144" r="6" fill="#e879f9" />
+  </g>
+
+  <!-- Ссылка выходит из отсека [[OuterEnv]] наружу -->
+  <line x1="300" y1="480" x2="300" y2="672" stroke="#e879f9" stroke-width="3.6" marker-end="url(#arrowMagenta)" />
+
+  <!-- Куда ведёт ссылка -->
+  <rect x="120" y="680" width="360" height="72" rx="36" fill="#120c22" stroke="#e879f9" stroke-width="1.6" stroke-dasharray="8 6" />
+  <text x="300" y="710" class="sans" text-anchor="middle" style="font-size:17px;fill:#f5d0fe;font-weight:700">Lexical Environment</text>
+  <text x="300" y="734" class="sans" text-anchor="middle" style="font-size:15px;fill:#f0abfc">where the function is declared</text>
+
+  <!-- Герой автора -->
+  <g transform="translate(572, 196) scale(0.8)">
+    <ellipse cx="0" cy="72" rx="52" ry="12" fill="#0f253d" stroke="#22d3ee" stroke-width="1.5" opacity="0.8" />
+    <circle cx="0" cy="-42" r="28" fill="url(#charGrad)" stroke="#fef08a" stroke-width="2.5" filter="url(#glowYellow)" />
+    <path d="M -27 -48 Q 0 -68 27 -48 L 25 -36 Q 0 -52 -25 -36 Z" fill="url(#bandanaGrad)" stroke="#fda4af" stroke-width="1.5" />
+    <path d="M -26 -45 L -46 -54 L -40 -39 Z" fill="#e11d48" />
+    <path d="M -26 -41 L -48 -34 L -38 -25 Z" fill="#be123c" />
+    <rect x="-18" y="-14" width="36" height="52" rx="13" fill="url(#charGrad)" stroke="#fef08a" stroke-width="2.2" />
+    <path d="M -18 -2 L -46 -34" stroke="#facc15" stroke-width="8" stroke-linecap="round" />
+    <path d="M 18 2 L 42 18" stroke="#facc15" stroke-width="8" stroke-linecap="round" />
+    <path d="M -9 38 L -18 68" stroke="#eab308" stroke-width="8.5" stroke-linecap="round" />
+    <path d="M 9 38 L 20 68" stroke="#eab308" stroke-width="8.5" stroke-linecap="round" />
+  </g>
+</svg>

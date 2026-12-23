@@ -414,10 +414,15 @@
     "eng": "Lexical Environment",
     "ua": "Lexical Environment"
   },
-  "le_1": {
+  "le_description": {
     "ru": "При каждом вызове функции ещё до выполнения первой строчки её кода движок создаёт Lexical Environment (лексическое окружение). Lexical Environment состоит из двух частей.",
     "eng": "Each time a function is called, before the first line of its code is executed, the engine creates a Lexical Environment. A Lexical Environment consists of two parts.",
-    "ua": "Під час кожного виклику функції, ще до виконання першого рядка її коду, движок створює Lexical Environment (лексичне оточення). Lexical Environment складається з двох частин."
+    "ua": "Під час кожного виклику функції, ще до виконання першого рядка її коду, рушій створює Lexical Environment (лексичне оточення). Lexical Environment складається з двох частин."
+  },
+  "le_parts_pic": {
+    "ru": "![](illustrations/lexical-environment-parts-ru.svg)",
+    "eng": "![](illustrations/lexical-environment-parts-eng.svg)",
+    "ua": "![](illustrations/lexical-environment-parts-ua.svg)"
   },
   "le_2": {
     "ru": "![ico-25 green-ok] Environment Record — хранилище имён, объявленных в этой функции, и их значений.",
@@ -425,9 +430,9 @@
     "ua": "![ico-25 green-ok] Environment Record — сховище імен, оголошених у цій функції, та їхніх значень."
   },
   "le_rec_1": {
-    "ru": "параметры функции — в них сразу лежат переданные аргументы;",
-    "eng": "the function’s parameters — the passed arguments are already in them;",
-    "ua": "параметри функції — у них одразу лежать передані аргументи;"
+    "ru": "параметры функции (в них сразу лежат переданные аргументы);",
+    "eng": "the function’s parameters (the passed arguments are already in them);",
+    "ua": "параметри функції (у них одразу лежать передані аргументи);"
   },
   "le_rec_2": {
     "ru": "объект arguments — все аргументы вызова;",
@@ -468,6 +473,11 @@
     "ru": "**Цепочка областей видимости** — это последовательность Lexical Environment, связанных ссылками [[OuterEnv]]: Lexical Environment текущего вызова → Lexical Environment вызова внешней функции → … → глобальный Lexical Environment. Движок ищет имя по этой цепочке: в Environment Record первого Lexical Environment, затем второго и так далее. Дошёл до [[OuterEnv]], равного null, и не нашёл имя — ReferenceError.",
     "eng": "The **scope chain** is the sequence of Lexical Environments linked by their [[OuterEnv]] references: the Lexical Environment of the current call → the Lexical Environment of the call of the outer function → … → the global Lexical Environment. The engine looks for a name along this chain: in the Environment Record of the first Lexical Environment, then of the second, and so on. It reaches an [[OuterEnv]] equal to null without finding the name — ReferenceError.",
     "ua": "**Ланцюжок областей видимості** — це послідовність Lexical Environment, пов’язаних посиланнями [[OuterEnv]]: Lexical Environment поточного виклику → Lexical Environment виклику зовнішньої функції → … → глобальний Lexical Environment. Рушій шукає ім’я цим ланцюжком: в Environment Record першого Lexical Environment, потім другого і так далі. Дійшов до [[OuterEnv]], що дорівнює null, і не знайшов ім’я — ReferenceError."
+  },
+  "le_chain_pic": {
+    "ru": "![](illustrations/lexical-environment-chain-ru.svg)",
+    "eng": "![](illustrations/lexical-environment-chain-eng.svg)",
+    "ua": "![](illustrations/lexical-environment-chain-ua.svg)"
   },
   "le_pic": {
     "ru": "![](illustrations/lexical-environment-ru.svg)",

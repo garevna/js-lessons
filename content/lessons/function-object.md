@@ -709,10 +709,11 @@ ___
 
 ### ![ico-20 icon] {{le_title}}
 
-{{le_1}}
+{{le_description}}
+
+{{le_parts_pic}}
 
 {{le_2}}
-{{le_3}}
 
 ^^^[Environment Record]
 • {{le_rec_1}}
@@ -722,13 +723,19 @@ ___
 • {{le_rec_5}}
 ^^^
 
+{{le_3}}
+
+^^^[[[OuterEnv]]]
+
 {{le_4}}
 
 {{le_5}}
 
+^^^
+
 {{le_6}}
 
-{{le_pic}}
+{{le_chain_pic}}
 
 {{le_7}}
 

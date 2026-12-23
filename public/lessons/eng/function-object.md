@@ -711,24 +711,31 @@ ___
 
 Each time a function is called, before the first line of its code is executed, the engine creates a **^^Lexical Environment^^**. A **^^Lexical Environment^^** consists of two parts.
 
+![](illustrations/lexical-environment-parts-eng.svg)
+
 ![ico-25 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values.
-![ico-25 green-ok] ~_[[OuterEnv]]_~ — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global **^^Lexical Environment^^**. Not the one the function was called from.
 
 ^^^[Environment Record]
-• the function’s parameters — the passed arguments are already in them;
+• the function’s parameters (the passed arguments are already in them);
 • the ~_arguments_~ object — all the arguments of the call;
 • the variables declared inside with **~_var_~**;
 • the functions declared inside with **~_function_~** (_function declaration_) — ready at once;
 • ~_this_~ — a reference to the call context: the object the function was called on.
 ^^^
 
+![ico-25 green-ok] ~_[[OuterEnv]]_~ — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global **^^Lexical Environment^^**. Not the one the function was called from.
+
+^^^[[[OuterEnv]]]
+
 Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property ~_[[Environment]]_~ a reference to the **^^Lexical Environment^^** in which it creates the function. On every call of the function the engine creates a new **^^Lexical Environment^^** and writes the value of ~_[[Environment]]_~ into its ~_[[OuterEnv]]_~. Chrome shows the resulting chain in **~console.dir~** as ~_[[Scopes]]_~.
 
 The engine creates a single global **^^Lexical Environment^^**, before the first line of the program runs. Its **^^Environment Record^^** is tied to the global object **~window~**: the **~_var_~** variables and the functions declared outside all functions go there. The ~_[[OuterEnv]]_~ of the global **^^Lexical Environment^^** is ~_null_~.
 
+^^^
+
 The **scope chain** is the sequence of **^^Lexical Environments^^** linked by their ~_[[OuterEnv]]_~ references: the **^^Lexical Environment^^** of the current call → the **^^Lexical Environment^^** of the call of the outer function → … → the global **^^Lexical Environment^^**. The engine looks for a name along this chain: in the **^^Environment Record^^** of the first **^^Lexical Environment^^**, then of the second, and so on. It reaches an ~_[[OuterEnv]]_~ equal to ~_null_~ without finding the name — **^^_ReferenceError_^^**.
 
-![](illustrations/lexical-environment-eng.svg)
+![](illustrations/lexical-environment-chain-eng.svg)
 
 The diagram shows the example where **~askAlex~** is declared inside **~roomA~**. The call **~roomA()~** creates a **^^Lexical Environment^^**: **~alex~** and **~askAlex~** in the **^^Environment Record^^**, and the ~_[[OuterEnv]]_~ points to the global **^^Lexical Environment^^**, because **~roomA~** is declared outside all functions. The call **~askAlex()~** creates one more **^^Lexical Environment^^**: its **^^Environment Record^^** holds only ~_arguments_~ and ~_this_~, and its ~_[[OuterEnv]]_~ leads to the **^^Lexical Environment^^** of the call **~roomA()~**. The engine looks for **~alex~**: it isn’t in the **^^Environment Record^^** of the call **~askAlex()~**; along the ~_[[OuterEnv]]_~ it is: **~'boy'~**.
 
