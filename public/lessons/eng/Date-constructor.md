@@ -1,7 +1,7 @@
 # ![ico-30 study] Date()⟪Date⟫
 
 ••••
-Date and time in JavaScript are an object. It is created by the built-in constructor **_Date_**. Inside, such an object keeps just one number: how many milliseconds have passed since midnight on 1 January 1970 in **UTC** — the world time all time zones are counted from (in winter Kyiv lives on UTC+2). The year, month, hours, day of the week — the engine works all of these out from that number when you call methods.
+Date and time in JavaScript are an object. It is created by the built-in constructor **Date**. Inside, such an object keeps just one number: how many milliseconds have passed since midnight on 1 January 1970 in **UTC** — the world time all time zones are counted from (in winter Kyiv lives on UTC+2). The year, month, hours, day of the week — the engine works all of these out from that number when you call methods.
 ••••
 Dates are a legendary source of bugs: months from zero, time zones, the 32nd of January… We’ll go through all the rakes one by one, so that you step around them instead of collecting them.
 

@@ -51,10 +51,10 @@ var apple = {
 {{p22}}
 
 | apple.color | apple.shape | appleIsRed | appleIsRound | appleIsRedAndRound |
-|   'red'     |   'round'   |   {=white.true}   | {=white.true}       |   {=white.true}           |
-|   'yellow'  |   'round'   |   {=white.false}  | {=white.true}       |   {=white.false}          |
-|   'red'     |   'square'  |   {=white.true}   | {=white.false}      |   {=white.false}          |
-|   'green'   |   'square'  |   {=white.false}  | {=white.false}      |   {=white.false}          |
+|   'red'     |   'round'   |   ~true~   | ~true~       |   ~true~           |
+|   'yellow'  |   'round'   |   ~false~  | ~true~       |   ~false~          |
+|   'red'     |   'square'  |   ~true~   | ~false~      |   ~false~          |
+|   'green'   |   'square'  |   ~false~  | ~false~      |   ~false~          |
 
 {{p23}}
 

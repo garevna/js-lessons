@@ -151,7 +151,7 @@ ___________________________________________________________________
 | **~x~**     | **~Number(x)~**       |
 | ~number~    | **~x~**               |
 | ~string~    | {{p46}}               |
-| ~boolean~   | {=white.true} → 1<br />{=white.false} → 0    |
+| ~boolean~   | ~true~ → 1<br />~false~ → 0    |
 | ~array~     | {{p47}}               |
 | ~object~    | {{p48}}               |
 

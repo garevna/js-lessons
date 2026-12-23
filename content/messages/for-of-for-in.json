@@ -110,9 +110,9 @@
     "ua": "Однак існують ітерабельні об’єкти."
   },
   "p18": {
-    "ru": "Примером итерабельного (массивоподобного) объекта является объект ~⟦f1⟧~ (забегая вперёд: подробно он разобран в уроке [«Функция как объект»](page/function-object)).",
+    "ru": "Примером итерабельного (массивоподобного) объекта является объект ⟦f1⟧ (забегая вперёд: подробно он разобран в уроке [«Функция как объект»](page/function-object)).",
     "eng": "An example of an iterable (array-like) object is the object ~⟦f1⟧~ (running ahead here: it is covered in detail in the lesson [“Function as an object”](page/function-object)).",
-    "ua": "Прикладом ітерабельного (масивоподібного) об’єкта є об’єкт ~⟦f1⟧~ (забігаючи наперед: докладно його розібрано в уроці [«Функція як об’єкт»](page/function-object))."
+    "ua": "Прикладом ітерабельного (масивоподібного) об’єкта є об’єкт ⟦f1⟧ (забігаючи наперед: докладно його розібрано в уроці [«Функція як об’єкт»](page/function-object))."
   },
   "p19": {
     "ru": "^^На каждой итерации в консоль выводится значение очередного элемента массива ~⟦f2⟧~, деленное на 10.^^\n^^Сам массив при этом не меняется: в переменную ~num~ движок кладёт значение элемента, и делим мы именно это значение.^^",
@@ -130,9 +130,9 @@
     "ua": "Завдання: перевірити парність і правильність розміщення дужок у рядку"
   },
   "p22": {
-    "ru": "(для упрощения задачи будем считать, что в тестируемой строке только скобки)\nМетод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт {=white.undefined}. Подробнее о них — в уроке [«Методы массивов»](page/Array-methods).",
-    "eng": "(To simplify the task, we will assume that the string under test contains only brackets)\nThe method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns {=white.undefined}. More on them in the lesson [“Methods of arrays”](page/Array-methods).",
-    "ua": "(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)\nМетод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне {=white.undefined}. Докладніше про них — в уроці [«Методи масивів»](page/Array-methods)."
+    "ru": "(для упрощения задачи будем считать, что в тестируемой строке только скобки)\nМетод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт undefined. Подробнее о них — в уроке [«Методы массивов»](page/Array-methods).",
+    "eng": "(To simplify the task, we will assume that the string under test contains only brackets)\nThe method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns undefined. More on them in the lesson [“Methods of arrays”](page/Array-methods).",
+    "ua": "(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)\nМетод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне undefined. Докладніше про них — в уроці [«Методи масивів»](page/Array-methods)."
   },
   "p23": {
     "ru": "^^На каждой итерации в консоль выводится очередной элемент итерабельного объекта ~⟦f1⟧~^^",
@@ -145,19 +145,19 @@
     "ua": "Переривання циклу"
   },
   "break": {
-    "ru": "Вы можете прервать выполнение цикла до его завершения. Для этого в вашем распоряжении есть оператор **~break~**.",
-    "eng": "You can interrupt the execution of a loop before it finishes. To do this, you can use the **~break~** statement.",
-    "ua": "Ви можете перервати виконання циклу до його завершення. Для цього у вашому розпорядженні є оператор **~break~**."
+    "ru": "Вы можете прервать выполнение цикла до его завершения. Для этого в вашем распоряжении есть оператор break.",
+    "eng": "You can interrupt the execution of a loop before it finishes. To do this, you can use the ~break~ statement.",
+    "ua": "Ви можете перервати виконання циклу до його завершення. Для цього у вашому розпорядженні є оператор break."
   },
   "break_1": {
-    "ru": "В следующем примере мы показываем, как бесконечный цикл прерывается изнутри оператором **~break~**. Без оператора **~break~** этот цикл был бы бесконечным, поскольку на каждой итерации в массив добавляется новый элемент. Оператор **~break~** прерывает цикл при выполнении условия, что псевдослучайное число, сгенерированное функцией **~_Math.random()_~**, окажется больше 0.5.",
-    "eng": "In the following example, we show how an infinite loop is terminated from within by the **~break~** statement. Without the **~break~** statement, this loop would be infinite, as a new element is added to the array on every iteration. The **~break~** statement terminates the loop when the condition is met that the pseudo-random number generated by the **~_Math.random()_~** function is greater than 0.5.",
-    "ua": "У наступному прикладі ми показуємо, як нескінченний цикл переривається зсередини оператором **~break~**. Без оператора **~break~** цей цикл був би нескінченним, оскільки на кожній ітерації до масиву додається новий елемент. Оператор **~break~** перериває цикл, якщо виконується умова, що псевдовипадкове число, згенероване функцією **~_Math.random()_~**, виявиться більшим за 0,5."
+    "ru": "В следующем примере мы показываем, как бесконечный цикл прерывается изнутри оператором break. Без оператора break этот цикл был бы бесконечным, поскольку на каждой итерации в массив добавляется новый элемент. Оператор break прерывает цикл при выполнении условия, что псевдослучайное число, сгенерированное функцией Math.random(), окажется больше 0.5.",
+    "eng": "In the following example, we show how an infinite loop is terminated from within by the ~break~ statement. Without the ~break~ statement, this loop would be infinite, as a new element is added to the array on every iteration. The ~break~ statement terminates the loop when the condition is met that the pseudo-random number generated by the Math.random() function is greater than 0.5.",
+    "ua": "У наступному прикладі ми показуємо, як нескінченний цикл переривається зсередини оператором break. Без оператора break цей цикл був би нескінченним, оскільки на кожній ітерації до масиву додається новий елемент. Оператор break перериває цикл, якщо виконується умова, що псевдовипадкове число, згенероване функцією Math.random(), виявиться більшим за 0,5."
   },
   "continue": {
-    "ru": "Для того, чтобы не прерывать цикл, но пропустить текущую итерацию, можно использовать оператор **~continue~**. Точнее, все строки тела цикла, следующие после оператора **~continue~**, не будут выполнены, и цикл перейдет к следующей итерации.",
-    "eng": "To avoid interrupting the loop whilst skipping the current iteration, you can use the **~continue~** statement. More precisely, all the lines in the loop body following the **~continue~** statement will not be executed, and the loop will proceed to the next iteration.",
-    "ua": "Щоб не переривати цикл, але пропустити поточну ітерацію, можна використати оператор **~continue~**. Точніше, усі рядки тіла циклу, що йдуть після оператора **~continue~**, не будуть виконані, і цикл перейде до наступної ітерації."
+    "ru": "Для того, чтобы не прерывать цикл, но пропустить текущую итерацию, можно использовать оператор continue. Точнее, все строки тела цикла, следующие после оператора continue, не будут выполнены, и цикл перейдет к следующей итерации.",
+    "eng": "To avoid interrupting the loop whilst skipping the current iteration, you can use the ~continue~ statement. More precisely, all the lines in the loop body following the ~continue~ statement will not be executed, and the loop will proceed to the next iteration.",
+    "ua": "Щоб не переривати цикл, але пропустити поточну ітерацію, можна використати оператор continue. Точніше, усі рядки тіла циклу, що йдуть після оператора continue, не будуть виконані, і цикл перейде до наступної ітерації."
   },
   "p26": {
     "ru": "в консоль будут выведены элементы",
@@ -175,9 +175,9 @@
     "ua": "у масиві **~ukrainian~** опиняться лише міста України:"
   },
   "p29": {
-    "ru": "Таким образом, с помощью оператора **~⟦f3⟧~** мы прерываем текущую итерацию цикла, а с помощью оператора **~⟦f4⟧~** прерываем выполнение цикла.",
-    "eng": "Thus, using the **~⟦f3⟧~** operator, we terminate the current iteration of the loop, whilst using the **~⟦f4⟧~** operator, we terminate the execution of the loop.",
-    "ua": "Таким чином, за допомогою оператора **~⟦f3⟧~** ми перериваємо поточну ітерацію циклу, а за допомогою оператора **~⟦f4⟧~** — виконання циклу."
+    "ru": "Таким образом, с помощью оператора ⟦f3⟧ мы прерываем текущую итерацию цикла, а с помощью оператора ⟦f4⟧ прерываем выполнение цикла.",
+    "eng": "Thus, using the ~⟦f3⟧~ operator, we terminate the current iteration of the loop, whilst using the ~⟦f4⟧~ operator, we terminate the execution of the loop.",
+    "ua": "Таким чином, за допомогою оператора ⟦f3⟧ ми перериваємо поточну ітерацію циклу, а за допомогою оператора ⟦f4⟧ — виконання циклу."
   },
   "p31": {
     "ru": "А вот этот оператор как раз делает то, чего не делает оператор **~⟦f5⟧~**",
@@ -255,14 +255,14 @@
     "ua": "Парадокс «розрідженого» масиву (sparse array)"
   },
   "sparse_array_1": {
-    "ru": "Создадим массив длиной 4, в котором будут всего два элемента: первый и последний, и посмотрим, как будут вести себя циклы **~for...of~** и **~for...in~** при итерировании такого массива.\n^^(**~console.group~** и **~console.groupEnd~** просто собирают строки вывода в именованную группу, чтобы в консоли было видно, какой цикл что напечатал.)^^",
-    "eng": "Let’s create an array of length 4, containing only two elements: the first and the last, and see how the **~for...of~** and **~for...in~** loops behave when iterating over such an array.\n^^(**~console.group~** and **~console.groupEnd~** simply gather the output lines into a named group, so that the console shows which loop printed what.)^^",
-    "ua": "Створимо масив довжиною 4, у якому буде лише два елементи: перший і останній, і подивимося, як поводитимуться цикли **~for...of~** та **~for...in~** під час ітерації такого масиву.\n^^(**~console.group~** і **~console.groupEnd~** просто збирають рядки виводу в іменовану групу, щоб у консолі було видно, який цикл що надрукував.)^^"
+    "ru": "Создадим массив длиной 4, в котором будут всего два элемента: первый и последний, и посмотрим, как будут вести себя циклы **~for...of~** и **~for...in~** при итерировании такого массива.\n^^(console.group и console.groupEnd просто собирают строки вывода в именованную группу, чтобы в консоли было видно, какой цикл что напечатал.)^^",
+    "eng": "Let’s create an array of length 4, containing only two elements: the first and the last, and see how the **~for...of~** and **~for...in~** loops behave when iterating over such an array.\n^^(console.group and console.groupEnd simply gather the output lines into a named group, so that the console shows which loop printed what.)^^",
+    "ua": "Створимо масив довжиною 4, у якому буде лише два елементи: перший і останній, і подивимося, як поводитимуться цикли **~for...of~** та **~for...in~** під час ітерації такого масиву.\n^^(console.group і console.groupEnd просто збирають рядки виводу в іменовану групу, щоб у консолі було видно, який цикл що надрукував.)^^"
   },
   "sparse_array_2": {
-    "ru": "Оператор **~for...of~** добросовестно проходит по всей длине массива (~_length_ === 4~), возвращая {=white.undefined} на пустых местах, а оператор **~for...in~** смотрит на массив как на обычный объект, и видит только реально существующие ключи (~'0'~ и ~'3'~).",
-    "eng": "The **~for...of~** loop faithfully iterates through the entire length of the array (~_length_ === 4~), returning {=white.undefined} at empty positions, whilst the **~for...in~** operator treats the array as a normal object and sees only the keys that actually exist (~'0'~ and ~'3'~).",
-    "ua": "Оператор **~for...of~** сумлінно проходить по всій довжині масиву (~_length_ === 4~), повертаючи {=white.undefined} на порожніх місцях, а оператор **~for...in~** розглядає масив як звичайний об’єкт і бачить лише реально існуючі ключі (~'0'~ і ~'3'~)."
+    "ru": "Оператор **~for...of~** добросовестно проходит по всей длине массива (~_length_ === 4~), возвращая undefined на пустых местах, а оператор **~for...in~** смотрит на массив как на обычный объект, и видит только реально существующие ключи (~'0'~ и ~'3'~).",
+    "eng": "The **~for...of~** loop faithfully iterates through the entire length of the array (~_length_ === 4~), returning undefined at empty positions, whilst the **~for...in~** operator treats the array as a normal object and sees only the keys that actually exist (~'0'~ and ~'3'~).",
+    "ua": "Оператор **~for...of~** сумлінно проходить по всій довжині масиву (~_length_ === 4~), повертаючи undefined на порожніх місцях, а оператор **~for...in~** розглядає масив як звичайний об’єкт і бачить лише реально існуючі ключі (~'0'~ і ~'3'~)."
   },
   "p39": {
     "ru": "for...in с массивами",
@@ -290,19 +290,19 @@
     "ua": "У консолі з’явиться таке:"
   },
   "p50": {
-    "ru": "Посмотрим, как действует оператор ~⟦f3⟧~ с циклом ~⟦f6⟧~",
+    "ru": "Посмотрим, как действует оператор ⟦f3⟧ с циклом ~⟦f6⟧~",
     "eng": "Let’s see how the ~⟦f3⟧~ statement works with the ~⟦f6⟧~ loop",
-    "ua": "Подивимося, як працює оператор ~⟦f3⟧~ із циклом ~⟦f6⟧~"
+    "ua": "Подивимося, як працює оператор ⟦f3⟧ із циклом ~⟦f6⟧~"
   },
   "p52": {
-    "ru": "**~continue~** пропустил только свойство **~draft~**, и перебор продолжился",
-    "eng": "**~continue~** skipped only the property **~draft~**, and the iteration went on",
-    "ua": "**~continue~** пропустив лише властивість **~draft~**, і перебір продовжився"
+    "ru": "continue пропустил только свойство **~draft~**, и перебор продолжился",
+    "eng": "~continue~ skipped only the property **~draft~**, and the iteration went on",
+    "ua": "continue пропустив лише властивість **~draft~**, і перебір продовжився"
   },
   "p53": {
-    "ru": "При использовании же оператора ~⟦f4⟧~",
+    "ru": "При использовании же оператора ⟦f4⟧",
     "eng": "When using the ~⟦f4⟧~ operator, however,",
-    "ua": "А при використанні оператора ~⟦f4⟧~"
+    "ua": "А при використанні оператора ⟦f4⟧"
   },
   "p54": {
     "ru": "в консоли будет только **~title~**,",
@@ -310,9 +310,9 @@
     "ua": "у консолі буде лише **~title~**,"
   },
   "p55": {
-    "ru": "т.е. **~break~** прерывает выполнение цикла, как только движок доходит до свойства **~draft~**",
-    "eng": "i.e. **~break~** ends the loop as soon as the engine reaches the property **~draft~**",
-    "ua": "тобто **~break~** перериває виконання циклу, щойно рушій доходить до властивості **~draft~**"
+    "ru": "т.е. break прерывает выполнение цикла, как только движок доходит до свойства **~draft~**",
+    "eng": "i.e. ~break~ ends the loop as soon as the engine reaches the property **~draft~**",
+    "ua": "тобто break перериває виконання циклу, щойно рушій доходить до властивості **~draft~**"
   },
   "p56": {
     "ru": "Давайте дальше поиграем с массивом",
@@ -945,19 +945,19 @@
     "ua": "закривальна. **~pop~** забирає **~'['~**, **~brackets['[']~** — це **~']'~**, збіглося"
   },
   "brackets_after": {
-    "ru": "Строка закончилась, **~stack~** пуст: все открытые скобки закрыты, функция возвращает {=white.true}.",
-    "eng": "The string is over and **~stack~** is empty: every opened bracket has been closed, so the function returns {=white.true}.",
-    "ua": "Рядок закінчився, **~stack~** порожній: усі відкриті дужки закрито, функція повертає {=white.true}."
+    "ru": "Строка закончилась, **~stack~** пуст: все открытые скобки закрыты, функция возвращает true.",
+    "eng": "The string is over and **~stack~** is empty: every opened bracket has been closed, so the function returns ~true~.",
+    "ua": "Рядок закінчився, **~stack~** порожній: усі відкриті дужки закрито, функція повертає true."
   },
   "brackets_wrong": {
-    "ru": "В строке **~'[(])'~** на третьем шаге **~pop~** заберёт **~'('~**, а пришла **~']'~** — не совпало, и функция сразу возвращает {=white.false}. Если закрывающая скобка приходит, когда **~stack~** пуст, **~pop~** возвращает {=white.undefined}, **~brackets[undefined]~** — тоже {=white.undefined}, и результат снова {=white.false}. А если после цикла в **~stack~** что-то осталось, значит, какую-то скобку так и не закрыли.",
-    "eng": "In the string **~'[(])'~**, at the third step **~pop~** takes out **~'('~**, but **~']'~** has arrived — no match, and the function returns {=white.false} at once. If a closing bracket arrives while **~stack~** is empty, **~pop~** returns {=white.undefined}, **~brackets[undefined]~** is {=white.undefined} too, and the result is {=white.false} again. And if something is left in **~stack~** after the loop, some bracket was never closed.",
-    "ua": "У рядку **~'[(])'~** на третьому кроці **~pop~** забере **~'('~**, а прийшла **~']'~** — не збіглося, і функція одразу повертає {=white.false}. Якщо закривальна дужка приходить, коли **~stack~** порожній, **~pop~** повертає {=white.undefined}, **~brackets[undefined]~** — теж {=white.undefined}, і результат знову {=white.false}. А якщо після циклу в **~stack~** щось лишилося, значить, якусь дужку так і не закрили."
+    "ru": "В строке **~'[(])'~** на третьем шаге **~pop~** заберёт **~'('~**, а пришла **~']'~** — не совпало, и функция сразу возвращает false. Если закрывающая скобка приходит, когда **~stack~** пуст, **~pop~** возвращает undefined, **~brackets[undefined]~** — тоже undefined, и результат снова false. А если после цикла в **~stack~** что-то осталось, значит, какую-то скобку так и не закрыли.",
+    "eng": "In the string **~'[(])'~**, at the third step **~pop~** takes out **~'('~**, but **~']'~** has arrived — no match, and the function returns ~false~ at once. If a closing bracket arrives while **~stack~** is empty, **~pop~** returns undefined, **~brackets[undefined]~** is undefined too, and the result is ~false~ again. And if something is left in **~stack~** after the loop, some bracket was never closed.",
+    "ua": "У рядку **~'[(])'~** на третьому кроці **~pop~** забере **~'('~**, а прийшла **~']'~** — не збіглося, і функція одразу повертає false. Якщо закривальна дужка приходить, коли **~stack~** порожній, **~pop~** повертає undefined, **~brackets[undefined]~** — теж undefined, і результат знову false. А якщо після циклу в **~stack~** щось лишилося, значить, якусь дужку так і не закрили."
   },
   "break_2": {
-    "ru": "^^Обратите внимание: **~for...of~** видит и те элементы, которые добавлены в массив во время перебора. Каждый раз, беря следующий элемент, движок сверяется с текущей длиной массива. Поэтому без **~break~** цикл не закончился бы никогда. А сколько итераций будет на самом деле, заранее не скажешь: это решает **~Math.random()~**.^^",
-    "eng": "^^Note that **~for...of~** also sees the elements added to the array while it is being iterated. Each time the engine takes the next element, it checks the current length of the array. That is why without **~break~** the loop would never end. And how many iterations there will actually be cannot be told in advance: **~Math.random()~** decides that.^^",
-    "ua": "^^Зверніть увагу: **~for...of~** бачить і ті елементи, що додані до масиву під час перебору. Щоразу, беручи наступний елемент, рушій звіряється з поточною довжиною масиву. Тому без **~break~** цикл не закінчився б ніколи. А скільки ітерацій буде насправді, заздалегідь не скажеш: це вирішує **~Math.random()~**.^^"
+    "ru": "^^Обратите внимание: **~for...of~** видит и те элементы, которые добавлены в массив во время перебора. Каждый раз, беря следующий элемент, движок сверяется с текущей длиной массива. Поэтому без break цикл не закончился бы никогда. А сколько итераций будет на самом деле, заранее не скажешь: это решает Math.random().^^",
+    "eng": "^^Note that **~for...of~** also sees the elements added to the array while it is being iterated. Each time the engine takes the next element, it checks the current length of the array. That is why without ~break~ the loop would never end. And how many iterations there will actually be cannot be told in advance: Math.random() decides that.^^",
+    "ua": "^^Зверніть увагу: **~for...of~** бачить і ті елементи, що додані до масиву під час перебору. Щоразу, беручи наступний елемент, рушій звіряється з поточною довжиною масиву. Тому без break цикл не закінчився б ніколи. А скільки ітерацій буде насправді, заздалегідь не скажеш: це вирішує Math.random().^^"
   },
   "inherited_note": {
     "ru": "^^![ico-20 warn] Кроме собственных свойств объекта, **~for...in~** перебирает и перечислимые свойства, унаследованные от прототипа. Что это такое, разберём в уроке [«Модель наследования JS»](page/inheritance-model).^^",

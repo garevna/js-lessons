@@ -92,7 +92,7 @@ getAllData('figures', 'colors', 'diameters')
 
 ^^The promise will resolve after 1 second^^
 
-^^The **getAllData()** function creates an array of promises **promises** and runs all the asynchronous processes at once using the **_Promise.all()_** method^^
+^^The **getAllData()** function creates an array of promises **promises** and runs all the asynchronous processes at once using the **Promise.all()** method^^
 
 ^^What happens in this case:^^
 
@@ -102,7 +102,7 @@ getAllData('figures', 'colors', 'diameters')
 
 ^^In the returned array, the data will be ordered in the same sequence as the promises in the array of promises^^
 
-^^In this case, **_Promise.all()_** is a convenient alternative to an asynchronous function^^
+^^In this case, **Promise.all()** is a convenient alternative to an asynchronous function^^
 
 ^^The total duration of the operation will not be the sum of the durations of all the asynchronous processes^^
 

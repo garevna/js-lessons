@@ -27,7 +27,7 @@ console.log(x)  // 5
 
 As a result, the garbage collector frees up memory by removing unnecessary variables upon exiting the block scope
 
-![ico-25 pin] The consequence of block scope for variables declared using the **~_let_~** directive is that the value of the loop variable is reset on each iteration of the _for_ block:
+![ico-25 pin] The consequence of block scope for variables declared using the **~_let_~** directive is that the value of the loop variable is reset on each iteration of the **~_for_~** block:
 
 ◘◘![ico-25 cap] **2**◘◘
 

@@ -87,8 +87,8 @@ Object
 
 {{p35}}
 
-^^• **document.head**^^
-^^• **document.body**^^
+^^• document.head^^
+^^• document.body^^
 
 {{p36}}
 
@@ -437,14 +437,14 @@ childNodes: NodeList
 
 {{p55}}
 
-◘◘![ico-25 coffee] **^^document.scripts^^**◘◘
+◘◘![ico-25 coffee] document.scripts◘◘
 ~~~js
 for (var script of document.scripts) {
   console.log(script.innerText)
 }
 ~~~
 
-◘◘![ico-25 coffee] **^^document.styleSheets^^**◘◘
+◘◘![ico-25 coffee] document.styleSheets◘◘
 ~~~js
 for (var sheet of document.styleSheets) {
   for (var rule of sheet.cssRules) {

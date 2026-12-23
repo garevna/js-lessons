@@ -85,9 +85,9 @@
     "ua": "Тепер залишилося визначити елементи, зміни яких ми будемо відстежувати"
   },
   "p18": {
-    "ru": "Дело в том, что при создании промиса функция, которая передается конструктору **Promise**, должна быть исполнена сразу",
-    "eng": "The thing is that when creating a promise, the function passed to the **Promise** constructor must be executed immediately",
-    "ua": "Справа в тому, що під час створення промісу функція, яка передається конструктору **Promise**, має бути виконана одразу"
+    "ru": "Дело в том, что при создании промиса функция, которая передается конструктору Promise, должна быть исполнена сразу",
+    "eng": "The thing is that when creating a promise, the function passed to the ~Promise~ constructor must be executed immediately",
+    "ua": "Справа в тому, що під час створення промісу функція, яка передається конструктору Promise, має бути виконана одразу"
   },
   "p19": {
     "ru": "Но в теле функции происходит вызов колбэков **~⟦f3⟧~** | **~⟦f4⟧~**,",
@@ -95,9 +95,9 @@
     "ua": "Але в тілі функції відбувається виклик колбеків **~⟦f3⟧~** | **~⟦f4⟧~**,"
   },
   "p20": {
-    "ru": "которые еще не определены на момент создания экземпляра **Promise**",
-    "eng": "which have not yet been defined at the time the **Promise** instance is created",
-    "ua": "які ще не визначені на момент створення екземпляра **Promise**"
+    "ru": "которые еще не определены на момент создания экземпляра Promise",
+    "eng": "which have not yet been defined at the time the ~Promise~ instance is created",
+    "ua": "які ще не визначені на момент створення екземпляра Promise"
   },
   "p21": {
     "ru": "и являются формальными параметрами этой функции",

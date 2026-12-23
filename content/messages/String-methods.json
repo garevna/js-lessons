@@ -50,9 +50,9 @@
     "ua": "Методи роботи з рядками"
   },
   "p11": {
-    "ru": "Строки — примитивы. Но у них есть свойство ~⟦f0⟧~ и целая куча методов. Как так? Когда вы пишете **~'hello'.toUpperCase()~**, движок на мгновение заворачивает строку в объект-обёртку **~⟦f1⟧~**, вызывает у этого объекта метод и тут же выбрасывает обёртку. Так что все методы строк берутся у **~⟦f1⟧~**.",
-    "eng": "Strings are primitives. Yet they have the property ~⟦f0⟧~ and a whole bunch of methods. How come? When you write **~'hello'.toUpperCase()~**, the engine wraps the string in a **~⟦f1⟧~** wrapper object for a moment, calls the method on that object and throws the wrapper away straight after. So all string methods come from **~⟦f1⟧~**.",
-    "ua": "Рядки — примітиви. Але в них є властивість ~⟦f0⟧~ і ціла купа методів. Як так? Коли ви пишете **~'hello'.toUpperCase()~**, рушій на мить загортає рядок в об’єкт-обгортку **~⟦f1⟧~**, викликає в цього об’єкта метод і одразу викидає обгортку. Тож усі методи рядків беруться в **~⟦f1⟧~**."
+    "ru": "Строки — примитивы. Но у них есть свойство ~⟦f0⟧~ и целая куча методов. Как так? Когда вы пишете **~'hello'.toUpperCase()~**, движок на мгновение заворачивает строку в объект-обёртку ⟦f1⟧, вызывает у этого объекта метод и тут же выбрасывает обёртку. Так что все методы строк берутся у ⟦f1⟧.",
+    "eng": "Strings are primitives. Yet they have the property ~⟦f0⟧~ and a whole bunch of methods. How come? When you write **~'hello'.toUpperCase()~**, the engine wraps the string in a ~⟦f1⟧~ wrapper object for a moment, calls the method on that object and throws the wrapper away straight after. So all string methods come from ~⟦f1⟧~.",
+    "ua": "Рядки — примітиви. Але в них є властивість ~⟦f0⟧~ і ціла купа методів. Як так? Коли ви пишете **~'hello'.toUpperCase()~**, рушій на мить загортає рядок в об’єкт-обгортку ⟦f1⟧, викликає в цього об’єкта метод і одразу викидає обгортку. Тож усі методи рядків беруться в ⟦f1⟧."
   },
   "p12": {
     "ru": "Этот метод позволяет найти подстроку в строке.",
@@ -90,9 +90,9 @@
     "ua": "Той самий **~indexOf~**, тільки шукає з кінця рядка. Потрібен, коли цікавить останнє входження, — наприклад, крапка перед розширенням в імені файлу на кшталт **~final.final.v2.psd~** (у всіх був такий файл, не заперечуйте)."
   },
   "includes_1": {
-    "ru": "Когда индекс не нужен, а нужен честный ответ «есть или нет», берите **~includes~**. Он возвращает {=white.true} или {=white.false}. Раньше то же самое писали как **~str.indexOf('x') !== -1~** — работает, но читается как заклинание.",
-    "eng": "When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns {=white.true} or {=white.false}. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.",
-    "ua": "Коли індекс не потрібен, а потрібна чесна відповідь «є чи немає», беріть **~includes~**. Він повертає {=white.true} або {=white.false}. Раніше те саме писали як **~str.indexOf('x') !== -1~** — працює, але читається як заклинання."
+    "ru": "Когда индекс не нужен, а нужен честный ответ «есть или нет», берите **~includes~**. Он возвращает true или false. Раньше то же самое писали как **~str.indexOf('x') !== -1~** — работает, но читается как заклинание.",
+    "eng": "When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns ~true~ or ~false~. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.",
+    "ua": "Коли індекс не потрібен, а потрібна чесна відповідь «є чи немає», беріть **~includes~**. Він повертає true або false. Раніше те саме писали як **~str.indexOf('x') !== -1~** — працює, але читається як заклинання."
   },
   "includes_2": {
     "ru": "Регистр, как и у **~indexOf~**, имеет значение.",
@@ -100,14 +100,14 @@
     "ua": "Регістр, як і в **~indexOf~**, має значення."
   },
   "startsWith_1": {
-    "ru": "Проверяют, с чего строка начинается и чем заканчивается. Ответ — {=white.true} или {=white.false}. Идеальны для проверок «это вообще ссылка?» или «это точно картинка, а не очередной **~.exe~**?».",
-    "eng": "They check what a string starts and ends with. The answer is {=white.true} or {=white.false}. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”",
-    "ua": "Перевіряють, з чого рядок починається і чим закінчується. Відповідь — {=white.true} або {=white.false}. Ідеальні для перевірок «це взагалі посилання?» чи «це точно картинка, а не черговий **~.exe~**?»."
+    "ru": "Проверяют, с чего строка начинается и чем заканчивается. Ответ — true или false. Идеальны для проверок «это вообще ссылка?» или «это точно картинка, а не очередной **~.exe~**?».",
+    "eng": "They check what a string starts and ends with. The answer is ~true~ or ~false~. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”",
+    "ua": "Перевіряють, з чого рядок починається і чим закінчується. Відповідь — true або false. Ідеальні для перевірок «це взагалі посилання?» чи «це точно картинка, а не черговий **~.exe~**?»."
   },
   "charAt_1": {
-    "ru": "**~charAt~** возвращает символ по индексу — то же самое, что квадратные скобки. Разница только за границами строки: скобки вернут {=white.undefined}, а **~charAt~** — пустую строку.",
-    "eng": "**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give {=white.undefined}, and **~charAt~** gives an empty string.",
-    "ua": "**~charAt~** повертає символ за індексом — те саме, що квадратні дужки. Різниця лише за межами рядка: дужки повернуть {=white.undefined}, а **~charAt~** — порожній рядок."
+    "ru": "**~charAt~** возвращает символ по индексу — то же самое, что квадратные скобки. Разница только за границами строки: скобки вернут undefined, а **~charAt~** — пустую строку.",
+    "eng": "**~charAt~** returns the character at an index — the same as square brackets. The only difference is outside the string: brackets give undefined, and **~charAt~** gives an empty string.",
+    "ua": "**~charAt~** повертає символ за індексом — те саме, що квадратні дужки. Різниця лише за межами рядка: дужки повернуть undefined, а **~charAt~** — порожній рядок."
   },
   "at_1": {
     "ru": "**~at~** — новенький ◇◇ES2022◇◇ и умеет то, чего не умеют скобки: отрицательные индексы. **~at(-1)~** — последний символ. Прощай, **~str[str.length - 1]~**, ты был с нами слишком долго.",
@@ -190,9 +190,9 @@
     "ua": "^^З регулярними виразами **~replace~** уміє набагато більше, але це вже зовсім інша історія.^^"
   },
   "repeat_1": {
-    "ru": "Повторяет строку указанное число раз и склеивает копии. С нулём вернёт пустую строку, а с отрицательным числом бросит **~RangeError~**.",
-    "eng": "Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a **~RangeError~**.",
-    "ua": "Повторює рядок задану кількість разів і склеює копії. З нулем поверне порожній рядок, а з від’ємним числом кине **~RangeError~**."
+    "ru": "Повторяет строку указанное число раз и склеивает копии. С нулём вернёт пустую строку, а с отрицательным числом бросит RangeError.",
+    "eng": "Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a RangeError.",
+    "ua": "Повторює рядок задану кількість разів і склеює копії. З нулем поверне порожній рядок, а з від’ємним числом кине RangeError."
   },
   "chain": {
     "ru": "Цепочки методов",

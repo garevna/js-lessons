@@ -69,7 +69,7 @@ const matcher = (config, lang) => {
   for (const [format, rule] of Object.entries(config.auto)) {
     if (rule.pattern) words.push({ format, source: rule.pattern })
     if (rule.dotted) {
-      words.push({ format, source: `(?:${rule.dotted.map(esc).join('|')})(?:\\.[A-Za-z_$][\\w$]*)+(?:\\(\\))?`, dotted: true })
+      words.push({ format, source: `(?:${rule.dotted.map(esc).join('|')})(?:\\.(?:__[A-Za-z]+__|[A-Za-z_$][\\w$]*(?<!_)))+(?:\\(\\))?`, dotted: true })
     }
     for (const word of rule.everywhere || []) words.push({ format, source: esc(word), length: word.length })
     // In English these are words of the language too: only a place the
@@ -83,8 +83,10 @@ const matcher = (config, lang) => {
   words.sort((a, b) => (b.length === undefined) - (a.length === undefined) || (b.length || 0) - (a.length || 0))
   const groups = words.map(w => `(${w.source})`)
   // Not part of a longer name, not a property (obj.this, this.x), not a call
-  // or an index (window['x']) — those are code written in the text.
-  const regex = new RegExp(`(?<![\\w$.\\-])(?:${groups.join('|')})(?![\\w$]|\\.[A-Za-z]|[([])`, 'g')
+  // or an index (window['x']) — those are code written in the text. An
+  // underscore next to the word is italic (_null_), unless it glues the word
+  // to another name: my_var, __proto__, var_2.
+  const regex = new RegExp(`(?<![A-Za-z0-9$.\\-]|[\\w$]_)(?:${groups.join('|')})(?![A-Za-z0-9$]|_[\\w$]|\\.[A-Za-z]|[([])`, 'g')
   return { regex, formats: words.map(w => w.format), markedOnly: words.map(w => !!w.markedOnly) }
 }
 
@@ -217,7 +219,7 @@ const apply = (text, lang, config = load(), note = () => {}) => {
       const target = wrap(want, word, isBlack || small)
       const was = line.slice(start, end)
       const kind = !own.length ? 'new' : sameSet(own, tokens(target.slice(0, target.indexOf(word))) || []) ? 'same' : 'changed'
-      note(kind, { ...where, was, now: target, black: isBlack, small })
+      note(kind, { ...where, was, now: target, black: isBlack, small, start, end })
       out += line.slice(last, start) + target
       last = end
       regex.lastIndex = end

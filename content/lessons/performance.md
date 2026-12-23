@@ -63,7 +63,7 @@ _____________________________________________
 
 {{p8}}
 
-| **document.readyState**                                                                                                     | **performance.timing** |
+| document.readyState                                                                                                     | **performance.timing** |
 {{p9}}
 {{p10}}
 {{p11}}

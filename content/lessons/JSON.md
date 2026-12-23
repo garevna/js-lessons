@@ -8,8 +8,8 @@
 
 {{p4}}
 
-![ico-20 green-ok] **JSON.stringify()**
-![ico-20 green-ok] **JSON.parse()**
+![ico-20 green-ok] JSON.stringify()
+![ico-20 green-ok] JSON.parse()
 
 ~~~~console
 ▼ JSON

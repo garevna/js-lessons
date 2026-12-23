@@ -100,9 +100,9 @@
     "ua": "![ico-20 warn] Ми надсилаємо **worker**-у масив, а не рядок"
   },
   "p21": {
-    "ru": "^^т.е. при обмене данными с **worker**-ом с помощью **postMessage** нам не нужно использовать метод **JSON.stringify**^^",
-    "eng": "^^i.e. when exchanging data with a **worker** using **postMessage**, we do not need to use the **JSON.stringify** method^^",
-    "ua": "^^Тобто під час обміну даними з **worker** за допомогою **postMessage** нам не потрібно використовувати метод **JSON.stringify**^^"
+    "ru": "^^т.е. при обмене данными с **worker**-ом с помощью **postMessage** нам не нужно использовать метод JSON.stringify^^",
+    "eng": "^^i.e. when exchanging data with a **worker** using **postMessage**, we do not need to use the JSON.stringify method^^",
+    "ua": "^^Тобто під час обміну даними з **worker** за допомогою **postMessage** нам не потрібно використовувати метод JSON.stringify^^"
   },
   "p22": {
     "ru": "^^поскольку данные циркулируют внутри браузера, а не пересылаются по _http_^^",

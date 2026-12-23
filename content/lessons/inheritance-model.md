@@ -402,7 +402,7 @@ Developer.code = function () {
 ^^{{oloo_4}}^^
 
 •••• none
-_dev_ → **_Developer_** → **_Employee_** → {=black.Obj.prototype}
+_dev_ → **_Developer_** → **_Employee_** → Object.prototype
 ••••
 
 ___

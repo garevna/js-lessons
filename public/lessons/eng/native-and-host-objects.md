@@ -328,7 +328,7 @@ The ‘full stop’ at the end of the prototype chain is ~_null_~
 
 The same pattern applies to any built-in constructor
 
-![ico-20 pin] For built-in objects that are not constructors (such as _Math_), the prototype chain will be shorter: the property **~&#95;&#95;proto&#95;&#95;~** will be a reference to **~Object~**
+![ico-20 pin] For built-in objects that are not constructors (such as **~Math~**), the prototype chain will be shorter: the property **~&#95;&#95;proto&#95;&#95;~** will be a reference to **~Object~**
 
 ____________________________
 

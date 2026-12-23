@@ -65,14 +65,14 @@
     "ua": "Оператор if"
   },
   "p11": {
-    "ru": "Какое бы выражение вы не поместили в круглые скобки, движок вычислит его значение и приведет его к типу ~⟦f0⟧~, т.е. в круглых скобках может быть любое синтаксически верное выражение, но в результате вычисления значения этого выражения движок получит либо **~⟦f1⟧~**, либо **~⟦f2⟧~**.",
-    "eng": "Whatever expression you place within the round brackets, the engine will evaluate its value and convert it to the type ~⟦f0⟧~; in other words, the round brackets may contain any syntactically valid expression, but as a result of evaluating this expression, the engine will obtain either ** ~⟦f1⟧~** or **~⟦f2⟧~**.",
-    "ua": "Яке б вираження ви не помістили в круглі дужки, движок обчислить його значення і приведе його до типу ~⟦f0⟧~, тобто в круглих дужках може бути будь-яке синтаксично правильне вираження, але в результаті обчислення значення цього вираження движок отримає або ** ~⟦f1⟧~**, або **~⟦f2⟧~**."
+    "ru": "Какое бы выражение вы не поместили в круглые скобки, движок вычислит его значение и приведет его к типу ~⟦f0⟧~, т.е. в круглых скобках может быть любое синтаксически верное выражение, но в результате вычисления значения этого выражения движок получит либо ⟦f1⟧, либо ⟦f2⟧.",
+    "eng": "Whatever expression you place within the round brackets, the engine will evaluate its value and convert it to the type ~⟦f0⟧~; in other words, the round brackets may contain any syntactically valid expression, but as a result of evaluating this expression, the engine will obtain either ** ~⟦f1⟧~** or ~⟦f2⟧~.",
+    "ua": "Яке б вираження ви не помістили в круглі дужки, движок обчислить його значення і приведе його до типу ~⟦f0⟧~, тобто в круглих дужках може бути будь-яке синтаксично правильне вираження, але в результаті обчислення значення цього вираження движок отримає або ** ~⟦f1⟧~**, або ⟦f2⟧."
   },
   "p13": {
-    "ru": "Осталось заменить **~Если~** на **~⟦f3⟧~** и **~в противном случае~** на **~⟦f4⟧~**:",
-    "eng": "All that remains is to replace **~otherwise~** with **~⟦f4⟧~**:",
-    "ua": "Залишилося замінити **~Якщо~** на **~⟦f3⟧~** та **~в іншому випадку~** на **~⟦f4⟧~**:"
+    "ru": "Осталось заменить **~Если~** на ⟦f3⟧ и **~в противном случае~** на ⟦f4⟧:",
+    "eng": "All that remains is to replace **~otherwise~** with ~⟦f4⟧~:",
+    "ua": "Залишилося замінити **~Якщо~** на ⟦f3⟧ та **~в іншому випадку~** на ⟦f4⟧:"
   },
   "p15": {
     "ru": "В этой записи появляется две ветки кода:",
@@ -80,14 +80,14 @@
     "ua": "У цьому записі з’являються дві гілки коду: _~скрипт 1~_ та _~скрипт 2~_."
   },
   "p16": {
-    "ru": "Какая ветка кода будет выполнена, зависит от логического значения выражения в круглых скобках оператора **~if~**.",
-    "eng": "Which code branch is executed depends on the logical value of the expression in the parentheses of the **~if~** statement.",
-    "ua": "Яка гілка коду буде виконана, залежить від логічного значення виразу в круглих дужках оператора **~if~**."
+    "ru": "Какая ветка кода будет выполнена, зависит от логического значения выражения в круглых скобках оператора if.",
+    "eng": "Which code branch is executed depends on the logical value of the expression in the parentheses of the ~if~ statement.",
+    "ua": "Яка гілка коду буде виконана, залежить від логічного значення виразу в круглих дужках оператора if."
   },
   "p51": {
-    "ru": "значение выражения в круглых скобках оператора **~if~**<br />после приведения к логическому типу **~boolean~**",
-    "eng": "the value of the expression in parentheses in the **~if~** operator<br />after being coerced to the **~boolean~** logical type",
-    "ua": "значення виразу в круглих дужках оператора **~if~**<br />після приведення до логічного типу **~boolean~**"
+    "ru": "значение выражения в круглых скобках оператора if<br />после приведения к логическому типу **~boolean~**",
+    "eng": "the value of the expression in parentheses in the ~if~ operator<br />after being coerced to the **~boolean~** logical type",
+    "ua": "значення виразу в круглих дужках оператора if<br />після приведення до логічного типу **~boolean~**"
   },
   "p17": {
     "ru": "выполняться будет",
@@ -95,9 +95,9 @@
     "ua": "виконуватиметься"
   },
   "p19": {
-    "ru": "^^Если в теле условного оператора **~if~** всего одна операция, фигурные скобки можно опустить:^^",
-    "eng": "^^If there is only one operation in the body of the **~if~** conditional operator, the curly brackets may be omitted:^^",
-    "ua": "^^Якщо в тілі умовного оператора **~if~** лише одна операція, фігурні дужки можна опустити:^^"
+    "ru": "^^Если в теле условного оператора if всего одна операция, фигурные скобки можно опустить:^^",
+    "eng": "^^If there is only one operation in the body of the ~if~ conditional operator, the curly brackets may be omitted:^^",
+    "ua": "^^Якщо в тілі умовного оператора if лише одна операція, фігурні дужки можна опустити:^^"
   },
   "p20": {
     "ru": "^^**%** - операция взятия остатка от деления^^",
@@ -150,9 +150,9 @@
     "ua": "Тут перший операнд тернарного оператора (умова) є логічним виразом: ~⟦f10⟧~."
   },
   "p33": {
-    "ru": "Переменная **~source~** либо равна ~'fruit'~, либо нет. Если переменная **~source~** является строкой и имеет значение ~'fruit'~, то это условие примет значение ~⟦f1⟧~, и переменной **~⟦f11⟧~** будет присвоено значение 'apple'",
+    "ru": "Переменная **~source~** либо равна ~'fruit'~, либо нет. Если переменная **~source~** является строкой и имеет значение ~'fruit'~, то это условие примет значение ⟦f1⟧, и переменной **~⟦f11⟧~** будет присвоено значение 'apple'",
     "eng": "The variable **~source~** is either equal to ~'fruit'~ or it is not. If the variable **~source~** is a string and has the value ~'fruit'~, then this condition will evaluate to ~⟦f1⟧~, and the variable **~⟦f11⟧~** will be assigned the value 'apple'.",
-    "ua": "Змінна **~source~** або дорівнює ~'fruit'~, або ні. Якщо змінна **~source~** є рядком і має значення ~'fruit'~, то ця умова прийме значення ~⟦f1⟧~, і змінній **~⟦f11⟧~** буде присвоєно значення 'apple'."
+    "ua": "Змінна **~source~** або дорівнює ~'fruit'~, або ні. Якщо змінна **~source~** є рядком і має значення ~'fruit'~, то ця умова прийме значення ⟦f1⟧, і змінній **~⟦f11⟧~** буде присвоєно значення 'apple'."
   },
   "p34": {
     "ru": "В противном случае переменной **~⟦f11⟧~** будет присвоено значение 'mashroom'.",
@@ -170,9 +170,9 @@
     "ua": "Помилка"
   },
   "p35": {
-    "ru": "Если Boolean(expresion) имеет значение ~⟦f1⟧~, то значением переменной **~⟦f12⟧~** будет строка",
+    "ru": "Если Boolean(expresion) имеет значение ⟦f1⟧, то значением переменной **~⟦f12⟧~** будет строка",
     "eng": "If ~Boolean(expression)~ evaluates to ~⟦f1⟧~, then the value of the variable **~⟦f12⟧~** will be the string",
-    "ua": "Якщо ~Boolean(expresion)~ має значення ~⟦f1⟧~, то значенням змінної **~⟦f12⟧~** буде рядок"
+    "ua": "Якщо ~Boolean(expresion)~ має значення ⟦f1⟧, то значенням змінної **~⟦f12⟧~** буде рядок"
   },
   "p36": {
     "ru": "В противном случае значением переменной **~⟦f12⟧~** будет строка",
@@ -190,9 +190,9 @@
     "ua": "а в цьому випадку **~⟦f12⟧~** отримає значення"
   },
   "p39": {
-    "ru": "В этом примере мы использовали встроенную библиотеку [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), а точнее - константу ~Math.PI~ (это 180° в радианах), функции ~Math.sin~ (синус угла) и ~Math.cos~ (косинус угла).",
-    "eng": "In this example, we used the built-in library [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), or more specifically, the constant ~Math.PI~ (which is 180° in radians), the functions ~Math.sin~ (sine of an angle) and ~Math.cos~ (cosine of an angle).",
-    "ua": "У цьому прикладі ми використали вбудовану бібліотеку [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), а точніше — константу ~Math.PI~ (це 180° у радіанах), функції ~Math.sin~ (синус кута) та ~Math.cos~ (косинус кута)."
+    "ru": "В этом примере мы использовали встроенную библиотеку [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), а точнее - константу Math.PI (это 180° в радианах), функции Math.sin (синус угла) и Math.cos (косинус угла).",
+    "eng": "In this example, we used the built-in library [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), or more specifically, the constant Math.PI (which is 180° in radians), the functions Math.sin (sine of an angle) and Math.cos (cosine of an angle).",
+    "ua": "У цьому прикладі ми використали вбудовану бібліотеку [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), а точніше — константу Math.PI (це 180° у радіанах), функції Math.sin (синус кута) та Math.cos (косинус кута)."
   },
   "p40": {
     "ru": "Если",

@@ -20,9 +20,9 @@
     "ua": "Стек — сцена"
   },
   "stage_1": {
-    "ru": "**Стек вызовов — это сцена.** Функция может сыграть свою роль, только выйдя на сцену: чтобы работать, нужно попасть в стек. Вызвали функцию — она выходит на сцену. Сыграла роль и вернула ответ через {=white.return} — уходит. Всё, что она брала с собой на сцену, её аргументы и переменные, уходит вместе с ней.",
-    "eng": "**The call stack is a stage.** A function can play its part only once it is on stage: to work, you have to get onto the stack. A function is called — it steps onto the stage. It has played its part and handed back the answer with {=white.return} — it leaves. Everything it took on stage with it, its arguments and variables, leaves with it.",
-    "ua": "**Стек викликів — це сцена.** Функція може зіграти свою роль, лише вийшовши на сцену: щоб працювати, треба потрапити в стек. Викликали функцію — вона виходить на сцену. Зіграла роль і повернула відповідь через {=white.return} — іде. Усе, що вона брала з собою на сцену, її аргументи й змінні, іде разом із нею."
+    "ru": "**Стек вызовов — это сцена.** Функция может сыграть свою роль, только выйдя на сцену: чтобы работать, нужно попасть в стек. Вызвали функцию — она выходит на сцену. Сыграла роль и вернула ответ через return — уходит. Всё, что она брала с собой на сцену, её аргументы и переменные, уходит вместе с ней.",
+    "eng": "**The call stack is a stage.** A function can play its part only once it is on stage: to work, you have to get onto the stack. A function is called — it steps onto the stage. It has played its part and handed back the answer with ~return~ — it leaves. Everything it took on stage with it, its arguments and variables, leaves with it.",
+    "ua": "**Стек викликів — це сцена.** Функція може зіграти свою роль, лише вийшовши на сцену: щоб працювати, треба потрапити в стек. Викликали функцію — вона виходить на сцену. Зіграла роль і повернула відповідь через return — іде. Усе, що вона брала з собою на сцену, її аргументи й змінні, іде разом із нею."
   },
   "stage_2": {
     "ru": "Если во время своей роли функция вызывает другую, та выходит на сцену, а первая замирает и ждёт, пока новая доиграет. Уходит со сцены всегда тот, кто вышел последним. Посмотрим, как это выглядит:",
@@ -45,9 +45,9 @@
     "ua": "У рядку **~var line = greet(name)~** вона викликає **~greet~**. Тепер на сцені і **~greet~**, а **~welcome~** завмирає і чекає на відповідь."
   },
   "stage_s3": {
-    "ru": "**~greet~** собирает строку, отдаёт **~'Hi, Ann!'~** через {=white.return} и уходит со сцены: она вышла последней — уходит первой.",
-    "eng": "**~greet~** builds the string, hands back **~'Hi, Ann!'~** with {=white.return} and leaves the stage: it came on last, so it leaves first.",
-    "ua": "**~greet~** складає рядок, віддає **~'Hi, Ann!'~** через {=white.return} і йде зі сцени: вона вийшла останньою — іде першою."
+    "ru": "**~greet~** собирает строку, отдаёт **~'Hi, Ann!'~** через return и уходит со сцены: она вышла последней — уходит первой.",
+    "eng": "**~greet~** builds the string, hands back **~'Hi, Ann!'~** with ~return~ and leaves the stage: it came on last, so it leaves first.",
+    "ua": "**~greet~** складає рядок, віддає **~'Hi, Ann!'~** через return і йде зі сцени: вона вийшла останньою — іде першою."
   },
   "stage_s4": {
     "ru": "**~welcome~** оживает: кладёт ответ в **~line~**, дописывает **~' Come in.'~**, отдаёт готовую строку и тоже уходит. Сцена пуста.",
@@ -65,9 +65,9 @@
     "ua": "Функція **~echo~** помилково викликає саму себе. Та — знову себе, і так без кінця. Кожна нова **~echo~** виходить на сцену, а піти не може жодна: жодна не дограла, усі чекають на відповідь від наступної."
   },
   "over_2": {
-    "ru": "Сцена переполняется, и движок останавливает спектакль: {=white.RangeError} с сообщением **~Maximum call stack size exceeded~** — «превышен максимальный размер стека вызовов». Функции, которые вызывают сами себя, бывают очень полезны — о них урок [Рекурсия](page/recursion). Но у такой функции обязательно должен быть момент, когда она перестаёт себя вызывать.",
-    "eng": "The stage overflows, and the engine stops the show: {=white.RangeError} with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.",
-    "ua": "Сцена переповнюється, і рушій зупиняє виставу: {=white.RangeError} із повідомленням **~Maximum call stack size exceeded~** — «перевищено максимальний розмір стека викликів». Функції, які викликають самі себе, бувають дуже корисні — про них урок [Рекурсія](page/recursion). Але в такої функції обов’язково має бути момент, коли вона перестає себе викликати."
+    "ru": "Сцена переполняется, и движок останавливает спектакль: RangeError с сообщением **~Maximum call stack size exceeded~** — «превышен максимальный размер стека вызовов». Функции, которые вызывают сами себя, бывают очень полезны — о них урок [Рекурсия](page/recursion). Но у такой функции обязательно должен быть момент, когда она перестаёт себя вызывать.",
+    "eng": "The stage overflows, and the engine stops the show: RangeError with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.",
+    "ua": "Сцена переповнюється, і рушій зупиняє виставу: RangeError із повідомленням **~Maximum call stack size exceeded~** — «перевищено максимальний розмір стека викликів». Функції, які викликають самі себе, бувають дуже корисні — про них урок [Рекурсія](page/recursion). Але в такої функції обов’язково має бути момент, коли вона перестає себе викликати."
   },
   "g_heap": {
     "ru": "Куча",
@@ -80,9 +80,9 @@
     "ua": "**Купа — це місце, де живуть об’єкти:** масиви, об’єкти, функції. Об’єкти великі, і скільки місця їм знадобиться, заздалегідь не знає ніхто, тому на сцену їх не виносять. У змінній лежить не сам об’єкт, а **посилання** на нього."
   },
   "heap_2": {
-    "ru": "В куче живут и все **глобальные переменные** — любого типа: числа, строки, {=white.undefined}, {=white.null}. Движок хранит их в глобальном объекте, а он и сам объект.",
-    "eng": "All **global variables** live in the heap too — of any type: numbers, strings, {=white.undefined}, {=white.null}. The engine keeps them in the global object, and that is an object itself.",
-    "ua": "У купі живуть і всі **глобальні змінні** — будь-якого типу: числа, рядки, {=white.undefined}, {=white.null}. Рушій зберігає їх у глобальному об’єкті, а він і сам об’єкт."
+    "ru": "В куче живут и все **глобальные переменные** — любого типа: числа, строки, undefined, null. Движок хранит их в глобальном объекте, а он и сам объект.",
+    "eng": "All **global variables** live in the heap too — of any type: numbers, strings, undefined, null. The engine keeps them in the global object, and that is an object itself.",
+    "ua": "У купі живуть і всі **глобальні змінні** — будь-якого типу: числа, рядки, undefined, null. Рушій зберігає їх у глобальному об’єкті, а він і сам об’єкт."
   },
   "heap_3": {
     "ru": "А **локальные переменные** — те, что объявлены внутри функции, — живут на сцене. Функция вышла — они появились, функция ушла — исчезли вместе с ней.",
@@ -115,9 +115,9 @@
     "ua": "А об’єкт не копіюється — копіюється посилання. **~group~** і **~sameGroup~** ведуть до одного й того самого масиву в купі: змінили через одну — видно через іншу."
   },
   "ref_4": {
-    "ru": "Поэтому и сравнение работает иначе. У объектов оператор **~===~** сравнивает не содержимое, а ссылки: ведут ли они к одному и тому же объекту. **~group~** и **~sameGroup~** ведут к одному массиву — {=white.true}. А два одинаковых **~[1, 2]~** — это два разных объекта в разных местах кучи, и ответ — {=white.false}.",
-    "eng": "That is why comparison works differently too. For objects the **~===~** operator compares not the contents but the references: do they lead to one and the same object? **~group~** and **~sameGroup~** lead to one array — {=white.true}. But two identical **~[1, 2]~** are two different objects in different places of the heap, and the answer is {=white.false}.",
-    "ua": "Тому й порівняння працює інакше. В об’єктів оператор **~===~** порівнює не вміст, а посилання: чи ведуть вони до одного й того самого об’єкта. **~group~** і **~sameGroup~** ведуть до одного масиву — {=white.true}. А два однакові **~[1, 2]~** — це два різні об’єкти в різних місцях купи, і відповідь — {=white.false}."
+    "ru": "Поэтому и сравнение работает иначе. У объектов оператор **~===~** сравнивает не содержимое, а ссылки: ведут ли они к одному и тому же объекту. **~group~** и **~sameGroup~** ведут к одному массиву — true. А два одинаковых **~[1, 2]~** — это два разных объекта в разных местах кучи, и ответ — false.",
+    "eng": "That is why comparison works differently too. For objects the **~===~** operator compares not the contents but the references: do they lead to one and the same object? **~group~** and **~sameGroup~** lead to one array — ~true~. But two identical **~[1, 2]~** are two different objects in different places of the heap, and the answer is ~false~.",
+    "ua": "Тому й порівняння працює інакше. В об’єктів оператор **~===~** порівнює не вміст, а посилання: чи ведуть вони до одного й того самого об’єкта. **~group~** і **~sameGroup~** ведуть до одного масиву — true. А два однакові **~[1, 2]~** — це два різні об’єкти в різних місцях купи, і відповідь — false."
   },
   "ref_5": {
     "ru": "Функция получает в параметр копию того, что мы ей передали. Передали число — получила копию числа: меняй сколько угодно, **~count~** так и останется 5. Передали массив — получила копию ссылки, а копия ссылки ведёт к тому же самому массиву. Поэтому **~addStudent~** меняет наш **~group~**.",
@@ -165,9 +165,9 @@
     "ua": "Переповнення стека"
   },
   "sh_2_v": {
-    "ru": "функция без конца вызывает себя — {=white.RangeError}",
-    "eng": "a function calls itself without end — {=white.RangeError}",
-    "ua": "функція без кінця викликає себе — {=white.RangeError}"
+    "ru": "функция без конца вызывает себя — RangeError",
+    "eng": "a function calls itself without end — RangeError",
+    "ua": "функція без кінця викликає себе — RangeError"
   },
   "sh_3_k": {
     "ru": "Куча",

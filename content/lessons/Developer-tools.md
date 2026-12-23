@@ -41,9 +41,9 @@ _______________________________________________________________
 
 {{p12}}
 
-• **SyntaxError**
-• **ReferenceError**
-• **TypeError**
+• SyntaxError
+• ReferenceError
+• TypeError
 
 {{p13}}
 

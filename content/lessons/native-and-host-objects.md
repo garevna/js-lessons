@@ -11,22 +11,22 @@ _____________________________________________
 ^^^[{{p5}}]
 
 **{{common.objects}}**
-     ^^Math^^
+     Math
      ^^JSON^^
 {{p6}}
-     ^^Array^^
-     ^^Boolean^^
-     ^^Number^^
-     ^^String^^
-     ^^Function^^
-     ^^Object^^
-     ^^Date^^
-     ^^Error^^
-     ^^Map^^
-     ^^Set^^
+     ~Array~
+     ~Boolean~
+     ~Number~
+     ~String~
+     ~Function~
+     ~Object~
+     ~Date~
+     ~Error~
+     ~Map~
+     ~Set~
      ^^FormData^^
-     ^^Promise^^
-     ^^Proxy^^
+     ~Promise~
+     ~Proxy~
      ^^RegExp^^
      ...
 ^^^
@@ -46,11 +46,11 @@ var obj = {
 
 ^^^[{{p10}}]
 **{{common.objects}}**
-     ^^window^^
-     ^^document^^
+     ~window~
+     ~document~
      ^^history^^
      ^^location^^
-     ^^console^^
+     ~console~
      ...
 {{p11}}
      ^^Event^^

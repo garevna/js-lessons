@@ -65,9 +65,9 @@
     "ua": "Знайшли — кладемо в **~res~** новий об’єкт: **~{ author: user.name, text: comment.text }~**. Метод **~push~** ви пам’ятаєте з уроку [Методи масивів](Array-methods)."
   },
   "plan_s6": {
-    "ru": "Карточки кончились — цикл заканчивается, и {=white.return} отдаёт **~res~**.",
-    "eng": "The cards have run out — the loop ends, and {=white.return} hands back **~res~**.",
-    "ua": "Картки скінчилися — цикл закінчується, і {=white.return} віддає **~res~**."
+    "ru": "Карточки кончились — цикл заканчивается, и return отдаёт **~res~**.",
+    "eng": "The cards have run out — the loop ends, and ~return~ hands back **~res~**.",
+    "ua": "Картки скінчилися — цикл закінчується, і return віддає **~res~**."
   },
   "plan_2": {
     "ru": "^^Сравниваем через **~===~**. Один знак **~=~** не спрашивает, а кладёт значение в коробку — и «нашими» окажутся все комментарии. Проверьте себя во втором тесте.^^",
@@ -115,14 +115,14 @@
     "ua": "У секції **~Watch~** натисніть **~+~** і додайте три вирази: **~comment.postId~**, **~comment.author~** і **~res.length~**."
   },
   "step_7": {
-    "ru": "Запустите сниппет (**~Ctrl + Enter~**). Движок замрёт **перед** строкой с {=white.if}. Нажимайте **~F8~**: движок доходит до следующего комментария и снова останавливается. Следите, как меняется **~comment.postId~** и когда растёт **~res.length~**.",
-    "eng": "Run the snippet (**~Ctrl + Enter~**). The engine freezes **before** the line with {=white.if}. Keep pressing **~F8~**: the engine reaches the next comment and stops again. Watch how **~comment.postId~** changes and when **~res.length~** grows.",
-    "ua": "Запустіть сніпет (**~Ctrl + Enter~**). Рушій завмре **перед** рядком з {=white.if}. Натискайте **~F8~**: рушій доходить до наступного коментаря і знову зупиняється. Стежте, як змінюється **~comment.postId~** і коли зростає **~res.length~**."
+    "ru": "Запустите сниппет (**~Ctrl + Enter~**). Движок замрёт **перед** строкой с if. Нажимайте **~F8~**: движок доходит до следующего комментария и снова останавливается. Следите, как меняется **~comment.postId~** и когда растёт **~res.length~**.",
+    "eng": "Run the snippet (**~Ctrl + Enter~**). The engine freezes **before** the line with ~if~. Keep pressing **~F8~**: the engine reaches the next comment and stops again. Watch how **~comment.postId~** changes and when **~res.length~** grows.",
+    "ua": "Запустіть сніпет (**~Ctrl + Enter~**). Рушій завмре **перед** рядком з if. Натискайте **~F8~**: рушій доходить до наступного коментаря і знову зупиняється. Стежте, як змінюється **~comment.postId~** і коли зростає **~res.length~**."
   },
   "step_8": {
-    "ru": "Хотите видеть каждую строку — нажимайте **~F10~**: движок выполнит одну строку и остановится на следующей. Так видно, на каком комментарии он заходит внутрь {=white.if}, а на каком сразу берёт следующий.",
-    "eng": "To see every line, press **~F10~**: the engine runs one line and stops at the next. That way you see on which comment it goes inside the {=white.if}, and on which it takes the next one straight away.",
-    "ua": "Хочете бачити кожен рядок — натискайте **~F10~**: рушій виконає один рядок і зупиниться на наступному. Так видно, на якому коментарі він заходить усередину {=white.if}, а на якому одразу бере наступний."
+    "ru": "Хотите видеть каждую строку — нажимайте **~F10~**: движок выполнит одну строку и остановится на следующей. Так видно, на каком комментарии он заходит внутрь if, а на каком сразу берёт следующий.",
+    "eng": "To see every line, press **~F10~**: the engine runs one line and stops at the next. That way you see on which comment it goes inside the ~if~, and on which it takes the next one straight away.",
+    "ua": "Хочете бачити кожен рядок — натискайте **~F10~**: рушій виконає один рядок і зупиниться на наступному. Так видно, на якому коментарі він заходить усередину if, а на якому одразу бере наступний."
   },
   "step_9": {
     "ru": "Когда комментарии кончатся, консоль покажет **~(2) [{…}, {…}]~**. Раскройте массив — там Georg и Stephan.",

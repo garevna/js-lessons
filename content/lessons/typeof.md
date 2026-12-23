@@ -85,8 +85,8 @@ typeof typeof boolean
 • ~bigint~
 • ~boolean~
 • ~object~
-• {=white.undefined}
-• {=white.function}
+• undefined
+• ~function~
 • ~symbol~
 
 {{p24}}

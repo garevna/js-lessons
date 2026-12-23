@@ -43,7 +43,7 @@ ___
 
 {{p6}}
 
-◘◘![ico-25 cap] **var**◘◘
+◘◘![ico-25 cap] var◘◘
 
 ~~~js
 const funcs = []
@@ -64,7 +64,7 @@ omega
 omega
 ~~~
 
-◘◘![ico-25 cap] **let**◘◘
+◘◘![ico-25 cap] ~let~◘◘
 
 ~~~js
 const funcs = []

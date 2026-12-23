@@ -80,9 +80,9 @@
     "ua": "Як у рядків: шукають елемент і повертають його індекс, а не знайшли — **~-1~**. **~lastIndexOf~** шукає з кінця. Порівнюють строго, як **~===~**: рядок **~'10'~** — це не число **~10~**."
   },
   "includes_1": {
-    "ru": "Ответ «есть или нет» без возни с **~-1~**. Сравнивает почти как **~===~**, с одним исключением: {=white.NaN} он находит, а **~indexOf~** — нет (ведь **~NaN === NaN~** — это {=white.false}, помните?).",
-    "eng": "An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds {=white.NaN}, and **~indexOf~** doesn’t (because **~NaN === NaN~** is {=white.false}, remember?).",
-    "ua": "Відповідь «є чи немає» без мороки з **~-1~**. Порівнює майже як **~===~**, з одним винятком: {=white.NaN} він знаходить, а **~indexOf~** — ні (адже **~NaN === NaN~** — це {=white.false}, пам’ятаєте?)."
+    "ru": "Ответ «есть или нет» без возни с **~-1~**. Сравнивает почти как **~===~**, с одним исключением: NaN он находит, а **~indexOf~** — нет (ведь **~NaN === NaN~** — это false, помните?).",
+    "eng": "An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds NaN, and **~indexOf~** doesn’t (because **~NaN === NaN~** is ~false~, remember?).",
+    "ua": "Відповідь «є чи немає» без мороки з **~-1~**. Порівнює майже як **~===~**, з одним винятком: NaN він знаходить, а **~indexOf~** — ні (адже **~NaN === NaN~** — це false, пам’ятаєте?)."
   },
   "includes_2": {
     "ru": "![ico-20 warn] Если элементы массива — объекты или массивы, **~includes~** и **~indexOf~** сравнивают не содержимое, а ссылки. Два одинаковых на вид массива — это два разных массива в памяти, поэтому «такой же» не найдётся. Найдётся только тот самый, на который у вас есть ссылка.",
@@ -90,9 +90,9 @@
     "ua": "![ico-20 warn] Якщо елементи масиву — об’єкти чи масиви, **~includes~** і **~indexOf~** порівнюють не вміст, а посилання. Два однакові на вигляд масиви — це два різні масиви в пам’яті, тому «такий самий» не знайдеться. Знайдеться лише той самий, на який у вас є посилання."
   },
   "at_1": {
-    "ru": "Как у строк: принимает отрицательные индексы, и **~at(-1)~** — это последний элемент, без всяких **~arr[arr.length - 1]~**. А квадратные скобки с **~-1~** вернут {=white.undefined}: для них **~-1~** — просто имя свойства, которого нет.",
-    "eng": "Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give {=white.undefined}: to them, **~-1~** is just the name of a property that doesn’t exist.",
-    "ua": "Як у рядків: приймає від’ємні індекси, і **~at(-1)~** — це останній елемент, без жодних **~arr[arr.length - 1]~**. А квадратні дужки з **~-1~** повернуть {=white.undefined}: для них **~-1~** — просто ім’я властивості, якої немає."
+    "ru": "Как у строк: принимает отрицательные индексы, и **~at(-1)~** — это последний элемент, без всяких **~arr[arr.length - 1]~**. А квадратные скобки с **~-1~** вернут undefined: для них **~-1~** — просто имя свойства, которого нет.",
+    "eng": "Just like with strings: it takes negative indexes, and **~at(-1)~** is the last element, no **~arr[arr.length - 1]~** needed. Square brackets with **~-1~** give undefined: to them, **~-1~** is just the name of a property that doesn’t exist.",
+    "ua": "Як у рядків: приймає від’ємні індекси, і **~at(-1)~** — це останній елемент, без жодних **~arr[arr.length - 1]~**. А квадратні дужки з **~-1~** повернуть undefined: для них **~-1~** — просто ім’я властивості, якої немає."
   },
   "g_join": {
     "ru": "Склеить и разгладить",
@@ -110,9 +110,9 @@
     "ua": "Склеює елементи масиву в один рядок через роздільник (за замовчуванням — кома). Це близнюк рядкового **~split~**: **~split~** ріже рядок у масив, **~join~** склеює назад."
   },
   "flat_1": {
-    "ru": "Разглаживает вложенные массивы. По умолчанию — на один уровень, глубину можно передать аргументом, а **~Infinity~** разгладит всё, как утюг на максимуме.",
-    "eng": "It flattens nested arrays. One level by default; you can pass the depth as an argument, and **~Infinity~** flattens everything, like an iron on full power.",
-    "ua": "Розгладжує вкладені масиви. За замовчуванням — на один рівень, глибину можна передати аргументом, а **~Infinity~** розгладить усе, як праска на максимумі."
+    "ru": "Разглаживает вложенные массивы. По умолчанию — на один уровень, глубину можно передать аргументом, а Infinity разгладит всё, как утюг на максимуме.",
+    "eng": "It flattens nested arrays. One level by default; you can pass the depth as an argument, and Infinity flattens everything, like an iron on full power.",
+    "ua": "Розгладжує вкладені масиви. За замовчуванням — на один рівень, глибину можна передати аргументом, а Infinity розгладить усе, як праска на максимумі."
   },
   "g_change": {
     "ru": "Перевернуть и заполнить",
@@ -140,9 +140,9 @@
     "ua": "Мутуючі методи зручні рівно до моменту, коли з’ясовується, що цей самий масив потрібен комусь іще у вихідному вигляді. Тому в них з’явилися «ввічливі» двійники: **~toReversed~** і **~toSpliced~** роблять те саме, що **~reverse~** і **~splice~**, але повертають новий масив, а **~with(index, value)~** — це **~arr[index] = value~**, тільки в копії."
   },
   "isArray_1": {
-    "ru": "Это метод не массива, а самого конструктора **~Array~**. Нужен он потому, что {=white.typeof} на вопрос о массиве честно отвечает **~'object'~** — и толку от такого ответа немного.",
-    "eng": "This is a method of the **~Array~** constructor itself, not of an array. You need it because {=white.typeof}, asked about an array, honestly answers **~'object'~** — which doesn’t help much.",
-    "ua": "Це метод не масиву, а самого конструктора **~Array~**. Потрібен він тому, що {=white.typeof} на питання про масив чесно відповідає **~'object'~** — і користі з такої відповіді небагато."
+    "ru": "Это метод не массива, а самого конструктора Array. Нужен он потому, что typeof на вопрос о массиве честно отвечает **~'object'~** — и толку от такого ответа немного.",
+    "eng": "This is a method of the ~Array~ constructor itself, not of an array. You need it because typeof, asked about an array, honestly answers **~'object'~** — which doesn’t help much.",
+    "ua": "Це метод не масиву, а самого конструктора Array. Потрібен він тому, що typeof на питання про масив чесно відповідає **~'object'~** — і користі з такої відповіді небагато."
   },
   "sheet": {
     "ru": "Шпаргалка",

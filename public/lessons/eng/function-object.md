@@ -461,7 +461,7 @@ var flat = {
 
 How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, the property **~emergency~** in the object, sees a function in it and calls it. **~flat~** stands before the dot — so in this call ~_this_~ is **~flat~**. And when the engine gets to **~this.address~**, it takes the address from **~flat~**.
 
-^^Without ~_this_~, the ambulance would know everything about medicine and nothing about where to go.^^
+^^Without _this_, the ambulance would know everything about medicine and nothing about where to go.^^
 
 One ambulance goes to different addresses, and one function can work on different objects. ~_this_~ is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
 
@@ -903,7 +903,7 @@ Here is how the engine read **~snack()~**:
 •••• none
 
 1. Step 1: the engine puts together the context of _snack_, finds **_var fruit_** in the body and puts out an empty box _fruit_.
-2. Line 2: prints the value of the variable _fruit_ to the console, followed by the text **'Before assignment:'**: the engine looks for _fruit_ — the box is there, but empty. It prints **_undefined_**.
+2. Line 2: prints the value of the variable _fruit_ to the console, followed by the text **'Before assignment:'**: the engine looks for _fruit_ — the box is there, but empty. It prints _undefined_.
 3. Line 3, **_fruit = 'apple'_**: at step 2 all that is left of the **_var_** is the assignment. The engine puts **'apple'** into the box.
 4. Line 4: now the box holds **apple**, and that is what **_console.log('After assignment: ', fruit)_** prints.
 ••••

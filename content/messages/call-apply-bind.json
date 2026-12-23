@@ -10,9 +10,9 @@
     "ua": "Конструктор Function"
   },
   "p3": {
-    "ru": "Функции можно создавать путем явного вызова конструктора **Function** с ключевым словом **_~⟦f0⟧~_**",
-    "eng": "Functions can be created by explicitly calling the **Function** constructor with the keyword **_~⟦f0⟧~_**",
-    "ua": "Функції можна створювати шляхом явного виклику конструктора **Function** із ключовим словом **_~⟦f0⟧~_**"
+    "ru": "Функции можно создавать путем явного вызова конструктора Function с ключевым словом ⟦f0⟧",
+    "eng": "Functions can be created by explicitly calling the ~Function~ constructor with the keyword ~⟦f0⟧~",
+    "ua": "Функції можна створювати шляхом явного виклику конструктора Function із ключовим словом ⟦f0⟧"
   },
   "p4": {
     "ru": "![ico-20 warn] Однако следует помнить, что созданные таким образом функции будут анонимными",
@@ -30,9 +30,9 @@
     "ua": "^^потім — глобальний об’єкт ~⟦f1⟧~^^"
   },
   "p7": {
-    "ru": "^^затем - объект ~⟦f2⟧~ функции, содержащий 5, 8, 11, ~⟦f3⟧~^^",
+    "ru": "^^затем - объект ⟦f2⟧ функции, содержащий 5, 8, 11, ~⟦f3⟧~^^",
     "eng": "^^followed by the ~⟦f2⟧~ function object, containing 5, 8, 11, ~⟦f3⟧~^^",
-    "ua": "^^потім — об’єкт ~⟦f2⟧~ функції, що містить 5, 8, 11, ~⟦f3⟧~^^"
+    "ua": "^^потім — об’єкт ⟦f2⟧ функції, що містить 5, 8, 11, ~⟦f3⟧~^^"
   },
   "p8": {
     "ru": "Наследование",
@@ -40,9 +40,9 @@
     "ua": "Спадкування"
   },
   "p9": {
-    "ru": "Итак, любая функция в JS является _экземпляром_ класса **Function**",
-    "eng": "So, every function in JS is an _instance_ of the **Function** class",
-    "ua": "Отже, будь-яка функція в JS є _екземпляром_ класу **Function**"
+    "ru": "Итак, любая функция в JS является _экземпляром_ класса Function",
+    "eng": "So, every function in JS is an _instance_ of the ~Function~ class",
+    "ua": "Отже, будь-яка функція в JS є _екземпляром_ класу Function"
   },
   "p10": {
     "ru": "Отсюда следует:",
@@ -55,19 +55,19 @@
     "ua": "![ico-20 pin] будь-яка функція є об’єктом"
   },
   "p12": {
-    "ru": "![ico-20 pin] все функции наследуют свойства и методы объекта {=white.prototype} конструктора **Function**",
-    "eng": "![ico-20 pin] all functions inherit properties and methods from the {=white.prototype} object of the **Function** constructor",
-    "ua": "![ico-20 pin] усі функції успадковують властивості та методи об’єкта {=white.prototype} конструктора **Function**"
+    "ru": "![ico-20 pin] все функции наследуют свойства и методы объекта prototype конструктора Function",
+    "eng": "![ico-20 pin] all functions inherit properties and methods from the ~prototype~ object of the ~Function~ constructor",
+    "ua": "![ico-20 pin] усі функції успадковують властивості та методи об’єкта prototype конструктора Function"
   },
   "p13": {
-    "ru": "![ico-20 warn] Свойство **~⟦f4⟧~** любой функции является ссылкой на свойство {=white.prototype} конструктора **Function**",
-    "eng": "![ico-20 warn] The **~⟦f4⟧~** property of any function is a reference to the {=white.prototype} property of the **Function** constructor",
-    "ua": "![ico-20 warn] Властивість **~⟦f4⟧~** будь-якої функції є посиланням на властивість {=white.prototype} конструктора **Function**"
+    "ru": "![ico-20 warn] Свойство **~⟦f4⟧~** любой функции является ссылкой на свойство prototype конструктора Function",
+    "eng": "![ico-20 warn] The **~⟦f4⟧~** property of any function is a reference to the ~prototype~ property of the ~Function~ constructor",
+    "ua": "![ico-20 warn] Властивість **~⟦f4⟧~** будь-якої функції є посиланням на властивість prototype конструктора Function"
   },
   "p14": {
-    "ru": "![ico-20 pin] Поскольку конструктор **Function** также является функцией, его свойство **~⟦f5⟧~** тоже является ссылкой на собственное свойство **~⟦f6⟧~**",
-    "eng": "![ico-20 pin] Since the **Function** constructor is also a function, its **~⟦f5⟧~** property is likewise a reference to its own **~⟦f6⟧~** property",
-    "ua": "![ico-20 pin] Оскільки конструктор **Function** також є функцією, його властивість **~⟦f5⟧~** теж є посиланням на власну властивість **~⟦f6⟧~**"
+    "ru": "![ico-20 pin] Поскольку конструктор Function также является функцией, его свойство **~⟦f5⟧~** тоже является ссылкой на собственное свойство ⟦f6⟧",
+    "eng": "![ico-20 pin] Since the ~Function~ constructor is also a function, its **~⟦f5⟧~** property is likewise a reference to its own ~⟦f6⟧~ property",
+    "ua": "![ico-20 pin] Оскільки конструктор Function також є функцією, його властивість **~⟦f5⟧~** теж є посиланням на власну властивість ⟦f6⟧"
   },
   "p15": {
     "ru": "Функция в JS:",
@@ -95,9 +95,9 @@
     "ua": "^^Усі функції, імена яких перелічені в масиві **_funcs_**, будуть викликані, і в консолі буде виведено^^"
   },
   "p20": {
-    "ru": "Как мы уже знаем, каждая функция в момент вызова получает ссылку на контекст вызова **_~⟦f7⟧~_**.<br><br>Если контекст не указан явно при вызове, то по умолчанию подразумевается глобальный объект (~⟦f1⟧~).",
-    "eng": "As we already know, at the moment of invocation, each function receives a reference to the call context **_~⟦f7⟧~_**.<br><br>If the context is not explicitly specified during the call, the global object (~⟦f1⟧~) is implied by default.",
-    "ua": "Як ми вже знаємо, кожна функція в момент виклику отримує посилання на контекст виклику **_~⟦f7⟧~_**.<br><br>Якщо контекст не вказано явно під час виклику, то за замовчуванням мається на увазі глобальний об’єкт (~⟦f1⟧~)."
+    "ru": "Как мы уже знаем, каждая функция в момент вызова получает ссылку на контекст вызова ⟦f7⟧.<br><br>Если контекст не указан явно при вызове, то по умолчанию подразумевается глобальный объект (~⟦f1⟧~).",
+    "eng": "As we already know, at the moment of invocation, each function receives a reference to the call context ~⟦f7⟧~.<br><br>If the context is not explicitly specified during the call, the global object (~⟦f1⟧~) is implied by default.",
+    "ua": "Як ми вже знаємо, кожна функція в момент виклику отримує посилання на контекст виклику ⟦f7⟧.<br><br>Якщо контекст не вказано явно під час виклику, то за замовчуванням мається на увазі глобальний об’єкт (~⟦f1⟧~)."
   },
   "p21": {
     "ru": "Явное указание контекста вызова происходит при обращении к методам какого-либо объекта:",
@@ -110,9 +110,9 @@
     "ua": "^^Тут перед ім’ям методу **_say()_** явним чином вказан контекст виклику **obj**,^^"
   },
   "p23": {
-    "ru": "^^поэтому _**~⟦f7⟧~**_ внутри метода **_say()_** является ссылкой на **obj**^^",
-    "eng": "^^Therefore, _**~⟦f7⟧~**_ inside the **_say()_** method is a reference to **obj**^^",
-    "ua": "^^тому _**~⟦f7⟧~**_ всередині методу **_say()_** є посиланням на **obj**^^"
+    "ru": "^^поэтому ⟦f7⟧ внутри метода **_say()_** является ссылкой на **obj**^^",
+    "eng": "^^Therefore, ~⟦f7⟧~ inside the **_say()_** method is a reference to **obj**^^",
+    "ua": "^^тому ⟦f7⟧ всередині методу **_say()_** є посиланням на **obj**^^"
   },
   "p24": {
     "ru": "Разберитесь самостоятельно с контекстом вызова метода ~⟦f8⟧~ функции ~⟦f8⟧~:",
@@ -125,9 +125,9 @@
     "ua": "Зміна контексту"
   },
   "p26": {
-    "ru": "Заглянув в свойство **_~⟦f6⟧~_** конструктора **Function** или в свойство **_~⟦f4⟧~_** экземпляра функции,",
-    "eng": "By looking at the **_~⟦f6⟧~_** property of the **Function** constructor or the **_~⟦f4⟧~_** property of a function instance",
-    "ua": "Заглянувши у властивість **_~⟦f6⟧~_** конструктора **Function** або у властивість **_~⟦f4⟧~_** екземпляра функції,"
+    "ru": "Заглянув в свойство ⟦f6⟧ конструктора Function или в свойство **_~⟦f4⟧~_** экземпляра функции,",
+    "eng": "By looking at the ~⟦f6⟧~ property of the ~Function~ constructor or the **_~⟦f4⟧~_** property of a function instance",
+    "ua": "Заглянувши у властивість ⟦f6⟧ конструктора Function або у властивість **_~⟦f4⟧~_** екземпляра функції,"
   },
   "p27": {
     "ru": "можно обнаружить три метода, которые наследуют все функции от своего создателя:",

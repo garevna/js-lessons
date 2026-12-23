@@ -1,8 +1,8 @@
 {
   "p1": {
-    "ru": "Оператор  **switch** предназначен для ветвления кода на несколько веток в зависимости от значения _выражения_, передаваемого ему в качестве операнда",
-    "eng": "The **switch** operator is used to branch code into several paths depending on the value of the _expression_ passed to it as an operand",
-    "ua": "Оператор **switch** призначений для розгалуження коду на кілька гілок залежно від значення _виразу_, що передається йому як операнд"
+    "ru": "Оператор  switch предназначен для ветвления кода на несколько веток в зависимости от значения _выражения_, передаваемого ему в качестве операнда",
+    "eng": "The ~switch~ operator is used to branch code into several paths depending on the value of the _expression_ passed to it as an operand",
+    "ua": "Оператор switch призначений для розгалуження коду на кілька гілок залежно від значення _виразу_, що передається йому як операнд"
   },
   "winter": {
     "ru": "Зима",
@@ -50,9 +50,9 @@
     "ua": "Як рушій виконує switch"
   },
   "howIntro": {
-    "ru": "Встретив **~switch~**, движок делает следующее:",
-    "eng": "When the engine meets **~switch~**, it does the following:",
-    "ua": "Зустрівши **~switch~**, рушій робить таке:"
+    "ru": "Встретив switch, движок делает следующее:",
+    "eng": "When the engine meets ~switch~, it does the following:",
+    "ua": "Зустрівши switch, рушій робить таке:"
   },
   "how1": {
     "ru": "1. Вычисляет значение _выражения_ в круглых скобках. Это происходит один раз.",
@@ -60,9 +60,9 @@
     "ua": "1. Обчислює значення _виразу_ в круглих дужках. Це відбувається один раз."
   },
   "how2": {
-    "ru": "2. Идёт по меткам **case** сверху вниз и сравнивает полученное значение со значением каждой метки — так же, как оператор **===**.",
-    "eng": "2. It goes down the **case** labels from top to bottom and compares that value with the value of each label, the same way the **===** operator does.",
-    "ua": "2. Іде мітками **case** згори вниз і порівнює отримане значення зі значенням кожної мітки — так само, як оператор **===**."
+    "ru": "2. Идёт по меткам case сверху вниз и сравнивает полученное значение со значением каждой метки — так же, как оператор **===**.",
+    "eng": "2. It goes down the ~case~ labels from top to bottom and compares that value with the value of each label, the same way the **===** operator does.",
+    "ua": "2. Іде мітками case згори вниз і порівнює отримане значення зі значенням кожної мітки — так само, як оператор **===**."
   },
   "how3": {
     "ru": "3. Найдя совпадение, перестаёт сравнивать и выполняет код от этой метки вниз, строка за строкой.",
@@ -70,14 +70,14 @@
     "ua": "3. Знайшовши збіг, перестає порівнювати й виконує код від цієї мітки вниз, рядок за рядком."
   },
   "how4": {
-    "ru": "4. Встретив **break**, выходит из **switch**.",
-    "eng": "4. Having met **break**, it leaves the **switch**.",
-    "ua": "4. Зустрівши **break**, виходить зі **switch**."
+    "ru": "4. Встретив break, выходит из switch.",
+    "eng": "4. Having met ~break~, it leaves the ~switch~.",
+    "ua": "4. Зустрівши break, виходить зі switch."
   },
   "how5": {
-    "ru": "5. Если не совпала ни одна метка, переходит к **default**. Если и его нет, движок просто выходит из **switch**.",
-    "eng": "5. If no label has matched, it goes to **default**. If there is no **default** either, the engine simply leaves the **switch**.",
-    "ua": "5. Якщо не збіглася жодна мітка, переходить до **default**. Якщо і його немає, рушій просто виходить зі **switch**."
+    "ru": "5. Если не совпала ни одна метка, переходит к **default**. Если и его нет, движок просто выходит из switch.",
+    "eng": "5. If no label has matched, it goes to **default**. If there is no **default** either, the engine simply leaves the ~switch~.",
+    "ua": "5. Якщо не збіглася жодна мітка, переходить до **default**. Якщо і його немає, рушій просто виходить зі switch."
   },
   "strict": {
     "ru": "![ico-25 warn] Сравнение строгое: движок не приводит типы. Для него строка **~'2'~** и число **~2~** — разные значения:",
@@ -90,9 +90,9 @@
     "ua": "Кілька міток поспіль"
   },
   "group": {
-    "ru": "Если для нескольких значений нужно сделать одно и то же, метки **~case~** ставят одну за другой:",
-    "eng": "When several values call for the same action, the **~case~** labels are put one after another:",
-    "ua": "Якщо для кількох значень потрібно зробити те саме, мітки **~case~** ставлять одну за одною:"
+    "ru": "Если для нескольких значений нужно сделать одно и то же, метки case ставят одну за другой:",
+    "eng": "When several values call for the same action, the ~case~ labels are put one after another:",
+    "ua": "Якщо для кількох значень потрібно зробити те саме, мітки case ставлять одну за одною:"
   },
   "groupNote": {
     "ru": "Совпала, например, метка **~case 12~**. Движок начинает выполнять код от неё вниз и доходит до присваивания. Метки **~case 1~** и **~case 2~**, которые стоят на пути, он уже не сравнивает.",
@@ -105,24 +105,24 @@
     "ua": "Навіщо потрібен break"
   },
   "break1": {
-    "ru": "Метка **~case~** показывает движку только место, с которого начать. Где закончить, говорит **~break~**. Если его нет, движок «проваливается» в код следующей ветки и выполняет его тоже.",
-    "eng": "A **~case~** label only shows the engine where to start. Where to stop is said by **~break~**. Without it the engine \"falls through\" into the code of the next branch and executes that as well.",
-    "ua": "Мітка **~case~** показує рушію лише місце, з якого почати. Де закінчити, каже **~break~**. Якщо його немає, рушій «провалюється» в код наступної гілки й виконує його теж."
+    "ru": "Метка case показывает движку только место, с которого начать. Где закончить, говорит break. Если его нет, движок «проваливается» в код следующей ветки и выполняет его тоже.",
+    "eng": "A ~case~ label only shows the engine where to start. Where to stop is said by ~break~. Without it the engine \"falls through\" into the code of the next branch and executes that as well.",
+    "ua": "Мітка case показує рушію лише місце, з якого почати. Де закінчити, каже break. Якщо його немає, рушій «провалюється» в код наступної гілки й виконує його теж."
   },
   "break2": {
-    "ru": "Чаще всего пропущенный **~break~** — это ошибка. Но иногда «проваливание» — именно то, что нужно. Вот программа кофейного автомата. Эспрессо — это кофе, латте — кофе с молоком, а капучино — кофе с молоком и пенкой:",
-    "eng": "Most often a missing **~break~** is a mistake. But sometimes falling through is exactly what is needed. Here is the program of a coffee machine. An espresso is coffee, a latte is coffee with milk, and a cappuccino is coffee with milk and foam:",
-    "ua": "Найчастіше пропущений **~break~** — це помилка. Але іноді «провалювання» — саме те, що потрібно. Ось програма кавового автомата. Еспресо — це кава, лате — кава з молоком, а капучино — кава з молоком і пінкою:"
+    "ru": "Чаще всего пропущенный break — это ошибка. Но иногда «проваливание» — именно то, что нужно. Вот программа кофейного автомата. Эспрессо — это кофе, латте — кофе с молоком, а капучино — кофе с молоком и пенкой:",
+    "eng": "Most often a missing ~break~ is a mistake. But sometimes falling through is exactly what is needed. Here is the program of a coffee machine. An espresso is coffee, a latte is coffee with milk, and a cappuccino is coffee with milk and foam:",
+    "ua": "Найчастіше пропущений break — це помилка. Але іноді «провалювання» — саме те, що потрібно. Ось програма кавового автомата. Еспресо — це кава, лате — кава з молоком, а капучино — кава з молоком і пінкою:"
   },
   "break3": {
-    "ru": "Автомат работает неправильно: вместо капучино наливает одну пенку. Запусти его, посмотри, как движок идёт по коду, и убери лишние **~break~**:",
-    "eng": "The machine works incorrectly: instead of a cappuccino it pours foam alone. Run it, watch how the engine goes through the code, and take out the needless **~break~**s:",
-    "ua": "Автомат працює неправильно: замість капучино наливає саму пінку. Запусти його, подивися, як рушій іде кодом, і прибери зайві **~break~**:"
+    "ru": "Автомат работает неправильно: вместо капучино наливает одну пенку. Запусти его, посмотри, как движок идёт по коду, и убери лишние break:",
+    "eng": "The machine works incorrectly: instead of a cappuccino it pours foam alone. Run it, watch how the engine goes through the code, and take out the needless ~break~s:",
+    "ua": "Автомат працює неправильно: замість капучино наливає саму пінку. Запусти його, подивися, як рушій іде кодом, і прибери зайві break:"
   },
   "break4": {
-    "ru": "![ico-25 warn] Если **~break~** пропущен намеренно, оставь на его месте комментарий. Иначе тот, кто будет читать код после тебя, решит, что это ошибка, и «починит» её.",
-    "eng": "![ico-25 warn] If a **~break~** is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and \"fix\" it.",
-    "ua": "![ico-25 warn] Якщо **~break~** пропущено навмисно, залиш на його місці коментар. Інакше той, хто читатиме код після тебе, вирішить, що це помилка, і «полагодить» її."
+    "ru": "![ico-25 warn] Если break пропущен намеренно, оставь на его месте комментарий. Иначе тот, кто будет читать код после тебя, решит, что это ошибка, и «починит» её.",
+    "eng": "![ico-25 warn] If a ~break~ is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and \"fix\" it.",
+    "ua": "![ico-25 warn] Якщо break пропущено навмисно, залиш на його місці коментар. Інакше той, хто читатиме код після тебе, вирішить, що це помилка, і «полагодить» її."
   },
   "test01Question": {
     "ru": "Что выведет консоль?",

@@ -415,7 +415,7 @@ const func = (resolve, reject) => Math.random() > 0.5 ? resolve('Success.') : re
 
 {{p71}}
 
-◘◘**^^Promise^^**◘◘
+◘◘~Promise~◘◘
 
 ~~~js
 new Promise(func)

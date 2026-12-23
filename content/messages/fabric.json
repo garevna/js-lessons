@@ -10,19 +10,19 @@
     "ua": "Просто скажи «new», і (майже) кожна функція поверне об’єкт."
   },
   "p3": {
-    "ru": "Ключевое слово {=white.new} перед вызовом функции превращает эту функцию в конструктор, и результатом такого вызова всегда будет объект, независимо от того, есть или нет в теле функции оператор ~⟦f0⟧~.",
-    "eng": "The keyword {=white.new} before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~⟦f0⟧~ statement.",
-    "ua": "Ключове слово {=white.new} перед викликом функції перетворює цю функцію на конструктор, і результатом такого виклику завжди буде об’єкт, незалежно від того, чи є в тілі функції оператор ~⟦f0⟧~."
+    "ru": "Ключевое слово new перед вызовом функции превращает эту функцию в конструктор, и результатом такого вызова всегда будет объект, независимо от того, есть или нет в теле функции оператор ⟦f0⟧.",
+    "eng": "The keyword ~new~ before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~⟦f0⟧~ statement.",
+    "ua": "Ключове слово new перед викликом функції перетворює цю функцію на конструктор, і результатом такого виклику завжди буде об’єкт, незалежно від того, чи є в тілі функції оператор ⟦f0⟧."
   },
   "p4": {
-    "ru": "Если она делает это без использования ключевого слова **_~⟦f1⟧~_**, то такая функция является **фабрикой**:",
-    "eng": "If it does this without using the keyword **_~⟦f1⟧~_**, then such a function is a **factory**:",
-    "ua": "Якщо вона робить це без використання ключового слова **_~⟦f1⟧~_**, то така функція є **фабрикою**:"
+    "ru": "Если она делает это без использования ключевого слова ⟦f1⟧, то такая функция является **фабрикой**:",
+    "eng": "If it does this without using the keyword ~⟦f1⟧~, then such a function is a **factory**:",
+    "ua": "Якщо вона робить це без використання ключового слова ⟦f1⟧, то така функція є **фабрикою**:"
   },
   "p5": {
-    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: как мы знаем из уроков «Модель наследования JS» и «Стрелочные функции», у неё нет внутреннего метода **[[Construct]]**, и вызов с **~⟦f1⟧~** бросит {=white.TypeError}.",
-    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~⟦f1⟧~** throws a {=white.TypeError}.",
-    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: як ми знаємо з уроків «Модель успадкування в JS» і «Стрілкові функції», у неї немає внутрішнього методу **[[Construct]]**, і виклик із **~⟦f1⟧~** кине {=white.TypeError}."
+    "ru": "В этом примере мы используем стрелочную функцию, а она не может быть конструктором вовсе: как мы знаем из уроков «Модель наследования JS» и «Стрелочные функции», у неё нет внутреннего метода [[Construct]], и вызов с ⟦f1⟧ бросит TypeError.",
+    "eng": "In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal [[Construct]] method, and calling it with ~⟦f1⟧~ throws a TypeError.",
+    "ua": "У цьому прикладі ми використовуємо стрілкову функцію, а вона не може бути конструктором узагалі: як ми знаємо з уроків «Модель успадкування в JS» і «Стрілкові функції», у неї немає внутрішнього методу [[Construct]], і виклик із ⟦f1⟧ кине TypeError."
   },
   "p6": {
     "ru": "Она является фабрикой, потому что возвращает объект.",
@@ -30,9 +30,9 @@
     "ua": "Вона є фабрикою, тому що повертає об’єкт."
   },
   "p7": {
-    "ru": "И этот объект не будет ничего знать о функции **~⟦f2⟧~**. Он будет экземпляром **~⟦f3⟧~**.",
-    "eng": "And this object will know nothing about the function **~⟦f2⟧~**. It will be an instance of **~⟦f3⟧~**.",
-    "ua": "І цей об’єкт нічого не знатиме про функцію **~⟦f2⟧~**. Він буде екземпляром **~⟦f3⟧~**."
+    "ru": "И этот объект не будет ничего знать о функции **~⟦f2⟧~**. Он будет экземпляром ⟦f3⟧.",
+    "eng": "And this object will know nothing about the function **~⟦f2⟧~**. It will be an instance of ~⟦f3⟧~.",
+    "ua": "І цей об’єкт нічого не знатиме про функцію **~⟦f2⟧~**. Він буде екземпляром ⟦f3⟧."
   },
   "p8": {
     "ru": "![ico-20 warn] Функция не может быть одновременно и фабрикой, и конструктором. А может не быть ни тем, ни другим: колбек или функция, которая что-то вычисляет, — просто функции. Фабрикой или конструктором её делает не объявление, а то, что она возвращает и как её вызывают.",
@@ -45,24 +45,24 @@
     "ua": "Доведемо першу частину."
   },
   "p10": {
-    "ru": "Необходимым, но недостаточным (![ico-20 warn]) условием того, чтобы функция стала фабрикой, является наличие оператора **~⟦f0⟧~**.",
-    "eng": "A necessary but insufficient (![ico-20 warn]) condition for a function to be a factory is the presence of the operator **~⟦f0⟧~**.",
-    "ua": "Необхідною, але недостатньою (![ico-20 warn]) умовою того, щоб функція стала фабрикою, є наявність оператора **~⟦f0⟧~**."
+    "ru": "Необходимым, но недостаточным (![ico-20 warn]) условием того, чтобы функция стала фабрикой, является наличие оператора ⟦f0⟧.",
+    "eng": "A necessary but insufficient (![ico-20 warn]) condition for a function to be a factory is the presence of the operator ~⟦f0⟧~.",
+    "ua": "Необхідною, але недостатньою (![ico-20 warn]) умовою того, щоб функція стала фабрикою, є наявність оператора ⟦f0⟧."
   },
   "p11": {
-    "ru": "В этом примере функция **~⟦f2⟧~** возвращает объект. Отлично, посмотрим, что она вернет, если мы вызовем ее с ключевым словом **~⟦f1⟧~**:",
-    "eng": "In this example, the function **~⟦f2⟧~** returns an object. Great, let’s see what it returns if we call it with the keyword **~⟦f1⟧~**:",
-    "ua": "У цьому прикладі функція **~⟦f2⟧~** повертає об’єкт. Чудово, подивимося, що вона поверне, якщо ми викличемо її з ключовим словом **~⟦f1⟧~**:"
+    "ru": "В этом примере функция **~⟦f2⟧~** возвращает объект. Отлично, посмотрим, что она вернет, если мы вызовем ее с ключевым словом ⟦f1⟧:",
+    "eng": "In this example, the function **~⟦f2⟧~** returns an object. Great, let’s see what it returns if we call it with the keyword ~⟦f1⟧~:",
+    "ua": "У цьому прикладі функція **~⟦f2⟧~** повертає об’єкт. Чудово, подивимося, що вона поверне, якщо ми викличемо її з ключовим словом ⟦f1⟧:"
   },
   "p12": {
-    "ru": "Функция **~⟦f2⟧~** уже не может быть конструктором, и использование ключевого слова **~⟦f1⟧~** никак не влияет на ее поведение.",
-    "eng": "The function **~⟦f2⟧~** can no longer be a constructor, and using the keyword **~⟦f1⟧~** has no effect on its behaviour.",
-    "ua": "Функція **~⟦f2⟧~** вже не може бути конструктором, і використання ключового слова **~⟦f1⟧~** жодним чином не впливає на її поведінку."
+    "ru": "Функция **~⟦f2⟧~** уже не может быть конструктором, и использование ключевого слова ⟦f1⟧ никак не влияет на ее поведение.",
+    "eng": "The function **~⟦f2⟧~** can no longer be a constructor, and using the keyword ~⟦f1⟧~ has no effect on its behaviour.",
+    "ua": "Функція **~⟦f2⟧~** вже не може бути конструктором, і використання ключового слова ⟦f1⟧ жодним чином не впливає на її поведінку."
   },
   "p13": {
-    "ru": "Функция **~⟦f2⟧~** создает экземпляры конструктора **~⟦f3⟧~**.",
-    "eng": "The function **~⟦f2⟧~** creates instances of the constructor **~⟦f3⟧~**.",
-    "ua": "Функція **~⟦f2⟧~** створює екземпляри конструктора **~⟦f3⟧~**."
+    "ru": "Функция **~⟦f2⟧~** создает экземпляры конструктора ⟦f3⟧.",
+    "eng": "The function **~⟦f2⟧~** creates instances of the constructor ~⟦f3⟧~.",
+    "ua": "Функція **~⟦f2⟧~** створює екземпляри конструктора ⟦f3⟧."
   },
   "p14": {
     "ru": "В этом примере функция **~⟦f2⟧~** возвращает массив.",
@@ -75,19 +75,19 @@
     "ua": "Але масив є об’єктом, тому функція **~⟦f2⟧~** приречена бути фабрикою і ніколи не зможе стати конструктором."
   },
   "p16": {
-    "ru": "Функция **~⟦f4⟧~** возвращает число (возможно, NaN или ~⟦f5⟧~). Можно ли сказать, что она является фабрикой? - Нет, поскольку она возвращает **не объект**.",
-    "eng": "The function **~⟦f4⟧~** returns a number (possibly NaN or ~⟦f5⟧~). Can we say that it is a factory? – No, because it returns **not an object**.",
-    "ua": "Функція **~⟦f4⟧~** повертає число (можливо, NaN або ~⟦f5⟧~). Чи можна сказати, що вона є фабрикою? — Ні, оскільки вона повертає **не об’єкт**."
+    "ru": "Функция **~⟦f4⟧~** возвращает число (возможно, NaN или ⟦f5⟧). Можно ли сказать, что она является фабрикой? - Нет, поскольку она возвращает **не объект**.",
+    "eng": "The function **~⟦f4⟧~** returns a number (possibly NaN or ⟦f5⟧). Can we say that it is a factory? – No, because it returns **not an object**.",
+    "ua": "Функція **~⟦f4⟧~** повертає число (можливо, NaN або ⟦f5⟧). Чи можна сказати, що вона є фабрикою? — Ні, оскільки вона повертає **не об’єкт**."
   },
   "p17": {
-    "ru": "Будучи вызвана с ключевым словом **~⟦f1⟧~**, она возвращает экземпляр **~⟦f4⟧~**.",
-    "eng": "When called with the keyword **~⟦f1⟧~**, it returns an instance of **~⟦f4⟧~**.",
-    "ua": "При виклику з ключовим словом **~⟦f1⟧~** вона повертає екземпляр **~⟦f4⟧~**."
+    "ru": "Будучи вызвана с ключевым словом ⟦f1⟧, она возвращает экземпляр **~⟦f4⟧~**.",
+    "eng": "When called with the keyword ~⟦f1⟧~, it returns an instance of **~⟦f4⟧~**.",
+    "ua": "При виклику з ключовим словом ⟦f1⟧ вона повертає екземпляр **~⟦f4⟧~**."
   },
   "p18": {
-    "ru": "Аналогичная ситуация будет в случае, если функция возвращает строку, или ~⟦f6⟧~, или ~⟦f7⟧~. Можете проверить самостоятельно.",
-    "eng": "The same applies if the function returns a string, or ~⟦f6⟧~, or ~⟦f7⟧~. You can check this for yourself.",
-    "ua": "Аналогічна ситуація буде у випадку, якщо функція повертає рядок, або ~⟦f6⟧~, або ~⟦f7⟧~. Можете перевірити самостійно."
+    "ru": "Аналогичная ситуация будет в случае, если функция возвращает строку, или ⟦f6⟧, или ⟦f7⟧. Можете проверить самостоятельно.",
+    "eng": "The same applies if the function returns a string, or ⟦f6⟧, or ⟦f7⟧. You can check this for yourself.",
+    "ua": "Аналогічна ситуація буде у випадку, якщо функція повертає рядок, або ⟦f6⟧, або ⟦f7⟧. Можете перевірити самостійно."
   },
   "p19": {
     "ru": "Т.е. функция будет фабрикой только в том случае, если она возвращает объект — любой: литерал, массив, функцию, — а не примитив.",
@@ -185,9 +185,9 @@
     "ua": "^^А «під капотом» клас — той самий конструктор, і працює те саме прототипне успадкування.^^"
   },
   "objectsBridge": {
-    "ru": "Фабрика может вернуть и то и другое. Конструктор кладёт данные в {=white.this}, и они открыты всем. Фабрика может оставить их в замыкании и отдать наружу только поведение — получится объект в том смысле, в каком о нём говорит Мартин. Так устроен паттерн «Модуль»:",
-    "eng": "A factory can return either. A constructor puts the data into {=white.this}, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:",
-    "ua": "Фабрика може повернути і те, і інше. Конструктор кладе дані в {=white.this}, і вони відкриті всім. Фабрика може залишити їх у замиканні й віддати назовні лише поведінку — вийде об’єкт у тому сенсі, у якому про нього говорить Мартін. Так влаштований патерн «Модуль»:"
+    "ru": "Фабрика может вернуть и то и другое. Конструктор кладёт данные в this, и они открыты всем. Фабрика может оставить их в замыкании и отдать наружу только поведение — получится объект в том смысле, в каком о нём говорит Мартин. Так устроен паттерн «Модуль»:",
+    "eng": "A factory can return either. A constructor puts the data into ~this~, where everybody can see it. A factory can leave it in a closure and hand out only the behaviour — which makes an object in Martin’s sense of the word. That is how the ‘Module’ pattern works:",
+    "ua": "Фабрика може повернути і те, і інше. Конструктор кладе дані в this, і вони відкриті всім. Фабрика може залишити їх у замиканні й віддати назовні лише поведінку — вийде об’єкт у тому сенсі, у якому про нього говорить Мартін. Так влаштований патерн «Модуль»:"
   },
   "moduleIsFactory": {
     "ru": "IIFE здесь — та же фабрика, только вызванная один раз, на месте. Вызовите её дважды — получите два объекта, и у каждого будут свои скрытые данные: у каждого вызова фабрики своё замыкание.",
@@ -205,9 +205,9 @@
     "ua": "Цикл викликає **~area()~** у кожної фігури, не питаючи, хто вона. Щоб додати трикутник, досить дописати одну гілку у фабриці — цикл міняти не треба."
   },
   "newThis": {
-    "ru": "Обратите внимание на **~new this~** внутри метода. {=white.this} здесь — тот конструктор, у которого метод вызвали. Вызовите его у наследника — и получите экземпляр наследника, хотя сам метод написан один раз, в родителе. Это и есть полиморфизм фабричного метода:",
-    "eng": "Notice the **~new this~** inside the method. {=white.this} here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:",
-    "ua": "Зверніть увагу на **~new this~** усередині методу. {=white.this} тут — той конструктор, у якого метод викликали. Викличте його в нащадка — і отримаєте екземпляр нащадка, хоча сам метод написано один раз, у батьківському класі. Це і є поліморфізм фабричного методу:"
+    "ru": "Обратите внимание на **~new this~** внутри метода. this здесь — тот конструктор, у которого метод вызвали. Вызовите его у наследника — и получите экземпляр наследника, хотя сам метод написан один раз, в родителе. Это и есть полиморфизм фабричного метода:",
+    "eng": "Notice the **~new this~** inside the method. ~this~ here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:",
+    "ua": "Зверніть увагу на **~new this~** усередині методу. this тут — той конструктор, у якого метод викликали. Викличте його в нащадка — і отримаєте екземпляр нащадка, хоча сам метод написано один раз, у батьківському класі. Це і є поліморфізм фабричного методу:"
   },
   "versus": {
     "ru": "Фабрика или конструктор?",
@@ -215,14 +215,14 @@
     "ua": "Фабрика чи конструктор?"
   },
   "versusNew": {
-    "ru": "![ico-20 green-ok] фабрику вызывают без {=white.new}, и забыть его нельзя. Конструктор, вызванный без {=white.new}, вернёт {=white.undefined}, а в нестрогом режиме ещё и молча запишет свойства в глобальный объект;",
-    "eng": "![ico-20 green-ok] a factory is called without {=white.new}, so there is no forgetting it. A constructor called without {=white.new} returns {=white.undefined}, and in sloppy mode quietly writes its properties into the global object besides;",
-    "ua": "![ico-20 green-ok] фабрику викликають без {=white.new}, і забути його неможливо. Конструктор, викликаний без {=white.new}, поверне {=white.undefined}, а в нестрогому режимі ще й мовчки запише властивості в глобальний об’єкт;"
+    "ru": "![ico-20 green-ok] фабрику вызывают без new, и забыть его нельзя. Конструктор, вызванный без new, вернёт undefined, а в нестрогом режиме ещё и молча запишет свойства в глобальный объект;",
+    "eng": "![ico-20 green-ok] a factory is called without ~new~, so there is no forgetting it. A constructor called without ~new~ returns undefined, and in sloppy mode quietly writes its properties into the global object besides;",
+    "ua": "![ico-20 green-ok] фабрику викликають без new, і забути його неможливо. Конструктор, викликаний без new, поверне undefined, а в нестрогому режимі ще й мовчки запише властивості в глобальний об’єкт;"
   },
   "versusPrivate": {
-    "ru": "![ico-20 green-ok] данные можно спрятать в замыкании, а не выставлять в {=white.this};",
-    "eng": "![ico-20 green-ok] the data can be hidden in a closure instead of being put out on {=white.this};",
-    "ua": "![ico-20 green-ok] дані можна сховати в замиканні, а не виставляти в {=white.this};"
+    "ru": "![ico-20 green-ok] данные можно спрятать в замыкании, а не выставлять в this;",
+    "eng": "![ico-20 green-ok] the data can be hidden in a closure instead of being put out on ~this~;",
+    "ua": "![ico-20 green-ok] дані можна сховати в замиканні, а не виставляти в this;"
   },
   "versusKinds": {
     "ru": "![ico-20 green-ok] фабрика может вернуть объект любого вида — в этом её полиморфизм;",
@@ -230,9 +230,9 @@
     "ua": "![ico-20 green-ok] фабрика може повернути об’єкт будь-якого виду — у цьому її поліморфізм;"
   },
   "versusInstanceof": {
-    "ru": "![ico-20 warn] **~instanceof~** о фабрике ничего не скажет: литерал, который она вернула, — экземпляр **~Object~**;",
-    "eng": "![ico-20 warn] **~instanceof~** has nothing to say about a factory: the literal it returned is an instance of **~Object~**;",
-    "ua": "![ico-20 warn] **~instanceof~** про фабрику нічого не скаже: літерал, який вона повернула, — екземпляр **~Object~**;"
+    "ru": "![ico-20 warn] instanceof о фабрике ничего не скажет: литерал, который она вернула, — экземпляр Object;",
+    "eng": "![ico-20 warn] instanceof has nothing to say about a factory: the literal it returned is an instance of ~Object~;",
+    "ua": "![ico-20 warn] instanceof про фабрику нічого не скаже: літерал, який вона повернула, — екземпляр Object;"
   },
   "versusMethods": {
     "ru": "![ico-20 warn] методы, объявленные в возвращаемом литерале, у каждого объекта свои. Чтобы они были общими, как у экземпляров конструктора, фабрика создаёт объект через **~Object.create(proto)~**:",
@@ -610,8 +610,8 @@
     "ua": "на невідому фігуру фабрика кидає TypeError"
   },
   "newCreates": {
-    "ru": "Вспомним, кто что делает при **~⟦f1⟧~** (урок «Модель наследования JS»): объект создаёт движок, выполняя **[[Construct]]**, — сразу с прототипом **~F.prototype~** — и передаёт его функции как {=white.this}. Функция его только заполняет. А вот что будет, если функция вернёт что-то сама, мы сейчас и разберём.",
-    "eng": "Recall who does what on **~⟦f1⟧~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as {=white.this}. The function only fills it in. What happens when the function returns something of its own is what we look at now.",
-    "ua": "Пригадаймо, хто що робить під час **~⟦f1⟧~** (урок «Модель успадкування в JS»): об’єкт створює рушій, виконуючи **[[Construct]]**, — одразу з прототипом **~F.prototype~** — і передає його функції як {=white.this}. Функція його лише заповнює. А от що буде, якщо функція поверне щось сама, ми зараз і розберемо."
+    "ru": "Вспомним, кто что делает при ⟦f1⟧ (урок «Модель наследования JS»): объект создаёт движок, выполняя [[Construct]], — сразу с прототипом **~F.prototype~** — и передаёт его функции как this. Функция его только заполняет. А вот что будет, если функция вернёт что-то сама, мы сейчас и разберём.",
+    "eng": "Recall who does what on ~⟦f1⟧~ (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out [[Construct]] — with **~F.prototype~** as its prototype from the start — and handed to the function as ~this~. The function only fills it in. What happens when the function returns something of its own is what we look at now.",
+    "ua": "Пригадаймо, хто що робить під час ⟦f1⟧ (урок «Модель успадкування в JS»): об’єкт створює рушій, виконуючи [[Construct]], — одразу з прототипом **~F.prototype~** — і передає його функції як this. Функція його лише заповнює. А от що буде, якщо функція поверне щось сама, ми зараз і розберемо."
   }
 }

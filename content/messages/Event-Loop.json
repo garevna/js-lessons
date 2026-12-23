@@ -216,7 +216,7 @@
   },
   "p44": {
     "ru": "А что можно вызвать? - только **функцию**.",
-    "eng": "What can you call? - only **~⟦f15⟧~**.",
+    "eng": "What can you call? - only ~⟦f15⟧~.",
     "ua": "А що можна викликати? - тільки **функцію**."
   },
   "p45": {
@@ -300,9 +300,9 @@
     "ua": "^^Функція **~⟦f16⟧~** та функція **~⟦f18⟧~** потрапили у стік викликів на безпосереднє \"запрошення\".^^"
   },
   "p61": {
-    "ru": "Но у нас есть еще одна - анонимная - функция, которую мы назначили обработчиком события **~⟦f3⟧~** элемента ~⟦f4⟧~.",
-    "eng": "But we have one more (anonymous) function, which we assigned as a handler for the **~⟦f3⟧~** event of the ~⟦f4⟧~ element.",
-    "ua": "Але ми маємо ще одну - анонімну - функцію, яку ми призначили обробником події **~⟦f3⟧~** елемента ~⟦f4⟧~."
+    "ru": "Но у нас есть еще одна - анонимная - функция, которую мы назначили обработчиком события **~⟦f3⟧~** элемента ⟦f4⟧.",
+    "eng": "But we have one more (anonymous) function, which we assigned as a handler for the **~⟦f3⟧~** event of the ⟦f4⟧ element.",
+    "ua": "Але ми маємо ще одну - анонімну - функцію, яку ми призначили обробником події **~⟦f3⟧~** елемента ⟦f4⟧."
   },
   "p62": {
     "ru": "Эта функция по определению является функцией обратного вызова (**callback**).",
@@ -411,7 +411,7 @@
   },
   "p83": {
     "ru": "Как мы видим, не только модель наследования, но и асинхронщина в JS держится на функциях (конструкторах).<br><br>В прототипной модели наследования рулят функции-конструкторы, а в асинхронщине - функции- колбеки.",
-    "eng": "As we can see, not only the inheritance model, but also asynchrony in JS is based on functions.<br><br>In the prototypical inheritance model, **constructor** functions rule, and in asynchronous inheritance, **callback** functions rule.",
+    "eng": "As we can see, not only the inheritance model, but also asynchrony in JS is based on functions.<br><br>In the prototypical inheritance model, ~constructor~ functions rule, and in asynchronous inheritance, **callback** functions rule.",
     "ua": "Як бачимо, не тільки модель успадкування, а й асинхронщина в JS тримається на функціях (конструкторах).<br><br>У прототипній моделі успадкування керують функції-**конструктори**, а в асинхронщині – функції-**колбеки**."
   },
   "p84": {
@@ -1035,14 +1035,14 @@
     "ua": "Саме з цієї драбинки і виросли **проміси**: вони розгортають вкладеність у ланцюжок, де кроки йдуть один за одним, а помилка ловиться одна на весь ланцюжок. Їм присвячено окремий урок:"
   },
   "syncXHR": {
-    "ru": "![ico-20 warn] Самый прямой способ устроить такую пробку — синхронный запрос: ~XMLHttpRequest~ с третьим аргументом {=white.false}. Пока сервер не ответит, стек вызовов занят ожиданием, и страница не отвечает ни на что. Браузеры ругаются на него в консоли и советуют ~fetch~ — тот отдаёт промис и ничего не задерживает.",
-    "eng": "![ico-20 warn] The most direct way to arrange such a jam is a synchronous request: ~XMLHttpRequest~ with {=white.false} as the third argument. Until the server answers, the call stack is busy waiting, and the page answers nothing at all. Browsers complain about it in the console and point to ~fetch~, which returns a promise and holds nothing up.",
-    "ua": "![ico-20 warn] Найпряміший спосіб влаштувати таку пробку — синхронний запит: ~XMLHttpRequest~ з третім аргументом {=white.false}. Поки сервер не відповість, стек викликів зайнятий очікуванням, і сторінка не відповідає ні на що. Браузери лають його в консолі й радять ~fetch~ — той віддає проміс і нічого не затримує."
+    "ru": "![ico-20 warn] Самый прямой способ устроить такую пробку — синхронный запрос: ~XMLHttpRequest~ с третьим аргументом false. Пока сервер не ответит, стек вызовов занят ожиданием, и страница не отвечает ни на что. Браузеры ругаются на него в консоли и советуют ~fetch~ — тот отдаёт промис и ничего не задерживает.",
+    "eng": "![ico-20 warn] The most direct way to arrange such a jam is a synchronous request: ~XMLHttpRequest~ with ~false~ as the third argument. Until the server answers, the call stack is busy waiting, and the page answers nothing at all. Browsers complain about it in the console and point to ~fetch~, which returns a promise and holds nothing up.",
+    "ua": "![ico-20 warn] Найпряміший спосіб влаштувати таку пробку — синхронний запит: ~XMLHttpRequest~ з третім аргументом false. Поки сервер не відповість, стек викликів зайнятий очікуванням, і сторінка не відповідає ні на що. Браузери лають його в консолі й радять ~fetch~ — той віддає проміс і нічого не затримує."
   },
   "queueMicroWhat": {
-    "ru": "От **~Promise.resolve().then(fn)~**, которым то же самое делали раньше, отличий два. Промис: ~then~ создаёт его ради одного вызова, и больше он никому не нужен. И ошибки: брошенная внутри ~then~ превращается в отклонённый промис и ждёт ~catch~, а брошенная в микротаске из ~queueMicrotask~ уходит в обработчик ошибок окна, как обычное необработанное исключение.",
+    "ru": "От **~Promise.resolve().then(fn)~**, которым то же самое делали раньше, отличий два. Промис: ~then~ создаёт его ради одного вызова, и больше он никому не нужен. И ошибки: брошенная внутри ~then~ превращается в отклонённый промис и ждёт catch, а брошенная в микротаске из ~queueMicrotask~ уходит в обработчик ошибок окна, как обычное необработанное исключение.",
     "eng": "It differs from **~Promise.resolve().then(fn)~**, which used to do the same job, in two ways. The promise: ~then~ creates one for the sake of a single call, and nobody needs it afterwards. And errors: one thrown inside ~then~ becomes a rejected promise and waits for a ~catch~, while one thrown in a ~queueMicrotask~ callback goes to the window's error handler as an ordinary uncaught exception.",
-    "ua": "Від **~Promise.resolve().then(fn)~**, яким те саме робили раніше, відмінностей дві. Проміс: ~then~ створює його заради одного виклику, і більше він нікому не потрібен. І помилки: кинута всередині ~then~ перетворюється на відхилений проміс і чекає на ~catch~, а кинута в мікротаску з ~queueMicrotask~ іде до обробника помилок вікна, як звичайний неперехоплений виняток."
+    "ua": "Від **~Promise.resolve().then(fn)~**, яким те саме робили раніше, відмінностей дві. Проміс: ~then~ створює його заради одного виклику, і більше він нікому не потрібен. І помилки: кинута всередині ~then~ перетворюється на відхилений проміс і чекає на catch, а кинута в мікротаску з ~queueMicrotask~ іде до обробника помилок вікна, як звичайний неперехоплений виняток."
   },
   "queueMicroWhy": {
     "ru": "С ним хорошо видно то, о чём спрашивает тест в конце урока: микротаск может поставить следующий микротаск. Таймер здесь заведён первой же строкой — и всё равно ждёт:",

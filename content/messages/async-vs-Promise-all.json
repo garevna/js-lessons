@@ -46,7 +46,7 @@
   },
   "p10": {
     "ru": "^^Функция  **getAllData()** формирует  массив промисов  **promises** и запускает сразу все асинхронные процессы с помощью метода  **_Promise.all ()_**^^",
-    "eng": "^^The **getAllData()** function creates an array of promises **promises** and runs all the asynchronous processes at once using the **_Promise.all()_** method^^",
+    "eng": "^^The **getAllData()** function creates an array of promises **promises** and runs all the asynchronous processes at once using the Promise.all() method^^",
     "ua": "^^Функція  **getAllData()** формує  масив промісів  **promises** і запускає одразу всі асинхронні процеси за допомогою методу  **_Promise.all ()_**^^"
   },
   "p11": {
@@ -71,7 +71,7 @@
   },
   "p15": {
     "ru": "^^В этом случае **_Promise.all ()_** является удобной альтернативой асинхронной функции^^",
-    "eng": "^^In this case, **_Promise.all()_** is a convenient alternative to an asynchronous function^^",
+    "eng": "^^In this case, Promise.all() is a convenient alternative to an asynchronous function^^",
     "ua": "^^У цьому випадку **_Promise.all ()_** є зручною альтернативою асинхронній функції^^"
   },
   "p16": {
