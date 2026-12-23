@@ -67,7 +67,7 @@ const iterate = len => {
 const iterate = len => new Array(len).fill(0).forEach((item, index) => console.log(index + 1))
 ~~~
 
-◘◘![ico-25 cap] оператор _for_◘◘
+◘◘![ico-25 cap] оператор **~_for_~**◘◘
 
 ~~~js
 const getAnswer = question => {
@@ -96,7 +96,7 @@ const getAnswer = question => question === 'who'
       : 'I don\'t undestand your question'
 ~~~
 
-◘◘![ico-25 cap] оператор _switch_◘◘
+◘◘![ico-25 cap] оператор **~_switch_~**◘◘
 
 ~~~js
 const getAnswer = question => ['who', 'what', 'where'].includes(question)

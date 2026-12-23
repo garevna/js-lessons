@@ -36,7 +36,7 @@ class User {
 
 •••• pin
 ![ico-20 memo] Until 2022, the language standard did not provide a syntax for declaring properties within the body of a class. All private properties had to be created strictly within **_constructor()_**.
-![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the _static_ keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when **_new_** is called, before your code runs.
+![ico-20 memo] With the introduction of the **Class Fields** specification, the rules were expanded. Now, any variable (property) declared directly within the class body without the **_static_** keyword automatically becomes a private property of every instance created. Under the bonnet, the engine itself ‘moves’ these declarations into the constructor and executes them when **_new_** is called, before your code runs.
 ••••
 
 ~~~js
@@ -153,7 +153,7 @@ Everything declared within a class body is categorised into four groups dependin
 ![ico-20 pin] Instance fields: ordinary variables (e.g. age = 25) declared outside the constructor. These are created individually for each new object at the moment of its creation.
 ![ico-20 pin] Prototype methods: ordinary functions declared within the body of the class. They are stored as a single instance in the class’s prototype to save memory, and objects access them via the prototype chain.
 ![ico-20 pin] Private elements (_Private fields/methods_): properties and methods beginning with **_#_**. They are accessible only to code within the curly brackets of that class. Each instance has its own private properties.
-![ico-20 pin] Static elements (_Static fields/methods_): declared using the keyword **_static_**. They belong to the class (or constructor) itself. They can only be accessed via <ClassName>.<property> (such as the _Object.keys()_ method and other static methods of the **Object** constructor).
+![ico-20 pin] Static elements (_Static fields/methods_): declared using the keyword **_static_**. They belong to the class (or constructor) itself. They can only be accessed via <ClassName>.<property> (such as the **Object.keys()** method and other static methods of the **Object** constructor).
 ••••
 
 ♦♦♦2♦♦♦
@@ -692,8 +692,8 @@ ___________________________________________________
 
 •••• none
 In the absence of an explicit reference to the object calling the method
-in strict mode, _this_ will not be a reference to the global object **_window_**.
-In strict mode, _this_ will be **_undefined_**.
+in strict mode, _this_ will not be a reference to the global object **window**.
+In strict mode, _this_ will be _undefined_.
 ••••
 
 Let’s go back to Example 5:
@@ -843,8 +843,8 @@ ___________________________________________________
 The keyword **~_extends_~** is used to create a subclass.
 
 •••• none
-![ico-20 smile] The nightmare of creating a chain of prototypes is now a thing of the past. <br />You no longer need to manually perform a whole host of operations using _Object.create_ and _Object.setPrototypeOf_.<br />You no longer need to rack your brains over why a child class loses its _prototype.constructor_ property and why the parent class’s static properties aren’t inherited.
-The **_extends_** keyword makes the process of creating a prototype chain declarative, safe and monolithic, transforming complex, low-level ‘manual’ assembly into a concise and straightforward construct. <br />The **_extends_** syntax hides several mandatory steps under the bonnet, which you would otherwise have to write yourself when using _Object.create_ or _Object.setPrototypeOf_.
+![ico-20 smile] The nightmare of creating a chain of prototypes is now a thing of the past. <br />You no longer need to manually perform a whole host of operations using **Object.create** and **Object.setPrototypeOf**.<br />You no longer need to rack your brains over why a child class loses its _prototype.constructor_ property and why the parent class’s static properties aren’t inherited.
+The **_extends_** keyword makes the process of creating a prototype chain declarative, safe and monolithic, transforming complex, low-level ‘manual’ assembly into a concise and straightforward construct. <br />The **_extends_** syntax hides several mandatory steps under the bonnet, which you would otherwise have to write yourself when using **Object.create** or **Object.setPrototypeOf**.
 ••••
 
 ^^^[]
@@ -1179,7 +1179,7 @@ Static methods of a class are declared using the **~_static_~** keyword.
 
 •••• warn
 ![ico-25 warn] These methods can only be called as class methods
-![ico-25 warn] Within a static method, **_this_** refers to the class constructor, not to an instance.
+![ico-25 warn] Within a static method, _this_ refers to the class constructor, not to an instance.
 ••••
 
 ♦♦♦16♦♦♦

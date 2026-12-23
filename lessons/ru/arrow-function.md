@@ -53,7 +53,7 @@ const multiply = (x, y) => x * y
 
 ![ico-20 green-ok] Операторы ветвления кода (кроме тернарного оператора) и операторы цикла нужно заключать в фигурные скобки.
 
-◘◘![ico-25 cap] оператор _for_◘◘
+◘◘![ico-25 cap] оператор **~_for_~**◘◘
 
 ~~~js
 const iterate = len => {
@@ -67,7 +67,7 @@ const iterate = len => {
 const iterate = len => new Array(len).fill(0).forEach((item, index) => console.log(index + 1))
 ~~~
 
-◘◘![ico-25 cap] оператор _switch_◘◘
+◘◘![ico-25 cap] оператор **~_switch_~**◘◘
 
 ~~~js
 const getAnswer = question => {

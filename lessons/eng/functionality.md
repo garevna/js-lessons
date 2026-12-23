@@ -195,8 +195,8 @@ _______________________________________________________
 Since functions in JS are objects, you can treat them exactly the same way as any other object:
 ![ico-20 pin] organise into structures (arrays, objects)
 ![ico-20 pin] pass as an argument
-![ico-20 pin] return as a result (which is, in fact, what the constructor **_Function_** does)
-In short, everything we can do with objects can be done with functions, since functions are simply objects of the **_Function_** class
+![ico-20 pin] return as a result (which is, in fact, what the constructor **Function** does)
+In short, everything we can do with objects can be done with functions, since functions are simply objects of the **Function** class
 ••••
 
 ### ![ico-20 icon] Function as an argument⟪Function_as_an_argument⟫

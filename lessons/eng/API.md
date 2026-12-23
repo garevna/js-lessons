@@ -28,7 +28,7 @@ A backend API provides an application with access to data stored on the server u
 
 ^^^[CRUD]
 
-**CRUD** (_create_, _read_, _update_, _delete_) are the four basic types of requests to the server.
+**CRUD** (_create_, _read_, _update_, **~_delete_~**) are the four basic types of requests to the server.
 
 To identify the type of request, an **access method**, or **verb**, is used to identify the operation on the resource.
 

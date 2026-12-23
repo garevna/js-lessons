@@ -112,7 +112,7 @@ console.log(JSON.stringify(obj, null, 2))
 The thing is, object serialization is not always possible.
 There are so-called **non-serializable** objects that contain **cyclic references**.
 
-For example, when we try to serialize the **~window~** object, we will receive a _TypeError_:
+For example, when we try to serialize the **~window~** object, we will receive a **^^_TypeError_^^**:
 
 ![ico-25 cap] ** 4**
 
