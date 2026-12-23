@@ -31,7 +31,7 @@ x = 8
 
 an exception will be thrown:
 
-••![ico-20 error] Uncaught ReferenceError: x is not defined••
+••![ico-20 error] Uncaught **_ReferenceError_**: x is not defined••
 
 ^^^[Memory leaks]
 
@@ -80,7 +80,7 @@ delete sum
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught SyntaxError: Delete of an unqualified identifier in strict mode.••
+••![ico-20 error] Uncaught **_SyntaxError_**: Delete of an unqualified identifier in strict mode.••
 
 ________________________________________________
 
@@ -102,7 +102,7 @@ var x = 010
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught SyntaxError: Octal literals are not allowed in strict mode.••
+••![ico-20 error] Uncaught **_SyntaxError_**: Octal literals are not allowed in strict mode.••
 
 __________________________________________________
 
@@ -124,7 +124,7 @@ var x = '\010'
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught SyntaxError: Octal escape sequences are not allowed in strict mode.••
+••![ico-20 error] Uncaught **_SyntaxError_**: Octal escape sequences are not allowed in strict mode.••
 
 _________________________________________
 
@@ -156,7 +156,7 @@ sample.x = 5
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught TypeError: Cannot assign to read only property 'x' of object '#&lt;Object>'••
+••![ico-20 error] Uncaught **_TypeError_**: Cannot assign to read only property 'x' of object '#&lt;Object>'••
 
 ________________________________________________
 
@@ -190,7 +190,7 @@ obj.x = 5
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught TypeError: Cannot set property x of #<Object> which has only a getter••
+••![ico-20 error] Uncaught **_TypeError_**: Cannot set property x of #<Object> which has only a getter••
 
 _________________________________________________
 
@@ -212,7 +212,7 @@ delete Object.prototype
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught TypeError: Cannot delete property 'prototype' of function Object() { [native code] }••
+••![ico-20 error] Uncaught **_TypeError_**: Cannot delete property 'prototype' of function Object() { [native code] }••
 
 _______________________________________________
 
@@ -234,7 +234,7 @@ var eval = 7
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
+••![ico-20 error] Uncaught **_SyntaxError_**: Unexpected eval or arguments in strict mode••
 
 _______________________________________
 
@@ -256,7 +256,7 @@ var arguments = 7
 
 **an exception will be thrown**
 
-••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
+••![ico-20 error] Uncaught **_SyntaxError_**: Unexpected eval or arguments in strict mode••
 
 _____________________________________________
 
@@ -295,7 +295,7 @@ test ()
 
 ![ico-20 error] ~~~console
   
-Uncaught TypeError: 'caller', 'callee', and 'arguments' properties 
+Uncaught **^^_TypeError_^^**: 'caller', 'callee', and 'arguments' properties 
 may not be accessed on strict mode functions or the arguments objects for calls to them
 ~~~
 
@@ -342,7 +342,7 @@ test ()
 
 ~~~console
   
-⛔️ Uncaught TypeError:
+⛔️ Uncaught **^^_TypeError_^^**:
 'caller', 'callee', and 'arguments' properties 
 may not be accessed on strict mode functions 
 or the arguments objects for calls to them
@@ -355,7 +355,7 @@ ___________________________________
 **Normal mode:**
 
 ~~~js
-var x, y
+**~_var_~** x, y
 
 with (String) {
   x = fromCharCode(89, 75)
@@ -374,7 +374,7 @@ console.log(y)  // 256
 ~~~js
 'use strict'
 
-var x, y
+**~_var_~** x, y
 
 with (String) {
   x = fromCharCode(89, 75)
@@ -401,7 +401,7 @@ _________________________________________________
 **Normal mode:**
 
 ~~~js
-eval('var gamma = 2')
+eval('**~_var_~** gamma = 2')
 console.log(gamma)
 ~~~
 
@@ -410,7 +410,7 @@ console.log(gamma)
 ~~~js
 'use strict'
 
-eval('var gamma = 2')
+eval('**~_var_~** gamma = 2')
 console.log(gamma)
 ~~~
 

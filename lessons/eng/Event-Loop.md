@@ -94,7 +94,7 @@ ___
 ![ico-20 warn] **Only functions are executed in JS.**.
 To execute a script, you first need to create an execution context, which will be placed on the **Call Stack**.
 That's why it's called **Call Stack**.
-What can you call? - only **~function~**.
+What can you call? - only **~_function_~**.
 
 @@@@ 1
 ![](illustrations/event-loop-01.png)
@@ -142,7 +142,7 @@ ___
 ^^The **~parent~** function and the **~demo~** function hit the call stack by direct "invitation".^^
 ___
 
-But we have one more (anonymous) function, which we assigned as a handler for the **~click~** event of the ~document.body~ element.
+But we have one more (anonymous) function, which we assigned as a handler for the **~click~** event of the **~document.body~** element.
 This function is by definition a **callback** function.
 Note that the callback does not need a name. This is usually an anonymous function.
 It is tied to the event.
@@ -196,7 +196,7 @@ ___
 
 @@@@
 ![](slogans/funcs-rule.svg)
-As we can see, not only the inheritance model, but also asynchrony in JS is based on functions.<br><br>In the prototypical inheritance model, **constructor** functions rule, and in asynchronous inheritance, **callback** functions rule.
+As we can see, not only the inheritance model, but also asynchrony in JS is based on functions.<br><br>In the prototypical inheritance model, **~_constructor_~** functions rule, and in asynchronous inheritance, **callback** functions rule.
 @@@@
 
 ☼☼☼ functions actually rule in JS! ☼☼☼
@@ -256,7 +256,7 @@ A 'heavy' task is a task that will occupy the stack for a long time and can seri
 ^^It's like waiting in line at a doctor's office in a clunky Soviet system.<br>You have an appointment at 2:00 PM, it's already 3:25 PM, and there are still five people ahead of you.<br>^^^^What does this tell you?<br>It tells you the code is extremely poorly written.^^••<br>Yes, the Soviet system was poorly written code.••
 @@@@
 
-![ico-20 warn] The most direct way to arrange such a jam is a synchronous request: ~XMLHttpRequest~ with **_~false~_** as the third argument. Until the server answers, the call stack is busy waiting, and the page answers nothing at all. Browsers complain about it in the console and point to ~fetch~, which returns a promise and holds nothing up.
+![ico-20 warn] The most direct way to arrange such a jam is a synchronous request: ~XMLHttpRequest~ with **~_false_~** as the third argument. Until the server answers, the call stack is busy waiting, and the page answers nothing at all. Browsers complain about it in the console and point to ~fetch~, which returns a promise and holds nothing up.
 
 Write code so that no function takes up the Call Stack for long.
 Otherwise, your page will stop responding to events because the callbacks won't be able to get into the call stack.
@@ -459,7 +459,7 @@ queueMicrotask(callback)
 
 It will not run straight away: the current code runs to its end first, and once the call stack is free the engine takes it from the queue — in the order the microtasks arrived, and before it gets to the next task.
 
-It differs from **~Promise.resolve().then(fn)~**, which used to do the same job, in two ways. The promise: ~then~ creates one for the sake of a single call, and nobody needs it afterwards. And errors: one thrown inside ~then~ becomes a rejected promise and waits for a ~catch~, while one thrown in a ~queueMicrotask~ callback goes to the window's error handler as an ordinary uncaught exception.
+It differs from **~Promise.resolve().then(fn)~**, which used to do the same job, in two ways. The promise: ~then~ creates one for the sake of a single call, and nobody needs it afterwards. And errors: one thrown inside ~then~ becomes a rejected promise and waits for a **~_catch_~**, while one thrown in a ~queueMicrotask~ callback goes to the window's error handler as an ordinary uncaught exception.
 
 The method is in every current browser — since 2019 — as well as in web workers and in Node.js from version eleven on.
 

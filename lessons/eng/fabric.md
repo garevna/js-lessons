@@ -7,24 +7,24 @@
 
 ☼☼☼ Just say ‘new’ and (almost) every function will return an object. ☼☼☼
 
-The keyword **~_new_~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the ~return~ statement.
+The keyword **~_new_~** before a function call turns that function into a constructor, and such a call will always return an object, regardless of whether or not the function body contains the **~_return_~** statement.
 
-Recall who does what on **~new~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out **[[Construct]]** — with **~F.prototype~** as its prototype from the start — and handed to the function as ~_this_~. The function only fills it in. What happens when the function returns something of its own is what we look at now.
+Recall who does what on **~_new_~** (the lesson ‘The JS inheritance model’): the object is made by the engine, carrying out ~_[[Construct]]_~ — with **~F.prototype~** as its prototype from the start — and handed to the function as ~_this_~. The function only fills it in. What happens when the function returns something of its own is what we look at now.
 
-If it does this without using the keyword **_~new~_**, then such a function is a **factory**:
+If it does this without using the keyword **~_new_~**, then such a function is a **factory**:
 
 ~~~js
 const creator = (name, age) => ({ name, age })
 ~~~
 
-In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal **[[Construct]]** method, and calling it with **~new~** throws a **~TypeError~**.
+In this example we use an arrow function, and it cannot be a constructor at all: as we know from the lessons ‘The JS inheritance model’ and ‘Arrow functions’, it has no internal ~_[[Construct]]_~ method, and calling it with **~_new_~** throws a **^^_TypeError_^^**.
 It is a factory because it returns an object.
 And this object will know nothing about the function **~creator~**. It will be an instance of **~Object~**.
 
 ![ico-20 warn] A function cannot be a factory and a constructor at once. It may also be neither: a callback, or a function that works something out, is just a function. What makes it a factory or a constructor is not how it is declared but what it returns and how it is called.
 Let’s prove the first part.
 
-A necessary but insufficient (![ico-20 warn]) condition for a function to be a factory is the presence of the operator **~return~**.
+A necessary but insufficient (![ico-20 warn]) condition for a function to be a factory is the presence of the operator **~_return_~**.
 
 ◘◘![ico-25 cap] **1**◘◘
 
@@ -34,7 +34,7 @@ function creator (name, age) {
 }
 ~~~
 
-In this example, the function **~creator~** returns an object. Great, let’s see what it returns if we call it with the keyword **~new~**:
+In this example, the function **~creator~** returns an object. Great, let’s see what it returns if we call it with the keyword **~_new_~**:
 
 ~~~demo
 > const user = new creator('Piter', 25)
@@ -47,7 +47,7 @@ In this example, the function **~creator~** returns an object. Great, let’s se
 < true
 ~~~
 
-The function **~creator~** can no longer be a constructor, and using the keyword **~new~** has no effect on its behaviour.
+The function **~creator~** can no longer be a constructor, and using the keyword **~_new_~** has no effect on its behaviour.
 
 The function **~creator~** creates instances of the constructor **~Object~**.
 
@@ -87,8 +87,8 @@ function simple () {
 }
 ~~~
 
-The function **~simple~** returns a number (possibly NaN or ~Infinity~). Can we say that it is a factory? – No, because it returns **not an object**.
-When called with the keyword **~new~**, it returns an instance of **~simple~**.
+The function **~simple~** returns a number (possibly ~_NaN_~ or ~_Infinity_~). Can we say that it is a factory? – No, because it returns **not an object**.
+When called with the keyword **~_new_~**, it returns an instance of **~simple~**.
 
 ~~~demo
 > simple(5, 8, 4, 9)
@@ -101,7 +101,7 @@ When called with the keyword **~new~**, it returns an instance of **~simple~**.
 < true
 ~~~
 
-The same applies if the function returns a string, or ~null~, or ~undefined~. You can check this for yourself.
+The same applies if the function returns a string, or ~_null_~, or ~_undefined_~. You can check this for yourself.
 
 In other words, the function is a factory only if it returns an object — any object: a literal, an array, a function — and not a primitive.
 ___
@@ -358,7 +358,7 @@ ___
 ![ico-20 green-ok] a factory is called without **~_new_~**, so there is no forgetting it. A constructor called without **~_new_~** returns ~_undefined_~, and in sloppy mode quietly writes its properties into the global object besides;
 ![ico-20 green-ok] the data can be hidden in a closure instead of being put out on ~_this_~;
 ![ico-20 green-ok] a factory can return an object of any kind — that is its polymorphism;
-![ico-20 warn] **~instanceof~** has nothing to say about a factory: the literal it returned is an instance of **~Object~**;
+![ico-20 warn] **~_instanceof_~** has nothing to say about a factory: the literal it returned is an instance of **~Object~**;
 ![ico-20 warn] methods declared in the returned literal belong to each object separately. To make them shared, as an instance’s methods are, the factory makes the object with **~Object.create(proto)~**:
 
 ◘◘![ico-25 cap] **9**◘◘

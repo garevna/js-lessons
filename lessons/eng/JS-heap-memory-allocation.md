@@ -164,7 +164,7 @@ button.onclick = function (event) {
 
 Clicking the button calls the function **~countInnerIntervals~**
 
-The call to **~countInnerIntervals~** is wrapped in ~console.time~/~console.timeEnd~, which will allow us to obtain a rough estimate of the function’s execution time
+The call to **~countInnerIntervals~** is wrapped in **~console.time~**/**~console.timeEnd~**, which will allow us to obtain a rough estimate of the function’s execution time
 
 ^^^[Result in the console:]
 

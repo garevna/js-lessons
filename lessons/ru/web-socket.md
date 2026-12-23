@@ -19,7 +19,7 @@ Accept-Language: en-US,en;q=0.9,ru;q=0.8
 Cache-Control: no-cache
 Connection: Upgrade
 Host: echo.websocket.org
-Origin: null
+Origin: ~_null_~
 Pragma: no-cache
 Sec-WebSocket-Extensions: permessage-deflate; client_max_window_bits
 Sec-WebSocket-Key: FWRPxaoGQhQaeqg1eRPHTw==
@@ -33,15 +33,15 @@ User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
 
 ^^^[Response Headers]
 
-Access-Control-Allow-Credentials: true
+Access-Control-Allow-Credentials: **~_true_~**
 Access-Control-Allow-Headers: content-type
 Access-Control-Allow-Headers: authorization
 Access-Control-Allow-Headers: x-websocket-extensions
 Access-Control-Allow-Headers: x-websocket-version
 Access-Control-Allow-Headers: x-websocket-protocol
-Access-Control-Allow-Origin: null
+Access-Control-Allow-Origin: ~_null_~
 Connection: Upgrade
-Date: Mon, 31 Dec 2018 19:53:07 GMT
+**~Date~**: Mon, 31 Dec 2018 19:53:07 GMT
 Sec-WebSocket-Accept: OQbuqh0sOBKbPsVMFPKNpI75N8I=
 Server: Kaazing Gateway
 Upgrade: websocket
@@ -408,12 +408,12 @@ server.on('connection', client => {
 }
 ~~~
 
-Этот экземпляр (_client_) попадает в итерабельный объект **~server.clients~** (экземпляр класса ~Set~)
+Этот экземпляр (_client_) попадает в итерабельный объект **~server.clients~** (экземпляр класса **~Set~**)
 
-От своего конструктора (~Set~) **~server.clients~** наследует методы:
+От своего конструктора (**~Set~**) **~server.clients~** наследует методы:
 
 | • add     | • clear   |
-| • delete  | • entries |
+| • **~_delete_~**  | • entries |
 | • forEach | • has     |
 | • keys    | • values  |
 

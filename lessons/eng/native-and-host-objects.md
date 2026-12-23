@@ -11,22 +11,22 @@ Native objects are represented by **built-in objects**
 ^^^[Built-in objects]
 
 **Objects**
-     ^^Math^^
+     **~Math~**
      ^^JSON^^
 **Constructors**
-     ^^Array^^
-     ^^Boolean^^
-     ^^Number^^
-     ^^String^^
-     ^^Function^^
-     ^^Object^^
-     ^^Date^^
-     ^^Error^^
-     ^^Map^^
-     ^^Set^^
+     **~Array~**
+     **~Boolean~**
+     **~Number~**
+     **~String~**
+     **~Function~**
+     **~Object~**
+     **~Date~**
+     **~Error~**
+     **~Map~**
+     **~Set~**
      ^^FormData^^
-     ^^Promise^^
-     ^^Proxy^^
+     **~Promise~**
+     **~Proxy~**
      ^^RegExp^^
      ...
 ^^^
@@ -46,11 +46,11 @@ Host objects include **BOM** and **DOM** objects
 
 ^^^[Host objects]
 **Objects**
-     ^^window^^
-     ^^document^^
+     **~window~**
+     **~document~**
      ^^history^^
      ^^location^^
-     ^^console^^
+     **~console~**
      ...
 **Constructors**
      ^^Event^^
@@ -59,7 +59,7 @@ Host objects include **BOM** and **DOM** objects
      ...
 ^^^
 
-![ico-20 warn] ^^As constructors are functions, you must use the **~console.dir~** method (rather than ~console.log~) to retrieve their property tree^^
+![ico-20 warn] ^^As constructors are functions, you must use the **console.dir** method (rather than **console.log**) to retrieve their property tree^^
 
 ~~~js
 console.dir(Promise)
@@ -196,7 +196,7 @@ color
 
 Clearly, each of these terms has an antonym; that is, there must be _private_, _non-ownership_ and _non-enumerable_ properties
 
-![ico-20 pin] **Private properties** can be created using a **constructor**
+![ico-20 pin] **Private properties** can be created using a **~_constructor_~**
 ![ico-20 pin] _Non-ownership properties_ are **inherited** properties
 ^^As for creating **_non-enumerable_** properties – we’ll come back to this topic later^^
 
@@ -259,9 +259,9 @@ The first thing that catches the eye is that our instance was created by the con
 
 Let’s expand **~Object~** in the console
 
-^^To do this, we’ll use the method ~console.dir~, as **~Object()~** is a constructor—i.e. a function—and the method ~console.log()~ will return ••_ ƒ_ Object() { [native code] }••^^
+^^To do this, we’ll use the method **console.dir**, as **~Object()~** is a constructor—i.e. a function—and the method **console.log()** will return ••_ ƒ_ Object() { [native code] }••^^
 
-Note the **_~prototype~_** property of the **~Object~** constructor
+Note the **~_prototype_~** property of the **~Object~** constructor
 
 This is an object
 
@@ -306,11 +306,11 @@ We see the very same **~&#95;&#95;proto&#95;&#95;~** property
 
 All native JS objects have this property by default
 
-![ico-20 warn] The **~&#95;&#95;proto&#95;&#95;~** property of JS objects created using a _literal_ is a reference to the **_~prototype~_** property of the **~Object~** constructor
+![ico-20 warn] The **~&#95;&#95;proto&#95;&#95;~** property of JS objects created using a _literal_ is a reference to the **~_prototype_~** property of the **~Object~** constructor
 
 But what about _built-in_ native objects?
 
-Log the **Array** object to the console
+Log the **~Array~** object to the console
 
 ~~~js
 console.dir(Array)
@@ -324,7 +324,7 @@ The final ‘link’ in the prototype chain will always be **~Object~**
 console.dir(Array.__proto__.__proto__)  // Object
 ~~~
 
-The ‘full stop’ at the end of the prototype chain is **~null~**
+The ‘full stop’ at the end of the prototype chain is ~_null_~
 
 The same pattern applies to any built-in constructor
 
@@ -343,12 +343,12 @@ _________________________
 It’s time to get to grips with what a constructor actually is
 
 ![ico-25 warn] It is a function (_which means you can hide something inside it_)
-![ico-25 warn] For it to act as a **constructor**, you must prefix its name with the keyword **~new~** when calling it; in this case:
-![ico-20 green-ok] it does not require the ~return~ statement, but it will return an **instance** of the object
-![ico-20 green-ok] inside it, **~this~** will refer not to the _global object_, but to the returned **instance**
-![ico-20 green-ok] whatever it writes into **~this~** becomes the _own_ properties and methods of the **instance**. The variables and functions declared inside it, though, do not go to the instance — they stay inside the function (_that is where something can be hidden_)
-![ico-20 green-ok] it has a **~prototype~** property (_which only functions have_)
-![ico-20 green-ok] Whatever we place in the property **~prototype~** will be _inherited_ by all instances
+![ico-25 warn] For it to act as a **~_constructor_~**, you must prefix its name with the keyword **~_new_~** when calling it; in this case:
+![ico-20 green-ok] it does not require the **~_return_~** statement, but it will return an **instance** of the object
+![ico-20 green-ok] inside it, ~_this_~ will refer not to the _global object_, but to the returned **instance**
+![ico-20 green-ok] whatever it writes into ~_this_~ becomes the _own_ properties and methods of the **instance**. The variables and functions declared inside it, though, do not go to the instance — they stay inside the function (_that is where something can be hidden_)
+![ico-20 green-ok] it has a **~_prototype_~** property (_which only functions have_)
+![ico-20 green-ok] Whatever we place in the property **~_prototype_~** will be _inherited_ by all instances
 
 ![ico-25 warn] It is customary for constructor names to begin with a capital letter
 
@@ -372,13 +372,13 @@ Let’s print the instance **obj** to the console:
 ~~~
 
 • We have created an empty object of the **Sample** class ^^(more precisely, we have created an instance of the object)^^
-• it has no own properties ^^(because the constructor wrote nothing into **this**)^^
+• it has no own properties ^^(because the constructor wrote nothing into _this_)^^
 • It has a _prototype chain_ – these are properties nested one within the other  **~&#95;&#95;proto&#95;&#95;~**
-• The first ‘link’ in the prototype chain is a reference to the property **~prototype~** of the **Sample** constructor function
-• The property **~prototype~** of the constructor function **Sample** is an object
+• The first ‘link’ in the prototype chain is a reference to the property **~_prototype_~** of the **Sample** constructor function
+• The property **~_prototype_~** of the constructor function **Sample** is an object
 • This means that it also has a property **~&#95;&#95;proto&#95;&#95;~**
 • This is the nested property **~&#95;&#95;proto&#95;&#95;~** – the next ‘link’ in the prototype chain
-• It is a reference to **Object**
+• It is a reference to **~Object~**
 
 ~~~js
 Sample.prototype
@@ -390,7 +390,7 @@ Sample.prototype
     ► [[Prototype]]: Object
 ~~~
 
-We can add properties to **~prototype~** of the **Sample** constructor
+We can add properties to **~_prototype_~** of the **Sample** constructor
 
 ~~~js
 Sample
@@ -452,9 +452,9 @@ Where can they be hidden? – Within an instance created using that constructor
 
 As we already know, a constructor creates **_its own_** properties and methods for instances by declaring variables and functions
 
-![ico-25 pin] All properties declared in the constructor with the keyword  **~this~** will be **_public_**
+![ico-25 pin] All properties declared in the constructor with the keyword  ~_this_~ will be **_public_**
 
-![ico-25 pin] All properties declared in the constructor using the keyword  **~var~** or **~function~** will be **_private_**
+![ico-25 pin] All properties declared in the constructor using the keyword  **~_var_~** or **~_function_~** will be **_private_**
 
 An instance’s public properties and methods are always accessible from the external environment
 
@@ -490,11 +490,11 @@ In this example, **_~defaultName~_** and **_~showName~_** are **_private_** prop
 
 **_~name~_**, **_~age~_** and **_~changeName~_** are **_public_** properties of the instance **~lena~**
 
-In the public methods of the instance (**_~changeName~_**),  **~this~**  will be a reference to the instance (**~lena~**)
+In the public methods of the instance (**_~changeName~_**),  ~_this_~  will be a reference to the instance (**~lena~**)
 
 ![ico-20 warn] In the instance’s private methods (**_~showName~_**), the call context will be the *global object* **~window~**
 
-(i.e. within the method **_~showName~_** ** ~this~**  will be a reference to the object **~window~**)
+(i.e. within the method **_~showName~_** ** ~_this_~**  will be a reference to the object **~window~**)
 
 ___________________________________
 
@@ -561,7 +561,7 @@ var myCase = new Bag('it\'s me, your mistress')
 
 ^^Outsiders have no access to its contents^^
 
-^^The public property **~content~** initially has the value  **~null~**^^
+^^The public property **~content~** initially has the value  _null_^^
 
 ^^That’s all you can see in the closed handbag^^
 

@@ -170,7 +170,7 @@ ___
 
 ◇◇ES6 (2015)◇◇
 
-When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **_~true~_** or **_~false~_**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.
+When you don’t need the index, just an honest “is it there or not”, reach for **~includes~**. It returns **~_true_~** or **~_false_~**. People used to write the same thing as **~str.indexOf('x') !== -1~** — it works, but it reads like a spell.
 As with **~indexOf~**, case matters.
 
 ~~~demo
@@ -190,7 +190,7 @@ ___
 
 ◇◇ES6 (2015)◇◇
 
-They check what a string starts and ends with. The answer is **_~true~_** or **_~false~_**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”
+They check what a string starts and ends with. The answer is **~_true_~** or **~_false_~**. Perfect for checks like “is this even a link?” or “is this really a picture and not yet another **~.exe~**?”
 
 ~~~demo
 > var url = 'https://js-lessons.pp.ua'
@@ -439,7 +439,7 @@ ___
 
 ◇◇ES6 (2015)◇◇
 
-Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a **~RangeError~**.
+Repeats a string the given number of times and glues the copies together. With zero it returns an empty string, and with a negative number it throws a **^^_RangeError_^^**.
 
 ~~~demo
 > 'ha'.repeat(3)

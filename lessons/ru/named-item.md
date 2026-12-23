@@ -3,16 +3,16 @@
 С помощью метода **~namedItem~** можно получить ссылку на именованный элемент DOM
 
 ^^^[HTML Collections]
-^^Ряд свойств объекта document предоставляют доступ к различным HTML-коллекциям:^^
+^^Ряд свойств объекта **document** предоставляют доступ к различным HTML-коллекциям:^^
 __________________________
 
-^^![ico-20 green-ok] document.forms^^
-^^![ico-20 green-ok] document.images^^
-^^![ico-20 green-ok] document.anchors^^
-^^![ico-20 green-ok] document.all^^
-^^![ico-20 green-ok] document.scripts^^
-^^![ico-20 green-ok] document.links^^
-^^![ico-20 green-ok] document.plugins^^
+^^![ico-20 green-ok] **document.forms**^^
+^^![ico-20 green-ok] **document.images**^^
+^^![ico-20 green-ok] **document.anchors**^^
+^^![ico-20 green-ok] **document.all**^^
+^^![ico-20 green-ok] **document.scripts**^^
+^^![ico-20 green-ok] **document.links**^^
+^^![ico-20 green-ok] **document.plugins**^^
 
 ^^^
 
@@ -118,9 +118,9 @@ _____________________________________________________
 
 | Element | id | name |
 | documenmt.forms | + | + |
-| document.anchors | + | + |
-| document.images | + | + |
-| document.scripts | + | + |
-| document.links | &ndash; | &ndash; |
+| **~document.anchors~** | + | + |
+| **~document.images~** | + | + |
+| **~document.scripts~** | + | + |
+| **~document.links~** | &ndash; | &ndash; |
 
 ^^^

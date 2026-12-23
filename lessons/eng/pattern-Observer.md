@@ -139,7 +139,7 @@ Now, when the values in ~input~ fields change, the created subscribers will be r
 
 _____________________________________
 
-If you "subscribe" to model data updates, the console.log method:
+If you "subscribe" to model data updates, the **~console.log~** method:
 
 ~~~js
 observer.subscribe(outputDevice.write)

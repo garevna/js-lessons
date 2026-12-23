@@ -236,7 +236,7 @@ _____________________________
 
 ## ![ico-25 warn] Function⟪Function⟫
 
-![ico-20 err] Functions created using the **Function** constructor do not create closures
+![ico-20 err] Functions created using the **~Function~** constructor do not create closures
 
 ◘◘![ico-25 cap] **8**◘◘
 

@@ -17,7 +17,7 @@
 
 ![ico-20 warn] не сработает при закрытии пользователем вкладки
 
-В последнем случае лучше использовать событие ~window.onbeforeunload~
+В последнем случае лучше использовать событие **~window.onbeforeunload~**
 
 ~~~js
 window.onbeforeunload = function (event) {

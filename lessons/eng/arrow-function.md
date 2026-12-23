@@ -53,7 +53,7 @@ const multiply = (x, y) => x * y
 
 So, if there are no curly braces and the function body consists of just one expression,
 
-the value of that expression is returned without needing to use the **~return~** operator.
+the value of that expression is returned without needing to use the **~_return_~** operator.
 
 ~~~js
 const iterate = len => {
@@ -67,7 +67,7 @@ const iterate = len => {
 const iterate = len => new Array(len).fill(0).forEach((item, index) => console.log(index + 1))
 ~~~
 
-◘◘![ico-25 cap] operator **~for~**◘◘
+◘◘![ico-25 cap] operator **~_for_~**◘◘
 
 ~~~js
 const getAnswer = question => {
@@ -96,7 +96,7 @@ const getAnswer = question => question === 'who'
       : 'I don\'t undestand your question'
 ~~~
 
-◘◘![ico-25 cap] оператор **~switch~**◘◘
+◘◘![ico-25 cap] оператор **~_switch_~**◘◘
 
 ~~~js
 const getAnswer = question => ['who', 'what', 'where'].includes(question)
@@ -130,7 +130,7 @@ ____________________________________________________
 ### ![ico-20 icon] [[Construct]] / prototype⟪[[Construct]]_/_prototype⟫
 
 @@@@
-Arrow functions have no internal **[[Construct]]** method — the very one the engine carries out on a call with **~new~** (we took it apart in the lesson ‘The JS inheritance model’).<br><br>![ico-20 warn] So the engine will not let an arrow function be called with **~new~**: it cannot be a constructor. And since it never has instances, it has no use for a **~prototype~** property either — and it has none.
+Arrow functions have no internal ~_[[Construct]]_~ method — the very one the engine carries out on a call with **~_new_~** (we took it apart in the lesson ‘The JS inheritance model’).<br><br>![ico-20 warn] So the engine will not let an arrow function be called with **~_new_~**: it cannot be a constructor. And since it never has instances, it has no use for a **~_prototype_~** property either — and it has none.
 ![](slogans/arrow-funcs-neutered-kitties.svg)
 @@@@
 
@@ -163,7 +163,7 @@ console.dir(function () {})
   ► [[Prototype]]: ƒ ()
 ~~~
 
-![ico-20 warn] When attempting to call an arrow function with the keyword **~new~**:
+![ico-20 warn] When attempting to call an arrow function with the keyword **~_new_~**:
 
 ~~~js
 const arrowFunc = () => null
@@ -194,9 +194,9 @@ ______________________________________________________
 
 ### ![ico-25 icon] arguments⟪arguments⟫
 
-Arrow functions do not have an object **~arguments~**.
+Arrow functions do not have an object ~_arguments_~.
 
-Attempting to access the object **~arguments~** from within an arrow function will raise an exception (~ReferenceError~).
+Attempting to access the object ~_arguments_~ from within an arrow function will raise an exception (**^^_ReferenceError_^^**).
 
 ~~~error
     ReferenceError: arguments is not defined
@@ -205,7 +205,7 @@ Attempting to access the object **~arguments~** from within an arrow function wi
 ![ico-20 pin] If an arrow function is declared inside a regular function,
 then the context variables of the parent function will be accessible to the arrow function
 (**~цепочка областей видимости~**),
-so the ~arguments~ object of the parent function will be accessible within it.
+so the ~_arguments_~ object of the parent function will be accessible within it.
 
 ~~~js
 function testArguments () {
@@ -214,7 +214,7 @@ function testArguments () {
 testArguments(5, false)
 ~~~
 
-As a result of the code running, the object ~arguments~ of the function **_testArguments_** will be printed to the console:
+As a result of the code running, the object ~_arguments_~ of the function **_testArguments_** will be printed to the console:
 
 ~~~console
 ▼ Arguments(2) [5, false, callee: ƒ, Symbol(Symbol.iterator): ƒ]
@@ -230,7 +230,7 @@ ______________________________________________________
 
 ### ![ico-20 icon] Call context⟪Call_context⟫
 
-Arrow functions don't have a **~prototype~** object.<br><br>![ico-20 warn] Therefore, arrow functions cannot be constructors.
+Arrow functions don't have a **~_prototype_~** object.<br><br>![ico-20 warn] Therefore, arrow functions cannot be constructors.
 
 an exception will be generated:
 
@@ -293,7 +293,7 @@ function Sample (name) {
 }
 ~~~
 
-When we call the function **~Sample~** with the keyword **~new~**:
+When we call the function **~Sample~** with the keyword **~_new_~**:
 
 ~~~js
 const user = new Sample('Piter')
@@ -307,7 +307,7 @@ the engine carries out the following sequence of steps:
 ~~~js
 const user = new Object()
 ~~~
-4. The engine adds a reference to the **~prototype~** property of the **~Sample~** function to this object.
+4. The engine adds a reference to the **~_prototype_~** property of the **~Sample~** function to this object.
 ~~~js
 Object.setPrototypeOf(user, Sample.prototype)
 ~~~
@@ -318,8 +318,8 @@ Sample.call(user, 'Piter')
 
 In other words, by the time the code of the function **~Sample~** is executed, its call context will have been created (**~user~**), and this will be an **instance**.
 Whose instance?
-The engine has already added a reference to **~prototype~** of the function **~Sample~** to this instance.
-And the object **~prototype~** of the function has a property **~constructor~** containing a reference to this function.
+The engine has already added a reference to **~_prototype_~** of the function **~Sample~** to this instance.
+And the object **~_prototype_~** of the function has a property **~_constructor_~** containing a reference to this function.
 In other words, the instance already has a reference to the constructor **~Sample~**:
 
 ~~~js
@@ -380,7 +380,7 @@ ____________________________________________________
 
 If an instance of the object is created using the constructor,
 using arrow functions in the object’s public methods ensures
-that **~this~** will always refer to the instance.
+that ~_this_~ will always refer to the instance.
 
 Otherwise, using an arrow function will cause you a whole host of problems with the method’s call context.
 

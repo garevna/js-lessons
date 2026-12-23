@@ -15,7 +15,7 @@ In short, the magic continues... Promises were only the beginning.
 
 ## ![ico-25 icon] async function⟪async_function⟫
 
-To declare an asynchronous function, use **~async~** keyword before the **~_function_~** keyword:
+To declare an asynchronous function, use **~_async_~** keyword before the **~_function_~** keyword:
 
 ~~~js
 async function sigma () {
@@ -56,8 +56,8 @@ createPromise('Promise is microtask')
   .then(response => console.log(response))
 ~~~
 
-![ico-20 warn] It will be resolved by what the asynchronous function returns using the **~return~** statement.
-^^If there is no ~return~ statement in the asynchronous function, then the promise returned by it will be resolved with the value ~undefined~.^^
+![ico-20 warn] It will be resolved by what the asynchronous function returns using the **~_return_~** statement.
+^^If there is no **_return_** statement in the asynchronous function, then the promise returned by it will be resolved with the value _undefined_.^^
 
 ______________________________________________
 
@@ -94,7 +94,7 @@ const sin = num => createPoint(num * step * 30, Math.sin(num * step) * 100, '#09
 const cos = num => createPoint(num * step * 30, Math.cos(num * step) * 100)
 ~~~
 
-Note that we haven't used the async function so far.
+Note that we haven't used the **~_async_~** function so far.
 
 And now it will appear:
 
@@ -250,7 +250,7 @@ ________________________________________________________________________________
 
 ## ![ico-25 icon] await⟪await⟫
 
-![ico-20 warn] The keyword **~await~** can only be used inside **asynchronous functions**.
+![ico-20 warn] The keyword **~_await_~** can only be used inside **asynchronous functions**.
 
 ^^In the opposite case, an exception will be generated:^^
 
@@ -258,15 +258,15 @@ ________________________________________________________________________________
     Uncaught SyntaxError: await is only valid in async function
 ~~~
 
-Let's take a closer look at what the engine does when it encounters the keyword **~await~**.
-Firstly, the keyword **~await~** is always followed by some kind of expression.
+Let's take a closer look at what the engine does when it encounters the keyword **~_await_~**.
+Firstly, the keyword **~_await_~** is always followed by some kind of expression.
 We know that when the engine encounters an expression in our code, it calculates the value of that expression and replaces it with the calculated value.
-So let's take a closer look at what can follow the keyword **~await~** and how the engine will behave in each case.
+So let's take a closer look at what can follow the keyword **~_await_~** and how the engine will behave in each case.
 
-We will consider cases where the keyword **~await~** is followed by:
+We will consider cases where the keyword **~_await_~** is followed by:
 1.  promis – our 'magic box with two holes';
 2. an object that has a method **~then~**;
-3. any expression whose value will be a reference to an array or object, a string, a number, or a boolean value, as well as ~null~ and ~undefined~.
+3. any expression whose value will be a reference to an array or object, a string, a number, or a boolean value, as well as ~_null_~ and ~_undefined_~.
 
 Why do we consider these cases separately?
 Because the engine's behavior will be different in each of these cases.
@@ -275,7 +275,7 @@ _____________________________________
 
 ### ![ico-20 icon] await &lt;promise>⟪await_promise_⟫
 
-First of all, let’s see what happens if there is a link to our 'magic box with two holes' after the keyword **~await~**.
+First of all, let’s see what happens if there is a link to our 'magic box with two holes' after the keyword **~_await_~**.
 
 Let's create two helper functions:
 
@@ -299,7 +299,7 @@ createPromise('Resolved!').then(console.log)
 Resolved!
 ~~~
 
-Now let's see how we can use the keyword **~await~** and how its behavior differs from the **~then()~** method of a promise.
+Now let's see how we can use the keyword **~_await_~** and how its behavior differs from the **~then()~** method of a promise.
 
 ~~~js
 const asyncFunc = async () => console.log(await createPromise('Resolved!'))
@@ -322,7 +322,7 @@ Resolved!
 ~~~
 
 So far, no differences have been observed.
-That is, the keyword **~await~** calls the **~then()~** method of the promise that follows it.
+That is, the keyword **~_await_~** calls the **~then()~** method of the promise that follows it.
 But this raises a question: the **~then()~** method of the promise must take a reference to a callback function as an argument.
 However, the expression:
 ~~~js
@@ -356,7 +356,7 @@ Therefore, it is logical to assume that these callbacks have the following code:
 result => result
 ~~~
 
-Let’s see what **~await~** does:
+Let’s see what **~_await_~** does:
 ◘◘resolve◘◘
 ~~~js
 const test = async () => console.log('Result: ', await Promise.resolve('Success.'))
@@ -388,10 +388,10 @@ Promise.reject('Failure.')
     Failure.
 ~~~
 
-As you can see, **~await~** calls the **~then~** method, but passes only one callback (**~resolve~**) to it.
+As you can see, **~_await_~** calls the **~then~** method, but passes only one callback (**~resolve~**) to it.
 In case of rejection, control will be 'caught' by the engine, which will throw an exception in the console.
 
-Therefore, to 'catch' exceptions, the **~catch~** method should be used:
+Therefore, to 'catch' exceptions, the **~_catch_~** method should be used:
 
 ~~~js
 const test = async () => {
@@ -415,7 +415,7 @@ const func = (resolve, reject) => Math.random() > 0.5 ? resolve('Success.') : re
 
 If we use the **~then~** method of the promise to pass the second callback **~reject~**:
 
-◘◘**^^Promise^^**◘◘
+◘◘**~Promise~**◘◘
 
 ~~~js
 new Promise(func)
@@ -424,7 +424,7 @@ new Promise(func)
 
 then the exception will be 'caught', and a warning will be displayed in the console.
 
-If, on the other hand, we use the keyword **~await~**:
+If, on the other hand, we use the keyword **~_await_~**:
 
 ◘◘**^^async function^^**◘◘
 
@@ -440,7 +440,7 @@ In that case, if the promise ‘fails’, an exception will be thrown:
     Uncaught (in promise) Failure.
 ~~~
 
-Thus, if a promise follows the keyword **~await~**, the engine will call the **~then~** method of that promise, but ![ico-20 warn] without passing the second callback (**~reject~**).
+Thus, if a promise follows the keyword **~_await_~**, the engine will call the **~then~** method of that promise, but ![ico-20 warn] without passing the second callback (**~reject~**).
 
 ~~~js
 new Promise(func).then(console.log)
@@ -448,7 +448,7 @@ new Promise(func).then(console.log)
 
 ________________________________________
 
-But what if, after the keyword **~await~**, there will be any other object rather than a promise?
+But what if, after the keyword **~_await_~**, there will be any other object rather than a promise?
 Or even not an object, but some string, or a number, or a boolean value?
 
 _____________________________________
@@ -489,14 +489,14 @@ finish
 Polina
 ~~~
 
-As we can see, the engine, upon encountering the keyword **~await~**, did not get too worked up about what expression follows it, and it was not at all confused by the fact that this is not a promise.
+As we can see, the engine, upon encountering the keyword **~_await_~**, did not get too worked up about what expression follows it, and it was not at all confused by the fact that this is not a promise.
 The engine discovered that this is an object that has a **~then()~** method.
 
 And what do we see? The **~then()~** method of the **~user~** object was called!
 
 But here is a mystery:
 The **~then()~** method of the **~user~** object is a higher-order function,
-That is, it expects to receive one mandatory argument - a **function** - when called.
+That is, it expects to receive one mandatory argument - a **~_function_~** - when called.
 But we did not pass any argument to the **~then()~** method of the **~user~** object.
 Moreover, we did not call it at all!
 
@@ -513,7 +513,7 @@ response => response
 
 That is, a callback that works on the principle: "What I received, I will return".
 
-As you can see, upon encountering the word **~await~**, the engine engages in quite lively activity.
+As you can see, upon encountering the word **~_await_~**, the engine engages in quite lively activity.
 
 One final 'touch': in the previous example, the method **~then~** of the object **~user~** was a higher-order function, i.e. it took a function as an argument.
 Let's see what happens if the method **~then~** is a regular function:
@@ -546,7 +546,7 @@ console.log('Hi from Event Loop')
 ~~~
 
 was never carried out.
-This means that the asynchronous function never waited for the callback to return (because it was never sent), and could not resume its execution after **~await~**.
+This means that the asynchronous function never waited for the callback to return (because it was never sent), and could not resume its execution after **~_await_~**.
 That is, the asynchronous function could only return from the event loop after receiving the callback sent there by the **~then~** method.
 But the method **~then~** did not send anything to the event loop.
 Be careful!
@@ -654,7 +654,7 @@ undefined
 ~~~
 
 Everything printed to the console after the **_Finish_** message is callback functions that have ‘passed through’ the **Event Loop**.
-If they are printed before ~undefined~, they are **microtasks**.
+If they are printed before ~_undefined_~, they are **microtasks**.
 
 So, the engine successfully printed ^^**_Start_**^^ to the console, then encountered a function expression ([IIFE](page/Closure#IIFE)) and began to ‘evaluate’ the expression within the parentheses. And inside the parentheses is a declaration of an anonymous asynchronous function. The engine passes control to the constructor, which creates this function and returns a reference to it. Having received the reference to the function, the engine calls it, as parentheses (a function call) follow next.
 The anonymous asynchronous function begins to execute, and the message ^^**_Async function starts_**^^ is printed to the console.
@@ -700,7 +700,7 @@ message => {
 
 which received a message with the value 'Hello!'.
 
-Thus, the appearance of the **~await~** keyword causes the unexecuted remainder of the asynchronous function's code to become a callback.
+Thus, the appearance of the **~_await_~** keyword causes the unexecuted remainder of the asynchronous function's code to become a callback.
 
 _____________________________________________
 
@@ -924,9 +924,9 @@ async-await-1
 ~~~
 
 As we can see, they resolve strictly in the order in which they appear in the code.
-That is, the appearance of the **~await~** keyword lengthens the chain of callbacks passing through the **Event Loop** by 1, which leads to ~;(async () => await 'async-await')().then(console.log)~ being the last to 'finish' in example 12.
+That is, the appearance of the **~_await_~** keyword lengthens the chain of callbacks passing through the **Event Loop** by 1, which leads to ~;(async () => await 'async-await')().then(console.log)~ being the last to 'finish' in example 12.
 
-As we have already mentioned earlier, the asynchronous function itself is interrupted at the point where **~await~** is encountered, and the remainder of the code of this function, which has not been executed up to that point, itself becomes a callback and 'goes' into the **Event Loop** to free up the call stack and allow the callback to return with the result. Therefore, the chain is lengthened by 1 microtask.
+As we have already mentioned earlier, the asynchronous function itself is interrupted at the point where **~_await_~** is encountered, and the remainder of the code of this function, which has not been executed up to that point, itself becomes a callback and 'goes' into the **Event Loop** to free up the call stack and allow the callback to return with the result. Therefore, the chain is lengthened by 1 microtask.
 
 ______________________________________________
 
@@ -1072,7 +1072,7 @@ const showResults = async () => {
 showResults()
 ~~~
 
-So, an async function can serve as a "wrapper" for multiple asynchronous operations, the execution of which can be ordered in time, i.e., make it so that their callbacks are executed in a specified sequence.
+So, an **~_async_~** function can serve as a "wrapper" for multiple asynchronous operations, the execution of which can be ordered in time, i.e., make it so that their callbacks are executed in a specified sequence.
 
 ________________________________
 
@@ -1099,7 +1099,7 @@ Here are the key points to consider:
 
 the **reduce** method is passed an asynchronous function that returns a promise.
 Therefore, after each iteration, the **result** variable will be a promise
-and it must be resolved using **await**.
+and it must be resolved using **~_await_~**.
 
 As a result of the script’s execution, the **users** variable will contain a promise.
 Let’s extract the result from the promise:

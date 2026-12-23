@@ -1,6 +1,6 @@
 # ![ico-30 study] switch⟪switch⟫
 
-The **switch** operator is used to branch code into several paths depending on the value of the _expression_ passed to it as an operand
+The **~_switch_~** operator is used to branch code into several paths depending on the value of the _expression_ passed to it as an operand
 
 ~~~js
 switch (expression)
@@ -33,14 +33,14 @@ ______________
 
 ## ![ico-25 icon] How the engine executes switch⟪How_the_engine_executes_switch⟫
 
-When the engine meets **~switch~**, it does the following:
+When the engine meets **~_switch_~**, it does the following:
 
 •••• none
 1. It evaluates the _expression_ in the parentheses. This happens once.
-2. It goes down the **case** labels from top to bottom and compares that value with the value of each label, the same way the **===** operator does.
+2. It goes down the **_case_** labels from top to bottom and compares that value with the value of each label, the same way the **===** operator does.
 3. Having found a match, it stops comparing and executes the code from that label down, line by line.
-4. Having met **break**, it leaves the **switch**.
-5. If no label has matched, it goes to **default**. If there is no **default** either, the engine simply leaves the **switch**.
+4. Having met **_break_**, it leaves the **_switch_**.
+5. If no label has matched, it goes to **default**. If there is no **default** either, the engine simply leaves the **_switch_**.
 ••••
 
 ![ico-25 warn] The comparison is strict: the engine does not convert types. To it, the string **~'2'~** and the number **~2~** are different values:
@@ -66,7 +66,7 @@ ______________
 
 ## ![ico-25 icon] Several labels in a row⟪Several_labels_in_a_row⟫
 
-When several values call for the same action, the **~case~** labels are put one after another:
+When several values call for the same action, the **~_case_~** labels are put one after another:
 
 ~~~js
 var season
@@ -103,9 +103,9 @@ ______________
 
 ## ![ico-25 icon] What break is for⟪What_break_is_for⟫
 
-A **~case~** label only shows the engine where to start. Where to stop is said by **~break~**. Without it the engine "falls through" into the code of the next branch and executes that as well.
+A **~_case_~** label only shows the engine where to start. Where to stop is said by **~_break_~**. Without it the engine "falls through" into the code of the next branch and executes that as well.
 
-Most often a missing **~break~** is a mistake. But sometimes falling through is exactly what is needed. Here is the program of a coffee machine. An espresso is coffee, a latte is coffee with milk, and a cappuccino is coffee with milk and foam:
+Most often a missing **~_break_~** is a mistake. But sometimes falling through is exactly what is needed. Here is the program of a coffee machine. An espresso is coffee, a latte is coffee with milk, and a cappuccino is coffee with milk and foam:
 
 ~~~js
 switch (drink) {
@@ -123,11 +123,11 @@ switch (drink) {
 }
 ~~~
 
-The machine works incorrectly: instead of a cappuccino it pours foam alone. Run it, watch how the engine goes through the code, and take out the needless **~break~**s:
+The machine works incorrectly: instead of a cappuccino it pours foam alone. Run it, watch how the engine goes through the code, and take out the needless **~_break_~**s:
 
 {{{switch-coffee-machine.js}}}
 
-![ico-25 warn] If a **~break~** is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and "fix" it.
+![ico-25 warn] If a **~_break_~** is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and "fix" it.
 
 ______________
 

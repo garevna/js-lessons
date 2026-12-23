@@ -33,7 +33,7 @@ If (the homework is done) {
 }
 ~~~
 
-Whatever expression you place within the round brackets, the engine will evaluate its value and convert it to the type ~boolean~; in other words, the round brackets may contain any syntactically valid expression, but as a result of evaluating this expression, the engine will obtain either ** ~true~** or **~false~**.
+Whatever expression you place within the round brackets, the engine will evaluate its value and convert it to the type ~boolean~; in other words, the round brackets may contain any syntactically valid expression, but as a result of evaluating this expression, the engine will obtain either ** ~true~** or **~_false_~**.
 
 ~~~js
 If (!!expression) {
@@ -43,7 +43,7 @@ If (!!expression) {
 }
 ~~~
 
-All that remains is to replace **~otherwise~** with **~else~**:
+All that remains is to replace **~otherwise~** with **~_else_~**:
 
 Syntax:
 
@@ -57,15 +57,15 @@ if (!!expression) {
 
 Two code branches appear in this entry: _~script 1~_ and _~script 2~_. <span class="first-expression">script 1</span> <span class="second-expression">script 2</span>
 
-Which code branch is executed depends on the logical value of the expression in the parentheses of the **~if~** statement.
+Which code branch is executed depends on the logical value of the expression in the parentheses of the **~_if_~** statement.
 
-| the value of the expression in parentheses in the **~if~** operator<br />after being coerced to the **~boolean~** logical type       | will be executed   |
-| **_~true~_**    | <span class="first-expression">script 1</span> |
-| **_~false~_**   | <span class="second-expression">script 2</span> |
+| the value of the expression in parentheses in the **~_if_~** operator<br />after being coerced to the **~boolean~** logical type       | will be executed   |
+| **~_true_~**    | <span class="first-expression">script 1</span> |
+| **~_false_~**   | <span class="second-expression">script 2</span> |
 
 ^^^[Note:]
 
-^^If there is only one operation in the body of the **~if~** conditional operator, the curly brackets may be omitted:^^
+^^If there is only one operation in the body of the **_if_** conditional operator, the curly brackets may be omitted:^^
 
 ~~~js
 if (i % 2 === 0) console.log(i)
@@ -115,8 +115,8 @@ Error
 The value of the ~condition~ is calculated and coerced to a Boolean type.
 
 | <span class="condition-expression">Condition</span> |  the ternary operator evaluates and returns the value of                                                       |
-| **_~true~_**                                                     | <span class="first-expression">expression 1</span>  |
-| **_~false~_**                                                    | <span class="second-expression">expression 2</span> |
+| **~_true_~**                                                     | <span class="first-expression">expression 1</span>  |
+| **~_false_~**                                                    | <span class="second-expression">expression 2</span> |
 
 
 
@@ -130,7 +130,7 @@ var meet = source === 'fruit' ? 'apple' : 'mashroom'
 
 Here, the first operand of the ternary operator (the condition) is a logical expression: ~sourse === 'fruit'~.
 
-The variable **~source~** is either equal to ~'fruit'~ or it is not. If the variable **~source~** is a string and has the value ~'fruit'~, then this condition will evaluate to ~true~, and the variable **~meet~** will be assigned the value 'apple'.
+The variable **~source~** is either equal to ~'fruit'~ or it is not. If the variable **~source~** is a string and has the value ~'fruit'~, then this condition will evaluate to **~_true_~**, and the variable **~meet~** will be assigned the value 'apple'.
 
 Otherwise, the variable **~meet~** will be assigned the value 'mushroom'.
 
@@ -155,7 +155,7 @@ ______________________________________________________________
 var result = expresion ? 'Correct' : 'Error'
 ~~~
 
-If ~Boolean(expression)~ evaluates to ~true~, then the value of the variable **~result~** will be the string **~"Correct"~**.
+If ~Boolean(expression)~ evaluates to **~_true_~**, then the value of the variable **~result~** will be the string **~"Correct"~**.
 
 Otherwise, the value of the variable **~result~** will be the string **~"Error"~**.
 
@@ -198,7 +198,7 @@ var angle = Math.PI / 2
 console.log(angle < Math.PI ? Math.sin(angle) : Math.cos(angle))
 ~~~
 
-In this example, we used the built-in library [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), or more specifically, the constant ~Math.PI~ (which is 180° in radians), the functions ~Math.sin~ (sine of an angle) and ~Math.cos~ (cosine of an angle).
+In this example, we used the built-in library [%%%**~Math~**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math), or more specifically, the constant **~Math.PI~** (which is 180° in radians), the functions **~Math.sin~** (sine of an angle) and **~Math.cos~** (cosine of an angle).
 
 ___
 

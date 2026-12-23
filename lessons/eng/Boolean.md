@@ -19,12 +19,12 @@ Thus, this statement is a **variable**. For its meaning can change.
 The values this variable can take are **_true_** or **_false_**.
 ••••
 
-![ico-25 pin] **~true~** and **~false~** are **logical values**.
+![ico-25 pin] **~_true_~** and **~_false_~** are **logical values**.
 
 ![ico-25 warn] **There are no other logical values.**
 ^^We don’t have a vague notion like ‘It’s not all that clear-cut’. Everything is clear-cut. It’s either black or white. Our world is simple.^^
 
-So, our variable can take on one of two possible logical values (**~true~** or **~false~**).
+So, our variable can take on one of two possible logical values (**~_true_~** or **~_false_~**).
 This is a variable of **logical type** (**~boolean~**).
 
 ______________________________________
@@ -46,19 +46,19 @@ var apple = {
 }
 ~~~
 
-Let the boolean variable **~appleIsRed~** take the value **~true~** when the property **~apple.colour~** has the value ‘red’ and the boolean variable **~appleIsRound~** take the value **~true~** when the property **~apple.shape~** has the value ‘round’.
+Let the boolean variable **~appleIsRed~** take the value **~_true_~** when the property **~apple.colour~** has the value ‘red’ and the boolean variable **~appleIsRound~** take the value **~_true_~** when the property **~apple.shape~** has the value ‘round’.
 
-The variable **~appleIsRedAndRound~** takes the value **~true~** when the property **~apple.color~** has the value “red” and the property **~apple.shape~** has the value “round”.
+The variable **~appleIsRedAndRound~** takes the value **~_true_~** when the property **~apple.color~** has the value “red” and the property **~apple.shape~** has the value “round”.
 
 | apple.color | apple.shape | appleIsRed | appleIsRound | appleIsRedAndRound |
-|   'red'     |   'round'   |   **_~true~_**   | **_~true~_**       |   **_~true~_**           |
-|   'yellow'  |   'round'   |   **_~false~_**  | **_~true~_**       |   **_~false~_**          |
-|   'red'     |   'square'  |   **_~true~_**   | **_~false~_**      |   **_~false~_**          |
-|   'green'   |   'square'  |   **_~false~_**  | **_~false~_**      |   **_~false~_**          |
+|   'red'     |   'round'   |   **~_true_~**   | **~_true_~**       |   **~_true_~**           |
+|   'yellow'  |   'round'   |   **~_false_~**  | **~_true_~**       |   **~_false_~**          |
+|   'red'     |   'square'  |   **~_true_~**   | **~_false_~**      |   **~_false_~**          |
+|   'green'   |   'square'  |   **~_false_~**  | **~_false_~**      |   **~_false_~**          |
 
 Then the variable **~appleIsRedAndRound~** is already a **logical expression**, because it requires its value to be calculated based on the values of the variables **~appleIsRed~** and **~appleIsRound~**.
 
-And this logical expression will have the value **~true~** only when both variables **~appleIsRed~** and **~appleIsRound~** have the value **~true~**.
+And this logical expression will have the value **~_true_~** only when both variables **~appleIsRed~** and **~appleIsRound~** have the value **~_true_~**.
 
 A **Logical Expression** is an expression whose evaluation will result in a logical value.
 
@@ -80,7 +80,7 @@ Comparison operators always return a **logical value**.
 | **~==~**  | non-strict equality ^^(only operand values are compared, under the bonnet, data types are converted)^^ |
 | **~===~** | strict equality ^^(operand data types are compared, and if the operand data type is the same, the operand values are compared)^^ |
 | **~!=~**  | non-strict inequality ^^(values are not equal, data type is ignored)^^ |
-| **~!==~** | strict inequality ^^(will return ~true~ if the data types or values are not equal)^^ |
+| **~!==~** | strict inequality ^^(will return **_true_** if the data types or values are not equal)^^ |
 | **~ > ~** | greater than |
 | **~ < ~** | less than |
 | **~>=~** | greater than or equal to |
@@ -164,10 +164,10 @@ This is known as [►►►**implicit type coercion**►►►](page/Implicit-ty
 
 Since type coercion to **~boolean~** is fairly straightforward, we can ‘jump ahead’ a little:
 
-1. An empty string is coerced to **~false~**. If the length of a string is greater than 0, that string will be coerced to **~true~** regardless of the characters it contains.
-2. Numbers other than 0 and **~NaN~** are coerced to **~true~**, whilst 0 and **~NaN~** are coerced to **~false~**.
-3. **~null~** and **~undefib=ned~** are coerced to **~false~**.
-4. Any data structures (arrays, objects) are always coerced to **~true~**, regardless of the contents of these data structures or whether they are completely empty.
+1. An empty string is coerced to **~_false_~**. If the length of a string is greater than 0, that string will be coerced to **~_true_~** regardless of the characters it contains.
+2. Numbers other than 0 and ~_NaN_~ are coerced to **~_true_~**, whilst 0 and ~_NaN_~ are coerced to **~_false_~**.
+3. ~_null_~ and **~undefib=ned~** are coerced to **~_false_~**.
+4. Any data structures (arrays, objects) are always coerced to **~_true_~**, regardless of the contents of these data structures or whether they are completely empty.
 
 _____________________________________________
 
@@ -196,7 +196,7 @@ var appleIsNotRed = !appleIsRed
 ~~~
 
 ![ico-25 warn] Logical negation always returns a **logical value**, regardless of the operand’s data type.
-In other words, whatever the data type of the operand, the operator **~ !~** will always return the logical value **~true~** or **~false~**.
+In other words, whatever the data type of the operand, the operator **~ !~** will always return the logical value **~_true_~** or **~_false_~**.
 
 ◘◘![ico-25 coffee] **2**◘◘
 
@@ -324,7 +324,7 @@ true && true     // true
 ~~~
 
 However, this is JavaScript, and we can apply logical operators to data of any type.
-In this case, [►►►**implicit type coercion**►►►](page/Implicit-type-conversion) comes into play, i.e. the operands are coerced to the boolean type, after which the expression is evaluated as follows: if the boolean value of the first operand (after being coerced to the logical data type) is ~false~, then the value of the first operand is returned; otherwise, the value of the second operand is returned.
+In this case, [►►►**implicit type coercion**►►►](page/Implicit-type-conversion) comes into play, i.e. the operands are coerced to the boolean type, after which the expression is evaluated as follows: if the boolean value of the first operand (after being coerced to the logical data type) is **~_false_~**, then the value of the first operand is returned; otherwise, the value of the second operand is returned.
 
 ~~~demo
 > 1 && 0
@@ -426,7 +426,7 @@ z > y            // false,
 false || false   // false
 ~~~
 
-Thus, logical addition works on the principle that if, after type coercion, **~boolean~** **at least one of the operands** results in **~true~**, then the entire expression will have the value **~true~**. Since the values of the remaining operands will no longer affect the result, the engine stops at the very first operand which, after type coercion, yields **~true~**. However, the operator **~||~** returns not **~true~**, but the original value of the operand.
+Thus, logical addition works on the principle that if, after type coercion, **~boolean~** **at least one of the operands** results in **~_true_~**, then the entire expression will have the value **~_true_~**. Since the values of the remaining operands will no longer affect the result, the engine stops at the very first operand which, after type coercion, yields **~_true_~**. However, the operator **~||~** returns not **~_true_~**, but the original value of the operand.
 
 ![](illustrations/logical-operators-1.svg)
 

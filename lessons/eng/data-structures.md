@@ -73,7 +73,7 @@ i.e. we use the array name, followed by the **index** of the element in square b
 The index is an ordinal number starting from zero:
 
 | 0    | 1     | 2        | 3    | 4         |
-| 3.14 | false | 'mother' | null | undefined |
+| 3.14 | false | 'mother' | ~_null_~ | ~_undefined_~ |
 
 As a result, we get the value of the array element:
 
@@ -284,13 +284,13 @@ After this assignment, the **~human~** object will look like this in the console
 
 Later, you and I will find out what it is about the property ~[[[Prototype]]: Object~, which you and I did not add to the object, but which will be present in any object.
 
-To remove properties, you must use the **~delete~** operator:
+To remove properties, you must use the **~_delete_~** operator:
 
 ~~~js
 delete human.hobby
 ~~~
 
-This operator applies only to object properties, and returns the boolean value ~true~ or ~false~ depending on whether deletion has occurred or not.
+This operator applies only to object properties, and returns the boolean value **~_true_~** or **~_false_~** depending on whether deletion has occurred or not.
 
 ________________________________________________________
 

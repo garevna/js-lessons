@@ -234,7 +234,7 @@ frog
 elefant
 ~~~
 
-However, if the argument passed to the **~animal~** function is not a function, then attempting to call it (using round brackets) will raise an exception (**~TypeError~**)
+However, if the argument passed to the **~animal~** function is not a function, then attempting to call it (using round brackets) will raise an exception (**^^_TypeError_^^**)
 
 ~~~console
 ! Uncaught TypeError: func is not a function
@@ -248,7 +248,7 @@ function animal (func) {
 }
 ~~~
 
-Let’s create an element ~div~ and add it to ~document.body~
+Let’s create an element ~div~ and add it to **~document.body~**
 
 Let’s set the _~id~_ property of this element to "_sample_"
 

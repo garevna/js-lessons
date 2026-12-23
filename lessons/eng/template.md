@@ -14,7 +14,7 @@ ____________________________________________________________________________
 
 This is a document fragment that has no parent in the DOM tree
 
-A DocumentFragment contains DOM elements (nodes), just like the ~document~ object
+A DocumentFragment contains DOM elements (nodes), just like the **~document~** object
 
 However, as a document fragment is not part of the DOM structure, it is not displayed on the page
 
@@ -131,7 +131,7 @@ console.dir(circle.content)
 document.body.appendChild(circle.content.cloneNode(true))
 ~~~
 
-![ico-20 warn] ~true~ indicates a deep copy, i.e. all subnodes of the tree
+![ico-20 warn] **~_true_~** indicates a deep copy, i.e. all subnodes of the tree
 
 _________________________________________________________________
 

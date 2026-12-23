@@ -19,21 +19,21 @@ There are options:
 
 - Directly specify how many times the loop should be executed;
 - Set some condition that the loop will be repeated if it is fulfilled. Such a condition (some expression) is always placed in parentheses.
-The loop condition can be any evaluated expression (i.e. syntactically correct), but after evaluating the value of this expression, the engine will always cast it to a boolean type (**~true~** or **~false~**).
+The loop condition can be any evaluated expression (i.e. syntactically correct), but after evaluating the value of this expression, the engine will always cast it to a boolean type (**~_true_~** or **~_false_~**).
 So, any loop operator has three mandatory parts: **the operator name** (keyword), a **condition** in parentheses, and a **body** in curly braces.
 
-We begin our journey through loops with the **~for~** loop statement.
+We begin our journey through loops with the **~_for_~** loop statement.
 
-The **~for~** loop operator requires a counter variable (loop variable), which must:
+The **~_for_~** loop operator requires a counter variable (loop variable), which must:
 1. have an initial value. In other words, it must be declared and assigned an initial value;
 2. the variable must change its value after each iteration of the loop (otherwise the loop will be infinite);
 3. at each iteration, the value of the loop variable must be checked against the condition (otherwise the loop will be infinite).
 
-We begin our journey through loops with the **~for~** loop statement.
+We begin our journey through loops with the **~_for_~** loop statement.
 
 ## ![ico-30 icon] Syntax⟪Syntax⟫
 
-For the **~for~** loop statement, everything relating to the loop variable (initialisation, modification, checking) is placed within round brackets:
+For the **~_for_~** loop statement, everything relating to the loop variable (initialisation, modification, checking) is placed within round brackets:
 
 ~~~js
 for (initialization; condition; update) {
@@ -65,7 +65,7 @@ _____________________________________________________________________
 
 ## ![ico-30 icon] Syntax⟪Syntax_2⟫
 
-The **~for~** loop statement requires a counter variable (loop variable) that must:
+The **~_for_~** loop statement requires a counter variable (loop variable) that must:
 
 1. have a start value. That is, it must be declared and assigned a start value;
 2. the variable must change its value after each iteration of the loop (otherwise the loop will be infinite);
@@ -93,7 +93,7 @@ for (var i = 1; ; i++) {
 }
 ~~~
 
-Here, the condition on the loop variable has been omitted, which would lead to an infinite loop if we hadn’t placed the loop termination condition ~break~ inside its body.
+Here, the condition on the loop variable has been omitted, which would lead to an infinite loop if we hadn’t placed the loop termination condition **~_break_~** inside its body.
 
 _____________________________________________________________________
 
@@ -138,7 +138,7 @@ for (var i = 0; i < 10; i++) {
 }
 ~~~
 
-If you don't want to mess with the loop variable, you'd better use the **~while~** loop operator, which will be discussed later.
+If you don't want to mess with the loop variable, you'd better use the **~_while_~** loop operator, which will be discussed later.
 
 ~~~js
 (var i = 0; i < 10; i++)
@@ -146,7 +146,7 @@ If you don't want to mess with the loop variable, you'd better use the **~while~
 
 But purely out of sporting interest, this option is worth considering.
 For example, if you want to print all numbers from 1 to 10 to the console, you can do it this way:
-The condition on the loop variable is omitted here, which would result in an infinite loop if we didn't put the loop interrupt ~break~ inside its body.
+The condition on the loop variable is omitted here, which would result in an infinite loop if we didn't put the loop interrupt **~_break_~** inside its body.
 
 • ^^In this example, the value of the variable ~res~ will be incremented 10 times by the value of the expression ~i * 2~^^
 • ^^On the first iteration of the loop, the value of the loop variable **i** will be 0, so the value of the variable ~res~ will not change^^
@@ -171,7 +171,7 @@ for (var i = 1; i < 10;) {
 In this example, the loop variable is incremented within the body of the loop.
 However, I do not recommend doing this.
 It requires extra care and can lead to errors.
-Such ‘tricks’ work well for the **~while~** and **~do...while~** loop statements, but if you’re using the **~for~** statement, it’s best not to show off and to put all the settings for the loop variable inside round brackets. This is clearer and easier to debug.
+Such ‘tricks’ work well for the **~_while_~** and **~do...while~** loop statements, but if you’re using the **~_for_~** statement, it’s best not to show off and to put all the settings for the loop variable inside round brackets. This is clearer and easier to debug.
 
 _________________________________________________________________
 

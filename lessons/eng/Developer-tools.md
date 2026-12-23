@@ -41,9 +41,9 @@ For example, when we encounter errors in our code, the engine will generate an *
 
 All exceptions are grouped into three main clusters:
 
-• **SyntaxError**
-• **ReferenceError**
-• **TypeError**
+• **^^_SyntaxError_^^**
+• **^^_ReferenceError_^^**
+• **^^_TypeError_^^**
 
 Exception means interrupting code execution on the line where there is an error.
 

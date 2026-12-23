@@ -84,7 +84,7 @@ or as a string with each character occupying 1 byte:
 
 There are also many other interpretations.
 
-^^Variables can store numbers, strings, logical values, specific **~null~** and **~undefined~** values, as well as **reference type** data, which we'll get to later.^^
+^^Variables can store numbers, strings, logical values, specific _null_ and _undefined_ values, as well as **reference type** data, which we'll get to later.^^
 
 So, it is important that the engine knows the type of the data that is stored in the variable.
 

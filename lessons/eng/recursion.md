@@ -75,8 +75,8 @@ It will return a recursive call to itself
 
 [![ico-70 youtube]](https://www.youtube.com/watch?time_continue=2&v=nbqLBlanSMk)
 
-If tail recursion is deep enough, this can lead to a stack overflow and the generation of an exception ![ico-20 err] **~RangeError~**
-^^The **~RangeError~** exception occurs when the depth of recursion exceeds 10,000^^
+If tail recursion is deep enough, this can lead to a stack overflow and the generation of an exception ![ico-20 err] **^^_RangeError_^^**
+^^The **_RangeError_** exception occurs when the depth of recursion exceeds 10,000^^
 
 ## ![ico-25 hw] Exercise⟪Exercise⟫
 

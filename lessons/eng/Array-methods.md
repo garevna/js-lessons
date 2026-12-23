@@ -135,7 +135,7 @@ ___
 
 △△leaves the array alone△△ ◇◇ES2016◇◇
 
-An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds ~_NaN_~, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **_~false~_**, remember?).
+An “is it there or not” answer without fiddling with **~-1~**. It compares almost like **~===~**, with one exception: it finds ~_NaN_~, and **~indexOf~** doesn’t (because **~NaN === NaN~** is **~_false_~**, remember?).
 
 ~~~demo
 > var stack = ['html', 'css', 'js']
@@ -232,7 +232,7 @@ ___
 
 △△leaves the array alone△△ ◇◇ES2019◇◇
 
-It flattens nested arrays. One level by default; you can pass the depth as an argument, and **~Infinity~** flattens everything, like an iron on full power.
+It flattens nested arrays. One level by default; you can pass the depth as an argument, and ~_Infinity_~ flattens everything, like an iron on full power.
 
 ~~~demo
 > var nested = [1, [2, [3, [4]]]]

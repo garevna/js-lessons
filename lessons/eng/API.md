@@ -38,7 +38,7 @@ To identify the type of request, an **access method**, or **verb**, is used to i
 | ~create~ | **POST**   | create new resource (new record)          |
 | ~update~ | **PUT**   | update existing resource by id               |
 | ~update~ | **PATCH**  | partial update of an existing resource by id        |
-| ~delete~ | **DELETE** | delete resource by id  |
+| **~_delete_~** | **DELETE** | delete resource by id  |
 | ~read~  | **HEAD**   | retrieve information about the resource      |
 
 ^^You don't care whether the data is stored on the server as separate files or as records in a database.^^

@@ -5,11 +5,11 @@ As the army saying goes, ‘dig from the fence to lunch’.
 
 That is why we cannot use the iteration counter because we cannot set a limit on its value.
 
-In this case, we use one of the **~while~** or **~do...while~** loop operators.
+In this case, we use one of the **~_while_~** or **~do...while~** loop operators.
 
 ## ![ico-30 icon] while⟪while⟫
 
-Syntactically, the **~while~** operator includes three mandatory parts: the word **~while~** itself, followed by parentheses in which the logical expression (the loop condition) will be written, and then the body of the loop enclosed in curly braces:
+Syntactically, the **~_while_~** operator includes three mandatory parts: the word **~_while_~** itself, followed by parentheses in which the logical expression (the loop condition) will be written, and then the body of the loop enclosed in curly braces:
 
 ~~~javascript
 while (условие) {
@@ -20,7 +20,7 @@ while (условие) {
 What will the engine do when faced with such an expression?
 
 1. First, it will calculate the value of the boolean expression in parentheses and convert it to a boolean type.
-2. If the condition is satisfied (i.e. the calculated value is ~true~), the code inside the curly brackets will be executed (the next iteration of the loop).
+2. If the condition is satisfied (i.e. the calculated value is **~_true_~**), the code inside the curly brackets will be executed (the next iteration of the loop).
 After that the engine will return to point 1.
 
 ◘◘![ico-25 cap] ** 1**◘◘
@@ -33,7 +33,7 @@ while (n < 5) {
 }
 ~~~
 
-^^This loop will not be executed once because the condition ~n < 5~ is not fulfilled initially, i.e. the value ~false~ will be obtained when evaluating the expression in parentheses.^^
+^^This loop will not be executed once because the condition ~n < 5~ is not fulfilled initially, i.e. the value **_false_** will be obtained when evaluating the expression in parentheses.^^
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -48,7 +48,7 @@ while (n) {
 
 ^^The loop will sum the numbers entered by the user until the ~Cancel~ button is pressed in the ~prompt~ modal window.^^
 ^^Since the values entered in the modal window will be of string type, we convert them to a number by subtracting ~(n - 0)~.^^
-^^If the subtraction ~(n - 0)~ results in the value ~NaN~, then 0 will be added to the ~res~ variable.^^
+^^If the subtraction ~(n - 0)~ results in the value _NaN_, then 0 will be added to the ~res~ variable.^^
 
 In the following example, we will use the **~random~** function of the **~Math~** library, which generates a pseudo-random number from 0 to 1:
 

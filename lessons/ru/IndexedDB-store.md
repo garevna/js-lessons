@@ -173,7 +173,7 @@ request.onupgradeneeded = event => {
 • **~autoIncrement~**
 • **~keyPath~**
 
-Оба эти свойства имеют значение ~null~, потому что при создании хранилища мы не определили их значения
+Оба эти свойства имеют значение ~_null_~, потому что при создании хранилища мы не определили их значения
 
 • **~indexNames~**
 
@@ -222,7 +222,7 @@ __________________________________
 
 | add        | put           |
 | get        | getAll        |
-| delete     | clear         |
+| **~_delete_~**     | clear         |
 | count      |               |
 | getKey     | getAllKeys    |
 | openCursor | openKeyCursor |
@@ -279,7 +279,7 @@ request.onupgradeneeded = event => {
 
 ____________________________
 
-![ico-20 icon] установить при создании хранилища значение ~true~ опции **autoIncrement**,
+![ico-20 icon] установить при создании хранилища значение **~_true_~** опции **autoIncrement**,
 тогда для всех добавляемых в хранилище записей будут автоматически генерироваться
 уникальные целочисленные ключи
 
@@ -461,7 +461,7 @@ openDB('keywordsDB', 1)
 
 то мы получим исключение:
 
-••![ico-20 error] DOMException: Failed to execute 'createObjectStore' on 'IDBDatabase': The database is not running a version change transaction.••
+••![ico-20 error] **_DOMException_**: Failed to execute 'createObjectStore' on 'IDBDatabase': The database is not running a version change transaction.••
 
 ![ico-20 warn] Чтобы добавить новое хранилище, увеличим номер версии БД:
 

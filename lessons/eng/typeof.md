@@ -15,7 +15,7 @@ For example, the assignment operator has two operands: one on the left and the o
 Depending on the number of operands, an operator can be:
 
 | operator | number of operands | exapmples |
-| unary    | 1                  | **~typeof~** |
+| unary    | 1                  | **~_typeof_~** |
 | binary   | 2                  | **~ =~**, **~ >~**, **~ <~** |
 | ternary  | 3                  | we'll look at this operator a little later |
 
@@ -25,7 +25,7 @@ Let's declare the variable **~num~** and assign it a value of 10:
 var num = 10
 ~~~
 
-Now let's use the **~typeof~** operator to find out the data type of **~num~** variable:
+Now let's use the **~_typeof_~** operator to find out the data type of **~num~** variable:
 
 ~~~js
 typeof num
@@ -52,7 +52,7 @@ typeof companyName
 'string'
 ~~~
 
-![ico-25 warn] The **~typeof~** operator returns a **string**.
+![ico-25 warn] The **~_typeof_~** operator returns a **string**.
 
 What does this mean?
 
@@ -78,7 +78,7 @@ then we will always get the same answer:
 'string'
 ~~~
 
-Possible values ​​(strings) returned by the **~typeof~** operator:
+Possible values ​​(strings) returned by the **~_typeof_~** operator:
 
 • ~string~
 • ~number~
@@ -93,9 +93,9 @@ As you can see, there are data types on this list that we haven't covered yet an
 
 ## ![ico-30 icon] null⟪null⟫
 
-The value **~null~** means that the variable has no value. This value is inconsistent in the sense that such a value refers to primitive data types, while the **~typeof null~** operator returns ‘~object~’. And all data of type ‘~object~’ (except **~null~**) is of **reference type**. This bug should be kept in mind when we use the **~typeof~** operator.
+The value ~_null_~ means that the variable has no value. This value is inconsistent in the sense that such a value refers to primitive data types, while the **~typeof null~** operator returns ‘~object~’. And all data of type ‘~object~’ (except ~_null_~) is of **reference type**. This bug should be kept in mind when we use the **~_typeof_~** operator.
 
-Another peculiarity of **~null~** value is that if you use strict equality, then **~null~** will be equal only to itself, while non-strictly it will be equal only to **~undefined~**. This is understandable: they have different data types. But the fact that the value of **~null~** and the value of **~undefined~** are considered equal (without regard to data type) tells us that both of these values have the same meaning: no value. Both of these values are primitives, and they have one more feature in common, which we will understand a bit later, when we start studying constructors.
+Another peculiarity of ~_null_~ value is that if you use strict equality, then ~_null_~ will be equal only to itself, while non-strictly it will be equal only to ~_undefined_~. This is understandable: they have different data types. But the fact that the value of ~_null_~ and the value of ~_undefined_~ are considered equal (without regard to data type) tells us that both of these values have the same meaning: no value. Both of these values are primitives, and they have one more feature in common, which we will understand a bit later, when we start studying constructors.
 
 ~~~demo
 > null === null
@@ -158,7 +158,7 @@ The current [%%%language specification%%%](https://tc39.es/ecma262/multipage/ecm
 <span class="tab-4" />• **^^BigInt Type^^**
 <span class="tab-2" />• **^^Object Type^^**
 
-The **~typeof~** operator works "the old fashioned way", because if the principle of its operation were changed, then many sites created before 2015 would simply crumble.
+The **~_typeof_~** operator works "the old fashioned way", because if the principle of its operation were changed, then many sites created before 2015 would simply crumble.
 However, when using it, it is worth remembering its "imperfection".
 
 When comparing the data types of two variables, keep in mind that the characters are arranged in alphabetical order in the encoding table, so when comparing, the larger one will be the one which is located further from the beginning of the table.

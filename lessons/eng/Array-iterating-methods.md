@@ -3,8 +3,8 @@
 These methods teach us to think within the **functional paradigm**.
 
 All array iterating methods are **higher-order functions**.
-![ico-20 exclamation] The required first argument of each method is **function**.
-![ico-20 warn] If, when calling a method, the first argument is not a function, an exception **TypeError** will be generated.
+![ico-20 exclamation] The required first argument of each method is **~_function_~**.
+![ico-20 warn] If, when calling a method, the first argument is not a function, an exception **^^_TypeError_^^** will be generated.
 ^^The second argument of the method is optional; it is a reference to the call context of the **function-argument**.^^
 
 Essentially, iterating methods are a functional "wrapper" for the **~for...of~** loop.
@@ -66,7 +66,7 @@ people.forEach((currentValue, index) => console.log(`${index + 1}: ${currentValu
 ~~~
 _______________________________
 
-![ico-25 warn] If you are not yet familiar with async-stuff (promises and asynchronous functions), then come back to the next example later.
+![ico-25 warn] If you are not yet familiar with **~_async_~**-stuff (promises and asynchronous functions), then come back to the next example later.
 
 ◘◘![ico-25 cap] ** 3**◘◘
 
@@ -134,7 +134,7 @@ The question arises, why do this if we already have a functional “wrapper” f
 _____________________
 
 It should also be noted that sometimes using the loop operator **~for...of~** is more convenient than calling the **~forEach~** method.
-For example, if you want to use the **~continue~** | **~break~** operators, then your choice is the **~for...of~** operator.
+For example, if you want to use the **~_continue_~** | **~_break_~** operators, then your choice is the **~for...of~** operator.
 
 __________________________________________
 
@@ -235,7 +235,7 @@ intervals.forEach(function (interval) { console.log(this) }, intervals)
 intervals.forEach(function (interval) { console.log(this) }.bind(intervals))
 ~~~
 
-^^Therefore, when using an arrow function whose context cannot be changed, we will see the **~window~** object in the console.^^
+^^Therefore, when using an arrow function whose context cannot be changed, we will see the **window** object in the console.^^
 
 ~~~js
 const intervals = [[1, 8], [2, 3], [4, 7], [5, 6]]
@@ -313,7 +313,7 @@ In this example, we create an array of functions with names using the **forEach*
 "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"
 
 Each of these functions checks the type of the argument **_arg_** passed to it,
-and if it is ~function~, it calls **_arg_**,
+and if it is **~_function_~**, it calls **_arg_**,
 passing it as an argument its own sequential number (0, 1, 2 ...),
 Otherwise, it returns a number - its own sequential number (0, 1, 2 ...).
 
@@ -363,7 +363,7 @@ ______________________
 
 This method returns a new array.
 The elements of the new array will be the values returned by the **argument function** on each iteration.
-The argument function of the method must return a new value (the ~return~ operator must be present).
+The argument function of the method must return a new value (the **~_return_~** operator must be present).
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -591,7 +591,7 @@ _________________________________
 
 The method searches the array and returns the first element that satisfies the given condition.
 
-If there is no such element in the array, it returns ~undefined~.
+If there is no such element in the array, it returns ~_undefined_~.
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -680,15 +680,15 @@ _______________________
 Checks the array for the presence of elements that **do not** satisfy the given condition.
 
 Returns a boolean value:
-  • if all elements of the array have passed the check successfully – **~true~**.
-  • if at least one element of the array has not passed the check – **~false~**.
+  • if all elements of the array have passed the check successfully – **~_true_~**.
+  • if at least one element of the array has not passed the check – **~_false_~**.
 
 The function passed to the method as the first argument checks whether the given condition is satisfied for each element of the array and returns a boolean value.
 
-The array is iterated until the function returns a value of **~false~**.
-In this case, the method will return **~false~**.
+The array is iterated until the function returns a value of **~_false_~**.
+In this case, the method will return **~_false_~**.
 
-If the function returns **~true~** for all elements of the array, the method will return **~true~**.
+If the function returns **~_true_~** for all elements of the array, the method will return **~_true_~**.
 
 ◘◘![ico-25 cap] **every**◘◘
 
@@ -709,7 +709,7 @@ console.log(res)
 ~~~
 
 ^^In this example, the array **people** is checked to see if it contains residents who are **not** from Ukraine.^^
-^^The variable **res** will have a value of **~false~**, since the array contains elements that do not satisfy the given condition.^^
+^^The variable **res** will have a value of **_false_**, since the array contains elements that do not satisfy the given condition.^^
 
 ______________________________________________
 
@@ -721,10 +721,10 @@ Returns a boolean value (found / not found).
 
 The **function-argument** checks whether a given condition is met for each element of the array, and returns a boolean value.
 
-The array is iterated over until the function returns the value **~true~**.
-In this case, the method will return **~true~**.
+The array is iterated over until the function returns the value **~_true_~**.
+In this case, the method will return **~_true_~**.
 
-If the function returns **~false~** for all elements of the array, the method will return **~false~**.
+If the function returns **~_false_~** for all elements of the array, the method will return **~_false_~**.
 
 ◘◘![ico-25 cap] **some**◘◘
 
@@ -745,7 +745,7 @@ console.log(res)
 ~~~
 
 ^^In this example, the **people** array is checked to see if it contains any residents of Pakistan.^^
-^^The variable **res** will have the value ~false~, as there are no such ‘characters’ in the array.^^
+^^The variable **res** will have the value **_false_**, as there are no such ‘characters’ in the array.^^
 
 ^^The **some** method can be replaced with the following code:^^
 
@@ -1035,7 +1035,7 @@ _______________________________
 
 ### Math.pow⟪Math.pow⟫
 
-We will now pass the library function **Math.pow** (exponentiation) as the first argument to the method **~reduce~**.
+We will now pass the library function **~Math.pow~** (exponentiation) as the first argument to the method **~reduce~**.
 This function takes two numeric arguments: the number to be raised to a power, and the exponent.
 
 If we do not pass the initial value of the **accumulator variable** as the second argument to the **~reduce~** method, the value of the first element of the array will be used instead.
@@ -1507,8 +1507,8 @@ __________________________
 
 Task: Check the parity and correct placement of brackets.
 
-For example, validating the string "({})[([])]" should pass normally (return ~true~),
-while validating the string "({(})[([)])]" should return ~false~.
+For example, validating the string "({})[([])]" should pass normally (return **~_true_~**),
+while validating the string "({(})[([)])]" should return **~_false_~**.
 
 For convenience, we will create an inherited method for strings:
 

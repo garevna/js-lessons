@@ -5,7 +5,7 @@
 
 ## ![ico-30 clock] setTimeout⟪setTimeout⟫
 
-Метод ~setTimeout~ об'єкта ~window~ приймає два аргументи:
+Метод ~setTimeout~ об'єкта **~window~** приймає два аргументи:
 
 ![ico-20 green-ok] функцію зворотного виклику (callback).
 ![ico-20 green-ok] тривалість інтервалу затримки (в мілісекундах).

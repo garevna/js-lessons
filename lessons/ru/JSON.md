@@ -8,8 +8,8 @@
 
 Имеет всего два метода:
 
-![ico-20 green-ok] **JSON.stringify()**
-![ico-20 green-ok] **JSON.parse()**
+![ico-20 green-ok] **~JSON.stringify()~**
+![ico-20 green-ok] **~JSON.parse()~**
 
 ~~~~console
 ▼ JSON
@@ -112,7 +112,7 @@ console.log(JSON.stringify(obj, null, 2))
 Делов в том, что сериализация объектов не всегда возможна.
 Есть так называемые несериализуемые объекты, содержащие циклические ссылки.
 
-Например, при попытке сериализовать объект **window** мы получим _TypeError_:
+Например, при попытке сериализовать объект **~window~** мы получим _TypeError_:
 
 ![ico-25 cap] ** 4**
 
@@ -149,7 +149,7 @@ console.log(JSON.stringify(user, null, 2))
 }
 ~~~
 
-Как видно из примера, **Infinity**, **undefined** и **Symbol**, а так же методы объекта отбрасываются при сериализации.
+Как видно из примера, ~_Infinity_~, ~_undefined_~ и **Symbol**, а так же методы объекта отбрасываются при сериализации.
 
 _____________________
 
@@ -227,7 +227,7 @@ var test = Object.assign({}, obj)
 ~~~js
 test.position === obj.position
 ~~~
-возвращает ~true~, поскольку значение свойства  **test.position** является ссылкой на объект **obj.position**
+возвращает **~_true_~**, поскольку значение свойства  **test.position** является ссылкой на объект **obj.position**
 
 А вот логическое выражение
 
@@ -235,7 +235,7 @@ test.position === obj.position
 sample.position === obj.position
 ~~~
 
-вернет  ~false~, потому что **sample.position** является другим объектом, ссылка на который не совпадает со ссылкой на объект **obj.position**
+вернет  **~_false_~**, потому что **sample.position** является другим объектом, ссылка на который не совпадает со ссылкой на объект **obj.position**
 
 ------------------------------------
 
@@ -245,7 +245,7 @@ sample.position === obj.position
 
 ![ico-25 cap] ** 8**
 
-Для этого, прежде всего, добавим конструктору Function в prototype метод **toJSON**:
+Для этого, прежде всего, добавим конструктору **~Function~** в **~_prototype_~** метод **toJSON**:
 
 ~~~js
 Function.prototype.toJSON = function () {

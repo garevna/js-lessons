@@ -162,7 +162,7 @@ ______________________
 
 ![ico-25 cap] ** 3**
 
-We can add new methods to the ~localStorage~ object using the ~prototype~ property of the ~Storage~ constructor
+We can add new methods to the ~localStorage~ object using the **~_prototype_~** property of the ~Storage~ constructor
 
 ~~~js
 Storage.prototype.getItemList = function () {
@@ -182,7 +182,7 @@ _____________________
 
 When the contents of ~localStorage~ are changed in the browser, the event **_~storage~_** is generated
 
-This event can be intercepted by the object ~window~ by ‘attaching’ an event listener to **_~storage~_**:
+This event can be intercepted by the object **~window~** by ‘attaching’ an event listener to **_~storage~_**:
 
 ~~~js
 window.addEventListener('storage', function () {  

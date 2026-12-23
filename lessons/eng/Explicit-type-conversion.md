@@ -53,7 +53,7 @@ The simplest way to explicitly cast data of any type to the type ~string~, ~numb
 < true
 ~~~
 
-The special value **~NaN~** (~Not a Number~) means that the result of the operation is not a number, but the result will still be of type **~number~**.
+The special value ~_NaN_~ (~Not a Number~) means that the result of the operation is not a number, but the result will still be of type **~number~**.
 
 ___________________________________________________________________
 
@@ -151,7 +151,7 @@ So, the constructor function **~Number()~** accepts only primitive values; there
 | **~x~**     | **~Number(x)~**       |
 | ~number~    | **~x~**               |
 | ~string~    | If the string contains only digits and a digit separator, the result will be a number; otherwise, it will be ~_NaN_~.               |
-| ~boolean~   | **_~true~_** → 1<br />**_~false~_** → 0    |
+| ~boolean~   | **~_true_~** → 1<br />**~_false_~** → 0    |
 | ~array~     | An array is coerced to a string: ~[a, b, c]~ → ~'a,b,c'~. If the array is empty, the string will be empty. See above for converting a string to a numeric type.               |
 | ~object~    | An object is coerced to the string ~'[object Object]'~, so the result of the type conversion will be ~_NaN_~.               |
 
@@ -195,13 +195,13 @@ Unlike the **~Number~** constructor, these functions parse the string even if it
 < 3.14
 ~~~
 
-However, if the string begins with characters that cannot be converted to a number, these functions will return **~NaN~**.
+However, if the string begins with characters that cannot be converted to a number, these functions will return ~_NaN_~.
 
 ____________________________________________________________________
 
 ### ![ico-20 icon] Explicit conversion to ~boolean~⟪Explicit_conversion_to_~boolean~⟫
 
-![ico-20 warn] In all the cases listed below, the result will be ~false~:
+![ico-20 warn] In all the cases listed below, the result will be **~_false_~**:
 
 ~~~demo
 > Boolean('')
@@ -220,11 +220,11 @@ ____________________________________________________________________
 < false
 ~~~
 
-![ico-20 warn] In all other cases, the result will be ~true~
+![ico-20 warn] In all other cases, the result will be **~_true_~**
 
 When casting a string to a Boolean type, a simple rule applies:
 
-if the length of the string is 0, ~false~ is returned; otherwise, ~true~ is returned
+if the length of the string is 0, **~_false_~** is returned; otherwise, **~_true_~** is returned
 
 ____________________________________________________________________
 
