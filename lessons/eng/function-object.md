@@ -723,7 +723,7 @@ Each time a function is called, before the first line of its code is executed, t
 • ~_this_~ — a reference to the call context: the object the function was called on.
 ^^^
 
-![ico-25 green-ok] ~_[[OuterEnv]]_~ — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global **^^Lexical Environment^^**. Not the one the function was called from.
+![ico-25 green-ok] ~_[[OuterEnv]]_~ — a hidden reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global **^^Lexical Environment^^**. Not the one the function was called from.
 
 ^^^[[[OuterEnv]]]
 
@@ -735,9 +735,9 @@ The engine creates a single global **^^Lexical Environment^^**, before the first
 
 The **scope chain** is the sequence of **^^Lexical Environments^^** linked by their ~_[[OuterEnv]]_~ references: the **^^Lexical Environment^^** of the current call → the **^^Lexical Environment^^** of the call of the outer function → … → the global **^^Lexical Environment^^**. The engine looks for a name along this chain: in the **^^Environment Record^^** of the first **^^Lexical Environment^^**, then of the second, and so on. It reaches an ~_[[OuterEnv]]_~ equal to ~_null_~ without finding the name — **^^_ReferenceError_^^**.
 
-![](illustrations/lexical-environment-chain-eng.svg)
+![](illustrations/scope-chain-fruits-eng.svg)
 
-The diagram shows the example where **~askAlex~** is declared inside **~roomA~**. The call **~roomA()~** creates a **^^Lexical Environment^^**: **~alex~** and **~askAlex~** in the **^^Environment Record^^**, and the ~_[[OuterEnv]]_~ points to the global **^^Lexical Environment^^**, because **~roomA~** is declared outside all functions. The call **~askAlex()~** creates one more **^^Lexical Environment^^**: its **^^Environment Record^^** holds only ~_arguments_~ and ~_this_~, and its ~_[[OuterEnv]]_~ leads to the **^^Lexical Environment^^** of the call **~roomA()~**. The engine looks for **~alex~**: it isn’t in the **^^Environment Record^^** of the call **~askAlex()~**; along the ~_[[OuterEnv]]_~ it is: **~'boy'~**.
+The diagram shows the call **~pinkRoom()~** from the fruit example. The engine looks for the variable ~_apple_~. The **^^Environment Record^^** of the call **~pinkRoom()~** holds only ~_grapes_~. Along ~_[[OuterEnv]]_~ the engine moves to the **^^Lexical Environment^^** of the call **~yellowRoom()~**: ~_orange_~ is there. Then, again along ~_[[OuterEnv]]_~, to the **^^Lexical Environment^^** of the call **~blueRoom()~**: ~_pear_~ is there. Once more along ~_[[OuterEnv]]_~, to the global **^^Lexical Environment^^**: ~_apple_~ is found. Had it not been there either, there would be nowhere further to look: the ~_[[OuterEnv]]_~ of the global **^^Lexical Environment^^** is ~_null_~, and the engine would throw a **^^_ReferenceError_^^**.
 
 ![ico-20 warn] Four concepts that are easy to mix up. Here is how they differ, for the function **~askAlex~**:
 
