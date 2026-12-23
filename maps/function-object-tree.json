@@ -1,0 +1,999 @@
+{
+  "heading": {
+    "ru": "Карта урока: Функция как объект",
+    "ua": "Карта уроку: Функція як об’єкт",
+    "eng": "Lesson map: Function as an object"
+  },
+  "scheme": "lanes",
+  "alt": {
+    "map": "function-object",
+    "label": {
+      "ru": "Схема кольцами",
+      "ua": "Схема кільцями",
+      "eng": "As rings"
+    }
+  },
+  "viewBox": "0 0 1600 1040",
+  "tones": {
+    "decl": {
+      "stroke": "#38BDF8",
+      "fill": "#0F172A"
+    },
+    "declSoft": {
+      "stroke": "#38BDF8",
+      "fill": "#082F49",
+      "note": "#7DD3FC"
+    },
+    "exec": {
+      "stroke": "#8B5CF6",
+      "fill": "#0F172A"
+    },
+    "execSoft": {
+      "stroke": "#8B5CF6",
+      "fill": "#1E1B4B"
+    },
+    "call": {
+      "stroke": "#EC4899",
+      "fill": "#3B0A2A"
+    },
+    "hoisting": {
+      "stroke": "#34D399",
+      "fill": "#0F172A"
+    },
+    "closure": {
+      "stroke": "#F59E0B",
+      "fill": "#0F172A"
+    },
+    "encaps": {
+      "stroke": "#F87171",
+      "fill": "#0F172A"
+    }
+  },
+  "zones": [
+    {
+      "shape": "rect",
+      "x": 32,
+      "y": 32,
+      "w": 460,
+      "h": 712,
+      "color": "#38BDF8",
+      "fill": "rgba(56,189,248,0.06)",
+      "title": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "sub": {
+        "ru": "объект создаётся, когда начинает выполняться код,\nв котором функция объявлена",
+        "ua": "об’єкт створюється, коли починає виконуватися код,\nу якому функцію оголошено",
+        "eng": "the object is created when the code\nin which the function is declared starts to run"
+      }
+    },
+    {
+      "shape": "rect",
+      "x": 520,
+      "y": 32,
+      "w": 1048,
+      "h": 712,
+      "color": "#A78BFA",
+      "fill": "rgba(139,92,246,0.04)",
+      "title": {
+        "ru": "Вызов",
+        "ua": "Виклик",
+        "eng": "The call"
+      },
+      "sub": {
+        "ru": "всё это движок создаёт на каждый вызов, до первой строки тела",
+        "ua": "усе це рушій створює на кожен виклик, до першого рядка тіла",
+        "eng": "the engine creates all of this on every call, before the first line of the body"
+      }
+    },
+    {
+      "shape": "rect",
+      "x": 544,
+      "y": 112,
+      "w": 828,
+      "h": 612,
+      "color": "#8B5CF6",
+      "fill": "rgba(139,92,246,0.07)",
+      "title": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      }
+    },
+    {
+      "shape": "rect",
+      "x": 1392,
+      "y": 112,
+      "w": 156,
+      "h": 612,
+      "color": "#EC4899",
+      "fill": "rgba(236,72,153,0.08)",
+      "title": {
+        "ru": "Контекст\nвызова",
+        "ua": "Контекст\nвиклику",
+        "eng": "Call\ncontext"
+      }
+    },
+    {
+      "shape": "rect",
+      "x": 32,
+      "y": 776,
+      "w": 1536,
+      "h": 232,
+      "color": "#64748B",
+      "fill": "rgba(100,116,139,0.05)",
+      "title": {
+        "ru": "Эффекты",
+        "ua": "Ефекти",
+        "eng": "Effects"
+      },
+      "sub": {
+        "ru": "не понятия, а то, что из них следует",
+        "ua": "не поняття, а те, що з них випливає",
+        "eng": "not concepts, but what follows from them"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fn",
+      "title": {
+        "ru": "Объект функции",
+        "ua": "Об’єкт функції",
+        "eng": "Function object"
+      },
+      "x": 262,
+      "y": 172,
+      "tone": "declSoft",
+      "size": 17,
+      "bold": true,
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Функция в JavaScript — объект. Движок создаёт его, когда начинает выполняться код, в котором функция объявлена: вызова для этого не нужно.",
+        "ua": "Функція в JavaScript — об’єкт. Рушій створює його, коли починає виконуватися код, у якому функцію оголошено: виклику для цього не потрібно.",
+        "eng": "A function in JavaScript is an object. The engine creates it when the code in which the function is declared starts to run: no call is needed for that."
+      },
+      "refs": [
+        "function-object#The_function_object"
+      ]
+    },
+    {
+      "id": "callable",
+      "title": {
+        "ru": "Вызываемый объект",
+        "ua": "Об’єкт, що викликається",
+        "eng": "Callable object"
+      },
+      "x": 270,
+      "y": 244,
+      "tone": "decl",
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Функция: объект, который можно вызвать. typeof для него возвращает 'function'.",
+        "ua": "Функція: об’єкт, який можна викликати. typeof для нього повертає 'function'.",
+        "eng": "A function: an object that can be called. typeof returns 'function' for it."
+      },
+      "refs": [
+        "function-object#Invocable_object"
+      ]
+    },
+    {
+      "id": "first",
+      "title": {
+        "ru": "Объект первого класса",
+        "ua": "Об’єкт першого класу",
+        "eng": "First-class object"
+      },
+      "x": 270,
+      "y": 308,
+      "tone": "decl",
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Значение, которое можно присвоить переменной, сохранить в структуре данных, передать аргументом в функцию и вернуть из функции. Функции в JavaScript — объекты первого класса.",
+        "ua": "Значення, яке можна присвоїти змінній, зберегти в структурі даних, передати аргументом у функцію і повернути з функції. Функції в JavaScript — об’єкти першого класу.",
+        "eng": "A value that can be assigned to a variable, kept in a data structure, passed to a function as an argument and returned from a function. Functions in JavaScript are first-class objects."
+      },
+      "refs": [
+        "function-object#First-class_object"
+      ]
+    },
+    {
+      "id": "props",
+      "title": {
+        "ru": "Свойства: name, length, prototype",
+        "ua": "Властивості: name, length, prototype",
+        "eng": "Properties: name, length, prototype"
+      },
+      "x": 270,
+      "y": 372,
+      "tone": "decl",
+      "size": 13,
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Как у любого объекта. Служебные name и length движок заполняет сам, собственные свойства можно добавлять.",
+        "ua": "Як у будь-якого об’єкта. Службові name і length рушій заповнює сам, власні властивості можна додавати.",
+        "eng": "As with any object. The engine fills in the built-in name and length itself; you can add properties of your own."
+      },
+      "refs": [
+        "function-object#Built-in_properties"
+      ]
+    },
+    {
+      "id": "env",
+      "title": {
+        "ru": "[[Environment]]",
+        "ua": "[[Environment]]",
+        "eng": "[[Environment]]"
+      },
+      "x": 270,
+      "y": 448,
+      "tone": "decl",
+      "marks": [
+        "closure"
+      ],
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Скрытое свойство объекта функции: ссылка на Lexical Environment, в котором движок создал эту функцию. При каждом вызове движок записывает её в [[OuterEnv]] нового Lexical Environment.",
+        "ua": "Прихована властивість об’єкта функції: посилання на Lexical Environment, у якому рушій створив цю функцію. Під час кожного виклику рушій записує його в [[OuterEnv]] нового Lexical Environment.",
+        "eng": "A hidden property of the function object: a reference to the Lexical Environment the engine created the function in. On every call the engine writes it into the [[OuterEnv]] of the new Lexical Environment."
+      },
+      "refs": [
+        "function-object#Lexical_Environment"
+      ]
+    },
+    {
+      "id": "lexscope",
+      "title": {
+        "ru": "Лексическая область видимости",
+        "ua": "Лексична область видимості",
+        "eng": "Lexical scope"
+      },
+      "x": 262,
+      "y": 628,
+      "tone": "declSoft",
+      "size": 13,
+      "note": {
+        "ru": "правило, не структура",
+        "ua": "правило, не структура",
+        "eng": "a rule, not a structure"
+      },
+      "tag": {
+        "ru": "Создание объекта",
+        "ua": "Створення об’єкта",
+        "eng": "Object creation"
+      },
+      "desc": {
+        "ru": "Правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment.",
+        "ua": "Правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment.",
+        "eng": "The rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the Lexical Environment."
+      },
+      "refs": [
+        "function-object#Encapsulation"
+      ]
+    },
+    {
+      "id": "ec",
+      "title": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "x": 958,
+      "y": 180,
+      "tone": "exec",
+      "size": 16,
+      "bold": true,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Служебная структура, которую движок создаёт на каждый вызов функции (и одну — для глобального кода) до выполнения первой строки. Содержит Lexical Environment этого вызова и место в коде, где сейчас идёт выполнение.",
+        "ua": "Службова структура, яку рушій створює на кожен виклик функції (і одну — для глобального коду) до виконання першого рядка. Містить Lexical Environment цього виклику і місце в коді, де зараз іде виконання.",
+        "eng": "The internal structure the engine creates for every call of a function (and a single one for the global code) before the first line runs. It holds the Lexical Environment of that call and the place in the code where execution is now."
+      },
+      "refs": [
+        "function-object#The_execution_context"
+      ]
+    },
+    {
+      "id": "le",
+      "title": {
+        "ru": "Lexical Environment",
+        "ua": "Lexical Environment",
+        "eng": "Lexical Environment"
+      },
+      "x": 958,
+      "y": 260,
+      "tone": "exec",
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]].",
+        "ua": "Структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]].",
+        "eng": "The structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference."
+      },
+      "refs": [
+        "function-object#Lexical_Environment"
+      ]
+    },
+    {
+      "id": "er",
+      "title": {
+        "ru": "Environment Record",
+        "ua": "Environment Record",
+        "eng": "Environment Record"
+      },
+      "x": 760,
+      "y": 348,
+      "tone": "exec",
+      "marks": [
+        "encaps"
+      ],
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Часть Lexical Environment: имена, объявленные в функции, и их значения — параметры с аргументами, arguments, переменные var, функции, объявленные через function declaration, и this.",
+        "ua": "Частина Lexical Environment: імена, оголошені у функції, та їхні значення — параметри з аргументами, arguments, змінні var, функції, оголошені через function declaration, і this.",
+        "eng": "A part of the Lexical Environment: the names declared in the function and their values — the parameters with the arguments, arguments, the var variables, the functions declared with a function declaration, and this."
+      },
+      "refs": [
+        "function-object#Lexical_Environment"
+      ]
+    },
+    {
+      "id": "outer",
+      "title": {
+        "ru": "[[OuterEnv]]",
+        "ua": "[[OuterEnv]]",
+        "eng": "[[OuterEnv]]"
+      },
+      "x": 1160,
+      "y": 348,
+      "tone": "declSoft",
+      "marks": [
+        "encaps"
+      ],
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Часть Lexical Environment: ссылка на Lexical Environment, внутри которого объявлена функция. У глобального Lexical Environment равна null.",
+        "ua": "Частина Lexical Environment: посилання на Lexical Environment, усередині якого оголошено функцію. У глобального Lexical Environment дорівнює null.",
+        "eng": "A part of the Lexical Environment: a reference to the Lexical Environment the function is declared in. For the global Lexical Environment it is null."
+      },
+      "refs": [
+        "function-object#Lexical_Environment"
+      ]
+    },
+    {
+      "id": "p",
+      "title": {
+        "ru": "параметры = аргументы",
+        "ua": "параметри = аргументи",
+        "eng": "parameters = arguments"
+      },
+      "x": 820,
+      "y": 424,
+      "w": 210,
+      "tone": "execSoft",
+      "size": 13,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Параметры — имена в Environment Record. При вызове движок записывает в них аргументы по порядку; параметр, которому аргумента не досталось, получает undefined.",
+        "ua": "Параметри — імена в Environment Record. Під час виклику рушій записує в них аргументи по порядку; параметр, якому аргументу не дісталося, отримує undefined.",
+        "eng": "Parameters are names in the Environment Record. On a call the engine writes the arguments into them in order; a parameter left without an argument gets undefined."
+      },
+      "refs": [
+        "function-object#The_arguments_object"
+      ]
+    },
+    {
+      "id": "arg",
+      "title": {
+        "ru": "arguments",
+        "ua": "arguments",
+        "eng": "arguments"
+      },
+      "x": 820,
+      "y": 484,
+      "w": 210,
+      "tone": "execSoft",
+      "size": 13,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Объект, который движок создаёт при каждом вызове функции: все переданные аргументы по индексам, их количество — в length. Не массив.",
+        "ua": "Об’єкт, який рушій створює під час кожного виклику функції: усі передані аргументи за індексами, їхня кількість — у length. Не масив.",
+        "eng": "An object the engine creates on every call of a function: all the passed arguments by index, their number in length. Not an array."
+      },
+      "refs": [
+        "function-object#The_arguments_object"
+      ]
+    },
+    {
+      "id": "var",
+      "title": {
+        "ru": "var",
+        "ua": "var",
+        "eng": "var"
+      },
+      "x": 820,
+      "y": 544,
+      "w": 210,
+      "tone": "execSoft",
+      "size": 13,
+      "marks": [
+        "hoisting"
+      ],
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Переменные, объявленные через var, движок записывает в Environment Record до выполнения тела функции, со значением undefined.",
+        "ua": "Змінні, оголошені через var, рушій записує в Environment Record до виконання тіла функції, зі значенням undefined.",
+        "eng": "The engine writes variables declared with var into the Environment Record before the function body runs, with the value undefined."
+      },
+      "refs": [
+        "function-object#hoisting"
+      ]
+    },
+    {
+      "id": "fd",
+      "title": {
+        "ru": "function declaration",
+        "ua": "function declaration",
+        "eng": "function declaration"
+      },
+      "x": 820,
+      "y": 604,
+      "w": 210,
+      "tone": "execSoft",
+      "size": 13,
+      "marks": [
+        "hoisting"
+      ],
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Функции, объявленные через function declaration, движок создаёт и записывает в Environment Record до выполнения тела функции.",
+        "ua": "Функції, оголошені через function declaration, рушій створює і записує в Environment Record до виконання тіла функції.",
+        "eng": "The engine creates functions declared with a function declaration and writes them into the Environment Record before the function body runs."
+      },
+      "refs": [
+        "function-object#hoisting"
+      ]
+    },
+    {
+      "id": "thisv",
+      "title": {
+        "ru": "this",
+        "ua": "this",
+        "eng": "this"
+      },
+      "x": 820,
+      "y": 664,
+      "w": 210,
+      "tone": "call",
+      "size": 13,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Значение this движок записывает в Environment Record при вызове. Это значение приходит из контекста вызова.",
+        "ua": "Значення this рушій записує в Environment Record під час виклику. Це значення приходить із контексту виклику.",
+        "eng": "The engine writes the value of this into the Environment Record on the call. The value comes from the call context."
+      },
+      "refs": [
+        "function-object#The_call_context_and_this"
+      ]
+    },
+    {
+      "id": "outerle",
+      "title": {
+        "ru": "Lexical Environment внешнего вызова",
+        "ua": "Lexical Environment зовнішнього виклику",
+        "eng": "Lexical Environment of the outer call"
+      },
+      "x": 1160,
+      "y": 436,
+      "w": 290,
+      "tone": "exec",
+      "size": 13,
+      "marks": [
+        "closure"
+      ],
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Lexical Environment, на который ссылается [[OuterEnv]]: Lexical Environment вызова внешней функции, а у функции, объявленной в глобальном коде, — глобальный.",
+        "ua": "Lexical Environment, на який посилається [[OuterEnv]]: Lexical Environment виклику зовнішньої функції, а у функції, оголошеної в глобальному коді, — глобальний.",
+        "eng": "The Lexical Environment that [[OuterEnv]] refers to: the Lexical Environment of the outer function’s call, or the global one for a function declared in global code."
+      },
+      "refs": [
+        "function-object#Scope_chain"
+      ]
+    },
+    {
+      "id": "global",
+      "title": {
+        "ru": "… → глобальный: [[OuterEnv]] = null",
+        "ua": "… → глобальний: [[OuterEnv]] = null",
+        "eng": "… → the global one: [[OuterEnv]] = null"
+      },
+      "x": 1160,
+      "y": 512,
+      "w": 290,
+      "tone": "exec",
+      "size": 12,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Последнее звено цепочки — глобальный Lexical Environment. Его Environment Record связан с window, а [[OuterEnv]] равен null: дальше искать имя негде.",
+        "ua": "Остання ланка ланцюжка — глобальний Lexical Environment. Його Environment Record пов’язаний з window, а [[OuterEnv]] дорівнює null: далі шукати ім’я ніде.",
+        "eng": "The last link of the chain is the global Lexical Environment. Its Environment Record is tied to window, and its [[OuterEnv]] is null: there is nowhere further to look for a name."
+      },
+      "refs": [
+        "function-object#Scope_chain"
+      ]
+    },
+    {
+      "id": "chain",
+      "title": {
+        "ru": "Цепочка областей видимости",
+        "ua": "Ланцюжок областей видимості",
+        "eng": "Scope chain"
+      },
+      "x": 1160,
+      "y": 600,
+      "tone": "execSoft",
+      "size": 13,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Последовательность Lexical Environment, связанных ссылками [[OuterEnv]]: от Lexical Environment текущего вызова через Lexical Environment вызовов внешних функций до глобального. По ней движок ищет имя; не нашёл — ReferenceError.",
+        "ua": "Послідовність Lexical Environment, пов’язаних посиланнями [[OuterEnv]]: від Lexical Environment поточного виклику через Lexical Environment викликів зовнішніх функцій до глобального. Нею рушій шукає ім’я; не знайшов — ReferenceError.",
+        "eng": "The sequence of Lexical Environments linked by their [[OuterEnv]] references: from the Lexical Environment of the current call through the Lexical Environments of the calls of the outer functions to the global one. The engine looks for a name along it; not found — ReferenceError."
+      },
+      "refs": [
+        "function-object#Scope_chain"
+      ]
+    },
+    {
+      "id": "scope",
+      "title": {
+        "ru": "Область видимости",
+        "ua": "Область видимості",
+        "eng": "Scope"
+      },
+      "x": 1160,
+      "y": 680,
+      "tone": "execSoft",
+      "size": 13,
+      "tag": {
+        "ru": "Контекст исполнения",
+        "ua": "Контекст виконання",
+        "eng": "Execution context"
+      },
+      "desc": {
+        "ru": "Все имена, к которым может обратиться код функции: имена из Environment Record каждого Lexical Environment её цепочки областей видимости.",
+        "ua": "Усі імена, до яких може звернутися код функції: імена з Environment Record кожного Lexical Environment її ланцюжка областей видимості.",
+        "eng": "All the names the code of a function can refer to: the names in the Environment Record of every Lexical Environment of its scope chain."
+      },
+      "refs": [
+        "function-object#Scope"
+      ]
+    },
+    {
+      "id": "this",
+      "title": {
+        "ru": "this",
+        "ua": "this",
+        "eng": "this"
+      },
+      "x": 1470,
+      "y": 260,
+      "w": 100,
+      "tone": "call",
+      "size": 18,
+      "bold": true,
+      "tag": {
+        "ru": "Контекст вызова",
+        "ua": "Контекст виклику",
+        "eng": "Call context"
+      },
+      "desc": {
+        "ru": "Объект, на котором вызвана функция; внутри функции он доступен через this. Определяется при каждом вызове: объект перед точкой, а если его нет — window.",
+        "ua": "Об’єкт, на якому викликано функцію; усередині функції він доступний через this. Визначається під час кожного виклику: об’єкт перед крапкою, а якщо його немає — window.",
+        "eng": "The object the function is called on; inside the function it is available as this. Decided on every call: the object before the dot, or window if there is none."
+      },
+      "refs": [
+        "function-object#The_call_context_and_this"
+      ]
+    },
+    {
+      "id": "closure",
+      "title": {
+        "ru": "Замыкание",
+        "ua": "Замикання",
+        "eng": "Closure"
+      },
+      "x": 420,
+      "y": 908,
+      "w": 220,
+      "h": 56,
+      "rx": 28,
+      "tone": "closure",
+      "size": 17,
+      "bold": true,
+      "effect": "closure",
+      "arrow": 752,
+      "tag": {
+        "ru": "Эффект",
+        "ua": "Ефект",
+        "eng": "Effect"
+      },
+      "desc": {
+        "ru": "Эффект: функция, объявленная внутри другой функции, хранит в [[Environment]] ссылку на Lexical Environment вызова внешней функции. Поэтому этот Lexical Environment и вся цепочка над ним остаются в памяти, пока доступна внутренняя функция, — и после завершения вызова внешней.",
+        "ua": "Ефект: функція, оголошена всередині іншої функції, зберігає в [[Environment]] посилання на Lexical Environment виклику зовнішньої функції. Тому цей Lexical Environment і весь ланцюжок над ним лишаються в пам’яті, поки доступна внутрішня функція, — і після завершення виклику зовнішньої.",
+        "eng": "The effect: a function declared inside another function keeps in its [[Environment]] a reference to the Lexical Environment of the call of the outer function. So that Lexical Environment and the whole chain above it stay in memory while the inner function is reachable — even after the call of the outer one is over."
+      },
+      "refs": [
+        "function-object#The_effect_of_closure"
+      ]
+    },
+    {
+      "id": "hoist",
+      "title": {
+        "ru": "hoisting",
+        "ua": "hoisting",
+        "eng": "hoisting"
+      },
+      "x": 820,
+      "y": 908,
+      "w": 220,
+      "h": 56,
+      "rx": 28,
+      "tone": "hoisting",
+      "size": 17,
+      "bold": true,
+      "effect": "hoisting",
+      "arrow": 752,
+      "tag": {
+        "ru": "Эффект",
+        "ua": "Ефект",
+        "eng": "Effect"
+      },
+      "desc": {
+        "ru": "Следствие того, что движок заполняет Environment Record до выполнения тела функции: переменные var уже есть, со значением undefined, а функции, объявленные через function declaration, уже готовы.",
+        "ua": "Наслідок того, що рушій заповнює Environment Record до виконання тіла функції: змінні var уже є, зі значенням undefined, а функції, оголошені через function declaration, уже готові.",
+        "eng": "A consequence of the engine filling the Environment Record before running the function’s body: the var variables already exist, holding undefined, and the functions declared with a function declaration are already ready."
+      },
+      "refs": [
+        "function-object#hoisting"
+      ]
+    },
+    {
+      "id": "encaps",
+      "title": {
+        "ru": "Инкапсуляция",
+        "ua": "Інкапсуляція",
+        "eng": "Encapsulation"
+      },
+      "x": 1160,
+      "y": 908,
+      "w": 220,
+      "h": 56,
+      "rx": 28,
+      "tone": "encaps",
+      "size": 17,
+      "bold": true,
+      "effect": "encaps",
+      "arrow": 752,
+      "tag": {
+        "ru": "Эффект",
+        "ua": "Ефект",
+        "eng": "Effect"
+      },
+      "desc": {
+        "ru": "Сокрытие данных: к переменным, объявленным внутри функции, нет доступа снаружи; доступ к ним есть только у кода этой функции и функций, объявленных внутри неё.",
+        "ua": "Приховування даних: до змінних, оголошених усередині функції, немає доступу ззовні; доступ до них є лише в коду цієї функції та функцій, оголошених усередині неї.",
+        "eng": "Hiding data: the variables declared inside a function can’t be accessed from outside; only the code of that function and of the functions declared inside it can reach them."
+      },
+      "refs": [
+        "function-object#Encapsulation"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "fn",
+      "to": "callable",
+      "kind": "part",
+      "route": "side",
+      "sx": 96
+    },
+    {
+      "from": "fn",
+      "to": "first",
+      "kind": "part",
+      "route": "side",
+      "sx": 96
+    },
+    {
+      "from": "fn",
+      "to": "props",
+      "kind": "part",
+      "route": "side",
+      "sx": 96
+    },
+    {
+      "from": "fn",
+      "to": "env",
+      "kind": "part",
+      "route": "side",
+      "sx": 96
+    },
+    {
+      "from": "lexscope",
+      "to": "env",
+      "kind": "link",
+      "label": {
+        "ru": "задаёт, куда указывает",
+        "ua": "задає, куди вказує",
+        "eng": "sets where it points"
+      }
+    },
+    {
+      "from": "ec",
+      "to": "le",
+      "kind": "part",
+      "route": "elbow"
+    },
+    {
+      "from": "le",
+      "to": "er",
+      "kind": "part",
+      "route": "elbow"
+    },
+    {
+      "from": "le",
+      "to": "outer",
+      "kind": "part",
+      "route": "elbow"
+    },
+    {
+      "from": "er",
+      "to": "p",
+      "kind": "part",
+      "route": "side",
+      "sx": 680
+    },
+    {
+      "from": "er",
+      "to": "arg",
+      "kind": "part",
+      "route": "side",
+      "sx": 680
+    },
+    {
+      "from": "er",
+      "to": "var",
+      "kind": "part",
+      "route": "side",
+      "sx": 680
+    },
+    {
+      "from": "er",
+      "to": "fd",
+      "kind": "part",
+      "route": "side",
+      "sx": 680
+    },
+    {
+      "from": "er",
+      "to": "thisv",
+      "kind": "part",
+      "route": "side",
+      "sx": 680
+    },
+    {
+      "from": "outer",
+      "to": "outerle",
+      "kind": "part",
+      "route": "elbow"
+    },
+    {
+      "from": "outerle",
+      "to": "global",
+      "kind": "part",
+      "route": "elbow"
+    },
+    {
+      "from": "global",
+      "to": "chain",
+      "kind": "link",
+      "label": {
+        "ru": "все звенья вместе — это",
+        "ua": "усі ланки разом — це",
+        "eng": "all the links together are"
+      }
+    },
+    {
+      "from": "chain",
+      "to": "scope",
+      "kind": "link",
+      "label": {
+        "ru": "имена из всех звеньев",
+        "ua": "імена з усіх ланок",
+        "eng": "the names from all the links"
+      }
+    }
+  ],
+  "legend": [
+    {
+      "kind": "part",
+      "text": {
+        "ru": "часть целого",
+        "ua": "частина цілого",
+        "eng": "part of a whole"
+      }
+    },
+    {
+      "kind": "link",
+      "text": {
+        "ru": "связь",
+        "ua": "зв’язок",
+        "eng": "relation"
+      }
+    },
+    {
+      "kind": "tone",
+      "tone": "declSoft",
+      "text": {
+        "ru": "значение из создания объекта",
+        "ua": "значення зі створення об’єкта",
+        "eng": "value from object creation"
+      }
+    },
+    {
+      "kind": "tone",
+      "tone": "call",
+      "text": {
+        "ru": "значение из контекста вызова",
+        "ua": "значення з контексту виклику",
+        "eng": "value from the call context"
+      }
+    },
+    {
+      "kind": "mark",
+      "color": "#F87171",
+      "text": {
+        "ru": "на что действует эффект",
+        "ua": "на що діє ефект",
+        "eng": "what an effect acts on"
+      }
+    }
+  ],
+  "titles": {
+    "function-object#The_function_object": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Invocable_object": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#First-class_object": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Built-in_properties": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Lexical_Environment": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Encapsulation": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#The_execution_context": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#The_arguments_object": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#hoisting": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#The_call_context_and_this": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Scope_chain": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#Scope": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    },
+    "function-object#The_effect_of_closure": {
+      "ru": "Читать в уроке →",
+      "ua": "Читати в уроці →",
+      "eng": "Read it in the lesson →"
+    }
+  }
+}

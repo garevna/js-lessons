@@ -118,10 +118,16 @@
     if (kind === "item") return { node: rings[i[0]].branches[i[1]].items[i[2]], angle: "angle", offset: "rOffset", base: rings[i[0]].r };
     if (kind === "sat") return { node: orbit.satellites[i[0]], angle: "angle", offset: "rOffset", base: orbit.r };
     if (kind === "satitem") return { node: orbit.satellites[i[0]].items[i[1]], angle: "angle", offset: "rOffset", base: orbit.r };
+    // Понятие схемы (scheme.js): стоит углом и радиусом — или x и y.
+    if (kind === "node") {
+      const node = map.data.nodes[i[0]];
+      return { node, scheme: node.a !== undefined ? "polar" : "xy" };
+    }
     return null;
   };
 
-  const snapshot = () => JSON.stringify({ rings: map.rings, outerOrbit: map.outerOrbit });
+  const nodes = () => (map.data && map.data.nodes) || [];
+  const snapshot = () => JSON.stringify({ rings: map.rings, outerOrbit: map.outerOrbit, nodes: nodes() });
 
   /** Содержимое, а не сами массивы: наружу отдан геттер. */
   const restore = (text) => {
@@ -129,6 +135,7 @@
     map.rings.forEach((ring, i) => Object.assign(ring, was.rings[i]));
     // У карт уроков орбиты нет — пустой список, и восстанавливать нечего.
     map.outerOrbit.satellites.forEach((sat, i) => Object.assign(sat, was.outerOrbit.satellites[i]));
+    nodes().forEach((node, i) => Object.assign(node, was.nodes[i]));
     map.render();
   };
 
@@ -188,6 +195,28 @@
     // 0° — вверх, дальше по часовой: ровно как в polar().
     let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
     if (angle > 180) angle -= 360;
+
+    // Понятие схемы. Со Shift радиус не меняется — блок едет по окружности.
+    // x и y — с шагом 4, как все отступы.
+    if (dragging.scheme) {
+      const { node } = dragging;
+      if (dragging.scheme === "polar") {
+        node.a = Math.round(angle * 10) / 10;
+        if (!event.shiftKey) node.r = Math.round(Math.hypot(dx, dy));
+      } else {
+        node.x = Math.round(point.x / 4) * 4;
+        node.y = Math.round(point.y / 4) * 4;
+      }
+      moved = true;
+      dirty = true;
+      refresh();
+      const name = typeof node.title === "string" ? node.title : (node.title.ru || node.title.eng);
+      say(dragging.scheme === "polar"
+        ? `${name} — угол ${node.a}°, радиус ${node.r}`
+        : `${name} — x ${node.x}, y ${node.y}`, "важно");
+      map.render();
+      return;
+    }
 
     const { node, angle: angleField, offset: offsetField, base } = dragging;
     node[angleField] = Math.round(angle * 10) / 10;
@@ -251,7 +280,9 @@
    * пишем, только если она была в файле.
    */
   const write = () => {
-    const whole = Object.assign({}, map.data || {}, { rings: map.rings });
+    // У схемы колец нет — и пустой список в её файл не дописывается.
+    const whole = Object.assign({}, map.data || {});
+    if (map.data && map.data.rings) whole.rings = map.rings;
     if (map.data && map.data.outerOrbit) whole.outerOrbit = map.outerOrbit;
     return fetch(`${map.name}.json`, {
       method: "PUT",
