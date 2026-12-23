@@ -415,9 +415,9 @@
     "ua": "Lexical Environment"
   },
   "le_1": {
-    "ru": "При каждом вызове функции ещё до выполнения первой строчки её кода движок создаёт **^^Lexical Environment^^** (лексическое окружение). **^^Lexical Environment^^** состоит из двух частей.",
-    "eng": "Each time a function is called, before the first line of its code is executed, the engine creates a **^^Lexical Environment^^**. A **^^Lexical Environment^^** consists of two parts.",
-    "ua": "Під час кожного виклику функції, ще до виконання першого рядка її коду, движок створює **^^Lexical Environment^^** (лексичне оточення). **^^Lexical Environment^^** складається з двох частин."
+    "ru": "При каждом вызове функции ещё до выполнения первой строчки её кода движок создаёт {=white.LE} (лексическое окружение). {=white.LE} состоит из двух частей.",
+    "eng": "Each time a function is called, before the first line of its code is executed, the engine creates a {=white.LE}. A {=white.LE} consists of two parts.",
+    "ua": "Під час кожного виклику функції, ще до виконання першого рядка її коду, движок створює {=white.LE} (лексичне оточення). {=white.LE} складається з двох частин."
   },
   "le_2": {
     "ru": "![ico-25 green-ok] **^^Environment Record^^** — хранилище имён, объявленных в этой функции, и их значений.",
@@ -450,24 +450,24 @@
     "ua": "{=white.this} — посилання на контекст виклику: об’єкт, на якому функцію викликали."
   },
   "le_3": {
-    "ru": "![ico-25 green-ok] **~[[OuterEnv]]~** — ссылка на **^^Lexical Environment^^**, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на **^^Lexical Environment^^** вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный Lexical Environment. Не на тот, откуда функцию вызвали.",
-    "eng": "![ico-25 green-ok] **~[[OuterEnv]]~** — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.",
-    "ua": "![ico-25 green-ok] **~[[OuterEnv]]~** — посилання на **^^Lexical Environment^^**, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на **^^Lexical Environment^^** виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний **^^Lexical Environment^^**. Не на той, звідки функцію викликали."
+    "ru": "![ico-25 green-ok] **~[[OuterEnv]]~** — ссылка на {=white.LE}, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на {=white.LE} вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный {=white.LE}. Не на тот, откуда функцию вызвали.",
+    "eng": "![ico-25 green-ok] **~[[OuterEnv]]~** — a reference to the {=white.LE} the function is **declared** in. For a function declared inside another function, it is the {=white.LE} of the call of that outer function. For a function declared outside all functions, it is the global {=white.LE}. Not the one the function was called from.",
+    "ua": "![ico-25 green-ok] **~[[OuterEnv]]~** — посилання на {=white.LE}, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на {=white.LE} виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний {=white.LE}. Не на той, звідки функцію викликали."
   },
   "le_4": {
-    "ru": "Откуда движок берёт эту ссылку? Создавая объект функции, движок записывает в его скрытое свойство **~[[Environment]]~** ссылку на **^^Lexical Environment^^**, в котором он эту функцию создаёт. При каждом вызове функции движок создаёт новый **^^Lexical Environment^^** и записывает в его **~[[OuterEnv]]~** значение **~[[Environment]]~**. Chrome показывает получившуюся цепочку в **~console.dir~** как **~[[Scopes]]~**.",
-    "eng": "Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the **^^Lexical Environment^^** in which it creates the function. On every call of the function the engine creates a new **^^Lexical Environment^^** and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.",
-    "ua": "Звідки рушій бере це посилання? Створюючи об’єкт функції, рушій записує в його приховану властивість **~[[Environment]]~** посилання на **^^Lexical Environment^^**, у якому він цю функцію створює. Під час кожного виклику функції рушій створює новий **^^Lexical Environment^^** і записує в його **~[[OuterEnv]]~** значення **~[[Environment]]~**. Chrome показує отриманий ланцюжок у **~console.dir~** як **~[[Scopes]]~**."
+    "ru": "Откуда движок берёт эту ссылку? Создавая объект функции, движок записывает в его скрытое свойство **~[[Environment]]~** ссылку на {=white.LE}, в котором он эту функцию создаёт. При каждом вызове функции движок создаёт новый {=white.LE} и записывает в его **~[[OuterEnv]]~** значение **~[[Environment]]~**. Chrome показывает получившуюся цепочку в **~console.dir~** как **~[[Scopes]]~**.",
+    "eng": "Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the {=white.LE} in which it creates the function. On every call of the function the engine creates a new {=white.LE} and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.",
+    "ua": "Звідки рушій бере це посилання? Створюючи об’єкт функції, рушій записує в його приховану властивість **~[[Environment]]~** посилання на {=white.LE}, у якому він цю функцію створює. Під час кожного виклику функції рушій створює новий {=white.LE} і записує в його **~[[OuterEnv]]~** значення **~[[Environment]]~**. Chrome показує отриманий ланцюжок у **~console.dir~** як **~[[Scopes]]~**."
   },
   "le_5": {
-    "ru": "Глобальный **^^Lexical Environment^^** движок создаёт один, до выполнения первой строки программы. Его Environment Record связан с глобальным объектом {=white.window}: туда попадают переменные {=white.var} и функции, объявленные вне всех функций. **~[[OuterEnv]]~** глобального **^^Lexical Environment^^** равен {=white.null}.",
-    "eng": "The engine creates a single global **^^Lexical Environment^^**, before the first line of the program runs. Its Environment Record is tied to the global object {=white.window}: the {=white.var} variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global **^^Lexical Environment^^** is {=white.null}.",
-    "ua": "Глобальний **^^Lexical Environment^^** рушій створює один, до виконання першого рядка програми. Його Environment Record пов’язаний із глобальним об’єктом {=white.window}: туди потрапляють змінні {=white.var} і функції, оголошені поза всіма функціями. **~[[OuterEnv]]~** глобального **^^Lexical Environment^^** дорівнює {=white.null}."
+    "ru": "Глобальный {=white.LE} движок создаёт один, до выполнения первой строки программы. Его Environment Record связан с глобальным объектом {=white.window}: туда попадают переменные {=white.var} и функции, объявленные вне всех функций. **~[[OuterEnv]]~** глобального {=white.LE} равен {=white.null}.",
+    "eng": "The engine creates a single global {=white.LE}, before the first line of the program runs. Its Environment Record is tied to the global object {=white.window}: the {=white.var} variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global {=white.LE} is {=white.null}.",
+    "ua": "Глобальний {=white.LE} рушій створює один, до виконання першого рядка програми. Його Environment Record пов’язаний із глобальним об’єктом {=white.window}: туди потрапляють змінні {=white.var} і функції, оголошені поза всіма функціями. **~[[OuterEnv]]~** глобального {=white.LE} дорівнює {=white.null}."
   },
   "le_6": {
-    "ru": "**Цепочка областей видимости** — это последовательность **^^Lexical Environment^^**, связанных ссылками **~[[OuterEnv]]~**: **^^Lexical Environment^^** текущего вызова → **^^Lexical Environment^^** вызова внешней функции → … → глобальный **^^Lexical Environment^^**. Движок ищет имя по этой цепочке: в Environment Record первого **^^Lexical Environment^^**, затем второго и так далее. Дошёл до **~[[OuterEnv]]~**, равного {=white.null}, и не нашёл имя — {=white.ReferenceError}.",
-    "eng": "The **scope chain** is the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: the **^^Lexical Environment^^** of the current call → the **^^Lexical Environment^^** of the call of the outer function → … → the global **^^Lexical Environment^^**. The engine looks for a name along this chain: in the Environment Record of the first **^^Lexical Environment^^**, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to {=white.null} without finding the name — {=white.ReferenceError}.",
-    "ua": "**Ланцюжок областей видимості** — це послідовність **^^Lexical Environment^^**, пов’язаних посиланнями **~[[OuterEnv]]~**: **^^Lexical Environment^^** поточного виклику → **^^Lexical Environment^^** виклику зовнішньої функції → … → глобальний **^^Lexical Environment^^**. Рушій шукає ім’я цим ланцюжком: в Environment Record першого **^^Lexical Environment^^**, потім другого і так далі. Дійшов до **~[[OuterEnv]]~**, що дорівнює {=white.null}, і не знайшов ім’я — {=white.ReferenceError}."
+    "ru": "**Цепочка областей видимости** — это последовательность {=white.LE}, связанных ссылками **~[[OuterEnv]]~**: {=white.LE} текущего вызова → {=white.LE} вызова внешней функции → … → глобальный {=white.LE}. Движок ищет имя по этой цепочке: в Environment Record первого {=white.LE}, затем второго и так далее. Дошёл до **~[[OuterEnv]]~**, равного {=white.null}, и не нашёл имя — {=white.ReferenceError}.",
+    "eng": "The **scope chain** is the sequence of {=white.LEs} linked by their **~[[OuterEnv]]~** references: the {=white.LE} of the current call → the {=white.LE} of the call of the outer function → … → the global {=white.LE}. The engine looks for a name along this chain: in the Environment Record of the first {=white.LE}, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to {=white.null} without finding the name — {=white.ReferenceError}.",
+    "ua": "**Ланцюжок областей видимості** — це послідовність {=white.LE}, пов’язаних посиланнями **~[[OuterEnv]]~**: {=white.LE} поточного виклику → {=white.LE} виклику зовнішньої функції → … → глобальний {=white.LE}. Рушій шукає ім’я цим ланцюжком: в Environment Record першого {=white.LE}, потім другого і так далі. Дійшов до **~[[OuterEnv]]~**, що дорівнює {=white.null}, і не знайшов ім’я — {=white.ReferenceError}."
   },
   "le_pic": {
     "ru": "![](illustrations/lexical-environment-ru.svg)",
@@ -475,9 +475,9 @@
     "ua": "![](illustrations/lexical-environment-ua.svg)"
   },
   "le_7": {
-    "ru": "На схеме — пример, где **~askAlex~** объявлена внутри **~roomA~**. Вызов **~roomA()~** создаёт Lexical Environment: в Environment Record — **~alex~** и **~askAlex~**, **~[[OuterEnv]]~** — на глобальный Lexical Environment, потому что **~roomA~** объявлена вне всех функций. Вызов **~askAlex()~** создаёт ещё один Lexical Environment: в его Environment Record только {=white.arguments} и {=white.this}, а **~[[OuterEnv]]~** ведёт в Lexical Environment вызова **~roomA()~**. Движок ищет **~alex~**: в Environment Record вызова **~askAlex()~** его нет, по **~[[OuterEnv]]~** — есть: **~'boy'~**.",
-    "eng": "The diagram shows the example where **~askAlex~** is declared inside **~roomA~**. The call **~roomA()~** creates a Lexical Environment: **~alex~** and **~askAlex~** in the Environment Record, and the **~[[OuterEnv]]~** points to the global Lexical Environment, because **~roomA~** is declared outside all functions. The call **~askAlex()~** creates one more Lexical Environment: its Environment Record holds only {=white.arguments} and {=white.this}, and its **~[[OuterEnv]]~** leads to the Lexical Environment of the call **~roomA()~**. The engine looks for **~alex~**: it isn’t in the Environment Record of the call **~askAlex()~**; along the **~[[OuterEnv]]~** it is: **~'boy'~**.",
-    "ua": "На схемі — приклад, де **~askAlex~** оголошено всередині **~roomA~**. Виклик **~roomA()~** створює Lexical Environment: в Environment Record — **~alex~** і **~askAlex~**, **~[[OuterEnv]]~** — на глобальний Lexical Environment, бо **~roomA~** оголошено поза всіма функціями. Виклик **~askAlex()~** створює ще один Lexical Environment: у його Environment Record лише {=white.arguments} і {=white.this}, а **~[[OuterEnv]]~** веде в Lexical Environment виклику **~roomA()~**. Рушій шукає **~alex~**: в Environment Record виклику **~askAlex()~** його немає, за **~[[OuterEnv]]~** — є: **~'boy'~**."
+    "ru": "На схеме — пример, где **~askAlex~** объявлена внутри **~roomA~**. Вызов **~roomA()~** создаёт {=white.LE}: в Environment Record — **~alex~** и **~askAlex~**, **~[[OuterEnv]]~** — на глобальный {=white.LE}, потому что **~roomA~** объявлена вне всех функций. Вызов **~askAlex()~** создаёт ещё один {=white.LE}: в его Environment Record только {=white.arguments} и {=white.this}, а **~[[OuterEnv]]~** ведёт в {=white.LE} вызова **~roomA()~**. Движок ищет **~alex~**: в Environment Record вызова **~askAlex()~** его нет, по **~[[OuterEnv]]~** — есть: **~'boy'~**.",
+    "eng": "The diagram shows the example where **~askAlex~** is declared inside **~roomA~**. The call **~roomA()~** creates a {=white.LE}: **~alex~** and **~askAlex~** in the Environment Record, and the **~[[OuterEnv]]~** points to the global {=white.LE}, because **~roomA~** is declared outside all functions. The call **~askAlex()~** creates one more {=white.LE}: its Environment Record holds only {=white.arguments} and {=white.this}, and its **~[[OuterEnv]]~** leads to the {=white.LE} of the call **~roomA()~**. The engine looks for **~alex~**: it isn’t in the Environment Record of the call **~askAlex()~**; along the **~[[OuterEnv]]~** it is: **~'boy'~**.",
+    "ua": "На схемі — приклад, де **~askAlex~** оголошено всередині **~roomA~**. Виклик **~roomA()~** створює {=white.LE}: в Environment Record — **~alex~** і **~askAlex~**, **~[[OuterEnv]]~** — на глобальний {=white.LE}, бо **~roomA~** оголошено поза всіма функціями. Виклик **~askAlex()~** створює ще один {=white.LE}: у його Environment Record лише {=white.arguments} і {=white.this}, а **~[[OuterEnv]]~** веде в {=white.LE} виклику **~roomA()~**. Рушій шукає **~alex~**: в Environment Record виклику **~askAlex()~** його немає, за **~[[OuterEnv]]~** — є: **~'boy'~**."
   },
   "le_d_0": {
     "ru": "![ico-20 warn] Четыре понятия, которые легко спутать. Вот чем они отличаются на примере функции **~askAlex~**:",
@@ -485,14 +485,14 @@
     "ua": "![ico-20 warn] Чотири поняття, які легко сплутати. Ось чим вони відрізняються на прикладі функції **~askAlex~**:"
   },
   "le_d_1_k": {
-    "ru": "Lexical Environment",
-    "eng": "Lexical Environment",
-    "ua": "Lexical Environment"
+    "ru": "{=white.LE}",
+    "eng": "{=white.LE}",
+    "ua": "{=white.LE}"
   },
   "le_d_1_v": {
-    "ru": "структура в памяти, одна на один вызов: Environment Record вызова **~askAlex()~** ({=white.arguments}, {=white.this}) и **~[[OuterEnv]]~** — ссылка на Lexical Environment вызова **~roomA()~**",
-    "eng": "a structure in memory, one per call: the Environment Record of the call **~askAlex()~** ({=white.arguments}, {=white.this}) and the **~[[OuterEnv]]~** — a reference to the Lexical Environment of the call **~roomA()~**",
-    "ua": "структура в пам’яті, одна на один виклик: Environment Record виклику **~askAlex()~** ({=white.arguments}, {=white.this}) і **~[[OuterEnv]]~** — посилання на Lexical Environment виклику **~roomA()~**"
+    "ru": "структура в памяти, одна на один вызов: Environment Record вызова **~askAlex()~** ({=white.arguments}, {=white.this}) и **~[[OuterEnv]]~** — ссылка на {=white.LE} вызова **~roomA()~**",
+    "eng": "a structure in memory, one per call: the Environment Record of the call **~askAlex()~** ({=white.arguments}, {=white.this}) and the **~[[OuterEnv]]~** — a reference to the {=white.LE} of the call **~roomA()~**",
+    "ua": "структура в пам’яті, одна на один виклик: Environment Record виклику **~askAlex()~** ({=white.arguments}, {=white.this}) і **~[[OuterEnv]]~** — посилання на {=white.LE} виклику **~roomA()~**"
   },
   "le_d_2_k": {
     "ru": "Цепочка областей видимости",
@@ -500,9 +500,9 @@
     "ua": "Ланцюжок областей видимості"
   },
   "le_d_2_v": {
-    "ru": "последовательность Lexical Environment по ссылкам **~[[OuterEnv]]~**: вызов **~askAlex()~** → вызов **~roomA()~** → глобальный",
-    "eng": "the sequence of Lexical Environments along the **~[[OuterEnv]]~** references: the call **~askAlex()~** → the call **~roomA()~** → the global one",
-    "ua": "послідовність Lexical Environment за посиланнями **~[[OuterEnv]]~**: виклик **~askAlex()~** → виклик **~roomA()~** → глобальний"
+    "ru": "последовательность {=white.LE} по ссылкам **~[[OuterEnv]]~**: вызов **~askAlex()~** → вызов **~roomA()~** → глобальный",
+    "eng": "the sequence of {=white.LEs} along the **~[[OuterEnv]]~** references: the call **~askAlex()~** → the call **~roomA()~** → the global one",
+    "ua": "послідовність {=white.LE} за посиланнями **~[[OuterEnv]]~**: виклик **~askAlex()~** → виклик **~roomA()~** → глобальний"
   },
   "le_d_3_k": {
     "ru": "Область видимости",
@@ -510,9 +510,9 @@
     "ua": "Область видимості"
   },
   "le_d_3_v": {
-    "ru": "все имена из Environment Record каждого Lexical Environment этой цепочки: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** и все глобальные имена",
-    "eng": "all the names in the Environment Record of every Lexical Environment of this chain: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** and all the global names",
-    "ua": "усі імена з Environment Record кожного Lexical Environment цього ланцюжка: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** і всі глобальні імена"
+    "ru": "все имена из Environment Record каждого {=white.LE} этой цепочки: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** и все глобальные имена",
+    "eng": "all the names in the Environment Record of every {=white.LE} of this chain: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** and all the global names",
+    "ua": "усі імена з Environment Record кожного {=white.LE} цього ланцюжка: {=white.arguments}, **~alex~**, **~askAlex~**, **~roomA~** і всі глобальні імена"
   },
   "le_d_4_k": {
     "ru": "Лексическая область видимости",
@@ -525,9 +525,9 @@
     "ua": "не структура, а правило, за яким будується ланцюжок: **~[[OuterEnv]]~** веде туди, де **~askAlex~** оголошено (у **~roomA~**), а не туди, звідки її викликали"
   },
   "le_8": {
-    "ru": "![ico-20 warn] Каждый вызов функции создаёт новый Lexical Environment. Поэтому значения переменных прошлого вызова в следующем недоступны. Когда вызов закончился, на его Lexical Environment обычно никто не ссылается, и сборщик мусора его удаляет. Что бывает, когда ссылка остаётся, — в следующем разделе.",
-    "eng": "![ico-20 warn] Every call of a function creates a new Lexical Environment. That is why the values of the variables of the previous call are not available in the next one. When a call is over, usually nothing references its Lexical Environment, and the garbage collector removes it. What happens when a reference remains is the next section.",
-    "ua": "![ico-20 warn] Кожен виклик функції створює новий Lexical Environment. Тому значення змінних попереднього виклику в наступному недоступні. Коли виклик закінчився, на його Lexical Environment зазвичай ніхто не посилається, і збирач сміття його видаляє. Що буває, коли посилання лишається, — у наступному розділі."
+    "ru": "![ico-20 warn] Каждый вызов функции создаёт новый {=white.LE}. Поэтому значения переменных прошлого вызова в следующем недоступны. Когда вызов закончился, на его {=white.LE} обычно никто не ссылается, и сборщик мусора его удаляет. Что бывает, когда ссылка остаётся, — в следующем разделе.",
+    "eng": "![ico-20 warn] Every call of a function creates a new {=white.LE}. That is why the values of the variables of the previous call are not available in the next one. When a call is over, usually nothing references its {=white.LE}, and the garbage collector removes it. What happens when a reference remains is the next section.",
+    "ua": "![ico-20 warn] Кожен виклик функції створює новий {=white.LE}. Тому значення змінних попереднього виклику в наступному недоступні. Коли виклик закінчився, на його {=white.LE} зазвичай ніхто не посилається, і збирач сміття його видаляє. Що буває, коли посилання лишається, — у наступному розділі."
   },
   "closure_title": {
     "ru": "Эффект замыкания",
@@ -540,9 +540,9 @@
     "ua": "Замкнення (Closure) — це не штучний прийом, а природний побічний ефект взаємодії трьох елементів у JavaScript: лексичної області видимості, функцій як об’єктів та збирача сміття (очищення пам’яті)."
   },
   "closure_2": {
-    "ru": "Обычно Lexical Environment вызова функции существует, пока идёт этот вызов: вызов закончился — сборщик мусора удаляет его вместе со всеми переменными.",
-    "eng": "Normally the Lexical Environment of a function call exists while the call lasts: once the call is over, the garbage collector removes it together with all its variables.",
-    "ua": "Зазвичай Lexical Environment виклику функції існує, поки триває цей виклик: виклик закінчився — збирач сміття видаляє його разом з усіма змінними."
+    "ru": "Обычно {=white.LE} вызова функции существует, пока идёт этот вызов: вызов закончился — сборщик мусора удаляет его вместе со всеми переменными.",
+    "eng": "Normally the {=white.LE} of a function call exists while the call lasts: once the call is over, the garbage collector removes it together with all its variables.",
+    "ua": "Зазвичай {=white.LE} виклику функції існує, поки триває цей виклик: виклик закінчився — збирач сміття видаляє його разом з усіма змінними."
   },
   "closure_3": {
     "ru": "Но в JavaScript любую функцию можно создать в одном месте, а сохранить или передать для запуска в другое место. И здесь возникает побочный эффект:",
@@ -550,24 +550,24 @@
     "ua": "Але в JavaScript будь-яку функцію можна створити в одному місці, а зберегти або передати для запуску в інше місце. І тут виникає побічний ефект:"
   },
   "closure_4": {
-    "ru": "Вызов внешней (родительской) функции закончился, и её **^^Lexical Environment^^** должен исчезнуть из памяти. Но внутренняя (дочерняя) функция, объявленная в ней, продолжает жить в другом месте приложения, а в её свойстве **~[[Environment]]~** по-прежнему лежит ссылка на этот Lexical Environment.",
-    "eng": "The call of the outer (parent) function is over, and its **^^Lexical Environment^^** should disappear from memory. But the inner (child) function declared in it lives on somewhere else in the application, and its **~[[Environment]]~** property still holds a reference to that Lexical Environment.",
-    "ua": "Виклик зовнішньої (батьківської) функції закінчився, і її **^^Lexical Environment^^** має зникнути з пам’яті. Але внутрішня (дочірня) функція, оголошена в ній, продовжує жити в іншому місці програми, а в її властивості **~[[Environment]]~** досі лежить посилання на цей Lexical Environment."
+    "ru": "Вызов внешней (родительской) функции закончился, и её {=white.LE} должен исчезнуть из памяти. Но внутренняя (дочерняя) функция, объявленная в ней, продолжает жить в другом месте приложения, а в её свойстве **~[[Environment]]~** по-прежнему лежит ссылка на этот {=white.LE}.",
+    "eng": "The call of the outer (parent) function is over, and its {=white.LE} should disappear from memory. But the inner (child) function declared in it lives on somewhere else in the application, and its **~[[Environment]]~** property still holds a reference to that {=white.LE}.",
+    "ua": "Виклик зовнішньої (батьківської) функції закінчився, і її {=white.LE} має зникнути з пам’яті. Але внутрішня (дочірня) функція, оголошена в ній, продовжує жити в іншому місці програми, а в її властивості **~[[Environment]]~** досі лежить посилання на цей {=white.LE}."
   },
   "closure_5": {
-    "ru": "Сборщик мусора видит, что на Lexical Environment родительского вызова есть ссылка, и не имеет права его удалить. Вместе с ним в памяти остаётся и вся цепочка над ним: его **~[[OuterEnv]]~** ведёт в Lexical Environment следующей внешней функции, и так до глобального. Всё это живёт столько, сколько живёт дочерняя функция.",
-    "eng": "The garbage collector sees that the Lexical Environment of the parent call is still referenced and has no right to remove it. The whole chain above it stays in memory too: its **~[[OuterEnv]]~** leads to the Lexical Environment of the next outer function, and so on up to the global one. All of it lives as long as the child function does.",
-    "ua": "Збирач сміття бачить, що на Lexical Environment батьківського виклику є посилання, і не має права його видалити. Разом із ним у пам’яті лишається і весь ланцюжок над ним: його **~[[OuterEnv]]~** веде в Lexical Environment наступної зовнішньої функції, і так до глобального. Усе це живе стільки, скільки живе дочірня функція."
+    "ru": "Сборщик мусора видит, что на {=white.LE} родительского вызова есть ссылка, и не имеет права его удалить. Вместе с ним в памяти остаётся и вся цепочка над ним: его **~[[OuterEnv]]~** ведёт в {=white.LE} следующей внешней функции, и так до глобального. Всё это живёт столько, сколько живёт дочерняя функция.",
+    "eng": "The garbage collector sees that the {=white.LE} of the parent call is still referenced and has no right to remove it. The whole chain above it stays in memory too: its **~[[OuterEnv]]~** leads to the {=white.LE} of the next outer function, and so on up to the global one. All of it lives as long as the child function does.",
+    "ua": "Збирач сміття бачить, що на {=white.LE} батьківського виклику є посилання, і не має права його видалити. Разом із ним у пам’яті лишається і весь ланцюжок над ним: його **~[[OuterEnv]]~** веде в {=white.LE} наступної зовнішньої функції, і так до глобального. Усе це живе стільки, скільки живе дочірня функція."
   },
   "closure_6": {
-    "ru": "Этот эффект — сохранение доступа к Lexical Environment родительской функции после завершения её вызова — и называется **^^замыканием^^**.",
-    "eng": "This effect — keeping access to the Lexical Environment of the parent function after its call is over — is called a **^^closure^^**.",
-    "ua": "Цей ефект — збереження доступу до Lexical Environment батьківської функції після завершення її виклику — і називається **^^замиканням^^**."
+    "ru": "Этот эффект — сохранение доступа к {=white.LE} родительской функции после завершения её вызова — и называется **^^замыканием^^**.",
+    "eng": "This effect — keeping access to the {=white.LE} of the parent function after its call is over — is called a **^^closure^^**.",
+    "ua": "Цей ефект — збереження доступу до {=white.LE} батьківської функції після завершення її виклику — і називається **^^замиканням^^**."
   },
   "closure_7": {
-    "ru": "^^По спецификации ECMAScript, функция сохраняет ссылку на Lexical Environment целиком, однако на практике современные движки (V8, SpiderMonkey) применяют оптимизацию и оставляют в памяти только те переменные, которые реально используются вложенными функциями.^^",
-    "eng": "^^According to the ECMAScript specification, a function retains a reference to the entire Lexical Environment; however, in practice, modern engines (V8, SpiderMonkey) apply optimisations and retain in memory only those variables that are actually used by nested functions.^^",
-    "ua": "^^Згідно зі специфікацією ECMAScript, функція зберігає посилання на Lexical Environment у повному обсязі, проте на практиці сучасні двигуни (V8, SpiderMonkey) застосовують оптимізацію та залишають у пам’яті лише ті змінні, які насправді використовуються вкладеними функціями.^^"
+    "ru": "^^По спецификации ECMAScript, функция сохраняет ссылку на {=white.LE} целиком, однако на практике современные движки (V8, SpiderMonkey) применяют оптимизацию и оставляют в памяти только те переменные, которые реально используются вложенными функциями.^^",
+    "eng": "^^According to the ECMAScript specification, a function retains a reference to the entire {=white.LE}; however, in practice, modern engines (V8, SpiderMonkey) apply optimisations and retain in memory only those variables that are actually used by nested functions.^^",
+    "ua": "^^Згідно зі специфікацією ECMAScript, функція зберігає посилання на {=white.LE} у повному обсязі, проте на практиці сучасні двигуни (V8, SpiderMonkey) застосовують оптимізацію та залишають у пам’яті лише ті змінні, які насправді використовуються вкладеними функціями.^^"
   },
   "closure_8": {
     "ru": "Следующий пример показывает, как замыкание работает на практике. Функция **~_initCard_~** создаёт банковскую карту: объявляет внутри себя переменные **~pin~** и **~sum~** и пять функций для работы с ними. Возвращает она объект, в котором лежат ссылки только на четыре из этих функций:",
@@ -575,9 +575,9 @@
     "ua": "Наступний приклад показує, як замикання працює на практиці. Функція **~_initCard_~** створює банківську картку: оголошує всередині себе змінні **~pin~** і **~sum~** та п’ять функцій для роботи з ними. Повертає вона об’єкт, у якому лежать посилання лише на чотири з цих функцій:"
   },
   "closure_9": {
-    "ru": "Вызов **~_initCard_~** давно закончился, однако переменные **~pin~** и **~sum~** продолжают жить. Функции **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** и **~_getMoney_~** объявлены внутри **~_initCard_~**, поэтому в свойстве **~[[Environment]]~** каждой из них лежит ссылка на **^^Lexical Environment^^** этого вызова. Пока объект **~card~** хранит ссылки на эти функции, сборщик мусора не может удалить Lexical Environment, в Environment Record которого лежат **~pin~** и **~sum~**. Обратите внимание: все четыре функции работают с одними и теми же переменными — сумма, которую положила **~_addMoney_~**, видна в **~_showSum_~** и уменьшается в **~_getMoney_~**.",
-    "eng": "The call of **~_initCard_~** ended long ago, yet the variables **~pin~** and **~sum~** live on. The functions **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** and **~_getMoney_~** are declared inside **~_initCard_~**, so the **~[[Environment]]~** property of each of them holds a reference to the **^^Lexical Environment^^** of that call. As long as the **~card~** object keeps references to these functions, the garbage collector can’t remove the Lexical Environment in whose Environment Record **~pin~** and **~sum~** live. Note that all four functions work with the same variables: the sum put in by **~_addMoney_~** is visible in **~_showSum_~** and goes down in **~_getMoney_~**.",
-    "ua": "Виклик **~_initCard_~** давно закінчився, проте змінні **~pin~** і **~sum~** продовжують жити. Функції **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** і **~_getMoney_~** оголошено всередині **~_initCard_~**, тому у властивості **~[[Environment]]~** кожної з них лежить посилання на **^^Lexical Environment^^** цього виклику. Поки об’єкт **~card~** зберігає посилання на ці функції, збирач сміття не може видалити Lexical Environment, в Environment Record якого лежать **~pin~** і **~sum~**. Зверніть увагу: усі чотири функції працюють з одними й тими самими змінними — сума, яку поклала **~_addMoney_~**, видна в **~_showSum_~** і зменшується в **~_getMoney_~**."
+    "ru": "Вызов **~_initCard_~** давно закончился, однако переменные **~pin~** и **~sum~** продолжают жить. Функции **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** и **~_getMoney_~** объявлены внутри **~_initCard_~**, поэтому в свойстве **~[[Environment]]~** каждой из них лежит ссылка на {=white.LE} этого вызова. Пока объект **~card~** хранит ссылки на эти функции, сборщик мусора не может удалить {=white.LE}, в Environment Record которого лежат **~pin~** и **~sum~**. Обратите внимание: все четыре функции работают с одними и теми же переменными — сумма, которую положила **~_addMoney_~**, видна в **~_showSum_~** и уменьшается в **~_getMoney_~**.",
+    "eng": "The call of **~_initCard_~** ended long ago, yet the variables **~pin~** and **~sum~** live on. The functions **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** and **~_getMoney_~** are declared inside **~_initCard_~**, so the **~[[Environment]]~** property of each of them holds a reference to the {=white.LE} of that call. As long as the **~card~** object keeps references to these functions, the garbage collector can’t remove the {=white.LE} in whose Environment Record **~pin~** and **~sum~** live. Note that all four functions work with the same variables: the sum put in by **~_addMoney_~** is visible in **~_showSum_~** and goes down in **~_getMoney_~**.",
+    "ua": "Виклик **~_initCard_~** давно закінчився, проте змінні **~pin~** і **~sum~** продовжують жити. Функції **~_setPin_~**, **~_showSum_~**, **~_addMoney_~** і **~_getMoney_~** оголошено всередині **~_initCard_~**, тому у властивості **~[[Environment]]~** кожної з них лежить посилання на {=white.LE} цього виклику. Поки об’єкт **~card~** зберігає посилання на ці функції, збирач сміття не може видалити {=white.LE}, в Environment Record якого лежать **~pin~** і **~sum~**. Зверніть увагу: усі чотири функції працюють з одними й тими самими змінними — сума, яку поклала **~_addMoney_~**, видна в **~_showSum_~** і зменшується в **~_getMoney_~**."
   },
   "closure_10": {
     "ru": "Если вывести объект **~card~** в консоль, мы увидим только четыре метода. Ни переменных **~pin~** и **~sum~**, ни функции **~_testPin_~** в нём нет:",
@@ -590,9 +590,9 @@
     "ua": "![ico-20 warn] Дістатися до **~pin~** і **~sum~** ззовні неможливо: це не властивості об’єкта **~card~**, а імена з Environment Record виклику **~_initCard_~**. Змінити їх можна лише через методи, які для цього передбачено, тобто замикання та інкапсуляція працюють разом. Функція **~_testPin_~** у повернутий об’єкт узагалі не потрапила, тому викликати її можна тільки зсередини — це службова функція."
   },
   "closure_12": {
-    "ru": "Каждый вызов **~_initCard_~** создаёт новый Lexical Environment. Поэтому две карты, созданные двумя вызовами, независимы: у каждой свои **~pin~** и **~sum~**.",
-    "eng": "Every call of **~_initCard_~** creates a new Lexical Environment. So two cards made by two calls are independent: each has its own **~pin~** and **~sum~**.",
-    "ua": "Кожен виклик **~_initCard_~** створює новий Lexical Environment. Тому дві картки, створені двома викликами, незалежні: у кожної свої **~pin~** і **~sum~**."
+    "ru": "Каждый вызов **~_initCard_~** создаёт новый {=white.LE}. Поэтому две карты, созданные двумя вызовами, независимы: у каждой свои **~pin~** и **~sum~**.",
+    "eng": "Every call of **~_initCard_~** creates a new {=white.LE}. So two cards made by two calls are independent: each has its own **~pin~** and **~sum~**.",
+    "ua": "Кожен виклик **~_initCard_~** створює новий {=white.LE}. Тому дві картки, створені двома викликами, незалежні: у кожної свої **~pin~** і **~sum~**."
   },
   "g_exec": {
     "ru": "Контекст исполнения",
@@ -650,9 +650,9 @@
     "ua": "![ico-20 warn] Головне: функція не почне виконуватися, поки її шафку не укомплектовано повністю. Спочатку збори — потім виїзд."
   },
   "exec_borrow": {
-    "ru": "А если нужной вещи в своём шкафчике нет? Тогда функция не постесняется «позаимствовать» её из внешнего шкафчика. Точно: если имени нет в Environment Record, движок переходит по **~[[OuterEnv]]~** в Lexical Environment, где функция объявлена, — по цепочке областей видимости.",
-    "eng": "And if something isn’t in its own locker? Then the function won’t hesitate to “borrow” it from the outer locker. Exactly: if a name isn’t in the Environment Record, the engine follows the **~[[OuterEnv]]~** into the Lexical Environment where the function is declared — along the scope chain.",
-    "ua": "А якщо потрібної речі у своїй шафці немає? Тоді функція не посоромиться «позичити» її із зовнішньої шафки. Точно: якщо імені немає в Environment Record, рушій переходить за **~[[OuterEnv]]~** у Lexical Environment, де функцію оголошено, — ланцюжком областей видимості."
+    "ru": "А если нужной вещи в своём шкафчике нет? Тогда функция не постесняется «позаимствовать» её из внешнего шкафчика. Точно: если имени нет в Environment Record, движок переходит по **~[[OuterEnv]]~** в {=white.LE}, где функция объявлена, — по цепочке областей видимости.",
+    "eng": "And if something isn’t in its own locker? Then the function won’t hesitate to “borrow” it from the outer locker. Exactly: if a name isn’t in the Environment Record, the engine follows the **~[[OuterEnv]]~** into the {=white.LE} where the function is declared — along the scope chain.",
+    "ua": "А якщо потрібної речі у своїй шафці немає? Тоді функція не посоромиться «позичити» її із зовнішньої шафки. Точно: якщо імені немає в Environment Record, рушій переходить за **~[[OuterEnv]]~** у {=white.LE}, де функцію оголошено, — ланцюжком областей видимості."
   },
   "exec_back": {
     "ru": "Вызов закончен — машина возвращается на станцию, её разгружают, и она снова пустая. Следующий вызов — всё грузят заново. Вот почему **~calc~** хранит историю в свойстве, а не в переменной: после каждого вызова машину разгружают.",
@@ -660,9 +660,9 @@
     "ua": "Виклик закінчено — машина повертається на станцію, її розвантажують, і вона знову порожня. Наступний виклик — усе вантажать заново. Ось чому **~calc~** зберігає історію у властивості, а не в змінній: після кожного виклику машину розвантажують."
   },
   "exec_heap": {
-    "ru": "^^Если внутри функции объявлена другая функция, её **~[[Environment]]~** ссылается на Lexical Environment этого вызова. Поэтому движок хранит такой Lexical Environment в куче: он может понадобиться и после завершения вызова. Это и есть замыкание. Снаружи до него не добраться: ссылка на него есть только у внутренней функции.^^",
-    "eng": "^^If another function is declared inside a function, its **~[[Environment]]~** references the Lexical Environment of this call. That is why the engine keeps such a Lexical Environment in the heap: it may be needed after the call is over too. That is the closure. Nobody outside can reach it: only the inner function has a reference to it.^^",
-    "ua": "^^Якщо всередині функції оголошено іншу функцію, її **~[[Environment]]~** посилається на Lexical Environment цього виклику. Тому рушій зберігає такий Lexical Environment у купі: він може знадобитися й після завершення виклику. Це і є замикання. Ззовні до нього не дістатися: посилання на нього є лише у внутрішньої функції.^^"
+    "ru": "^^Если внутри функции объявлена другая функция, её **~[[Environment]]~** ссылается на {=white.LE} этого вызова. Поэтому движок хранит такой {=white.LE} в куче: он может понадобиться и после завершения вызова. Это и есть замыкание. Снаружи до него не добраться: ссылка на него есть только у внутренней функции.^^",
+    "eng": "^^If another function is declared inside a function, its **~[[Environment]]~** references the {=white.LE} of this call. That is why the engine keeps such a {=white.LE} in the heap: it may be needed after the call is over too. That is the closure. Nobody outside can reach it: only the inner function has a reference to it.^^",
+    "ua": "^^Якщо всередині функції оголошено іншу функцію, її **~[[Environment]]~** посилається на {=white.LE} цього виклику. Тому рушій зберігає такий {=white.LE} у купі: він може знадобитися й після завершення виклику. Це і є замикання. Ззовні до нього не дістатися: посилання на нього є лише у внутрішньої функції.^^"
   },
   "exec_log": {
     "ru": "^^А счётчик **~calls~**, который заводит функция **~execute~**, — как журнал бригады: сколько вызовов она обслужила за смену. Он хранится не в машине, а у самой бригады, в объекте функции, и между вызовами не пропадает. Диспетчер на него смотрит: если свободны две бригады и у одной уже было четыре вызова, а у другой — два, поедет, скорее всего, вторая.^^",
@@ -670,9 +670,9 @@
     "ua": "^^А лічильник **~calls~**, який заводить функція **~execute~**, — як журнал бригади: скільки викликів вона обслужила за зміну. Він зберігається не в машині, а в самої бригади, в об’єкті функції, і між викликами не зникає. Диспетчер на нього дивиться: якщо вільні дві бригади і в однієї вже було чотири виклики, а в іншої — два, поїде, найімовірніше, друга.^^"
   },
   "exec_7": {
-    "ru": "В книгах и спецификации вы встретите другие слова. Параметры с аргументами, {=white.arguments}, переменные и функции, объявленные внутри, и {=white.this} составляют **^^Environment Record^^**. Environment Record вместе со ссылкой на внешний Lexical Environment — это и есть [Lexical Environment](page/function-object#Lexical_Environment). Контекст исполнения вызова содержит Lexical Environment этого вызова. В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в машину можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](page/practice-with-XSS).",
-    "eng": "In books and in the specification you’ll meet other words. The parameters with the arguments, {=white.arguments}, the variables and functions declared inside, and {=white.this} make up the **^^Environment Record^^**. The Environment Record together with the reference to the outer Lexical Environment is the [Lexical Environment](page/function-object#Lexical_Environment). The execution context of a call contains the Lexical Environment of that call. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](page/practice-with-XSS).",
-    "ua": "У книжках і специфікації трапляться інші слова. Параметри з аргументами, {=white.arguments}, змінні й функції, оголошені всередині, і {=white.this} складають **^^Environment Record^^**. Environment Record разом із посиланням на зовнішній Lexical Environment — це і є [Lexical Environment](page/function-object#Lexical_Environment). Контекст виконання виклику містить Lexical Environment цього виклику. У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути в машину можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](page/practice-with-XSS)."
+    "ru": "В книгах и спецификации вы встретите другие слова. Параметры с аргументами, {=white.arguments}, переменные и функции, объявленные внутри, и {=white.this} составляют **^^Environment Record^^**. Environment Record вместе со ссылкой на внешний {=white.LE} — это и есть [Lexical Environment](page/function-object#Lexical_Environment). Контекст исполнения вызова содержит {=white.LE} этого вызова. В старых статьях — «объект активации» и «объект переменных»: так это называлось в ◇◇ES3 (1999)◇◇. Заглянуть в машину можно в отладчике: раздел **~Scope~** › **~Local~**, мы смотрели туда в [^^практике XSS^^](page/practice-with-XSS).",
+    "eng": "In books and in the specification you’ll meet other words. The parameters with the arguments, {=white.arguments}, the variables and functions declared inside, and {=white.this} make up the **^^Environment Record^^**. The Environment Record together with the reference to the outer {=white.LE} is the [Lexical Environment](page/function-object#Lexical_Environment). The execution context of a call contains the {=white.LE} of that call. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](page/practice-with-XSS).",
+    "ua": "У книжках і специфікації трапляться інші слова. Параметри з аргументами, {=white.arguments}, змінні й функції, оголошені всередині, і {=white.this} складають **^^Environment Record^^**. Environment Record разом із посиланням на зовнішній {=white.LE} — це і є [Lexical Environment](page/function-object#Lexical_Environment). Контекст виконання виклику містить {=white.LE} цього виклику. У старих статтях — «об’єкт активації» і «об’єкт змінних»: так це називалося в ◇◇ES3 (1999)◇◇. Зазирнути в машину можна в налагоджувачі: розділ **~Scope~** › **~Local~**, ми дивилися туди в [^^практиці XSS^^](page/practice-with-XSS)."
   },
   "exec_8": {
     "ru": "Движок работает с контекстом в два шага:",
@@ -845,9 +845,9 @@
     "ua": "Область видимості (scope)"
   },
   "gl_5_v": {
-    "ru": "все имена, к которым может обратиться код функции: имена из Environment Record каждого Lexical Environment её цепочки областей видимости",
-    "eng": "all the names the code of a function can refer to: the names in the Environment Record of every Lexical Environment of its scope chain",
-    "ua": "усі імена, до яких може звернутися код функції: імена з Environment Record кожного Lexical Environment її ланцюжка областей видимості"
+    "ru": "все имена, к которым может обратиться код функции: имена из Environment Record каждого {=white.LE} её цепочки областей видимости",
+    "eng": "all the names the code of a function can refer to: the names in the Environment Record of every {=white.LE} of its scope chain",
+    "ua": "усі імена, до яких може звернутися код функції: імена з Environment Record кожного {=white.LE} її ланцюжка областей видимості"
   },
   "gl_5_s": {
     "ru": "[Область видимости](page/function-object#Scope)",
@@ -860,9 +860,9 @@
     "ua": "Ланцюжок областей видимості (scope chain)"
   },
   "gl_6_v": {
-    "ru": "последовательность Lexical Environment, связанных ссылками **~[[OuterEnv]]~**: от Lexical Environment текущего вызова через Lexical Environment вызовов внешних функций до глобального. По ней движок ищет имя; не нашёл — {=white.ReferenceError}",
-    "eng": "the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: from the Lexical Environment of the current call through the Lexical Environments of the calls of the outer functions to the global one. The engine looks for a name along it; not found — {=white.ReferenceError}",
-    "ua": "послідовність Lexical Environment, пов’язаних посиланнями **~[[OuterEnv]]~**: від Lexical Environment поточного виклику через Lexical Environment викликів зовнішніх функцій до глобального. Нею рушій шукає ім’я; не знайшов — {=white.ReferenceError}"
+    "ru": "последовательность {=white.LE}, связанных ссылками **~[[OuterEnv]]~**: от {=white.LE} текущего вызова через {=white.LE} вызовов внешних функций до глобального. По ней движок ищет имя; не нашёл — {=white.ReferenceError}",
+    "eng": "the sequence of {=white.LEs} linked by their **~[[OuterEnv]]~** references: from the {=white.LE} of the current call through the {=white.LEs} of the calls of the outer functions to the global one. The engine looks for a name along it; not found — {=white.ReferenceError}",
+    "ua": "послідовність {=white.LE}, пов’язаних посиланнями **~[[OuterEnv]]~**: від {=white.LE} поточного виклику через {=white.LE} викликів зовнішніх функцій до глобального. Нею рушій шукає ім’я; не знайшов — {=white.ReferenceError}"
   },
   "gl_6_s": {
     "ru": "[Цепочка областей видимости](page/function-object#Scope_chain)",
@@ -875,9 +875,9 @@
     "ua": "Лексична область видимості (lexical scope)"
   },
   "gl_7_v": {
-    "ru": "правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment",
-    "eng": "the rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the Lexical Environment",
-    "ua": "правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment"
+    "ru": "правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с {=white.LE}",
+    "eng": "the rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the {=white.LE}",
+    "ua": "правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з {=white.LE}"
   },
   "gl_7_s": {
     "ru": "[Инкапсуляция](page/function-object#Encapsulation)",
@@ -900,9 +900,9 @@
     "ua": "[Інкапсуляція](page/function-object#Encapsulation)"
   },
   "gl_9_k": {
-    "ru": "Lexical Environment (лексическое окружение)",
-    "eng": "Lexical Environment",
-    "ua": "Lexical Environment (лексичне оточення)"
+    "ru": "{=white.LE} (лексическое окружение)",
+    "eng": "{=white.LE}",
+    "ua": "{=white.LE} (лексичне оточення)"
   },
   "gl_9_v": {
     "ru": "структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки **~[[OuterEnv]]~**",
@@ -920,9 +920,9 @@
     "ua": "Environment Record"
   },
   "gl_10_v": {
-    "ru": "часть Lexical Environment: имена, объявленные в функции, и их значения — параметры с аргументами, {=white.arguments}, переменные {=white.var}, функции, объявленные через _function declaration_, и {=white.this}",
-    "eng": "a part of the Lexical Environment: the names declared in the function and their values — the parameters with the arguments, {=white.arguments}, the {=white.var} variables, the functions declared with a _function declaration_, and {=white.this}",
-    "ua": "частина Lexical Environment: імена, оголошені у функції, та їхні значення — параметри з аргументами, {=white.arguments}, змінні {=white.var}, функції, оголошені через _function declaration_, і {=white.this}"
+    "ru": "часть {=white.LE}: имена, объявленные в функции, и их значения — параметры с аргументами, {=white.arguments}, переменные {=white.var}, функции, объявленные через _function declaration_, и {=white.this}",
+    "eng": "a part of the {=white.LE}: the names declared in the function and their values — the parameters with the arguments, {=white.arguments}, the {=white.var} variables, the functions declared with a _function declaration_, and {=white.this}",
+    "ua": "частина {=white.LE}: імена, оголошені у функції, та їхні значення — параметри з аргументами, {=white.arguments}, змінні {=white.var}, функції, оголошені через _function declaration_, і {=white.this}"
   },
   "gl_10_s": {
     "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
@@ -935,9 +935,9 @@
     "ua": "**~[[OuterEnv]]~**"
   },
   "gl_11_v": {
-    "ru": "часть Lexical Environment: ссылка на Lexical Environment, внутри которого объявлена функция. У глобального Lexical Environment равна {=white.null}",
-    "eng": "a part of the Lexical Environment: a reference to the Lexical Environment the function is declared in. For the global Lexical Environment it is {=white.null}",
-    "ua": "частина Lexical Environment: посилання на Lexical Environment, усередині якого оголошено функцію. У глобального Lexical Environment дорівнює {=white.null}"
+    "ru": "часть {=white.LE}: ссылка на {=white.LE}, внутри которого объявлена функция. У глобального {=white.LE} равна {=white.null}",
+    "eng": "a part of the {=white.LE}: a reference to the {=white.LE} the function is declared in. For the global {=white.LE} it is {=white.null}",
+    "ua": "частина {=white.LE}: посилання на {=white.LE}, усередині якого оголошено функцію. У глобального {=white.LE} дорівнює {=white.null}"
   },
   "gl_11_s": {
     "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
@@ -950,9 +950,9 @@
     "ua": "**~[[Environment]]~**"
   },
   "gl_12_v": {
-    "ru": "скрытое свойство объекта функции: ссылка на Lexical Environment, в котором движок создал эту функцию. При каждом вызове движок записывает её в **~[[OuterEnv]]~** нового Lexical Environment",
-    "eng": "a hidden property of the function object: a reference to the Lexical Environment the engine created the function in. On every call the engine writes it into the **~[[OuterEnv]]~** of the new Lexical Environment",
-    "ua": "прихована властивість об’єкта функції: посилання на Lexical Environment, у якому рушій створив цю функцію. Під час кожного виклику рушій записує його в **~[[OuterEnv]]~** нового Lexical Environment"
+    "ru": "скрытое свойство объекта функции: ссылка на {=white.LE}, в котором движок создал эту функцию. При каждом вызове движок записывает её в **~[[OuterEnv]]~** нового {=white.LE}",
+    "eng": "a hidden property of the function object: a reference to the {=white.LE} the engine created the function in. On every call the engine writes it into the **~[[OuterEnv]]~** of the new {=white.LE}",
+    "ua": "прихована властивість об’єкта функції: посилання на {=white.LE}, у якому рушій створив цю функцію. Під час кожного виклику рушій записує його в **~[[OuterEnv]]~** нового {=white.LE}"
   },
   "gl_12_s": {
     "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
@@ -965,9 +965,9 @@
     "ua": "Замикання (closure)"
   },
   "gl_13_v": {
-    "ru": "эффект: функция, объявленная внутри другой функции, хранит в **~[[Environment]]~** ссылку на Lexical Environment вызова внешней функции. Поэтому этот Lexical Environment и вся цепочка над ним остаются в памяти, пока доступна внутренняя функция, — и после завершения вызова внешней",
-    "eng": "the effect: a function declared inside another function keeps in its **~[[Environment]]~** a reference to the Lexical Environment of the call of the outer function. So that Lexical Environment and the whole chain above it stay in memory while the inner function is reachable — even after the call of the outer one is over",
-    "ua": "ефект: функція, оголошена всередині іншої функції, зберігає в **~[[Environment]]~** посилання на Lexical Environment виклику зовнішньої функції. Тому цей Lexical Environment і весь ланцюжок над ним лишаються в пам’яті, поки доступна внутрішня функція, — і після завершення виклику зовнішньої"
+    "ru": "эффект: функция, объявленная внутри другой функции, хранит в **~[[Environment]]~** ссылку на {=white.LE} вызова внешней функции. Поэтому этот {=white.LE} и вся цепочка над ним остаются в памяти, пока доступна внутренняя функция, — и после завершения вызова внешней",
+    "eng": "the effect: a function declared inside another function keeps in its **~[[Environment]]~** a reference to the {=white.LE} of the call of the outer function. So that {=white.LE} and the whole chain above it stay in memory while the inner function is reachable — even after the call of the outer one is over",
+    "ua": "ефект: функція, оголошена всередині іншої функції, зберігає в **~[[Environment]]~** посилання на {=white.LE} виклику зовнішньої функції. Тому цей {=white.LE} і весь ланцюжок над ним лишаються в пам’яті, поки доступна внутрішня функція, — і після завершення виклику зовнішньої"
   },
   "gl_13_s": {
     "ru": "[Эффект замыкания](page/function-object#The_effect_of_closure)",
@@ -980,9 +980,9 @@
     "ua": "Контекст виконання"
   },
   "gl_14_v": {
-    "ru": "служебная структура, которую движок создаёт на каждый вызов функции (и одну — для глобального кода) до выполнения первой строки. Содержит Lexical Environment этого вызова и место в коде, где сейчас идёт выполнение",
-    "eng": "the internal structure the engine creates for every call of a function (and a single one for the global code) before the first line runs. It holds the Lexical Environment of that call and the place in the code where execution is now",
-    "ua": "службова структура, яку рушій створює на кожен виклик функції (і одну — для глобального коду) до виконання першого рядка. Містить Lexical Environment цього виклику і місце в коді, де зараз іде виконання"
+    "ru": "служебная структура, которую движок создаёт на каждый вызов функции (и одну — для глобального кода) до выполнения первой строки. Содержит {=white.LE} этого вызова и место в коде, где сейчас идёт выполнение",
+    "eng": "the internal structure the engine creates for every call of a function (and a single one for the global code) before the first line runs. It holds the {=white.LE} of that call and the place in the code where execution is now",
+    "ua": "службова структура, яку рушій створює на кожен виклик функції (і одну — для глобального коду) до виконання першого рядка. Містить {=white.LE} цього виклику і місце в коді, де зараз іде виконання"
   },
   "gl_14_s": {
     "ru": "[Контекст исполнения](page/function-object#The_execution_context)",

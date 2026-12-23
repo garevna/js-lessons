@@ -109,4 +109,4 @@ getAllData('figures', 'colors', 'diameters')
 ^^In this example, instead of the 3 seconds it would have taken for the code to run if the requests had been processed sequentially, the total duration was 1 second^^
 
 _______________________
-※※※tests quiz/async※※※
+※※※tests quiz/**~_async_~**※※※

@@ -33,7 +33,7 @@ formData instanceof FormData   // true
 ~~~~
 
 Обратие внимание, что у экземпляра FormData есть ряд унаследованных методов:
-~append~, ~delete~, ~entries~, ~forEach~, ~get~, ~getAll~, ~has~, ~keys~, ~set~ и ~values~
+~append~, **~_delete_~**, ~entries~, ~forEach~, ~get~, ~getAll~, ~has~, ~keys~, ~set~ и ~values~
 
 Эти методы обеспечивают интерфейс для доступа к данным
 _____________________________________

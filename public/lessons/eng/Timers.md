@@ -5,7 +5,7 @@ Setting a timer returns a numeric timer ID.
 
 ## ![ico-30 clock] setTimeout⟪setTimeout⟫
 
-The ~setTimeout~ method of the ~window~ object takes two arguments:
+The ~setTimeout~ method of the **~window~** object takes two arguments:
 
 ![ico-20 green-ok] callback function.
 ![ico-20 green-ok] duration of the delay interval (in milliseconds).
@@ -28,7 +28,7 @@ First, the messages 'START' and 'END' will be printed to the console,
 
 and then, after about a second, the message 'One second has passed'.
 
-However, this does not mean that if you pass a null value to the ~setTimeout~ method, the callback function will be called immediately.
+However, this does not mean that if you pass a ~_null_~ value to the ~setTimeout~ method, the callback function will be called immediately.
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -209,7 +209,7 @@ Conclusion: you should not try to compete with the browser in what it is obvious
 
 However, if you need to use a script to animate something, the browser provides you with a more reliable tool than timers.
 
-This **~requestAnimationFrame~** is a method of the **window** object.
+This **~requestAnimationFrame~** is a method of the **~window~** object.
 
 ____________________________________________
 

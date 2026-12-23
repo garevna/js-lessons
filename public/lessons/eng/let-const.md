@@ -43,7 +43,7 @@ ___
 
 ![ico-20 warn] Note that the absence of explicit curly brackets does not alter the behaviour of variables declared using the **~_let_~** directive
 
-◘◘![ico-25 cap] **var**◘◘
+◘◘![ico-25 cap] **~_var_~**◘◘
 
 ~~~js
 const funcs = []
@@ -64,7 +64,7 @@ omega
 omega
 ~~~
 
-◘◘![ico-25 cap] **let**◘◘
+◘◘![ico-25 cap] **~_let_~**◘◘
 
 ~~~js
 const funcs = []
@@ -155,7 +155,7 @@ for (const prop in sample) {
 }
 ~~~
 
-![ico-25 pin] ~let~ does not create properties in the global object
+![ico-25 pin] **~_let_~** does not create properties in the global object
 
 ◘◘![ico-25 cap] **5**◘◘
 
@@ -170,9 +170,9 @@ ___
 
 ## ![ico-25 icon] const⟪const⟫
 
-![ico-20 pin] Block scope (as with ~let~)
-![ico-20 pin] Duplicate declarations are not permitted (as with ~let~)
-![ico-20 pin] Generally, everything is the same as with ~let~, except:
+![ico-20 pin] Block scope (as with **~_let_~**)
+![ico-20 pin] Duplicate declarations are not permitted (as with **~_let_~**)
+![ico-20 pin] Generally, everything is the same as with **~_let_~**, except:
 ![ico-20 warn] The value cannot be changed
 
 ◘◘![ico-25 cap] **6**◘◘

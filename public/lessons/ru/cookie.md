@@ -34,7 +34,7 @@ console.log(res)
 
 Вы получите массив объектов, свойства которых являются записями в ~cookie~-файле данного сайта
 
-Итак, свойство ~document.cookie~ возвращает  строку
+Итак, свойство **~document.cookie~** возвращает  строку
 
 В этой строке можно выделить отдельные "записи", отделяемые друг от друга точкой с запятой и пробелом ("; ")
 
@@ -43,7 +43,7 @@ console.log(res)
 ~xxx - идентификатор~
 ~yyy - значение~
 
-В нашем примере метод ~document.cookie~  вернул строку:
+В нашем примере метод **~document.cookie~**  вернул строку:
 
 ~~~console
 "APISID=159NndNJXgdvkeuR/AxzpbVBc2wIvRUKUY; SAPISID=IdbwT_IAY_sf2LU0/AW3V_D0PbOcE6M2Nw; __Secure-1PAPISID=IdbwT_IAY_sf2LU0/AW3V_D0PbOcE6M2Nw; __Secure-3PAPISID=IdbwT_IAY_sf2LU0/AW3V_D0PbOcE6M2Nw; SEARCH_SAMESITE=CgQIn5oB; _ga=GA1.1.1904075603.1709622825; SID=g.a000jwgMbBimGB5upYRX-Kfm5BTyAo30M9TafWQ9KJtyvQS8ZE6TraDNspBgaJxj5VeOfXQf_AACgYKAVASAQASFQHGX2MiqbKoB4jjXV_qJznlPC98jRoVAUF8yKo48nGZIgpwi8HEi7bCtzzH0076; _ga_XPW1QSKFW4=GS1.1.1716438502.20.1.1716438502.0.0.0; 1P_JAR=2024-05-23-09; SIDCC=AKEyXzU3YGRF1qmDi2w50N930i66W0XgsD5El6v-2fWjVqS2NaZoO65pijuA_pz80Hjq6IpLzIc"
@@ -137,7 +137,7 @@ arr => ({ [arr[0]] : arr[1] })
 имя свойства находится в первом элементе массива (arr[0]),
 а значение - во втором элементе массива (arr[1])
 
-Эта анонимная функция используется в функциональном выражении, которое является вторым аргументом метода ~Object.assign~
+Эта анонимная функция используется в функциональном выражении, которое является вторым аргументом метода **~Object.assign~**
 (первый аргумент - пустой массив ),
 причем функциональное выражение "запускается на месте" с аргументом  ~x.split('=')~
 
@@ -151,7 +151,7 @@ _________________________________
 
 ![ico-25 cap] ** 4**
 
-Откроем пустое окно с помощью команды ~window.open()~
+Откроем пустое окно с помощью команды **~window.open()~**
 
 В консоль нового окна вставим код:
 

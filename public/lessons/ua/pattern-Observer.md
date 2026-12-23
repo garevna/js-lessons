@@ -139,7 +139,7 @@ observer.subscribe(createSubscriber('author', 'small'))
 
 _____________________________________
 
-Якщо "підписати" на оновлення даних моделі метод console.log:
+Якщо "підписати" на оновлення даних моделі метод **~console.log~**:
 
 ~~~js
 observer.subscribe(outputDevice.write)

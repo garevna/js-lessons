@@ -180,7 +180,7 @@ Implicit coercion to the type ~number~ occurs in arithmetic expressions:
 < '0'
 ~~~
 
-![ico-20 warn] If special values ~undefined~ or ~null~ appear in an arithmetic expression, they are converted to numbers as follows:
+![ico-20 warn] If special values ~_undefined_~ or ~_null_~ appear in an arithmetic expression, they are converted to numbers as follows:
 
 ~~~demo
 > 0 - undefined
@@ -193,7 +193,7 @@ Implicit coercion to the type ~number~ occurs in arithmetic expressions:
 < true
 ~~~
 
-![ico-20 warn] If an arithmetic expression contains the logical values ~true~ or ~false~, they are converted to a number as follows:
+![ico-20 warn] If an arithmetic expression contains the logical values **~_true_~** or **~_false_~**, they are converted to a number as follows:
 
 ~~~demo
 > var a = false, b = true
@@ -300,7 +300,7 @@ Implicit coercion to the boolean type (~boolean~) occurs in [►►►conditiona
 
 ^^^[The && operation]
 
-The ~&&~ operation iterates through the operands from left to right, converting them to a logical value, until the first ~false~ is encountered
+The ~&&~ operation iterates through the operands from left to right, converting them to a logical value, until the first **~_false_~** is encountered
 
 ~~~demo
 > true && false && null
@@ -318,20 +318,20 @@ The ~&&~ operation iterates through the operands from left to right, converting 
 < false
 ~~~
 
-^^the value of the second operand ~![]~ is calculated; it will be ~false~, the operation stops and the last operand at which it stopped is returned^^
+^^the value of the second operand ~![]~ is calculated; it will be **_false_**, the operation stops and the last operand at which it stopped is returned^^
 
 ~~~demo
 > true && true && true && true
 < true
 ~~~
 
-^^We have reached the end but have not encountered ~false~; the last operand is returned^^
+^^We have reached the end but have not encountered **_false_**; the last operand is returned^^
 
 ^^^
 
 ^^^[The || operation]
 
-The ~||~ operation iterates through the operands from left to right, reducing them to a logical value, until the first ~true~ is encountered
+The ~||~ operation iterates through the operands from left to right, reducing them to a logical value, until the first **~_true_~** is encountered
 
 in this case, the original value of the last operand at which the operation stopped is returned
 
@@ -346,10 +346,10 @@ in this case, the original value of the last operand at which the operation stop
 
 ^^the logical values are evaluated sequentially^^
 
-^^• the first operand (~null~) is ~false~,^^
-^^• the second operand is ~false~,^^
-^^• the third operand (~undefined~) is ~false~,^^
-^^• the fourth operand (~""~) is ~false~^^
+^^• the first operand (_null_) is **_false_**,^^
+^^• the second operand is **_false_**,^^
+^^• the third operand (_undefined_) is **_false_**,^^
+^^• the fourth operand (~""~) is **_false_**^^
 
 ^^there are no more operands; the operation terminates and returns the last operand it was on (~""~)^^
 

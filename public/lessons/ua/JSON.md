@@ -8,8 +8,8 @@
 
 У нього всього два методи:
 
-![ico-20 green-ok] **JSON.stringify()**
-![ico-20 green-ok] **JSON.parse()**
+![ico-20 green-ok] **~JSON.stringify()~**
+![ico-20 green-ok] **~JSON.parse()~**
 
 ~~~~console
 ▼ JSON
@@ -112,7 +112,7 @@ console.log(JSON.stringify(obj, null, 2))
 Справа в тому, що серіалізація об'єктів не завжди можлива.
 Є так звані об'єкти, що не серіалізуються, тому що містять циклічні посилання.
 
-Наприклад, при спробі серіалізувати об'єкт **window** ми отримаємо _TypeError_:
+Наприклад, при спробі серіалізувати об'єкт **~window~** ми отримаємо _TypeError_:
 
 ![ico-25 cap] ** 4**
 
@@ -149,7 +149,7 @@ console.log(JSON.stringify(user, null, 2))
 }
 ~~~
 
-Як видно з прикладу, **Infinity**, **undefined** та **Symbol**, а також **методи** об'єкта відкидаються при серіалізації.
+Як видно з прикладу, ~_Infinity_~, ~_undefined_~ та **Symbol**, а також **методи** об'єкта відкидаються при серіалізації.
 
 _____________________
 
@@ -227,7 +227,7 @@ var test = Object.assign({}, obj)
 ~~~js
 test.position === obj.position
 ~~~
-повертає ~true~, оскільки значення властивості  **test.position** є посиланням на об'єкт **obj.position**.
+повертає **~_true_~**, оскільки значення властивості  **test.position** є посиланням на об'єкт **obj.position**.
 
 А ось логічний вираз:
 
@@ -235,7 +235,7 @@ test.position === obj.position
 sample.position === obj.position
 ~~~
 
-поверне ~false~, тому що **sample.position** є іншим об'єктом, посилання на який не збігається з посиланням на об'єкт **obj.position**.
+поверне **~_false_~**, тому що **sample.position** є іншим об'єктом, посилання на який не збігається з посиланням на об'єкт **obj.position**.
 
 ------------------------------------
 
@@ -245,7 +245,7 @@ sample.position === obj.position
 
 ![ico-25 cap] ** 8**
 
-Для цього, перш за все, додамо конструктору **~Function~** у prototype метод **toJSON**:
+Для цього, перш за все, додамо конструктору **~Function~** у **~_prototype_~** метод **toJSON**:
 
 ~~~js
 Function.prototype.toJSON = function () {

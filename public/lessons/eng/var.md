@@ -10,7 +10,7 @@ Primitive data types include:
 • number
 • [%%%bigint%%%](page/BigInt)
 • boolean
-• undefined
+• ~_undefined_~
 • symbol
 • [%%%null%%%](page/typeof#null)
 ______________________________________________________________
@@ -99,13 +99,13 @@ This is the most problematic data type in JavaScript.
 
 Let's figure out what the issue is.
 
-The **~number~** type includes integers, decimal numbers (floating-point numbers), numbers in exponential form (like ~5e+37~), as well as values like **~Infinity~** and **~NaN~** (Not a Number).
+The **~number~** type includes integers, decimal numbers (floating-point numbers), numbers in exponential form (like ~5e+37~), as well as values like ~_Infinity_~ and ~_NaN_~ (Not a Number).
 
 | integer                     | ~15~             |
 | floating-point number       | ~5.80~           |
 | numbers in exponential form | ~5e+37~          |
-| **~Infinity~**              | infinity         |
-| **~NaN~**                   | **Not a Number** |
+| ~_Infinity_~              | infinity         |
+| ~_NaN_~                   | **Not a Number** |
 
 There’s a limit on the size of the number, which is related to the memory allocation for storing data of the **~number~** type.
 
@@ -152,9 +152,9 @@ var x = 1, y = 0
 var z = x / y
 ~~~
 
-^^Значением переменной **~z ~** будет  *~Infinity~*.^^
+^^Значением переменной **~z ~** будет  _Infinity_.^^
 
-Вообще говоря, *~Infinity~* - это константа, имеющая определенное значение, что связано с ограничением объема памяти для хранения чисел.
+Вообще говоря, ~_Infinity_~ - это константа, имеющая определенное значение, что связано с ограничением объема памяти для хранения чисел.
 
 {{{vars-number-infinity.js}}}
 
@@ -162,19 +162,19 @@ _____________________________________
 
 ### ![ico-25 icon] NaN⟪NaN⟫
 
-![ico-20 warn] Значение **~NaN~** может получиться при попытке выполнения арифметических операций с операндами, которые не являются числами и не приводятся к числу, например:  ~5 * 'total'~, а так же при попытке разделить ноль на ноль: ~0/0~.
+![ico-20 warn] Значение ~_NaN_~ может получиться при попытке выполнения арифметических операций с операндами, которые не являются числами и не приводятся к числу, например:  ~5 * 'total'~, а так же при попытке разделить ноль на ноль: ~0/0~.
 
-![ico-20 warn] Значение **~NaN~** не равно никакому другому значению, включая само значение **~NaN~**.
+![ico-20 warn] Значение ~_NaN_~ не равно никакому другому значению, включая само значение ~_NaN_~.
 
-![ico-20 warn] Никакие арифметические операции в JS никогда не будут завершены с ошибкой, поскольку в случае ошибки операция вернет **~NaN~**.
+![ico-20 warn] Никакие арифметические операции в JS никогда не будут завершены с ошибкой, поскольку в случае ошибки операция вернет ~_NaN_~.
 
-Для проверки, что значением переменной является **~NaN~**, в нашем распоряжении есть:
+Для проверки, что значением переменной является ~_NaN_~, в нашем распоряжении есть:
 
 1. метод глобального объекта **~isNaN~**
 2. метод **~Number.isNaN~** объекта **~Number~**.
 
 Принцип их работы совершенно разный.
-Если метод **~isNaN~** сначала вычисляет выражение в круглых скобках, пытаясь получить число, а потом возвращает **~false~** или **~true~** в зависимости от того, получилось или нет,
+Если метод **~isNaN~** сначала вычисляет выражение в круглых скобках, пытаясь получить число, а потом возвращает **~_false_~** или **~_true_~** в зависимости от того, получилось или нет,
 то метод **~Number.isNaN~** не пытается вычислять выражение в круглых скобках, 
 
 ~~~demo
@@ -202,11 +202,11 @@ __________________________________________________
 
 ### ![ico-25 icon] Infinity⟪Infinity_2⟫
 
-![ico-20 warn] The value **~Infinity~** can occur when dividing by zero:
+![ico-20 warn] The value ~_Infinity_~ can occur when dividing by zero:
 
 {{{vars-number-4.js}}}
 
-Generally speaking, **~Infinity~** is a constant that has a specific value, which is related to the limitations of memory space for storing numbers.
+Generally speaking, ~_Infinity_~ is a constant that has a specific value, which is related to the limitations of memory space for storing numbers.
 
 _____________________________________
 
@@ -252,11 +252,11 @@ ______________________________________________________________
 
 ## ![ico-30 icon] Boolean⟪Boolean⟫
 
-![ico-20 warn] The value **~NaN~** can occur when trying to perform arithmetic operations with operands that aren't numbers and can't be converted to a number, like ~5 * 'total'~, as well as when attempting to divide zero by zero: ~0/0~.
+![ico-20 warn] The value ~_NaN_~ can occur when trying to perform arithmetic operations with operands that aren't numbers and can't be converted to a number, like ~5 * 'total'~, as well as when attempting to divide zero by zero: ~0/0~.
 
-![ico-20 warn] The value **~NaN~** is not equal to any other value, including itself.
+![ico-20 warn] The value ~_NaN_~ is not equal to any other value, including itself.
 
-![ico-20 warn] No arithmetic operations in JS will ever result in an error, because if there's an error, the operation will return **~NaN~**.
+![ico-20 warn] No arithmetic operations in JS will ever result in an error, because if there's an error, the operation will return ~_NaN_~.
 
 Данные этого типа автоматически получаются в результате сравнений:
 
@@ -276,7 +276,7 @@ true
 
 Заодно, кстати, мы познакомились с бинарными операторами сравнения ** >** и ** <**.
 С помощью операторов сравнения создаются **логические выражения**.
-Результатом вычисления значения **логического выражения** всегда будет **логическое значение** (**~true~**  или  **~false~**).
+Результатом вычисления значения **логического выражения** всегда будет **логическое значение** (**~_true_~**  или  **~_false_~**).
 
 Т.е если мы объявим переменную **~bool~**:
 
@@ -317,7 +317,7 @@ ______________________________________________________________
 
 Переменные иногда объявляются без присваивания им начального значения.
 
-Если переменная объявлена без значения, ее значение будет **~undefined~**.
+Если переменная объявлена без значения, ее значение будет ~_undefined_~.
 
 ^^(без кавычек, _'undefined'_ - это уже строка).^^
 

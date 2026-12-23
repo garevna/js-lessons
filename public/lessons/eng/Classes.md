@@ -4,7 +4,7 @@
 
 ••Proxies to simplify working with the prototype inheritance model••
 
-Since the prototype inheritance model is based on a function (constructor), the proxy object **~class~** is, in essence, a wrapper for this constructor function.
+Since the prototype inheritance model is based on a function (constructor), the proxy object **~_class_~** is, in essence, a wrapper for this constructor function.
 
 ^^This wrapper makes it considerably easier to construct rather complex inheritance chains, thanks to the simpler and more convenient interface of the proxy object.^^
 
@@ -61,7 +61,7 @@ ___________________________________________________
 
 A class is not declared the way a function is, and three of the differences are worth learning at once - they are what trips people up.
 
-![ico-20 pin] A class does not hoist. Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **_^^ReferenceError^^_**.
+![ico-20 pin] A class does not hoist. Before the line that declares it the class already exists, but it sits in the **_^^temporal dead zone^^_**, and reaching for it there is a **^^_ReferenceError_^^**.
 
 A function is different: one declared with **~_function_~** can be called above its own declaration, and it works. A class cannot.
 
@@ -80,9 +80,9 @@ class User {
 }
 ~~~
 
-![ico-20 pin] A class is called only with **~_new_~**. It is a function - but not one that can simply be called: without **~_new_~** you get a **_^^TypeError^^_**.
+![ico-20 pin] A class is called only with **~_new_~**. It is a function - but not one that can simply be called: without **~_new_~** you get a **^^_TypeError_^^**.
 
-Why? A class, like a function declared with **~_function_~**, has the internal method **[[Construct]]** — the engine carries it out when the class is called with **~_new_~**. An ordinary call (**[[Call]]**) of a class the engine does not carry out at all: it throws a **_^^TypeError^^_** at once — ^^Class constructor User cannot be invoked without 'new'^^.
+Why? A class, like a function declared with **~_function_~**, has the internal method ~_[[Construct]]_~ — the engine carries it out when the class is called with **~_new_~**. An ordinary call (~_[[Call]]_~) of a class the engine does not carry out at all: it throws a **^^_TypeError_^^** at once — ^^Class constructor User cannot be invoked without 'new'^^.
 
 ~~~demo
 > class User {}
@@ -458,7 +458,7 @@ const User = class Human {
 ~~~
 
 **Class name**: The **~name~** property is now strictly bound to the internal name: ~User.name === 'Human'~.
-**Name scope**: The name **~Human~** is only accessible within the body of the class itself (in the constructor or methods). You cannot call ~new Human()~ from outside — you will get a **_^^ReferenceError^^_**. From outside, this class is accessible exclusively via the name **~User~**.
+**Name scope**: The name **~Human~** is only accessible within the body of the class itself (in the constructor or methods). You cannot call ~new Human()~ from outside — you will get a **^^_ReferenceError_^^**. From outside, this class is accessible exclusively via the name **~User~**.
 
 ~~~bash
 $ node
@@ -688,7 +688,7 @@ ___________________________________________________
 
 ![ico-20 pin] In strict mode, implicit call context passing does not occur.
 
-![ico-25 pin] Context loss (~undefined~) occurs because all code within the class body is executed in  **~strict mode~**, even though there is no explicit 'use strict'  directive in the class code.
+![ico-25 pin] Context loss (~_undefined_~) occurs because all code within the class body is executed in  **~strict mode~**, even though there is no explicit 'use strict'  directive in the class code.
 
 •••• none
 In the absence of an explicit reference to the object calling the method
@@ -840,7 +840,7 @@ ___________________________________________________
 
 ### ![ico-20 icon] extends⟪extends⟫
 
-The keyword **~extends~** is used to create a subclass.
+The keyword **~_extends_~** is used to create a subclass.
 
 •••• none
 ![ico-20 smile] The nightmare of creating a chain of prototypes is now a thing of the past. <br />You no longer need to manually perform a whole host of operations using _Object.create_ and _Object.setPrototypeOf_.<br />You no longer need to rack your brains over why a child class loses its _prototype.constructor_ property and why the parent class’s static properties aren’t inherited.
@@ -848,8 +848,8 @@ The **_extends_** keyword makes the process of creating a prototype chain declar
 ••••
 
 ^^^[]
-![ico-20 warn] ^^~Object.create~ only links the prototype of the child to that of the parent. The parent’s static methods are not automatically inherited by the child class.^^
-![ico-20 warn] ^^Using ~Object.setPrototypeOf~ to change the prototype of an already created object is an extremely slow operation in JavaScript. It breaks the engine’s internal optimisations (hidden classes) for all subsequent operations on that object.^^
+![ico-20 warn] ^^**Object.create** only links the prototype of the child to that of the parent. The parent’s static methods are not automatically inherited by the child class.^^
+![ico-20 warn] ^^Using **Object.setPrototypeOf** to change the prototype of an already created object is an extremely slow operation in JavaScript. It breaks the engine’s internal optimisations (hidden classes) for all subsequent operations on that object.^^
 ![ico-20 warn] ^^When overwriting the prototype via ~Object.create(Parent.prototype)~, the ~Child.prototype.constructor~ property is completely erased. Unless it is restored manually, a check on ~instance.constructor~ will incorrectly return ~Parent~.^^
 ^^^
 
@@ -1010,7 +1010,7 @@ ___________________________________________________
 
 ### ![ico-20 icon] instanceof⟪instanceof⟫
 
-The **_~instanceof~_** operator answers whether an object was made by this class - or by any of its ancestors. It walks the prototype chain; it does not compare names.
+The **~_instanceof_~** operator answers whether an object was made by this class - or by any of its ancestors. It walks the prototype chain; it does not compare names.
 
 ~~~demo
 > class Animal {}
@@ -1027,23 +1027,23 @@ The **_~instanceof~_** operator answers whether an object was made by this class
 < false
 ~~~
 
-That is why **~dog instanceof Animal~** is **_~true~_** as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.
+That is why **~dog instanceof Animal~** is **~_true_~** as well: **~Animal~** stands in the same chain, and the check climbs it all the way up.
 
-![ico-20 warn] The check looks at the chain, not at whoever called **~_new_~**. Replace an object's prototype after it was made and the answer changes. **_~instanceof~_** says what is in the chain now, not who made it.
+![ico-20 warn] The check looks at the chain, not at whoever called **~_new_~**. Replace an object's prototype after it was made and the answer changes. **~_instanceof_~** says what is in the chain now, not who made it.
 
 ___________________________________________________
 
 ### ![ico-20 icon] super⟪super⟫
 
-Methods of the parent class are accessible in the child class via the keyword **~super~**.
+Methods of the parent class are accessible in the child class via the keyword **~_super_~**.
 
-The usual (non-static) methods of the parent class are inherited and accessible to the child object via ~_this_~. The **~super~** keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.
+The usual (non-static) methods of the parent class are inherited and accessible to the child object via ~_this_~. The **~_super_~** keyword is only required for these methods when a method with the same name exists on the instance (or in the child class) and it is necessary to call the parent version.
 
-The situation is different with static methods (**static**). There are two ways to call a static method of the parent class: using the keyword **~super~** or by specifying the parent class’s name.
-![ico-25 warn] In static methods, ~_this_~ refers to the class in which the method is called. If a static method of the parent class is called using the keyword **~super~**, then ~_this_~ will refer to the child class.
+The situation is different with static methods (**~_static_~**). There are two ways to call a static method of the parent class: using the keyword **~_super_~** or by specifying the parent class’s name.
+![ico-25 warn] In static methods, ~_this_~ refers to the class in which the method is called. If a static method of the parent class is called using the keyword **~_super_~**, then ~_this_~ will refer to the child class.
 Thus, static methods are inherited, but the context of the call in them will be a reference to the class in which the method is called.
 
-![ico-25 warn] It is important to remember that you can only call static methods of the parent class using the **~super~** keyword from within static methods of the child class.
+![ico-25 warn] It is important to remember that you can only call static methods of the parent class using the **~_super_~** keyword from within static methods of the child class.
 
 ♦♦♦14♦♦♦
 
@@ -1083,7 +1083,7 @@ const BaseClass = class Canvas {
 }
 ~~~
 
-◘◘ ![ico-25 cap] **extends** ◘◘
+◘◘ ![ico-25 cap] **~_extends_~** ◘◘
 
 ~~~js
 class ExtendedCanvas extends BaseClass {
@@ -1135,7 +1135,7 @@ In the previous examples, we did not use the constructor of the derived class
 
 ![ico-20 warning] The first thing you need to do in the constructor of the derived class is to call the **~super()~** method
 
-![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s **[[Construct]]**, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching ~_this_~ throws a **_^^ReferenceError^^_**.
+![ico-20 pin] Why must **~super()~** come first? Carrying out a subclass’s ~_[[Construct]]_~, the engine does not make the object itself: it hands that step to the parent’s constructor, and that happens inside **~super()~**. Until **~super()~** is called there is no object yet — and touching ~_this_~ throws a **^^_ReferenceError_^^**.
 
 ♦♦♦15♦♦♦
 
@@ -1167,7 +1167,7 @@ Otherwise, an exception will be thrown:
 ___________________________________________________
 
 
-^^![ico-25 pin] Ключевое слово **~super~** работает и без классов — в обычных
+^^![ico-25 pin] Ключевое слово **_super_** работает и без классов — в обычных
 объектах, через их прототип. Это отдельная тема, и она вынесена на свою
 страницу:^^
 
@@ -1175,7 +1175,7 @@ ___________________________________________________
 
 ## ![ico-25 icon] static⟪static⟫
 
-Static methods of a class are declared using the **~static~** keyword.
+Static methods of a class are declared using the **~_static_~** keyword.
 
 •••• warn
 ![ico-25 warn] These methods can only be called as class methods
@@ -1217,8 +1217,8 @@ window.onresize = function () {
 }
 ~~~
 
-Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to **_~true~_** if a listener for the ~resize~ event is attached to the global **~window~** object.
-Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global **~window~** object if the static property **~listener~** is set to **_~false~_**.
+Let’s refine this example a little. Let’s add a static property called **~instances~** to the **~Canvas~** class, in which all created instances will be registered, as well as a static property called **~listener~**, which will be set to **~_true_~** if a listener for the ~resize~ event is attached to the global **~window~** object.
+Let’s also add a static method called **~setListener~** to the **~Canvas~** class, which sets a listener for the ~resize~ event on the global **~window~** object if the static property **~listener~** is set to **~_false_~**.
 
 ♦♦♦17♦♦♦
 
@@ -1298,8 +1298,8 @@ There are two cures. One is to deregister by hand: a method that takes the canva
 
 ^^^[Memory leaks]
 
-To ensure that objects are properly registered in the class registry, whilst allowing them to be bypassed without causing memory leaks, use **~FinalizationRegistry~** is used, together with ~Set~ and **~WeakRef~**. This allows references to objects to be automatically removed from the registry as soon as they are collected by the garbage collector.^^
-^^For a Canvas instance to be collected by the garbage collector, you must:<br/>• Call the clear method (remove the element from the DOM tree);<br/>• Set all variables that reference this instance to null.^^
+To ensure that objects are properly registered in the class registry, whilst allowing them to be bypassed without causing memory leaks, use **~FinalizationRegistry~** is used, together with **~Set~** and **~WeakRef~**. This allows references to objects to be automatically removed from the registry as soon as they are collected by the garbage collector.^^
+^^For a Canvas instance to be collected by the garbage collector, you must:<br/>• Call the clear method (remove the element from the DOM tree);<br/>• Set all variables that reference this instance to _null_.^^
 
 
 | [![ico-20 link] **~FinalizationRegistry~**⯈](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/FinalizationRegistry) | [![ico-20 link] **~WeakRef~**⯈](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakRef) |
@@ -1410,7 +1410,7 @@ Now the method **_~resizeCanvas()~_** will be called in the global scope and the
 
 ••name: ''••
 
-because ~this~ inside **_~resizeCanvas()~_** now points to the global object (~window~).
+because ~_this_~ inside **_~resizeCanvas()~_** now points to the global object (**~window~**).
 
 ___________________________________________________
 
@@ -1476,7 +1476,7 @@ Static methods reach the heir as well - the same prototype machinery, but betwee
 < true
 ~~~
 
-![ico-20 pin] **_~extends~_** ties two chains at once: ~Dog.prototype~ inherits from ~Animal.prototype~, which is about the instances, and ~Dog~ itself inherits from ~Animal~, which is about the statics. Two inheritances in one word.
+![ico-20 pin] **~_extends_~** ties two chains at once: ~Dog.prototype~ inherits from ~Animal.prototype~, which is about the instances, and ~Dog~ itself inherits from ~Animal~, which is about the statics. Two inheritances in one word.
 
 ___________________________________________________
 

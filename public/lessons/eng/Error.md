@@ -15,7 +15,7 @@ ___
 
 ### ![ico-20 icon] Error⟪Error⟫
 
-The **Error** constructor creates a custom object **~Error~**.
+The **~Error~** constructor creates a custom object **~Error~**.
 
 ~~~js
 console.dir(Error)
@@ -34,7 +34,7 @@ console.dir(Error)
   ► [[Prototype]]: ƒ ()
 ~~~
 
-![ico-20 warn] The **Error** constructor can be called without the keyword **~new~**.
+![ico-20 warn] The **~Error~** constructor can be called without the keyword **~_new_~**.
 
 The constructor takes an optional parameter – the text of the error message
 ^^(the remaining optional parameters have not been standardised and are not supported by browsers).^^
@@ -59,7 +59,7 @@ console.dir(err)
       ► [[Prototype]]: Object
 ~~~
 
-However, we can add properties to an instance of the **Error** constructor.
+However, we can add properties to an instance of the **~Error~** constructor.
 
 ◘◘![ico-25 cap] **2**◘◘
 
@@ -92,9 +92,9 @@ console.error(error)
 
 ___
 
-We are already familiar with the main exception types, such as ~SyntaxError~, ~ReferenceError~ and ~TypeError~.
+We are already familiar with the main exception types, such as **^^_SyntaxError_^^**, **^^_ReferenceError_^^** and **^^_TypeError_^^**.
 Each exception type has its own constructor.
-However, every constructor for a specific exception type inherits from the ~Error~ constructor.
+However, every constructor for a specific exception type inherits from the **~Error~** constructor.
 
 ### ![ico-20 icon] SyntaxError⟪SyntaxError⟫
 
@@ -251,11 +251,11 @@ ___
 
 You can generate an exception yourself using the throw statement.
 
-The **~throw~** statement generates a user-defined exception (error).
+The **~_throw_~** statement generates a user-defined exception (error).
 
-Execution of the current function will be interrupted, and control will be passed to the first **_~catch~_** block in the call stack.
+Execution of the current function will be interrupted, and control will be passed to the first **~_catch_~** block in the call stack.
 
-If there is no **_~catch~_** block, the programme will terminate.
+If there is no **~_catch_~** block, the programme will terminate.
 
 ◘◘![ico-25 cap] **6**◘◘
 
@@ -273,7 +273,7 @@ throw syntaxError
 ! Uncaught Ignorant newbie Error.: You should learn JS. (at VM5957:7:1)
 ~~~
 
-As can be seen from the example, the output in the console will be exactly the same as when we output the error object to the console using ~console.log~.
+As can be seen from the example, the output in the console will be exactly the same as when we output the error object to the console using **~console.log~**.
 
 Now that we understand what an error instance is, how to create custom error instances, and how to generate an exception, we can move on to error handling.
 
@@ -291,7 +291,7 @@ try {
 }
 ~~~
 
-If an error occurs whilst executing the code in the **~try { ... }~** block, control will transfer to the **~catch~** block, passing the error object as an argument.
+If an error occurs whilst executing the code in the **~try { ... }~** block, control will transfer to the **~_catch_~** block, passing the error object as an argument.
 
 ◘◘![ico-25 cap] **7**◘◘
 
@@ -313,7 +313,7 @@ var x = obj.name
 
 an exception should be generated, which will cause the programme to terminate.
 
-Because the exception is ‘caught’ in the **_~try~_** block, control passes to the **_~catch~_** block, where the variable **~x~** is assigned the value **~undefined~**, and the programme continues to run.
+Because the exception is ‘caught’ in the **~_try_~** block, control passes to the **~_catch_~** block, where the variable **~x~** is assigned the value ~_undefined_~, and the programme continues to run.
 
 ___
 
@@ -379,7 +379,7 @@ ___
 
 ^^^[ES 2019]
 
-Since 2019, it is not necessary to pass an argument to the **_~catch~_** block:
+Since 2019, it is not necessary to pass an argument to the **~_catch_~** block:
 
 ~~~js
 var obj = null
@@ -418,7 +418,7 @@ try {
 try...catch completed
 ~~~
 
-![ico-20 warn] Note that what is thrown here is a plain object, not an instance of **~Error~**. The **~throw~** statement takes any value — a string, a number, an object — and this one has ~name~, ~message~ and ~stack~ only because we wrote them ourselves.
+![ico-20 warn] Note that what is thrown here is a plain object, not an instance of **~Error~**. The **~_throw_~** statement takes any value — a string, a number, an object — and this one has ~name~, ~message~ and ~stack~ only because we wrote them ourselves.
 
 ___
 
@@ -479,7 +479,7 @@ ___
 
 ## ![ico-30 icon] AggregateError⟪AggregateError⟫
 
-The **AggregateError** constructor creates one error that holds several others inside it. It is for the places where the failure is not a single one: a form check found three bad fields, a download tried four mirrors and none of them answered. Throwing whichever came first and saying nothing about the rest tells a quarter of the truth.
+The **^^_AggregateError_^^** constructor creates one error that holds several others inside it. It is for the places where the failure is not a single one: a form check found three bad fields, a download tried four mirrors and none of them answered. Throwing whichever came first and saying nothing about the rest tells a quarter of the truth.
 
 ~~~js
 new AggregateError(errors, message)
@@ -548,7 +548,7 @@ try {
 
 ___
 
-On its own, without our writing it, it arrives from **~Promise.any()~**: that method waits for the first promise to succeed, and if not one of them does, it rejects with a single **AggregateError** holding every refusal.
+On its own, without our writing it, it arrives from **~Promise.any()~**: that method waits for the first promise to succeed, and if not one of them does, it rejects with a single **^^_AggregateError_^^** holding every refusal.
 
 ◘◘![ico-25 cap] **15**◘◘
 
@@ -571,7 +571,7 @@ Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
 ! mirror B is down
 ~~~
 
-^^![ico-20 warn] The ~stack~ property is not standardised, and it is not what the console prints: in the heading it shows ~name~ and ~message~. So an error made without a message shows up in the console as plain **~AggregateError~**, however much text has been written into ~stack~.^^
+^^![ico-20 warn] The ~stack~ property is not standardised, and it is not what the console prints: in the heading it shows ~name~ and ~message~. So an error made without a message shows up in the console as plain **_AggregateError_**, however much text has been written into ~stack~.^^
 
 ___
 

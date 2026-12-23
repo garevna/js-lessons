@@ -46,7 +46,7 @@ console.dir(test)
 test instanceof AsyncFunction
 ~~~
 
-••![ico-20 error] Uncaught ReferenceError: AsyncFunction is not defined••
+••![ico-20 error] Uncaught **_ReferenceError_**: AsyncFunction is not defined••
 
 ^^Therefore, you can obtain a reference to it, for example, as follows:^^
 
@@ -135,4 +135,4 @@ service()   // Firebase
 ~~~
 
 _______________________
-※※※tests quiz/async※※※
+※※※tests quiz/**~_async_~**※※※

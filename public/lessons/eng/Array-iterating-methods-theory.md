@@ -2,7 +2,7 @@
 
 [◄◄◄ Array iterating methods ◄◄◄](page/Array-iterating-methods.md)
 
-By displaying the **_~prototype~_** property of the **~Array~** constructor in the console, we can see that these data structures inherit many methods, and some of them we already know.
+By displaying the **~_prototype_~** property of the **~Array~** constructor in the console, we can see that these data structures inherit many methods, and some of them we already know.
 
 ~~~js
 console.log(Array.prototype)
@@ -51,7 +51,7 @@ Array.prototype.iterate = function (func) {
 ~~~
 
 In this example, we've created a custom inherited method of arrays **~iterate~**
-with the formal parameter ~func~ (^^function^^),
+with the formal parameter ~func~ (**~_function_~**),
 which iterates through the original array in a **~for...of~** loop
 and on each iteration calls ~func~,
 passing to it the next element of the initial array.
@@ -109,7 +109,7 @@ _____________________________________________
 
 We can create a custom method that filters the source array in accordance with a given condition.
 The function **~func~** should now return a **boolean value**.
-If the function **~func~** returns ~true~ for the next array element, then this element will be included in the resulting array ~res~.
+If the function **~func~** returns **~_true_~** for the next array element, then this element will be included in the resulting array ~res~.
 Otherwise, no.
 
 ◘◘![ico-20 cap] ** 3**◘◘

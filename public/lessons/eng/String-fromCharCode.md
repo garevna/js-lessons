@@ -7,9 +7,9 @@ Every constructor is an object with a specific set of properties and methods.
 
 The **~String~** constructor has several static methods that allow you to manipulate the contents of strings.
 
-These methods can only be called as methods of the ~String~ object (*~String~.method_name*)
+These methods can only be called as methods of the **~String~** object (***~String~**.method_name*)
 
-The ~String.fromCharCode()~ method takes an arbitrary number of digits, which it interprets as character codes
+The **~String.fromCharCode()~** method takes an arbitrary number of digits, which it interprets as character codes
 The method returns a string of characters whose codes it received as arguments
 
 ~~~demo

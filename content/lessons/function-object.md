@@ -715,22 +715,12 @@ ___
 {{le_3}}
 
 ^^^[Environment Record]
-• ^^{{le_rec_1}}^^
-• ^^{{le_rec_2}}^^
+• {{le_rec_1}}
+• {{le_rec_2}}
 • {{le_rec_3}}
 • {{le_rec_4}}
 • {{le_rec_5}}
 ^^^
-
-{{le_2}}
-
-{{le_rec_1}}
-2. {{le_rec_2}}
-3. {{le_rec_3}}
-4. {{le_rec_4}}
-5. {{le_rec_5}}
-
-{{le_3}}
 
 {{le_4}}
 

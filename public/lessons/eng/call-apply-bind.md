@@ -4,7 +4,7 @@ ____________________________________________
 
 ## ![ico-25 icon] The Function constructor⟪The_Function_constructor⟫
 
-Functions can be created by explicitly calling the **Function** constructor with the keyword **_~new~_**
+Functions can be created by explicitly calling the **~Function~** constructor with the keyword **~_new_~**
 
 ![ico-20 warn] However, it should be noted that functions created in this way will be anonymous
 ( "_anonymous_" )
@@ -22,8 +22,8 @@ func(5, 8, 11, false)
 ~~~
 
 ^^As a result, 5 and 8 will be printed to the console^^
-^^followed by the global object ~window~^^
-^^followed by the ~arguments~ function object, containing 5, 8, 11, ~false~^^
+^^followed by the global object **window**^^
+^^followed by the _arguments_ function object, containing 5, 8, 11, **_false_**^^
 
 ~~~js
 console.dir(func)
@@ -43,11 +43,11 @@ ________________________________
 
 ## ![ico-25 icon] Inheritance⟪Inheritance⟫
 
-So, every function in JS is an _instance_ of the **Function** class
+So, every function in JS is an _instance_ of the **~Function~** class
 
 It follows that:
 ![ico-20 pin] every function is an object
-![ico-20 pin] all functions inherit properties and methods from the **~_prototype_~** object of the **Function** constructor
+![ico-20 pin] all functions inherit properties and methods from the **~_prototype_~** object of the **~Function~** constructor
 
 ~~~js
 console.dir(Function)
@@ -82,7 +82,7 @@ console.dir(Function)
 
 ^^^
 
-![ico-20 warn] The **~&#95;&#95;proto&#95;&#95;~** property of any function is a reference to the **~_prototype_~** property of the **Function** constructor
+![ico-20 warn] The **~&#95;&#95;proto&#95;&#95;~** property of any function is a reference to the **~_prototype_~** property of the **~Function~** constructor
 
 ~~~js
 function func () {
@@ -121,7 +121,7 @@ console.dir(func)
 
 ^^^
 
-![ico-20 pin] Since the **Function** constructor is also a function, its **~__proto__~** property is likewise a reference to its own **~prototype~** property
+![ico-20 pin] Since the **~Function~** constructor is also a function, its **~__proto__~** property is likewise a reference to its own **~_prototype_~** property
 
 _________________________________
 
@@ -130,7 +130,7 @@ A function in JS:
 ![ico-20 pin] is always a method (i.e. a property of some object)
 ![ico-20 pin] is always called within the context of some object
 
-^^Let’s show that functions declared in the global scope are, by default, properties of the global object ~window~^^
+^^Let’s show that functions declared in the global scope are, by default, properties of the global object **window**^^
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -164,7 +164,7 @@ ____________________________________
 @@@@
 ![](slogans/funcs-call-girls.svg)
 
-As we already know, at the moment of invocation, each function receives a reference to the call context **_~this~_**.<br><br>If the context is not explicitly specified during the call, the global object (~window~) is implied by default.
+As we already know, at the moment of invocation, each function receives a reference to the call context ~_this_~.<br><br>If the context is not explicitly specified during the call, the global object (**~window~**) is implied by default.
 @@@@
 
 Explicit context specification occurs when accessing methods of a particular object:
@@ -182,7 +182,7 @@ obj.say()   // google
 ~~~
 
 ^^Here, the call context **obj** is explicitly specified before the method name **_say()_**^^
-^^Therefore, _**~this~**_ inside the **_say()_** method is a reference to **obj**^^
+^^Therefore, _this_ inside the **_say()_** method is a reference to **obj**^^
 
 ~~~js
 window.name = 'window'
@@ -219,7 +219,7 @@ _____________________________________________
 
 ## ![ico-25 icon] Changing the context⟪Changing_the_context_2⟫
 
-By looking at the **_~prototype~_** property of the **Function** constructor or the **_~&#95;&#95;proto&#95;&#95;~_** property of a function instance
+By looking at the **~_prototype_~** property of the **~Function~** constructor or the **_~&#95;&#95;proto&#95;&#95;~_** property of a function instance
 you will find three methods that all functions inherit from their creator:
 
 ![ico-20 green-ok] **~apply()~**

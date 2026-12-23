@@ -35,7 +35,7 @@ ___
 
 ### ![ico-20 icon] Type coercion⟪Type_coercion⟫
 
-**~NaN~**, **~null~** and **~Infinity~** cannot be converted to **~bigint~**
+~_NaN_~, ~_null_~ and ~_Infinity_~ cannot be converted to **~bigint~**
 
 ~~~demo
 > BigInt(Infinity)
@@ -79,7 +79,7 @@ ___
 
 Arithmetic operations involving data of type **~bigint~** are only possible provided that both operands are of type **~bigint~**
 
-When attempting to perform an arithmetic operation with operands of different types a **^^TypeError^^** will be raised
+When attempting to perform an arithmetic operation with operands of different types a **^^_TypeError_^^** will be raised
 
 ~~~demo
 > bigNumber = 9007199254745994n
@@ -88,7 +88,7 @@ When attempting to perform an arithmetic operation with operands of different ty
 ! Uncaught TypeError: Cannot mix BigInt and other types, use explicit conversions
 ~~~
 
-When attempting to apply functions from the Math library to data of type **~bigint~** a **^^TypeError^^** will be raised.
+When attempting to apply functions from the **~Math~** library to data of type **~bigint~** a **^^_TypeError_^^** will be raised.
 However, it is possible to cast data of type **~bigint~** to the standard type **~number~**.
 
 ~~~demo

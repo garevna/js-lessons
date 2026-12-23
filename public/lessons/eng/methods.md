@@ -36,7 +36,7 @@ Therefore, all functions in _JS_ are methods
 
 and all variables are properties
 
-For ordinary functions (and variables), the owner is the global object (~window~)
+For ordinary functions (and variables), the owner is the global object (**~window~**)
 
 Anything that is not ‘privately owned’ belongs to it
 

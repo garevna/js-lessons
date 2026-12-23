@@ -32,6 +32,7 @@ const REFERENCE = 'ru'
 const LANGS = ['ru', 'eng', 'ua']
 const { resolve } = require('./lib/phrase-refs')
 const terms = require('./lib/terms')
+const formats = require('./lib/formats')
 const { convertStringForAnchor } = require('../src/configs/convertStringForAnchor')
 
 const HEADING = /^#{1,6}\s+\S/
@@ -71,6 +72,7 @@ const readJson = (file) => {
 
 const book = readJson(path.join(CONTENT, 'phrases.json')) || {}
 const dictionary = terms.load()
+const formatRules = formats.load()
 
 const pages = fs.readdirSync(path.join(CONTENT, 'lessons'))
   .filter((f) => f.endsWith('.md'))
@@ -139,7 +141,12 @@ for (const page of pages) {
   // line per key, from the lookup below.
   const entries = readJson(path.join(CONTENT, 'messages', `${page}.json`)) || {}
 
-  const render = (lang, report) => skeleton
+  // Word formats come last, over the page as the reader gets it: by then a
+  // message knows whether it landed on the black ground, and a term or a
+  // fragment has become the word it stands for. See tools/lib/formats.js.
+  const render = (lang, report) => formats.apply(assemble(lang, report), lang, formatRules)
+
+  const assemble = (lang, report) => skeleton
     .replace(/(?<!\{)\{\{([a-zA-Z0-9_.]+)\}\}(?!\})/g, (whole, key) => {
       // A repeated phrase lives in the shared table, not in the page: the
       // skeleton points at it so "или:" is one entry and one translation

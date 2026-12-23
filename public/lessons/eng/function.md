@@ -1,7 +1,7 @@
 # ![ico-35 study] Функции⟪funktsyy⟫
 
 @@@@
-Now we'll learn how to work with another very important type of data: **~function~**.<br>Our entire "JS universe" is based on functions.<br><br>**Functions are a reference type of data.**.<br><br>This means that after declaring a function, we will have a variable in our hands that will be a reference to the function.
+Now we'll learn how to work with another very important type of data: **~_function_~**.<br>Our entire "JS universe" is based on functions.<br><br>**Functions are a reference type of data.**.<br><br>This means that after declaring a function, we will have a variable in our hands that will be a reference to the function.
 ![](slogans/funcs-are-our-jam.svg)
 @@@@
 
@@ -17,7 +17,7 @@ Let's first learn how to call them.
 ## ![ico-30 icon] Function call⟪Function_call⟫
 
 We have a lot of built-in functions and there are also functions that the browser provides us.
-A function call consists of two parts: the function name and parentheses following the function name, in which **arguments** can be passed, i.e. some data that the function will use in its work.
+A function call consists of two parts: the function name and parentheses following the function name, in which ~_arguments_~ can be passed, i.e. some data that the function will use in its work.
 
 There are functions that do not require passing arguments when called. In this case, you can call such a function with empty parentheses, but parentheses are required. If you pass arguments to such a function, it will simply ignore them because they are not needed for it to work. If you pass more arguments than necessary, unnecessary arguments will be discarded.
 
@@ -75,7 +75,7 @@ _________________________________________________
 We also have some very useful built-in functions at our disposal, such as **~parseInt~**, which passes the argument passed to it as an integer.
 If it is a string starting with digits, the rest of the string is discarded and the integer part of the number consisting of these digits is returned.
 If it is a floating point number, the integer part of the number is returned.
-If it is something that is not cast to a number, then **~NaN~** is returned:
+If it is something that is not cast to a number, then ~_NaN_~ is returned:
 
 ~~~demo
 > parseInt('36px')
@@ -98,11 +98,11 @@ As you can see, this function waits for the agument when you call it, and if you
 parseInt()
 ~~~
 
-then the value of the argument will be **~undefined~**.
+then the value of the argument will be ~_undefined_~.
 
 However, this function can also take a **second argument**.
 By default, this argument is **10**.
-If you specify 2, the first argument will be treated as a number in **binary notation**. If the first argument then contains digits other than 0 or 1, the **~parseInt~** function will return **~NaN~**.
+If you specify 2, the first argument will be treated as a number in **binary notation**. If the first argument then contains digits other than 0 or 1, the **~parseInt~** function will return ~_NaN_~.
 If you pass 8 as the second argument, the first argument will be treated as a number in **eight digits**.
 If you pass 16 as the second argument, the first argument will be treated as a number in **hexadecimal notation**.
 
@@ -129,7 +129,7 @@ _____________________________________________________________________
 
 ### ![ico-25 icon] Math library⟪Math_library⟫
 
-We also have a built-in library of mathematical functions **Math**.
+We also have a built-in library of mathematical functions **~Math~**.
 
 We can view its contents in the console:
 
@@ -195,7 +195,7 @@ And we will see a long list of all mathematical constants (e.g. PI number) as we
 round: ƒ round()
 ~~~
 
-Let's try to call some functions of the **Math** library:
+Let's try to call some functions of the **~Math~** library:
 
 ~~~demo
 > Math.sin(Math.PI / 2)
@@ -212,7 +212,7 @@ Let's try to call some functions of the **Math** library:
 < 81
 ~~~
 
-In parentheses, we pass **arguments** to functions when calling them.
+In parentheses, we pass ~_arguments_~ to functions when calling them.
 For example, we pass the number 16 to the square root function when we call it:
 
 ~~~console
@@ -232,7 +232,7 @@ var sin = Math.sin(Math.PI / 2)
 The right-hand side of an assignment operator contains an **expression**.
 In order to perform an assignment, the engine must calculate the **value** of the expression in the right-hand side, and to do this, call the function and pass a number to it.
 But the parentheses of the function call again contain the **expression** ~Math.PI / 2~.
-That is, the engine must first calculate the expression in the parentheses, and then pass the resulting value to the ~Math.sin~ function when calling it.
+That is, the engine must first calculate the expression in the parentheses, and then pass the resulting value to the **~Math.sin~** function when calling it.
 
 ~~~demo
 > var argument = Math.PI / 2
@@ -249,7 +249,7 @@ Note that when we run the code for execution in the console:
 var argument = Math.PI / 2
 ~~~
 
-then the console returns ~undefined~.
+then the console returns ~_undefined_~.
 
 This is because the assignment operator does not return any value.
 
@@ -259,7 +259,7 @@ But when we ask for the value of a variable:
 argument
 ~~~
 
-then it returns not ~undefined~, but a number, and we see this number in the console instead of ~undefined~.
+then it returns not ~_undefined_~, but a number, and we see this number in the console instead of ~_undefined_~.
 
 Similarly, when we call the function:
 
@@ -267,7 +267,7 @@ Similarly, when we call the function:
 Math.sin(argument)
 ~~~
 
-then the value 1 is returned, and we see that value in the console instead of ~undefined~.
+then the value 1 is returned, and we see that value in the console instead of ~_undefined_~.
 
 However, if we do this:
 
@@ -275,19 +275,19 @@ However, if we do this:
 var sin = Math.sin(argument)
 ~~~
 
-then we will see ~undefined~ in the console again, because the assignment does not return a value.
+then we will see ~_undefined_~ in the console again, because the assignment does not return a value.
 
 ______________________________________________
 
 So, to call a function we need a function name followed by parentheses.
-In the parentheses we can pass the function **arguments**, i.e. the data that the function will use when calculating the return value.
-However, the function may not return any value, then the engine treats it as if the function returned ~undefined~.
+In the parentheses we can pass the function ~_arguments_~, i.e. the data that the function will use when calculating the return value.
+However, the function may not return any value, then the engine treats it as if the function returned ~_undefined_~.
 
 Any line of code that we run in the console by pressing the ~_Enter_~ key is treated as a **anonymous** function call.
-If that line contains an assignment operator, that line of code will return no value, so we see ~undefined~ in the console.
-If we call the **~console.log~** function, it outputs the arguments passed to it to the console but returns no value, so we see ~undefined~ again after the output to the console.
+If that line contains an assignment operator, that line of code will return no value, so we see ~_undefined_~ in the console.
+If we call the **~console.log~** function, it outputs the arguments passed to it to the console but returns no value, so we see ~_undefined_~ again after the output to the console.
 
-Finally, let's see what the **~typeof~** operator returns:
+Finally, let's see what the **~_typeof_~** operator returns:
 
 ~~~demo
 > typeof parseInt
@@ -355,7 +355,7 @@ var func = {
 the engine will think we want to create an object (remember how we created data structures?).
 But we can't use the keyword **_~~var~_** and the assignment operator inside curly braces when declaring an object, because there must be comma-separated pairs (key: value) listed there.
 What will the engine respond to our code?
-The engine will generate the **SyntaxError** exception:
+The engine will generate the **^^_SyntaxError_^^** exception:
 
 ~~~error
     Uncaught SyntaxError: Unexpected identifier 'number'
@@ -363,7 +363,7 @@ The engine will generate the **SyntaxError** exception:
 
 So how do we explain to the engine that this is not an object, but the body of a function?
 
-We need the keyword **~function~** for that.
+We need the keyword **~_function_~** for that.
 
 Let's try to fix the situation like this:
 
@@ -374,18 +374,18 @@ var func = function {
 }
 ~~~
 
-and the engine generates a **SyntaxError** exception again:
+and the engine generates a **^^_SyntaxError_^^** exception again:
 
 ~~~error
     Uncaught SyntaxError: Unexpected token '{'
 ~~~
 
-The engine obviously doesn't like the curly bracket after the word **~function~**....
+The engine obviously doesn't like the curly bracket after the word **~_function_~**....
 Hmmm... Maybe it should be something else?
 
 And now we remember that we always call a function using parentheses, in which arguments can be passed.
 
-Aha, that's right, we need to insert parentheses between the **~function~** keyword and the opening curly brace "{":
+Aha, that's right, we need to insert parentheses between the **~_function_~** keyword and the opening curly brace "{":
 
 ~~~js
 var func = function () {
@@ -394,7 +394,7 @@ var func = function () {
 }
 ~~~
 
-So, we used the assignment operator, in the right part of which we put the following expression: the keyword **~function~**, followed by parentheses, and then curly brackets for the function body.
+So, we used the assignment operator, in the right part of which we put the following expression: the keyword **~_function_~**, followed by parentheses, and then curly brackets for the function body.
 
 As we already know, the engine will first calculate the expression in the right part of the assignment operator, and then put the obtained value into the **~func~** variable.
 So, after evaluating the expression in the right part of the assignment operator, a **function object** (in the language specification - ‘**callable object**’) will be created.
@@ -452,7 +452,7 @@ Indeed, if we use an assignment operator, we have an **expression** on the right
 
 However, this is not the only way to declare a function.
 
-In fact, the keyword **_~function~_** instead of the keyword **_~var~_** is quite enough for us:
+In fact, the keyword **~_function_~** instead of the keyword **~_var_~** is quite enough for us:
 
 _____________________________________________________________________
 
@@ -464,15 +464,15 @@ function func () {}
 
 We see that the difference from **function expression** is the absence of the assignment operator.
 Later we'll go into details about what it affects and why.
-In fact, we have declared a **_~func~_** variable by immediately specifying its data type when declaring it, i.e. using **_~function~_** instead of **_~var~_**.
+In fact, we have declared a **_~func~_** variable by immediately specifying its data type when declaring it, i.e. using **~_function_~** instead of **~_var_~**.
 
 The fact that we don't use the assignment operator doesn't mean that assignment doesn't happen. Assignment happens ‘under the bonnet’. That is, a function is created and a reference to it is placed in the **_~func~_** variable.
 ![ico-25 warn] Parentheses after a variable name indicate a function call and can only be used when the variable is a reference to a function.
 
 _________________________________________________
 
-Otherwise, a **TypeError** exception will be generated:
-Otherwise, a **TypeError** exception will be thrown:
+Otherwise, a **^^_TypeError_^^** exception will be generated:
+Otherwise, a **^^_TypeError_^^** exception will be thrown:
 
 ~~~js
 var func = 10
@@ -495,7 +495,7 @@ When calling a function, parentheses are also required.
 
 Obviously, parentheses play an important role here.
 
-Recall how parentheses can be used when calling a function: we use them to pass **arguments** to the function. I.e. we place some data to parentheses for the function to use this data at runtime.
+Recall how parentheses can be used when calling a function: we use them to pass ~_arguments_~ to the function. I.e. we place some data to parentheses for the function to use this data at runtime.
 Ok, but how does the function receive this data?
 Arguments have to be saved somewhere, and function needs a reference to them to operate with.
 And where do we store the data? Well, not in drawers, and not in basins, and not in pots.
@@ -524,14 +524,14 @@ Do you see the sense?
 
 Thus, when declaring a function, we use parentheses to list there the names of variables that we will use for calculations in the body of the function.
 These variables have no values at the time the function is declared.
-When the function is called, **arguments** will be listed in parentheses, which will become the values of the formal parameters at this moment.
+When the function is called, ~_arguments_~ will be listed in parentheses, which will become the values of the formal parameters at this moment.
 That is, each time we call the function, we can pass different arguments to it, thus getting different results.
 In other words, each time we call a function, we can pass it different arguments, thereby obtaining different results.
 
 ### ![ico-25 icon] Default values⟪Default_values⟫
 
 Obviously, the big problem for us was errors related to passing incorrect values of arguments.
-In arithmetic operations, in case of an error we will get the insidious value **~NaN~**, which will cause us a lot of trouble.
+In arithmetic operations, in case of an error we will get the insidious value ~_NaN_~, which will cause us a lot of trouble.
 
 ~~~demo
 > function example (param1, param2, param3) {
@@ -545,7 +545,7 @@ In arithmetic operations, in case of an error we will get the insidious value **
 < NaN
 ~~~
 
-But in 2015, a new version of the language specification (ES6) was released in which we now have the ability to set default values for function parameters when declaring a function, which avoids the problems of calling a function with no parameters or when those parameters have values **~undefined~**:
+But in 2015, a new version of the language specification (ES6) was released in which we now have the ability to set default values for function parameters when declaring a function, which avoids the problems of calling a function with no parameters or when those parameters have values ~_undefined_~:
 
 ~~~demo
 > function test (param1 = 1, param2 = 1, param3 = 1) {
@@ -578,16 +578,16 @@ Furthermore, you can make the default values of the function parameters **calcul
 < undefined
 ~~~
 
-![ico-25 warn] Note that **default function parameter values** are usefull when a **~undefined~** value (or no value at all) is passed as function arguments.
+![ico-25 warn] Note that **default function parameter values** are usefull when a ~_undefined_~ value (or no value at all) is passed as function arguments.
 
 __________________________________________________________________
 
 ## ![ico-30 icon] Return operator⟪Return_operator⟫
 
-The functions we've declared so far have been kind of "incomplete" because they didn't return anything, so we kept seeing that annoying **~undefined~** in the console.
+The functions we've declared so far have been kind of "incomplete" because they didn't return anything, so we kept seeing that annoying ~_undefined_~ in the console.
 
 Now, finally, we will get rid of this "inferiority" and make our functions return a value.
-And it is very easy to do it: there is a unary operator **~return~** for this purpose.
+And it is very easy to do it: there is a unary operator **~_return_~** for this purpose.
 
 ~~~js
 var calcs = function (x = 1, y = x * 2, z = 0) {
@@ -602,10 +602,10 @@ If you try to use it outside the function body, an exception will be generated:
     Uncaught SyntaxError: Illegal return statement
 ~~~
 
-The **~return~** operator interrupts function execution, and if the **~return~** operator has an operand (expression), the value of this expression will be calculated and returned by the function.
+The **~_return_~** operator interrupts function execution, and if the **~_return_~** operator has an operand (expression), the value of this expression will be calculated and returned by the function.
 
-If the operand is not explicitly specified, **~undefined~** is implied.
-If an operand is not explicitly specified, **~undefined~** is implied.
+If the operand is not explicitly specified, ~_undefined_~ is implied.
+If an operand is not explicitly specified, ~_undefined_~ is implied.
 
 ____________________________________________________________________
 

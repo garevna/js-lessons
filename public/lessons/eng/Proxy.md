@@ -80,7 +80,7 @@ __________________________________
 
 ## ![ico-25 icon] Intercepting new: the construct trap⟪Intercepting_new:_the_construct_trap⟫
 
-The **~construct~** trap fires when the proxy is called with **~_new_~**. It intercepts the internal **[[Construct]]** method — work the engine would otherwise do (the lesson ‘The JS inheritance model’). Now our code decides. The trap’s parameters:
+The **~construct~** trap fires when the proxy is called with **~_new_~**. It intercepts the internal ~_[[Construct]]_~ method — work the engine would otherwise do (the lesson ‘The JS inheritance model’). Now our code decides. The trap’s parameters:
 
 ![ico-20 green-ok] **~target~** — the function wrapped in the proxy;
 ![ico-20 green-ok] **~args~** — an array of the arguments **~_new_~** was called with;
@@ -116,8 +116,8 @@ new User(Ann)
 < true
 ~~~
 
-![ico-20 warn] the trap must return an object: a primitive gets a **~TypeError~** from the proxy — ^^'construct' on proxy: trap returned non-object^^;
-![ico-20 warn] a proxy gets **[[Construct]]** only from its target. Wrapped round an arrow function — or round a plain object, like our **~user~** from the start of the lesson — it cannot be called with **~_new_~**: there is a **~TypeError~**, and the trap never even fires.
+![ico-20 warn] the trap must return an object: a primitive gets a **^^_TypeError_^^** from the proxy — ^^'construct' on proxy: trap returned non-object^^;
+![ico-20 warn] a proxy gets ~_[[Construct]]_~ only from its target. Wrapped round an arrow function — or round a plain object, like our **~user~** from the start of the lesson — it cannot be called with **~_new_~**: there is a **^^_TypeError_^^**, and the trap never even fires.
 
 ___
 
@@ -154,9 +154,9 @@ const root = Reflect.construct(User, ['root'], Admin)
 < 'all'
 ~~~
 
-This shows clearly that the engine, carrying out **[[Construct]]**, does two separate things: it takes the prototype from **~newTarget~** and leaves filling the object to the **~target~** function. Usually they are one and the same function — which is why we never noticed the difference. The engine works the same way with **~super()~** in a subclass: the parent fills the object, and its prototype is the subclass’s.
+This shows clearly that the engine, carrying out ~_[[Construct]]_~, does two separate things: it takes the prototype from **~newTarget~** and leaves filling the object to the **~target~** function. Usually they are one and the same function — which is why we never noticed the difference. The engine works the same way with **~super()~** in a subclass: the parent fills the object, and its prototype is the subclass’s.
 
-A function without **[[Construct]]** is refused by **~Reflect.construct~**: ^^TypeError: … is not a constructor^^.
+A function without ~_[[Construct]]_~ is refused by **~Reflect.construct~**: ^^**_TypeError_**: … is not a constructor^^.
 
 ___
 

@@ -8,8 +8,8 @@ It is a more compact alternative to the **XML** format (e<b>X</b>tensible ** M**
 
 It has only two methods:
 
-![ico-20 green-ok] **JSON.stringify()**
-![ico-20 green-ok] **JSON.parse()**
+![ico-20 green-ok] **~JSON.stringify()~**
+![ico-20 green-ok] **~JSON.parse()~**
 
 ~~~~console
 ▼ JSON
@@ -112,7 +112,7 @@ console.log(JSON.stringify(obj, null, 2))
 The thing is, object serialization is not always possible.
 There are so-called **non-serializable** objects that contain **cyclic references**.
 
-For example, when we try to serialize the **window** object, we will receive a _TypeError_:
+For example, when we try to serialize the **~window~** object, we will receive a _TypeError_:
 
 ![ico-25 cap] ** 4**
 
@@ -120,7 +120,7 @@ For example, when we try to serialize the **window** object, we will receive a _
 console.log(JSON.stringify(window, null, 2))
 ~~~
 
-••![ico-20 error] Uncaught TypeError: Converting circular structure to JSON••
+••![ico-20 error] Uncaught **_TypeError_**: Converting circular structure to JSON••
 
 Let's try to serialize an object containing the following properties:
 
@@ -149,7 +149,7 @@ console.log(JSON.stringify(user, null, 2))
 }
 ~~~
 
-As can be seen from the example, **Infinity**, **undefined** and **Symbol**, as well as object methods, are discarded during serialization.
+As can be seen from the example, ~_Infinity_~, ~_undefined_~ and **Symbol**, as well as object methods, are discarded during serialization.
 
 _____________________
 
@@ -227,7 +227,7 @@ The logical expression
 ~~~js
 test.position === obj.position
 ~~~
-returns ~true~ because the value of the **test.position** property is a reference, and the value of the **obj.position** property is also a reference, and these references point to the same object.
+returns **~_true_~** because the value of the **test.position** property is a reference, and the value of the **obj.position** property is also a reference, and these references point to the same object.
 
 And here is the logical expression:
 
@@ -235,7 +235,7 @@ And here is the logical expression:
 sample.position === obj.position
 ~~~
 
-will return ~false~ because **sample.position** is a different object whose reference is not the same as the **obj.position** object reference.
+will return **~_false_~** because **sample.position** is a different object whose reference is not the same as the **obj.position** object reference.
 
 ------------------------------------
 
@@ -245,7 +245,7 @@ Let's set the task of serializing an object, including its methods.
 
 ![ico-25 cap] ** 8**
 
-To do this, first of all, add the **~toJSON~** method to the prototype of constructor **Function**:
+To do this, first of all, add the **~toJSON~** method to the prototype of constructor **~Function~**:
 
 ~~~js
 Function.prototype.toJSON = function () {

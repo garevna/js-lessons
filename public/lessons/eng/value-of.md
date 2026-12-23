@@ -23,7 +23,7 @@ If we now perform the comparison:
 obj == 4
 ~~~
 
-we will obtain  _~true~_
+we will obtain  **~_true_~**
 
 When the comparison is performed, the primitive value of the object will be computed, i.e. the method **~valueOf()~** will be called
 

@@ -495,9 +495,9 @@
     "ua": "Посилання - це відмичка"
   },
   "call_context_1": {
-    "ru": "Еще раз про контекст вызова функции: при вызове функции она получает ссылку на контекст вызова через Lexical Environment. В теле функции мы обращаемся к этой ссылке через ключевое слово {=white.this}.",
-    "eng": "Once again about the call context of a function: when a function is called, it receives a reference to the call context through the Lexical Environment. Inside the function body, we access this reference through the keyword {=white.this}.",
-    "ua": "Ще раз про контекст виклику функції: під час виклику функція отримує посилання на контекст виклику через Lexical Environment. У тілі функції ми звертаємося до цього посилання через ключове слово {=white.this}."
+    "ru": "Еще раз про контекст вызова функции: при вызове функции она получает ссылку на контекст вызова через {=white.LE}. В теле функции мы обращаемся к этой ссылке через ключевое слово {=white.this}.",
+    "eng": "Once again about the call context of a function: when a function is called, it receives a reference to the call context through the {=white.LE}. Inside the function body, we access this reference through the keyword {=white.this}.",
+    "ua": "Ще раз про контекст виклику функції: під час виклику функція отримує посилання на контекст виклику через {=white.LE}. У тілі функції ми звертаємося до цього посилання через ключове слово {=white.this}."
   },
   "call_context_2": {
     "ru": "Как уже говорилось выше, когда функция вызывается как конструктор, то контекстом вызова будет создаваемый **экземпляр**.",

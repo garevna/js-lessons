@@ -54,7 +54,7 @@ function echo () {
 ! RangeError: Maximum call stack size exceeded
 ~~~
 
-The stage overflows, and the engine stops the show: **~RangeError~** with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.
+The stage overflows, and the engine stops the show: **^^_RangeError_^^** with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.
 
 ___
 
@@ -110,7 +110,7 @@ var sameGroup = group
 
 An object is not copied — the reference is. **~group~** and **~sameGroup~** lead to one and the same array in the heap: change it through one, and you see it through the other.
 
-That is why comparison works differently too. For objects the **~===~** operator compares not the contents but the references: do they lead to one and the same object? **~group~** and **~sameGroup~** lead to one array — **_~true~_**. But two identical **~[1, 2]~** are two different objects in different places of the heap, and the answer is **_~false~_**.
+That is why comparison works differently too. For objects the **~===~** operator compares not the contents but the references: do they lead to one and the same object? **~group~** and **~sameGroup~** lead to one array — **~_true_~**. But two identical **~[1, 2]~** are two different objects in different places of the heap, and the answer is **~_false_~**.
 
 ◘◘![ico-25 cap] **5**◘◘
 
@@ -166,7 +166,7 @@ ___
 ## ![ico-25 icon] Cheat sheet⟪Cheat_sheet⟫
 
 | Stack | a stage: only the function on it works; the last to come on is the first to leave |
-| Stack overflow | a function calls itself without end — **~RangeError~** |
+| Stack overflow | a function calls itself without end — **^^_RangeError_^^** |
 | Heap | objects (arrays, objects, functions) and global variables of any type live here |
 | Local variables | live on stage while the function works |
 | Primitive | is copied whole |

@@ -156,7 +156,7 @@ sample.x = 5
 
 **будет сгенерировано исключение**
 
-••![ico-20 error] Uncaught TypeError: Cannot assign to read only property 'x' of object '#&lt;Object>'••
+••![ico-20 error] Uncaught TypeError: Cannot assign to read only property 'x' of object '#&lt;**Object**>'••
 
 ________________________________________________
 
@@ -307,7 +307,7 @@ _________________________________________
 
 ~~~js
 function test () {
-  (function () {
+  (**~_function_~** () {
     console.log(arguments.callee.caller)
   })()
 }
@@ -318,7 +318,7 @@ test ()
 ~~~console
 
 ƒ test () {
-  (function () {
+  (**~_function_~** () {
     console.log(arguments.callee.caller)
   })()
 }
@@ -330,7 +330,7 @@ test ()
 'use strict'
 
 function test () {
-  (function () {
+  (**~_function_~** () {
     console.log(arguments.callee.caller)
   })()
 }

@@ -14,11 +14,11 @@ Can result from type casting, for example:
 "b" * 3  --> NaN
 ~~~
 
-~NaN~ is a property of the global object (~window~)
+~_NaN_~ is a property of the global object (**~window~**)
 
-~NaN~ is also a property of the built-in object ~Number~
+~_NaN_~ is also a property of the built-in object **~Number~**
 
-![ico-20 warn] ~NaN~ is not equal to anything, not even itself
+![ico-20 warn] ~_NaN_~ is not equal to anything, not even itself
 
 ~~~js
 NaN === NaN            // false
@@ -27,8 +27,8 @@ NaN >= NaN             // false
 NaN <= NaN             // false
 ~~~
 
-To determine whether ~NaN~ is the value of an expression,
-you can use the methods  ~isNaN()~  and  ~Number.isNaN()~
+To determine whether ~_NaN_~ is the value of an expression,
+you can use the methods  ~isNaN()~  and  **~Number.isNaN()~**
 
 Their behaviour is not identical
 
@@ -38,9 +38,9 @@ Number.isNaN('привет')        //  false
 Number.isNaN('привет' / 10)   //  true
 ~~~
 
-^^~isNaN()~  returns ~true~ if, after casting the argument to a number, the result is  ~NaN~^^
+^^~isNaN()~  returns **_true_** if, after casting the argument to a number, the result is  _NaN_^^
 
-^^~Number.isNaN()~ returns ~true~ if the argument has the value ~NaN~ (no type casting occurs)^^
+^^**Number.isNaN()** returns **_true_** if the argument has the value _NaN_ (no type casting occurs)^^
 
 _____________________________________________________________
 
@@ -48,9 +48,9 @@ _____________________________________________________________
 
 **Data type ~object~**
 
-The special value ~null~ means ‘nothing’
+The special value ~_null_~ means ‘nothing’
 
-![ico-20 warn] ~null~ can only be equal to ~null~ or (in a non-strict comparison) ~undefined~
+![ico-20 warn] ~_null_~ can only be equal to ~_null_~ or (in a non-strict comparison) ~_undefined_~
 
 ~~~js      
 null == null              // true
@@ -78,7 +78,7 @@ The maximum possible floating-point number:
 
 May be negative (~-Infinity~)
 
-~Infinity~ may be the result of dividing a non-zero number by zero
+~_Infinity_~ may be the result of dividing a non-zero number by zero
 
 ~~~js
 1 / 0            //  Infinity

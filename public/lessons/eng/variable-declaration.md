@@ -6,11 +6,11 @@ Your data (numbers, strings, etc.) will be stored in computer memory as long as 
 Variable names are a convenient form of addressing where you don't have to manipulate physical memory addresses.
 You simply tell the engine the name of the variable, and you can then use that name to access the data.
 
-To declare a variable, the keyword **~var~** is used, followed (with a space) by the variable name.
+To declare a variable, the keyword **~_var_~** is used, followed (with a space) by the variable name.
 Upon encountering such a declaration, the engine reserves a certain section of computer memory and "binds" the address of the memory allocated for its storage to the variable name you specify.
 ^^Note that if necessary, the engine can move the stored value to another memory location, and it will automatically change the value of the address to which the variable name is bound without you even knowing it.^^
 
-![ico-25 warn] Declaring a variable with the **~var~** keyword places our variable in a global **~window~** object.
+![ico-25 warn] Declaring a variable with the **~_var_~** keyword places our variable in a global **~window~** object.
 ~~~js
 var number
 ~~~
@@ -18,7 +18,7 @@ What does this mean for us?
 That we can refer to the value of this variable both directly by its name and indirectly through a **global object**:
 
 ^^in dot notation:^^
-••window.number••
+••**window.number**••
 
 ^^or like this:^^
 
@@ -100,7 +100,7 @@ You can check for yourself that the value of the **~userName~** variable has cha
 var x, y, z
 ~~~
 
-then their value will be **~undefined~** (not defined).
+then their value will be ~_undefined_~ (not defined).
 
 ![ico-25 warn] If we do not declare a variable, but try to access it:
 
@@ -168,7 +168,7 @@ var lastUserVisit = '2019-02-05'
 
 ^^Only constructor and class names, which we will get to know later, should begin with an uppercase letter.^^
 
-^^For the future: it is recommended to start **function** names with a **verb** to distinguish them from variable names where data is stored.^^
+^^For the future: it is recommended to start **_function_** names with a **verb** to distinguish them from variable names where data is stored.^^
 
 [![ico-25 warn] **_Reserved words_**](https://www.w3schools.com/js/js_reserved.asp) cannot be used as variable names.
 

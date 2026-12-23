@@ -34,10 +34,10 @@ ________________________________________________________________________________
 ### ![ico-25 icon] Instance⟪Instance⟫
 
 Let's see what the **~Promise~** constructor creates:
-So we have an instance that has a ~[[[PromiseState]]~ property set to "**~pending~**" and a ~[[PromiseResult]]~ property set to **~undefined~**.
+So we have an instance that has a ~[[[PromiseState]]~ property set to "**~pending~**" and a ~_[[PromiseResult]]_~ property set to ~_undefined_~.
 
 ^^These properties can be seen in the debugger console, but the script does not have access to them.^^
-Also, we see three "inherited" methods: **~then~**, **~catch~**, and **~finally~**, which we'll discuss further.
+Also, we see three "inherited" methods: **~then~**, **~_catch_~**, and **~_finally_~**, which we'll discuss further.
 
 ~~~js
 console.log('Start')
@@ -87,13 +87,13 @@ Promise starts
 Let’s see what they can do.
 Ok, we have received an instance whose state is no longer “~pending~”, but “**~fulfilled~**”.
 
-And the result is no longer ~undefined~, but "**Hello**".
+And the result is no longer ~_undefined_~, but "**Hello**".
 
 __________________________________________
 
 ### ![ico-25 icon] Prototypal methods⟪Prototypal_methods⟫
 
-Each instance created by the **~Promise~** constructor “inherits” the methods **~then~**, **~catch~** and **~finally~** from the “daddy”.
+Each instance created by the **~Promise~** constructor “inherits” the methods **~then~**, **~_catch_~** and **~_finally_~** from the “daddy”.
 
 ~~~js
 console.dir(Promise)
@@ -118,7 +118,7 @@ console.dir(Promise)
   ► [[Prototype]]: ƒ ()
 ~~~
 
-The methods **~then~** and **~catch~**  are two “holes” in the box through which we can extract what is in this box.
+The methods **~then~** and **~_catch_~**  are two “holes” in the box through which we can extract what is in this box.
 
 ~~~js
 const promise = Promise.resolve('Hello')
@@ -147,7 +147,7 @@ console.log(promise)
     [[PromiseResult]]: "Access denied."
 ~~~
 
-![ico-25 warn] So the methods **~then~**, **~catch~** and **~finally~** are **higher-order functions** because their arguments must be **functions**.
+![ico-25 warn] So the methods **~then~**, **~_catch_~** and **~_finally_~** are **higher-order functions** because their arguments must be **functions**.
 However, if you pass nothing or any other value that is not a function the method will not throw an exception, although the method will not work.
 
 Those the expression:
@@ -162,7 +162,7 @@ _________________________________________
 
 ![ico-35 coffee]
 
-![ico-25 warn] The methods **~then~**, **~catch~** and **~finally~** return an instance of **~Promise~**.
+![ico-25 warn] The methods **~then~**, **~_catch_~** and **~_finally_~** return an instance of **~Promise~**.
 
 That is, once you create an instance of **~Promise~**, you can't "escape" the "vicious circle"; no matter what you do, the result will always be a new instance of **~Promise~**.
 The response won’t appear straight away, as it takes time to pass the order on to the kitchen.
@@ -171,16 +171,16 @@ or negative, if the chef is currently unable to prepare ![ico-35 egg] due to a l
 
 The funny thing is that you can’t look inside the box to see whether anything has appeared there or not.
 
-Whilst the box is empty, its state (~[[PromiseState]]~) will be **~pending~**.
-If a ![ico-35 egg] appears in the box, then the state (~[[PromiseState]]~) will become **~fulfilled~**.
-If there is a failure in the box, then the state (~[[PromiseState]]~) will become **~rejected~**.
+Whilst the box is empty, its state (~_[[PromiseState]]_~) will be **~pending~**.
+If a ![ico-35 egg] appears in the box, then the state (~_[[PromiseState]]_~) will become **~fulfilled~**.
+If there is a failure in the box, then the state (~_[[PromiseState]]_~) will become **~rejected~**.
 
 | **~PromiseState~** | **~PromiseResult~** |
 | **~pending~**      | ![ico-25 wait]      |
 | **~fulfilled~**    | ![ico-40 egg]       |
 | **~rejected~**     | ![ico-25 error]     |
 
-Now we need to work out how to ‘extract’ the values of the properties ~[[PromiseState]]~ and ~[[PromiseResult]]~ from this instance.
+Now we need to work out how to ‘extract’ the values of the properties ~_[[PromiseState]]_~ and ~_[[PromiseResult]]_~ from this instance.
 We can see them in the console, but these properties are not accessible to our code.
 
 And we’re peckish.
@@ -198,7 +198,7 @@ To do this, we need to ‘stick our hands’ into these holes.
 
 By ‘hands’, we mean **functions**.
 
-![ico-25 warn] So, the methods **~then~**, **~catch~** and **~finally~** are **higher-order functions**, as their arguments must be **functions**.
+![ico-25 warn] So, the methods **~then~**, **~_catch_~** and **~_finally_~** are **higher-order functions**, as their arguments must be **functions**.
 
 However, if you pass any other value that is not a function to the method, or do not pass anything at all, no exception will be thrown, although the method will not work.
 That is, the expression:
@@ -221,13 +221,13 @@ Promise.resolve('Access granted.')
 
 This makes sense, as the purpose of the method is to pass a callback to the **Event Loop**; if there is nothing to pass, then the method **will do nothing**.
 
-![ico-25 warn] The methods **~then~**, **~catch~** and **~finally~** return an instance of **~Promise~**.
+![ico-25 warn] The methods **~then~**, **~_catch_~** and **~_finally_~** return an instance of **~Promise~**.
 
 In other words, once you have created an instance of **~Promise~**, you will no longer be able to ‘break out’ of this ‘vicious circle’; that is, whatever you do, the result will always be a new instance of **~Promise~**.
 
 #### ![ico-20 icon] catch⟪catch_2⟫
 
-The function we pass to the **~catch~** method will catch an error message if the request is rejected, and the state of our ‘box’ will become **~rejected~**.
+The function we pass to the **~_catch_~** method will catch an error message if the request is rejected, and the state of our ‘box’ will become **~rejected~**.
 
 ~~~js
 const promise = Promise.reject('Access denied.')
@@ -310,7 +310,7 @@ Even if the server’s response has already arrived, or the timer has expired...
 In other words, you’ll be left holding an empty box. And you’ll block the page in the process.
 Conclusion: the code that created the instance **~Promise~** must terminate and free up the call stack.
 
-When we pass our callbacks to the **~Promise~** instance via the ‘holes’ **~then~**, **~catch~** and **~finally~**, we free up the call stack and allow the box to obtain the required result. Once it has received the result, the box will pass it to one of our callbacks.
+When we pass our callbacks to the **~Promise~** instance via the ‘holes’ **~then~**, **~_catch_~** and **~_finally_~**, we free up the call stack and allow the box to obtain the required result. Once it has received the result, the box will pass it to one of our callbacks.
 
 Now let’s return to the constructor.
 We know that when calling the constructor **~Promise~**, we must pass it a function (or, more precisely, a reference to a function).
@@ -351,7 +351,7 @@ And we couldn’t have done so earlier, since we’re using its method **~then~*
 This is precisely where the magic of our box with two holes lies.
 The box itself will send its own callbacks to the [►►►**Event Loop**►►►](page/Event-Loop) to retrieve the result.
 
-Let’s see what happens if we create an instance of ~Promise~ well before attaching the callbacks using the methods **_~then~_** and **_~catch~_**
+Let’s see what happens if we create an instance of **~Promise~** well before attaching the callbacks using the methods **_~then~_** and **~_catch_~**
 
 ~~~js
 var test = new Promise(resolve => resolve(`Time: ${new Date().getSeconds()}/`))

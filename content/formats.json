@@ -1,0 +1,35 @@
+{
+  "formats": {
+    "code": ["~"],
+    "value": ["~", "_"],
+    "builtin": ["**", "~"],
+    "keyword": ["**", "~", "_"],
+    "concept": ["**", "^^"],
+    "slot": ["~", "_"],
+    "exception": ["**", "^^", "_"]
+  },
+  "auto": {
+    "slot": {
+      "pattern": "\\[\\[[A-Za-z]+\\]\\]"
+    },
+    "concept": {
+      "everywhere": ["Lexical Environments", "Lexical Environment", "Environment Records", "Environment Record"]
+    },
+    "exception": {
+      "everywhere": ["ReferenceError", "TypeError", "SyntaxError", "RangeError", "EvalError", "URIError", "AggregateError", "DOMException"]
+    },
+    "keyword": {
+      "everywhere": ["var", "const", "typeof", "instanceof", "async"],
+      "notEnglish": ["await", "yield", "extends", "function", "new", "class", "return", "let", "if", "else", "for", "while", "switch", "case", "break", "continue", "try", "catch", "finally", "throw", "delete", "static", "super", "true", "false", "constructor", "prototype"]
+    },
+    "value": {
+      "everywhere": ["undefined", "null", "NaN", "Infinity"],
+      "notEnglish": ["this", "arguments"]
+    },
+    "builtin": {
+      "everywhere": ["globalThis", "Math", "Reflect", "WeakMap", "WeakSet"],
+      "notEnglish": ["Object", "Function", "Array", "String", "Number", "Boolean", "Promise", "Date", "Error", "Map", "Set", "Proxy", "window", "document", "console"],
+      "dotted": ["Object", "Function", "Array", "String", "Number", "Boolean", "Symbol", "Promise", "Date", "Error", "Map", "Set", "Proxy", "Reflect", "JSON", "Math", "window", "document", "console", "globalThis"]
+    }
+  }
+}

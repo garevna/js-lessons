@@ -43,7 +43,7 @@ alpha,betta
 alpha,betta,delta
 ~~~
 
-As you can see, we called the functions **~alpha~**, **~betta~* and **~delta~** without any arguments, but each function printed the contents of its **arguments** object to the console
+As you can see, we called the functions **~alpha~**, **~betta~* and **~delta~** without any arguments, but each function printed the contents of its ~_arguments_~ object to the console
 and this content corresponds to what was passed to the **_~bind~_** decorator as the second argument when the function instance was created.
 
 In other words, when the instance **~alpha~** was created, the string 'alpha' was passed as the second argument to the **_~bind~_** method.
@@ -112,7 +112,7 @@ a reference to which we stored in the variable **~curried~**
 }
 ~~~
 
-If we call the new instance **~curried~** without any arguments, it will return ~null~:
+If we call the new instance **~curried~** without any arguments, it will return ~_null_~:
 
 ~~~js
 curried()  // null

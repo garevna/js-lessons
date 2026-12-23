@@ -12,7 +12,7 @@ When comparing two strings, the numeric codes of the characters in these strings
 
 ^^For example, the decimal code for the character ** @** is 64, whilst the decimal code for the character ** w** is 119^^
 
-^^The logical expression ~"@" > "w"~ will evaluate to ~false~^^
+^^The logical expression ~"@" > "w"~ will evaluate to **_false_**^^
 
 Strings are compared character by character until the first mismatch is found
 
@@ -22,7 +22,7 @@ The logical expression
 '@gmail.com' < 'www.google.com'
 ~~~
 
-will evaluate to **~true~**, because when comparing the first characters of the two strings, it will be found that the code for the character ‘@’ is smaller than that for the character ‘w’
+will evaluate to **~_true_~**, because when comparing the first characters of the two strings, it will be found that the code for the character ‘@’ is smaller than that for the character ‘w’
 
 no further comparison will be carried out
 
@@ -32,7 +32,7 @@ The logical expression
 '@gmail.com' < '@mail.ru'
 ~~~
 
-will have the value **~true~**, because the codes of the first characters of these strings match, and the decimal code of the character ‘g’ (103) is less than the decimal code of the character ‘m’ (109)
+will have the value **~_true_~**, because the codes of the first characters of these strings match, and the decimal code of the character ‘g’ (103) is less than the decimal code of the character ‘m’ (109)
 
 You can find out the code of a character at a specific position in a string using the ~charCodeAt()~ method
 

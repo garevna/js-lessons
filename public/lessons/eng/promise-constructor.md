@@ -46,9 +46,9 @@ _______________________________________________________________
 
 ### ![ico-20 icon] resolve | reject⟪resolve___reject⟫
 
-The thing is that when creating a promise, the function passed to the **Promise** constructor must be executed immediately
+The thing is that when creating a promise, the function passed to the **~Promise~** constructor must be executed immediately
 However, within the body of the function, the callbacks **~resolve~** | **~reject~** are called,
-which have not yet been defined at the time the **Promise** instance is created
+which have not yet been defined at the time the **~Promise~** instance is created
 and are formal parameters of this function
 
 Therefore, when calling this function in the **CustomPromise** constructor

@@ -6,7 +6,7 @@
 коллекция пар ключ-значение...
 
 Однако ключ, который в обычном объекте должен быть либо числом, либо литералом,
-в объекте **Map** может быть чем угодно!
+в объекте **~Map~** может быть чем угодно!
 
 **Конструктор**
 
@@ -22,4 +22,4 @@ const dog = new WeakMap()
 dog.set('remember', 'remember')
 ~~~
 
-••![ico-20 error] TypeError: Invalid value used as weak map key••
+••![ico-20 error] **_TypeError_**: Invalid value used as weak map key••

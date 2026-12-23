@@ -164,7 +164,7 @@ button.onclick = function (event) {
 
 При натисканні на кнопку викликається функція **~countInnerIntervals~**
 
-Виклик **~countInnerIntervals~** обгортається в ~console.time~/~console.timeEnd~, що дозволить нам отримати приблизну оцінку часу виконання функції
+Виклик **~countInnerIntervals~** обгортається в **~console.time~**/**~console.timeEnd~**, що дозволить нам отримати приблизну оцінку часу виконання функції
 
 ^^^[Результат у консолі:]
 

@@ -9,7 +9,7 @@ Let’s consider how the browser presents itself to us.
 @@@@
 
 ![](slogans/users-see-pixels.svg)
-When a user opens a page in a browser, they see pixels.<br>These pixels are rendered for them by the browser.<br><br>When a front-end developer creates a page, they see tags. <br>And the browser generates pixels for the user from these tags.<br><br>We, however, see the browser as a **window** object.<br>Because we see everything as objects.
+When a user opens a page in a browser, they see pixels.<br>These pixels are rendered for them by the browser.<br><br>When a front-end developer creates a page, they see tags. <br>And the browser generates pixels for the user from these tags.<br><br>We, however, see the browser as a **~window~** object.<br>Because we see everything as objects.
 
 <br>But wait—the browser isn’t an object, it’s a large and complex application! <br><br>So what do we actually see?<br><br>We see the **browser model**, which it creates specifically for us.<br>The **object model**.
 ![](slogans/adam-of-all.svg)
@@ -20,9 +20,9 @@ _____________________________
 
 ## ![ico-25 icon] The **window** object⟪The_**window**_object⟫
 
-Many properties of the **window** object are references to other objects, which, in turn, are object models.
-Let’s consider, for example, the **document** object.
-The **window** object has a property of the same name, containing a reference to the **document** object.
+Many properties of the **~window~** object are references to other objects, which, in turn, are object models.
+Let’s consider, for example, the **~document~** object.
+The **~window~** object has a property of the same name, containing a reference to the **~document~** object.
 The front-end developer sees it as
 
 ~~~html
@@ -45,7 +45,7 @@ Whereas you and I see the object.
 @@@@
 
 ![](illustrations/heap-1.jpg)
-Any variable declared using ~var~ becomes a property of the **window** object. <br><br>It is vulnerable because it ends up on the **heap**.
+Any variable declared using **~_var_~** becomes a property of the **~window~** object. <br><br>It is vulnerable because it ends up on the **heap**.
 
 @@@@
 
@@ -53,7 +53,7 @@ The heap is called the heap precisely because all apps running in the browser du
 
 ^^If a name conflict occurs – that is, if two different apps running in the browser define variables with the same name – the value of that variable will be overwritten and one of the apps is bound to be in for an unpleasant ‘surprise’.^^
 
-Furthermore, the same thing happens with element identifiers. A variable with this name automatically appears in the **window** object.
+Furthermore, the same thing happens with element identifiers. A variable with this name automatically appears in the **~window~** object.
 
 If you have elements in your markup with the **id** attribute
 
@@ -84,7 +84,7 @@ ________________________________________________
 
 Declare a function **_~winResize()~_** that outputs the current dimensions to the console ~viewport~
 
-Use the properties of the ~window~ object:
+Use the properties of the **~window~** object:
 • **~window._innerWidth_~**
 • **~window._innerHeight_~**
 
@@ -92,7 +92,7 @@ Resize ~viewport~ and call the function **_~winResize()~_**
 
 ^^^
 
-The following objects are among the properties of the **window** object:
+The following objects are among the properties of the **~window~** object:
 
 ![ico-20 green-ok] console
 ![ico-20 green-ok] navigator

@@ -57,7 +57,7 @@ Hello
 ![](illustrations/promise-modesty.svg)
 @@@@
 
-And all that distinguishes it from a normal function is the word **~async~**.
+And all that distinguishes it from a normal function is the word **~_async_~**.
 Remove that word, and "Hello" appears between "Start..." and "Finish...".
 
 Why?
@@ -70,7 +70,7 @@ __________________________________
 
 Sometimes you may want to streamline the execution of several asynchronous operations.
 
-We can already solve such a problem with the ~Promise~ instance and the call chain of **~then~** method:
+We can already solve such a problem with the **~Promise~** instance and the call chain of **~then~** method:
 
 ◘◘![ico-20 cap] ** 2**◘◘
 
@@ -80,10 +80,10 @@ new Promise(resolve => setTimeout(() => resolve('Hello'), 1000))
   .then(response => console.log(response))
 ~~~
 
-In this example, after 1 second, the first instance of ~Promise~ will resolve with the message ‘Hello’.
-When it resolves, a new instance of ~Promise~ will be created, which will also resolve after 1 second.
-The second instance of ~Promise~ will append the string ‘, baby’ to the message returned by the first instance of ~Promise~.
-Eventually, the chain of ~Promise~ instances will resolve after 2 seconds, and the console will show ~Hello, baby~.
+In this example, after 1 second, the first instance of **~Promise~** will resolve with the message ‘Hello’.
+When it resolves, a new instance of **~Promise~** will be created, which will also resolve after 1 second.
+The second instance of **~Promise~** will append the string ‘, baby’ to the message returned by the first instance of **~Promise~**.
+Eventually, the chain of **~Promise~** instances will resolve after 2 seconds, and the console will show ~Hello, baby~.
 
 Let's modify the code a bit to keep track of time.
 
@@ -96,7 +96,7 @@ function setTimer (message, callback) {
 }
 ~~~
 
-Now the chain of method **~then~** calls of ~Promise~ instances will be simplified, while we will see an indication of the execution time in milliseconds:
+Now the chain of method **~then~** calls of **~Promise~** instances will be simplified, while we will see an indication of the execution time in milliseconds:
 
 ~~~js
 new Promise(callback => setTimer('Hello', callback))
@@ -122,7 +122,7 @@ Let's declare an auxiliary function **~resolve~**:
 const resolve = response => document.body.innerHTML += `<p>${response}</p>`
 ~~~
 
-Now let's adjust the code of the **~setTimer~** function a bit, replacing ~console.log~ with a call of the **~resolve~** function:
+Now let's adjust the code of the **~setTimer~** function a bit, replacing **~console.log~** with a call of the **~resolve~** function:
 
 ~~~js
 function setTimer (message, callback) {
@@ -148,10 +148,10 @@ sayHello().then(resolve)
 
 What we see from this example:
 
-• instead of calling the **~then~** method of the **~Promise~** instance, the **~await~** keyword of the asynchronous function is used;
-• the code that follows the line with **~await~** will be executed as if this code were executed in the callback function passed to **~then~** method of the previous **~Promise~** instance;
+• instead of calling the **~then~** method of the **~Promise~** instance, the **~_await_~** keyword of the asynchronous function is used;
+• the code that follows the line with **~_await_~** will be executed as if this code were executed in the callback function passed to **~then~** method of the previous **~Promise~** instance;
 • the asynchronous function call returns an instance of **~Promise~**, so you can only get the result of the asynchronous function using the **~then~** method;
-• in order to resolve an asynchronous function call with the result, there must be a **~return~** operator in the body of the asynchronous function.
+• in order to resolve an asynchronous function call with the result, there must be a **~_return_~** operator in the body of the asynchronous function.
 
 _________________________
 
@@ -160,7 +160,7 @@ _________________________
 The asynchronous function is an excellent queue organiser.
 It strictly enforces the order of the microtask queue ![ico-20 smile].
 
-Suppose we have a function **~promise~** that returns an instance of ~Promise~,
+Suppose we have a function **~promise~** that returns an instance of **~Promise~**,
 and also binds to the **~resolve~** colback the first argument passed to the **~promise~** function.
 The second argument to the **~promise~** function is used to set the timer:
 
@@ -261,10 +261,10 @@ _________________________________
 
 Let's slightly rewrite the previous example.
 
-Declare a **~getInput~** function that will return an instance of **Promise**.
+Declare a **~getInput~** function that will return an instance of **~Promise~**.
 The **~getInput~** function takes a **~users~** object as an argument, and creates an ~input~ element to enter the login of the user.
 
-The anonymous function that is passed to the **Promise** constructor sets the ~onchange~ event handler of the ~input~ element,
+The anonymous function that is passed to the **~Promise~** constructor sets the ~onchange~ event handler of the ~input~ element,
 which calls either **~resolve~** or **~reject~** depending on what was entered into the ~input~ field.
 (whether the corresponding user is in the database).
 
@@ -359,4 +359,4 @@ getLogin().then(console.log, console.error)
 {{{async-is-good-5.js}}}
 
 _______________________
-※※※tests quiz/async※※※
+※※※tests quiz/**~_async_~**※※※
