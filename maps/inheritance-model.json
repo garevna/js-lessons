@@ -31,9 +31,9 @@
         "eng": "Ring 1"
       },
       "title": {
-        "ru": "1. Прототип",
-        "ua": "1. Прототип",
-        "eng": "1. Prototype"
+        "ru": "Прототип",
+        "ua": "Прототип",
+        "eng": "Prototype"
       },
       "r": 220,
       "headerAngle": 0,
@@ -188,9 +188,9 @@
         "eng": "Ring 2"
       },
       "title": {
-        "ru": "2. Делегирование",
-        "ua": "2. Делегування",
-        "eng": "2. Delegation"
+        "ru": "Делегирование",
+        "ua": "Делегування",
+        "eng": "Delegation"
       },
       "r": 390,
       "headerAngle": 0,
@@ -357,9 +357,9 @@
         "eng": "Ring 3"
       },
       "title": {
-        "ru": "3. Что делает new",
-        "ua": "3. Що робить new",
-        "eng": "3. What new does"
+        "ru": "Что делает new",
+        "ua": "Що робить new",
+        "eng": "What new does"
       },
       "r": 560,
       "headerAngle": 0,
@@ -545,9 +545,9 @@
         "eng": "Ring 4"
       },
       "title": {
-        "ru": "4. Встроенные и хост",
-        "ua": "4. Вбудовані та хост",
-        "eng": "4. Built-in and host"
+        "ru": "Встроенные и хост",
+        "ua": "Вбудовані та хост",
+        "eng": "Built-in and host"
       },
       "r": 730,
       "headerAngle": 0,

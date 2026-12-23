@@ -1,6 +1,6 @@
 # ![ico-30 study] The stack and the heap⟪The_stack_and_the_heap⟫
 
-In the lesson [Global object. Memory](global-object-and-memory) we saw that memory is a huge number of cells. The engine splits its memory into two parts: the **stack** and the **heap**. Functions work on the stack; objects live in the heap. Let’s sort out who is where and why: without it, what happens when we call a function makes no sense.
+In the lesson [Global object. Memory](page/global-object-and-memory) we saw that memory is a huge number of cells. The engine splits its memory into two parts: the **stack** and the **heap**. Functions work on the stack; objects live in the heap. Let’s sort out who is where and why: without it, what happens when we call a function makes no sense.
 
 ![](illustrations/stack-heap-eng.svg)
 
@@ -54,7 +54,7 @@ function echo () {
 ! RangeError: Maximum call stack size exceeded
 ~~~
 
-The stage overflows, and the engine stops the show: **~RangeError~** with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](recursion) is about them. But such a function must always have a moment when it stops calling itself.
+The stage overflows, and the engine stops the show: **~RangeError~** with the message **~Maximum call stack size exceeded~**. Functions that call themselves can be very useful — the lesson [Recursion](page/recursion) is about them. But such a function must always have a moment when it stops calling itself.
 
 ___
 
@@ -66,13 +66,13 @@ All **global variables** live in the heap too — of any type: numbers, strings,
 
 And **local variables** — the ones declared inside a function — live on stage. The function comes on — they appear; the function leaves — they are gone with it.
 
-A function is an object too, and it lives in the heap as well. What is inside that object, and why local variables sometimes outlive their function — in the lesson [Function as an object](function-object).
+A function is an object too, and it lives in the heap as well. What is inside that object, and why local variables sometimes outlive their function — in the lesson [Function as an object](page/function-object).
 
 ___
 
 ## ![ico-25 icon] Value and reference⟪Value_and_reference⟫
 
-In the lesson [Data structures](data-structures) we said: when you pass on a list of students, you pass not the list itself but a reference to it. Now we can see why: the list is an object, it lives in the heap, and the variable holds only a reference. That is what the **reference data type** is. Let’s compare it with a primitive.
+In the lesson [Data structures](page/data-structures) we said: when you pass on a list of students, you pass not the list itself but a reference to it. Now we can see why: the list is an object, it lives in the heap, and the variable holds only a reference. That is what the **reference data type** is. Let’s compare it with a primitive.
 
 ◘◘![ico-25 cap] **3**◘◘
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1048" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Цепочка Lexical Environment для roomA и askAlex, сверху вниз: Lexical Environment вызова askAlex(), в его Environment Record нет alex, [[OuterEnv]] ведёт в Lexical Environment вызова roomA(); там alex со значением boy; ниже глобальный Lexical Environment, его [[OuterEnv]] равен null</title>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#facc15" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect width="640" height="1048" fill="url(#bg)" />
+  <rect width="640" height="1048" fill="url(#grid)" />
+  <text x="320" y="56" class="sans" text-anchor="middle" style="font-size:28px;fill:#e2e8f0;font-weight:700">Движок ищет alex внутри askAlex()</text>
+  <rect x="16" y="96" width="608" height="240" rx="8" fill="#0f1d36" fill-opacity="0.8" stroke="#94a3b8" stroke-width="3" />
+  <circle cx="48" cy="132" r="18" fill="#94a3b8" />
+  <text x="48" y="140" class="sans" text-anchor="middle" style="font-size:22px;fill:#060b17;font-weight:700">1</text>
+  <text x="80" y="141" class="sans" style="font-size:24px;fill:#e2e8f0;font-weight:600">Lexical Environment вызова <tspan class="mono" style="fill:#7dd3fc">askAlex()</tspan></text>
+  <rect x="32" y="160" width="576" height="112" rx="8" fill="#111c30" stroke="#334a6e" stroke-width="2" />
+  <text x="48" y="182" class="sans" style="font-size:18px;fill:#94a3b8">Environment Record</text>
+  <text x="56" y="214" class="mono" style="font-size:24px;fill:#64748b">arguments: <tspan style="fill:#64748b">{}</tspan></text>
+  <text x="56" y="254" class="mono" style="font-size:24px;fill:#64748b">this: <tspan style="fill:#64748b">window</tspan></text>
+  <text x="592" y="182" class="sans" text-anchor="end" style="font-size:20px;fill:#fb7185;font-weight:700">alex? нет</text>
+  <text x="48" y="308" class="sans" style="font-size:22px;fill:#facc15">[[OuterEnv]] ↓</text>
+  <path d="M 320 336 V 396" stroke="#facc15" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="16" y="400" width="608" height="320" rx="8" fill="#0f1d36" fill-opacity="0.8" stroke="#4ade80" stroke-width="3" />
+  <circle cx="48" cy="436" r="18" fill="#4ade80" />
+  <text x="48" y="444" class="sans" text-anchor="middle" style="font-size:22px;fill:#060b17;font-weight:700">2</text>
+  <text x="80" y="445" class="sans" style="font-size:24px;fill:#e2e8f0;font-weight:600">Lexical Environment вызова <tspan class="mono" style="fill:#7dd3fc">roomA()</tspan></text>
+  <rect x="32" y="464" width="576" height="192" rx="8" fill="#111c30" stroke="#334a6e" stroke-width="2" />
+  <text x="48" y="486" class="sans" style="font-size:18px;fill:#94a3b8">Environment Record</text>
+  <text x="56" y="518" class="mono" style="font-size:24px;fill:#64748b">arguments: <tspan style="fill:#64748b">{}</tspan></text>
+  <text x="56" y="558" class="mono" style="font-size:24px;fill:#64748b">this: <tspan style="fill:#64748b">window</tspan></text>
+  <rect x="40" y="572" width="560" height="36" rx="8" fill="#12351f" stroke="#4ade80" stroke-width="2" />
+  <text x="56" y="598" class="mono" style="font-size:24px;fill:#e2e8f0">alex: <tspan style="fill:#5eead4">&#x27;boy&#x27;</tspan></text>
+  <text x="56" y="638" class="mono" style="font-size:24px;fill:#e2e8f0">askAlex: <tspan style="fill:#e2e8f0">ƒ</tspan></text>
+  <text x="592" y="486" class="sans" text-anchor="end" style="font-size:20px;fill:#4ade80;font-weight:700">alex? есть → &#x27;boy&#x27;</text>
+  <text x="48" y="692" class="sans" style="font-size:22px;fill:#facc15">[[OuterEnv]] ↓</text>
+  <path d="M 320 720 V 780" stroke="#facc15" stroke-width="3" marker-end="url(#arrow)" />
+  <rect x="16" y="784" width="608" height="240" rx="8" fill="#0f1d36" fill-opacity="0.8" stroke="#94a3b8" stroke-width="3" />
+  <text x="40" y="829" class="sans" style="font-size:24px;fill:#e2e8f0;font-weight:600">глобальный Lexical Environment<tspan class="mono" style="fill:#7dd3fc"></tspan></text>
+  <rect x="32" y="848" width="576" height="112" rx="8" fill="#111c30" stroke="#334a6e" stroke-width="2" />
+  <text x="48" y="870" class="sans" style="font-size:18px;fill:#94a3b8">Environment Record = window</text>
+  <text x="56" y="902" class="mono" style="font-size:24px;fill:#e2e8f0">roomA: <tspan style="fill:#e2e8f0">ƒ</tspan></text>
+  <text x="56" y="942" class="mono" style="font-size:24px;fill:#e2e8f0">… <tspan style="fill:#e2e8f0"></tspan></text>
+  <text x="48" y="996" class="sans" style="font-size:22px;fill:#94a3b8">[[OuterEnv]]: <tspan class="mono">null — цепочка закончилась</tspan></text>
+</svg>
