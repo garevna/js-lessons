@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 784" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Looking for apple in the call pinkRoom(), from top to bottom. The Lexical Environment of the call pinkRoom(): grapes in the Environment Record, no apple; along [[OuterEnv]], the Lexical Environment of the call yellowRoom(): orange, no apple; along [[OuterEnv]], the Lexical Environment of the call blueRoom(): pear, no apple; along [[OuterEnv]], the global Lexical Environment: apple is there. Its [[OuterEnv]] is null.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+
+  <rect x="1" y="1" width="638" height="782" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+  <text x="320" y="52" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">The engine looks for <tspan class="mono" style="fill:#b91c1c">apple</tspan> in the call <tspan class="mono" style="fill:#be185d">pinkRoom()</tspan></text>
+
+
+  <!-- 1. pinkRoom() -->
+  <circle cx="40" cy="154" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="40" y="160" class="sans" text-anchor="middle" style="font-size:16px;fill:#334155;font-weight:700">1</text>
+
+  <rect x="76" y="92" width="372" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <path d="M 84 92 H 76 V 216 H 84" fill="none" />
+  <rect x="76" y="92" width="8" height="124" rx="4" fill="#ec4899" />
+  <text x="100" y="120" class="sans" style="font-size:15px;fill:#334155;font-weight:600">Lexical Environment of the call <tspan class="mono" style="fill:#0f172a">pinkRoom()</tspan></text>
+
+  <rect x="96" y="134" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="155" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
+  <circle cx="340" cy="150" r="6" fill="#8b5cf6" />
+  <text x="352" y="155" class="mono" style="font-size:15px;fill:#0f172a">grapes</text>
+
+  <rect x="96" y="174" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="193" class="mono" style="font-size:13px;fill:#475569">[[OuterEnv]]</text>
+
+  <line x1="432" y1="150" x2="468" y2="150" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="468" y="134" width="140" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="538" y="155" class="sans" text-anchor="middle" style="font-size:15px;fill:#64748b;font-weight:500"><tspan class="mono">apple?</tspan> no</text>
+
+  <circle cx="262" cy="202" r="4" fill="#64748b" />
+  <line x1="262" y1="202" x2="262" y2="264" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- 2. yellowRoom() -->
+  <circle cx="40" cy="330" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="40" y="336" class="sans" text-anchor="middle" style="font-size:16px;fill:#334155;font-weight:700">2</text>
+
+  <rect x="76" y="268" width="372" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <path d="M 84 268 H 76 V 392 H 84" fill="none" />
+  <rect x="76" y="268" width="8" height="124" rx="4" fill="#eab308" />
+  <text x="100" y="296" class="sans" style="font-size:15px;fill:#334155;font-weight:600">Lexical Environment of the call <tspan class="mono" style="fill:#0f172a">yellowRoom()</tspan></text>
+
+  <rect x="96" y="310" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="331" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
+  <circle cx="340" cy="326" r="6" fill="#f97316" />
+  <text x="352" y="331" class="mono" style="font-size:15px;fill:#0f172a">orange</text>
+
+  <rect x="96" y="350" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="369" class="mono" style="font-size:13px;fill:#475569">[[OuterEnv]]</text>
+
+  <line x1="432" y1="326" x2="468" y2="326" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="468" y="310" width="140" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="538" y="331" class="sans" text-anchor="middle" style="font-size:15px;fill:#64748b;font-weight:500"><tspan class="mono">apple?</tspan> no</text>
+
+  <circle cx="262" cy="378" r="4" fill="#64748b" />
+  <line x1="262" y1="378" x2="262" y2="440" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- 3. blueRoom() -->
+  <circle cx="40" cy="506" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="40" y="512" class="sans" text-anchor="middle" style="font-size:16px;fill:#334155;font-weight:700">3</text>
+
+  <rect x="76" y="444" width="372" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <path d="M 84 444 H 76 V 568 H 84" fill="none" />
+  <rect x="76" y="444" width="8" height="124" rx="4" fill="#3b82f6" />
+  <text x="100" y="472" class="sans" style="font-size:15px;fill:#334155;font-weight:600">Lexical Environment of the call <tspan class="mono" style="fill:#0f172a">blueRoom()</tspan></text>
+
+  <rect x="96" y="486" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="507" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
+  <circle cx="340" cy="502" r="6" fill="#a3e635" />
+  <text x="352" y="507" class="mono" style="font-size:15px;fill:#0f172a">pear</text>
+
+  <rect x="96" y="526" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="545" class="mono" style="font-size:13px;fill:#475569">[[OuterEnv]]</text>
+
+  <line x1="432" y1="502" x2="468" y2="502" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="468" y="486" width="140" height="32" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="538" y="507" class="sans" text-anchor="middle" style="font-size:15px;fill:#64748b;font-weight:500"><tspan class="mono">apple?</tspan> no</text>
+
+  <circle cx="262" cy="554" r="4" fill="#64748b" />
+  <line x1="262" y1="554" x2="262" y2="616" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- 4. global -->
+  <circle cx="40" cy="682" r="16" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="40" y="688" class="sans" text-anchor="middle" style="font-size:16px;fill:#334155;font-weight:700">4</text>
+
+  <rect x="76" y="620" width="372" height="124" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <path d="M 84 620 H 76 V 744 H 84" fill="none" />
+  <rect x="76" y="620" width="8" height="124" rx="4" fill="#22c55e" />
+  <text x="100" y="648" class="sans" style="font-size:15px;fill:#334155;font-weight:600">global Lexical Environment</text>
+
+  <rect x="96" y="662" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="683" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
+  <circle cx="340" cy="678" r="6" fill="#ef4444" />
+  <text x="352" y="683" class="mono" style="font-size:15px;fill:#0f172a">apple</text>
+
+  <rect x="96" y="702" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
+  <text x="108" y="721" class="mono" style="font-size:13px;fill:#475569">[[OuterEnv]] = null</text>
+
+  <line x1="432" y1="678" x2="468" y2="678" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="468" y="662" width="140" height="32" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+  <text x="538" y="683" class="sans" text-anchor="middle" style="font-size:15px;fill:#15803d;font-weight:700"><tspan class="mono">apple?</tspan> yes</text>
+
+</svg>

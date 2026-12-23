@@ -455,9 +455,9 @@
     "ua": "this — посилання на контекст виклику: об’єкт, на якому функцію викликали."
   },
   "le_3": {
-    "ru": "![ico-25 green-ok] [[OuterEnv]] — ссылка на Lexical Environment, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на Lexical Environment вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный Lexical Environment. Не на тот, откуда функцию вызвали.",
-    "eng": "![ico-25 green-ok] [[OuterEnv]] — a reference to the Lexical Environment the function is **declared** in. For a function declared inside another function, it is the Lexical Environment of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.",
-    "ua": "![ico-25 green-ok] [[OuterEnv]] — посилання на Lexical Environment, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на Lexical Environment виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний Lexical Environment. Не на той, звідки функцію викликали."
+    "ru": "![ico-25 green-ok] [[OuterEnv]] — скрытая ссылка на Lexical Environment, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на Lexical Environment вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный Lexical Environment. Не на тот, откуда функцию вызвали.",
+    "eng": "![ico-25 green-ok] [[OuterEnv]] — a hidden reference to the Lexical Environment the function is **declared** in. For a function declared inside another function, it is the Lexical Environment of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.",
+    "ua": "![ico-25 green-ok] [[OuterEnv]] — приховане посилання на Lexical Environment, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на Lexical Environment виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний Lexical Environment. Не на той, звідки функцію викликали."
   },
   "le_4": {
     "ru": "Откуда движок берёт эту ссылку? Создавая объект функции, движок записывает в его скрытое свойство [[Environment]] ссылку на Lexical Environment, в котором он эту функцию создаёт. При каждом вызове функции движок создаёт новый Lexical Environment и записывает в его [[OuterEnv]] значение [[Environment]]. Chrome показывает получившуюся цепочку в console.dir как [[Scopes]].",
@@ -475,9 +475,9 @@
     "ua": "**Ланцюжок областей видимості** — це послідовність Lexical Environment, пов’язаних посиланнями [[OuterEnv]]: Lexical Environment поточного виклику → Lexical Environment виклику зовнішньої функції → … → глобальний Lexical Environment. Рушій шукає ім’я цим ланцюжком: в Environment Record першого Lexical Environment, потім другого і так далі. Дійшов до [[OuterEnv]], що дорівнює null, і не знайшов ім’я — ReferenceError."
   },
   "le_chain_pic": {
-    "ru": "![](illustrations/lexical-environment-chain-ru.svg)",
-    "eng": "![](illustrations/lexical-environment-chain-eng.svg)",
-    "ua": "![](illustrations/lexical-environment-chain-ua.svg)"
+    "ru": "![](illustrations/scope-chain-fruits-ru.svg)",
+    "eng": "![](illustrations/scope-chain-fruits-eng.svg)",
+    "ua": "![](illustrations/scope-chain-fruits-ua.svg)"
   },
   "le_pic": {
     "ru": "![](illustrations/lexical-environment-ru.svg)",
@@ -485,9 +485,9 @@
     "ua": "![](illustrations/lexical-environment-ua.svg)"
   },
   "le_7": {
-    "ru": "На схеме — пример, где **~askAlex~** объявлена внутри **~roomA~**. Вызов **~roomA()~** создаёт Lexical Environment: в Environment Record — **~alex~** и **~askAlex~**, [[OuterEnv]] — на глобальный Lexical Environment, потому что **~roomA~** объявлена вне всех функций. Вызов **~askAlex()~** создаёт ещё один Lexical Environment: в его Environment Record только arguments и this, а [[OuterEnv]] ведёт в Lexical Environment вызова **~roomA()~**. Движок ищет **~alex~**: в Environment Record вызова **~askAlex()~** его нет, по [[OuterEnv]] — есть: **~'boy'~**.",
-    "eng": "The diagram shows the example where **~askAlex~** is declared inside **~roomA~**. The call **~roomA()~** creates a Lexical Environment: **~alex~** and **~askAlex~** in the Environment Record, and the [[OuterEnv]] points to the global Lexical Environment, because **~roomA~** is declared outside all functions. The call **~askAlex()~** creates one more Lexical Environment: its Environment Record holds only ~arguments~ and ~this~, and its [[OuterEnv]] leads to the Lexical Environment of the call **~roomA()~**. The engine looks for **~alex~**: it isn’t in the Environment Record of the call **~askAlex()~**; along the [[OuterEnv]] it is: **~'boy'~**.",
-    "ua": "На схемі — приклад, де **~askAlex~** оголошено всередині **~roomA~**. Виклик **~roomA()~** створює Lexical Environment: в Environment Record — **~alex~** і **~askAlex~**, [[OuterEnv]] — на глобальний Lexical Environment, бо **~roomA~** оголошено поза всіма функціями. Виклик **~askAlex()~** створює ще один Lexical Environment: у його Environment Record лише arguments і this, а [[OuterEnv]] веде в Lexical Environment виклику **~roomA()~**. Рушій шукає **~alex~**: в Environment Record виклику **~askAlex()~** його немає, за [[OuterEnv]] — є: **~'boy'~**."
+    "ru": "На схеме — вызов **~pinkRoom()~** из примера с фруктами. Движок ищет переменную ~_apple_~. В Environment Record вызова **~pinkRoom()~** — только ~_grapes_~. По [[OuterEnv]] движок переходит в Lexical Environment вызова **~yellowRoom()~**: там ~_orange_~. Дальше, снова по [[OuterEnv]], — в Lexical Environment вызова **~blueRoom()~**: там ~_pear_~. Ещё раз по [[OuterEnv]] — в глобальный Lexical Environment: ~_apple_~ нашлась. Не будь её и там, искать дальше было бы негде: [[OuterEnv]] глобального Lexical Environment равен null, и движок выдал бы ReferenceError.",
+    "eng": "The diagram shows the call **~pinkRoom()~** from the fruit example. The engine looks for the variable ~_apple_~. The Environment Record of the call **~pinkRoom()~** holds only ~_grapes_~. Along [[OuterEnv]] the engine moves to the Lexical Environment of the call **~yellowRoom()~**: ~_orange_~ is there. Then, again along [[OuterEnv]], to the Lexical Environment of the call **~blueRoom()~**: ~_pear_~ is there. Once more along [[OuterEnv]], to the global Lexical Environment: ~_apple_~ is found. Had it not been there either, there would be nowhere further to look: the [[OuterEnv]] of the global Lexical Environment is null, and the engine would throw a ReferenceError.",
+    "ua": "На схемі — виклик **~pinkRoom()~** із прикладу з фруктами. Рушій шукає змінну ~_apple_~. В Environment Record виклику **~pinkRoom()~** — лише ~_grapes_~. За [[OuterEnv]] рушій переходить у Lexical Environment виклику **~yellowRoom()~**: там ~_orange_~. Далі, знову за [[OuterEnv]], — у Lexical Environment виклику **~blueRoom()~**: там ~_pear_~. Ще раз за [[OuterEnv]] — у глобальний Lexical Environment: ~_apple_~ знайшлася. Якби її не було й там, шукати далі було б ніде: [[OuterEnv]] глобального Lexical Environment дорівнює null, і рушій видав би ReferenceError."
   },
   "le_d_0": {
     "ru": "![ico-20 warn] Четыре понятия, которые легко спутать. Вот чем они отличаются на примере функции **~askAlex~**:",

@@ -723,7 +723,7 @@ ___
 • ~_this_~ — ссылку на контекст вызова: объект, на котором функцию вызвали.
 ^^^
 
-![ico-25 green-ok] ~_[[OuterEnv]]_~ — ссылка на **^^Lexical Environment^^**, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на **^^Lexical Environment^^** вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный **^^Lexical Environment^^**. Не на тот, откуда функцию вызвали.
+![ico-25 green-ok] ~_[[OuterEnv]]_~ — скрытая ссылка на **^^Lexical Environment^^**, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на **^^Lexical Environment^^** вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный **^^Lexical Environment^^**. Не на тот, откуда функцию вызвали.
 
 ^^^[[[OuterEnv]]]
 
@@ -735,9 +735,9 @@ ___
 
 **Цепочка областей видимости** — это последовательность **^^Lexical Environment^^**, связанных ссылками ~_[[OuterEnv]]_~: **^^Lexical Environment^^** текущего вызова → **^^Lexical Environment^^** вызова внешней функции → … → глобальный **^^Lexical Environment^^**. Движок ищет имя по этой цепочке: в **^^Environment Record^^** первого **^^Lexical Environment^^**, затем второго и так далее. Дошёл до ~_[[OuterEnv]]_~, равного ~_null_~, и не нашёл имя — **^^_ReferenceError_^^**.
 
-![](illustrations/lexical-environment-chain-ru.svg)
+![](illustrations/scope-chain-fruits-ru.svg)
 
-На схеме — пример, где **~askAlex~** объявлена внутри **~roomA~**. Вызов **~roomA()~** создаёт **^^Lexical Environment^^**: в **^^Environment Record^^** — **~alex~** и **~askAlex~**, ~_[[OuterEnv]]_~ — на глобальный **^^Lexical Environment^^**, потому что **~roomA~** объявлена вне всех функций. Вызов **~askAlex()~** создаёт ещё один **^^Lexical Environment^^**: в его **^^Environment Record^^** только ~_arguments_~ и ~_this_~, а ~_[[OuterEnv]]_~ ведёт в **^^Lexical Environment^^** вызова **~roomA()~**. Движок ищет **~alex~**: в **^^Environment Record^^** вызова **~askAlex()~** его нет, по ~_[[OuterEnv]]_~ — есть: **~'boy'~**.
+На схеме — вызов **~pinkRoom()~** из примера с фруктами. Движок ищет переменную ~_apple_~. В **^^Environment Record^^** вызова **~pinkRoom()~** — только ~_grapes_~. По ~_[[OuterEnv]]_~ движок переходит в **^^Lexical Environment^^** вызова **~yellowRoom()~**: там ~_orange_~. Дальше, снова по ~_[[OuterEnv]]_~, — в **^^Lexical Environment^^** вызова **~blueRoom()~**: там ~_pear_~. Ещё раз по ~_[[OuterEnv]]_~ — в глобальный **^^Lexical Environment^^**: ~_apple_~ нашлась. Не будь её и там, искать дальше было бы негде: ~_[[OuterEnv]]_~ глобального **^^Lexical Environment^^** равен ~_null_~, и движок выдал бы **^^_ReferenceError_^^**.
 
 ![ico-20 warn] Четыре понятия, которые легко спутать. Вот чем они отличаются на примере функции **~askAlex~**:
 

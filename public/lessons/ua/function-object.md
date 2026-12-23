@@ -723,7 +723,7 @@ ___
 • ~_this_~ — посилання на контекст виклику: об’єкт, на якому функцію викликали.
 ^^^
 
-![ico-25 green-ok] ~_[[OuterEnv]]_~ — посилання на **^^Lexical Environment^^**, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на **^^Lexical Environment^^** виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний **^^Lexical Environment^^**. Не на той, звідки функцію викликали.
+![ico-25 green-ok] ~_[[OuterEnv]]_~ — приховане посилання на **^^Lexical Environment^^**, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на **^^Lexical Environment^^** виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний **^^Lexical Environment^^**. Не на той, звідки функцію викликали.
 
 ^^^[[[OuterEnv]]]
 
@@ -735,9 +735,9 @@ ___
 
 **Ланцюжок областей видимості** — це послідовність **^^Lexical Environment^^**, пов’язаних посиланнями ~_[[OuterEnv]]_~: **^^Lexical Environment^^** поточного виклику → **^^Lexical Environment^^** виклику зовнішньої функції → … → глобальний **^^Lexical Environment^^**. Рушій шукає ім’я цим ланцюжком: в **^^Environment Record^^** першого **^^Lexical Environment^^**, потім другого і так далі. Дійшов до ~_[[OuterEnv]]_~, що дорівнює ~_null_~, і не знайшов ім’я — **^^_ReferenceError_^^**.
 
-![](illustrations/lexical-environment-chain-ua.svg)
+![](illustrations/scope-chain-fruits-ua.svg)
 
-На схемі — приклад, де **~askAlex~** оголошено всередині **~roomA~**. Виклик **~roomA()~** створює **^^Lexical Environment^^**: в **^^Environment Record^^** — **~alex~** і **~askAlex~**, ~_[[OuterEnv]]_~ — на глобальний **^^Lexical Environment^^**, бо **~roomA~** оголошено поза всіма функціями. Виклик **~askAlex()~** створює ще один **^^Lexical Environment^^**: у його **^^Environment Record^^** лише ~_arguments_~ і ~_this_~, а ~_[[OuterEnv]]_~ веде в **^^Lexical Environment^^** виклику **~roomA()~**. Рушій шукає **~alex~**: в **^^Environment Record^^** виклику **~askAlex()~** його немає, за ~_[[OuterEnv]]_~ — є: **~'boy'~**.
+На схемі — виклик **~pinkRoom()~** із прикладу з фруктами. Рушій шукає змінну ~_apple_~. В **^^Environment Record^^** виклику **~pinkRoom()~** — лише ~_grapes_~. За ~_[[OuterEnv]]_~ рушій переходить у **^^Lexical Environment^^** виклику **~yellowRoom()~**: там ~_orange_~. Далі, знову за ~_[[OuterEnv]]_~, — у **^^Lexical Environment^^** виклику **~blueRoom()~**: там ~_pear_~. Ще раз за ~_[[OuterEnv]]_~ — у глобальний **^^Lexical Environment^^**: ~_apple_~ знайшлася. Якби її не було й там, шукати далі було б ніде: ~_[[OuterEnv]]_~ глобального **^^Lexical Environment^^** дорівнює ~_null_~, і рушій видав би **^^_ReferenceError_^^**.
 
 ![ico-20 warn] Чотири поняття, які легко сплутати. Ось чим вони відрізняються на прикладі функції **~askAlex~**:
 
