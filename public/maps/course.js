@@ -53,6 +53,15 @@ const look = {
     lineWidth: 1.6,
     lineOpacity: 0.65
   },
+  link: {
+    color: "#FBBF24",      // связь между понятиями: линия со стрелкой
+    width: 1.8,
+    opacity: 0.85,
+    bend: 0.18,            // изгиб по умолчанию; у связи может быть свой bend
+    size: 12,              // подпись связи
+    text: "#FDE68A",
+    bg: "#0B1220"
+  },
   core: {
     r: 86,                 // внешний круг ядра
     inner: 74,             // внутренний
@@ -135,6 +144,7 @@ const WORDS = {
     orbit: "Внешний контур",
     read: "Читать в уроке →",
     course: "Карта курса",
+    link: "Связь",
     legend: [
       "Кольцо 1 (Ядро): Основы",
       "Кольцо 2: Прототипное наследование",
@@ -154,6 +164,7 @@ const WORDS = {
     orbit: "Зовнішній контур",
     read: "Читати в уроці →",
     course: "Карта курсу",
+    link: "Зв’язок",
     legend: [
       "Кільце 1 (Ядро): Основи",
       "Кільце 2: Прототипне успадкування",
@@ -173,6 +184,7 @@ const WORDS = {
     orbit: "Outer ring",
     read: "Read it in the lesson →",
     course: "Course map",
+    link: "Link",
     legend: [
       "Ring 1 (the core): the basics",
       "Ring 2: prototypal inheritance",
@@ -250,8 +262,103 @@ function ringLabel(ring, ri) {
   return g;
 }
 
+/**
+ * Где сейчас стоит каждый узел, у которого есть id: ветка, пункт ветки и
+ * само кольцо (у кольца это место его названия). Свёрнутое не попадает —
+ * связь с ним не рисуется, пока его не развернут.
+ */
+function nodeSpots() {
+  const spots = {};
+  rings.forEach((ring) => {
+    const at = polar(ring.headerAngle || 0, ring.r - look.ring.labelInset - look.ring.labelSize * 0.4);
+    spots[ring.id] = { ...at, w: 0, h: 0, title: ring.title };
+    if (state[ring.id]) return;
+    (ring.branches || []).forEach((br) => {
+      const p = polar(br.angle, ring.r + (br.rOffset || 0));
+      if (br.id) spots[br.id] = { ...p, w: br.w, h: 32, title: br.title };
+      if (!br.items || !br.items.length || state[br.id]) return;
+      br.items.forEach((it) => {
+        const q = polar(it.angle, ring.r + (it.rOffset || 0));
+        if (it.id) spots[it.id] = { ...q, w: it.w, h: 26, title: it.title };
+      });
+    });
+  });
+  return spots;
+}
+
+/** Точка на краю блока, в сторону toward: стрелка упирается в рамку, а не в центр. */
+function edgeOf(spot, toward) {
+  if (!spot.w) return { x: spot.x, y: spot.y };
+  const dx = toward.x - spot.x, dy = toward.y - spot.y;
+  const t = Math.min(
+    dx ? (spot.w / 2 + 4) / Math.abs(dx) : Infinity,
+    dy ? (spot.h / 2 + 4) / Math.abs(dy) : Infinity
+  );
+  return { x: spot.x + dx * Math.min(t, 1), y: spot.y + dy * Math.min(t, 1) };
+}
+
+/**
+ * Связи между понятиями — mapData.links: [{ from, to, label, desc?, bend? }].
+ * from и to — id узлов. Линия изогнута (bend — доля длины, знак — в какую
+ * сторону), стрелка у to, подпись посередине. Линии лежат под блоками,
+ * подписи — над ними.
+ */
+function drawLinks() {
+  const links = (mapData && mapData.links) || [];
+  const lines = createEl("g", { class: "links" });
+  const tags = createEl("g", { class: "link-labels" });
+  if (!links.length) return { lines, tags };
+  const spots = nodeSpots();
+  links.forEach((link) => {
+    const a = spots[link.from], b = spots[link.to];
+    if (!a || !b) return;
+    const bend = link.bend ?? look.link.bend;
+    const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const c = { x: mid.x - (b.y - a.y) * bend, y: mid.y + (b.x - a.x) * bend };
+    const from = edgeOf(a, c), to = edgeOf(b, c);
+    lines.appendChild(createEl("path", {
+      d: `M ${from.x} ${from.y} Q ${c.x} ${c.y} ${to.x} ${to.y}`,
+      fill: "none", stroke: look.link.color, "stroke-width": look.link.width,
+      opacity: look.link.opacity, "marker-end": "url(#link-arrow)"
+    }));
+    const g = createEl("g", { class: "link-label" });
+    const text = createEl("text", {
+      x: 0.25 * from.x + 0.5 * c.x + 0.25 * to.x,
+      y: 0.25 * from.y + 0.5 * c.y + 0.25 * to.y,
+      fill: look.link.text, "font-size": look.link.size, "font-style": "italic",
+      "text-anchor": "middle", "dominant-baseline": "central"
+    });
+    text.textContent = speak(link.label);
+    g.appendChild(text);
+    g.onclick = (e) => {
+      e.stopPropagation();
+      showPanel(words.link, `${speak(a.title)} → ${speak(b.title)}`, speak(link.desc || link.label), look.link.color, link.refs);
+    };
+    tags.appendChild(g);
+  });
+  return { lines, tags };
+}
+
+/** Подложка под подписью связи — по размеру текста, который знает только браузер. */
+function padLinkLabels() {
+  for (const g of viewport.querySelectorAll(".link-label")) {
+    const text = g.querySelector("text");
+    const box = text.getBBox();
+    g.insertBefore(createEl("rect", {
+      x: box.x - 6, y: box.y - 2, width: box.width + 12, height: box.height + 4, rx: 4,
+      fill: look.link.bg, opacity: 0.9
+    }), text);
+  }
+}
+
 function render() {
+  // Схема понятий устроена иначе, чем кольца, и рисуется в scheme.js.
+  if (mapData && mapData.scheme) {
+    renderScheme();
+    return;
+  }
   viewport.innerHTML = "";
+  const linkLayers = drawLinks();
 
   // 1. Отрисовка концентрических кругов ("Матрёшка") от внешнего к внутреннему, чтобы заливки наслаивались мягко
   const ringsDesc = [...rings].reverse();
@@ -276,6 +383,7 @@ function render() {
   const labels = createEl("g");
   rings.forEach((ring, ri) => labels.appendChild(ringLabel(ring, ri)));
   viewport.appendChild(labels);
+  viewport.appendChild(linkLayers.lines);
 
   // 2. Внешняя орбита 5 (Спутники). У карт уроков её нет.
   if (showSatellites && outerOrbit.satellites.length) {
@@ -433,6 +541,9 @@ function render() {
     viewport.appendChild(layer);
   });
 
+  // 4. Подписи связей — поверх блоков.
+  viewport.appendChild(linkLayers.tags);
+
   // 5. Центральное ядро
   const centerG = createEl("g");
   centerG.appendChild(createEl("circle", { cx: CX, cy: CY, r: look.core.r, fill: "#0F172A", stroke: "#38BDF8", "stroke-width": look.core.width, filter: "url(#glow)" }));
@@ -450,6 +561,7 @@ function render() {
   viewport.appendChild(centerG);
 
   fitBoxes();
+  padLinkLabels();
   syncToggleAll();
 }
 
@@ -702,6 +814,22 @@ function dressMap(data) {
   const hasOrbit = outerOrbit.satellites.length > 0;
   document.getElementById("btn-satellites").style.display = hasOrbit ? "" : "none";
 
+  // У урока бывает две схемы одних и тех же понятий — кольцами и блоками.
+  // Кнопка ведёт на другую, и та ведёт обратно; «назад» в браузере тоже.
+  const alt = document.getElementById("btn-alt");
+  alt.style.display = data.alt ? "" : "none";
+  if (data.alt) {
+    alt.textContent = speak(data.alt.label);
+    alt.onclick = () => go(data.alt.map);
+  }
+
+  // Сворачивать в схеме нечего, а легенда у неё своя: линии, цвета, кружки.
+  if (data.scheme) {
+    document.getElementById("btn-all").style.display = "none";
+    schemeLegend(data);
+    return;
+  }
+
   const lines = MAP === "course"
     ? rings.map((ring, i) => [ring.color, words.legend[i]])
     : rings.map(ring => [ring.color, speak(ring.title)]);
@@ -734,7 +862,7 @@ fetch(`${MAP}.json`)
   })
   .then(data => {
     mapData = data;
-    rings = data.rings;
+    rings = data.rings || [];
     outerOrbit = data.outerOrbit || { r: 0, satellites: [] };
     titles = data.titles || {};
     dressMap(data);

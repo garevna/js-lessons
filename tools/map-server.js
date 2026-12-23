@@ -53,8 +53,11 @@ const save = async (request, response, relative) => {
     return answer(response, 400, 'не JSON: ' + error.message)
   }
 
-  if (!Array.isArray(data.rings)) {
-    return answer(response, 400, 'это не карта: нет rings')
+  // Карта — это кольца (rings) или схема понятий (scheme и nodes,
+  // public/maps/scheme.js).
+  const scheme = data.scheme && Array.isArray(data.nodes)
+  if (!scheme && !Array.isArray(data.rings)) {
+    return answer(response, 400, 'это не карта: нет ни rings, ни nodes')
   }
   // У карты курса орбита есть всегда; потерять её при записи — потерять
   // четыре спутника со всеми темами.
@@ -63,8 +66,13 @@ const save = async (request, response, relative) => {
   }
 
   fs.writeFileSync(path.join(root, relative), JSON.stringify(data, null, 2) + '\n', 'utf8')
-  const branches = data.rings.reduce((n, ring) => n + ring.branches.length, 0)
-  console.log(`  карта сохранена: ${relative}, ${data.rings.length} колец, ${branches} веток, ${new Date().toLocaleTimeString()}`)
+  const time = new Date().toLocaleTimeString()
+  if (scheme) {
+    console.log(`  схема сохранена: ${relative}, ${data.nodes.length} понятий, ${time}`)
+  } else {
+    const branches = data.rings.reduce((n, ring) => n + ring.branches.length, 0)
+    console.log(`  карта сохранена: ${relative}, ${data.rings.length} колец, ${branches} веток, ${time}`)
+  }
   answer(response, 200, 'ok')
 }
 

@@ -161,14 +161,25 @@ ___
 
 @@@@
 
+{{dir_4a}}
+
+~~~demo
+> logging.prototype
+< ► {constructor: ƒ}
+> logging.prototype.constructor === logging
+< true
+~~~
+
+{{dir_4b}}
+
+{{dir_4c}}
+
 @@@@
 
 ![](slogans/reference-is-a-lockpick.svg)
 {{dir_5}}
 
 @@@@
-
-{{dir_7}}
 
 ___
 
@@ -701,8 +712,19 @@ ___
 {{le_1}}
 
 {{le_2}}
+{{le_3}}
 
-1. {{le_rec_1}}
+^^^[Environment Record]
+• ^^{{le_rec_1}}^^
+• ^^{{le_rec_2}}^^
+• {{le_rec_3}}
+• {{le_rec_4}}
+• {{le_rec_5}}
+^^^
+
+{{le_2}}
+
+{{le_rec_1}}
 2. {{le_rec_2}}
 3. {{le_rec_3}}
 4. {{le_rec_4}}

@@ -155,20 +155,31 @@ ___
 
 @@@@
 
-![ico-20 pin] **~_prototype_~** is an object that functions declared with **~_function_~** have. It has a **~_constructor_~** property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.
+![ico-20 pin] **~_prototype_~** is an ordinary property of the function object: you can see it in **~console.dir~**, and you can read it with a dot. When the engine creates the object of a function declared with **~_function_~**, it straight away creates one more object and writes a reference to it into **~_prototype_~**. That object has one property, **~_constructor_~**, and it holds a reference back to the function itself.
 
 ![](slogans/function-balls.svg)
 
 @@@@
 
+Let’s check it on the **~logging~** function from example 3:
+
+~~~demo
+> logging.prototype
+< ► {constructor: ƒ}
+> logging.prototype.constructor === logging
+< true
+~~~
+
+For now this object just sits there doing nothing. Why the engine creates it, we’ll learn in the lessons on prototypal inheritance.
+
+![ico-20 warn] Don’t mix up **~_prototype_~** and _~^^[[Prototype]]^^~_. Double square brackets mark hidden properties: the engine keeps them for itself, you can’t read them with a dot, you can only see them in the console. We’ll meet more hidden properties like these in this lesson.
+
 @@@@
 
 ![](slogans/reference-is-a-lockpick.svg)
-![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.
+![ico-20 pin] _~^^[[Prototype]]^^~_ is a hidden reference to the object from which a function gets the properties and methods that all functions share. There is one such object for all functions: **~Function.prototype~**, that is, the **~_prototype_~** of the built-in function **~Function~**. More on this in the prototype lessons.
 
 @@@@
-
-^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^
 
 ___
 
@@ -698,23 +709,34 @@ ___
 
 ### ![ico-20 icon] Lexical Environment⟪Lexical_Environment⟫
 
-Every time a function is called, the engine creates a **^^Lexical Environment^^** for that call before running the first line of its body. A Lexical Environment consists of two parts.
+Each time a function is called, before the first line of its code is executed, the engine creates a **^^Lexical Environment^^**. A **^^Lexical Environment^^** consists of two parts.
 
-![ico-20 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values. The engine puts into it:
+![ico-25 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values.
+![ico-25 green-ok] **~[[OuterEnv]]~** — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.
 
-1. the function’s parameters — the passed arguments are already in them;
+^^^[Environment Record]
+• ^^the function’s parameters — the passed arguments are already in them;^^
+• ^^the ~_arguments_~ object — all the arguments of the call;^^
+• the variables declared inside with **~_var_~**;
+• the functions declared inside with **~_function_~** (_function declaration_) — ready at once;
+• ~_this_~ — a reference to the call context: the object the function was called on.
+^^^
+
+![ico-25 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values.
+
+the function’s parameters — the passed arguments are already in them;
 2. the ~_arguments_~ object — all the arguments of the call;
 3. the variables declared inside with **~_var_~**;
 4. the functions declared inside with **~_function_~** (_function declaration_) — ready at once;
 5. ~_this_~ — a reference to the call context: the object the function was called on.
 
-![ico-20 green-ok] **~[[OuterEnv]]~** — a reference to the Lexical Environment the function is **declared** in. For a function declared inside another function, it is the Lexical Environment of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.
+![ico-25 green-ok] **~[[OuterEnv]]~** — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.
 
-Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the Lexical Environment in which it creates the function. On every call of the function the engine creates a new Lexical Environment and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.
+Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the **^^Lexical Environment^^** in which it creates the function. On every call of the function the engine creates a new **^^Lexical Environment^^** and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.
 
-The engine creates a single global Lexical Environment, before the first line of the program runs. Its Environment Record is tied to the global object **~window~**: the **~_var_~** variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global Lexical Environment is ~_null_~.
+The engine creates a single global **^^Lexical Environment^^**, before the first line of the program runs. Its Environment Record is tied to the global object **~window~**: the **~_var_~** variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global **^^Lexical Environment^^** is ~_null_~.
 
-The **scope chain** is the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: the Lexical Environment of the current call → the Lexical Environment of the call of the outer function → … → the global Lexical Environment. The engine looks for a name along this chain: in the Environment Record of the first Lexical Environment, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to ~_null_~ without finding the name — **~ReferenceError~**.
+The **scope chain** is the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: the **^^Lexical Environment^^** of the current call → the **^^Lexical Environment^^** of the call of the outer function → … → the global **^^Lexical Environment^^**. The engine looks for a name along this chain: in the Environment Record of the first **^^Lexical Environment^^**, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to ~_null_~ without finding the name — **~ReferenceError~**.
 
 ![](illustrations/lexical-environment-eng.svg)
 

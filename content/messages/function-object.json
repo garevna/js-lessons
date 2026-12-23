@@ -105,19 +105,29 @@
     "ua": "^^Функція з особистим щоденником. На відміну від нас, вона записує все й нічого не прикрашає.^^"
   },
   "dir_4": {
-    "ru": "![ico-20 pin] {=white.prototype} — объект, который есть у функций, объявленных через {=white.function}. В нём свойство {=white.constructor} — ссылка на саму функцию. Зачем это нужно, узнаем в уроках о прототипном наследовании.",
-    "eng": "![ico-20 pin] {=white.prototype} is an object that functions declared with {=white.function} have. It has a {=white.constructor} property, a reference to the function itself. What it’s for, we’ll learn in the lessons on prototypal inheritance.",
-    "ua": "![ico-20 pin] {=white.prototype} — об’єкт, який мають функції, оголошені через {=white.function}. У ньому властивість {=white.constructor} — посилання на саму функцію. Навіщо це потрібно, дізнаємося в уроках про прототипне успадкування."
+    "ru": "![ico-20 pin] {=white.prototype} — обычное свойство объекта функции: его видно в **~console.dir~**, и его можно прочитать через точку. Создавая объект функции, объявленной через {=white.function}, движок сразу создаёт ещё один объект и записывает ссылку на него в {=white.prototype}. В этом объекте одно свойство — {=white.constructor}, и в нём лежит ссылка обратно на саму функцию.",
+    "ua": "![ico-20 pin] {=white.prototype} — звичайна властивість об’єкта функції: її видно в **~console.dir~**, і її можна прочитати через крапку. Створюючи об’єкт функції, оголошеної через {=white.function}, рушій одразу створює ще один об’єкт і записує посилання на нього в {=white.prototype}. У цьому об’єкті одна властивість — {=white.constructor}, і в ній лежить посилання назад на саму функцію.",
+    "eng": "![ico-20 pin] {=white.prototype} is an ordinary property of the function object: you can see it in **~console.dir~**, and you can read it with a dot. When the engine creates the object of a function declared with {=white.function}, it straight away creates one more object and writes a reference to it into {=white.prototype}. That object has one property, {=white.constructor}, and it holds a reference back to the function itself."
+  },
+  "dir_4a": {
+    "ru": "Проверим на функции **~logging~** из примера 3:",
+    "ua": "Перевіримо на функції **~logging~** з прикладу 3:",
+    "eng": "Let’s check it on the **~logging~** function from example 3:"
+  },
+  "dir_4b": {
+    "ru": "Пока этот объект лежит без дела. Зачем движок его создаёт, узнаем в уроках о прототипном наследовании.",
+    "ua": "Поки що цей об’єкт лежить без діла. Навіщо рушій його створює, дізнаємося в уроках про прототипне успадкування.",
+    "eng": "For now this object just sits there doing nothing. Why the engine creates it, we’ll learn in the lessons on prototypal inheritance."
+  },
+  "dir_4c": {
+    "ru": "![ico-20 warn] Не путайте {=white.prototype} и {=white.proto}. Двойными квадратными скобками обозначают скрытые свойства: движок держит их для себя, через точку их не прочитать, их можно только увидеть в консоли. В этом уроке мы ещё встретим такие скрытые свойства.",
+    "ua": "![ico-20 warn] Не плутайте {=white.prototype} і {=white.proto}. Подвійними квадратними дужками позначають приховані властивості: рушій тримає їх для себе, через крапку їх не прочитати, їх можна лише побачити в консолі. У цьому уроці ми ще зустрінемо такі приховані властивості.",
+    "eng": "![ico-20 warn] Don’t mix up {=white.prototype} and {=white.proto}. Double square brackets mark hidden properties: the engine keeps them for itself, you can’t read them with a dot, you can only see them in the console. We’ll meet more hidden properties like these in this lesson."
   },
   "dir_5": {
-    "ru": "![ico-20 pin] **~[[Prototype]]~** — откуда функция берёт свои встроенные свойства и методы. У всех функций они общие, от встроенной функции **~Function~**. Ещё одно доказательство, что функция — объект. Подробнее — тоже в уроках о прототипах.",
-    "eng": "![ico-20 pin] **~[[Prototype]]~** is where a function gets its built-in properties and methods from. All functions share them, from the built-in function **~Function~**. One more proof that a function is an object. More on this in the prototype lessons too.",
-    "ua": "![ico-20 pin] **~[[Prototype]]~** — звідки функція бере свої вбудовані властивості й методи. В усіх функцій вони спільні, від вбудованої функції **~Function~**. Ще один доказ, що функція — об’єкт. Докладніше — теж в уроках про прототипи."
-  },
-  "dir_7": {
-    "ru": "^^**~[[FunctionLocation]]~** (где функция написана) и **~[[Scopes]]~** в таком виде показывает Chrome DevTools, для отладки.^^",
-    "eng": "^^**~[[FunctionLocation]]~** (where the function is written) and **~[[Scopes]]~** in this form are shown by Chrome DevTools, for debugging.^^",
-    "ua": "^^**~[[FunctionLocation]]~** (де функцію написано) і **~[[Scopes]]~** у такому вигляді показує Chrome DevTools, для налагодження.^^"
+    "ru": "![ico-20 pin] {=white.proto} — скрытая ссылка на объект, из которого функция берёт свойства и методы, общие для всех функций. Этот объект один на все функции: {=white.Func.prototype}, то есть {=white.prototype} встроенной функции {=white.Func}. Подробнее — в уроках о прототипах.",
+    "ua": "![ico-20 pin] {=white.proto} — приховане посилання на об’єкт, з якого функція бере властивості й методи, спільні для всіх функцій. Цей об’єкт один на всі функції: {=white.Func.prototype}, тобто {=white.prototype} вбудованої функції {=white.Func}. Докладніше — в уроках про прототипи.",
+    "eng": "![ico-20 pin] {=white.proto} is a hidden reference to the object from which a function gets the properties and methods that all functions share. There is one such object for all functions: {=white.Func.prototype}, that is, the {=white.prototype} of the built-in function {=white.Func}. More on this in the prototype lessons."
   },
   "first_class_object": {
     "ru": "Объект первого класса",
@@ -400,19 +410,19 @@
     "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію: усе, що лежить у цих дужках і в усіх дужках назовні від них, вона бачить. А в чужі дужки, всередину інших функцій, зазирнути не може. Рушій запам’ятовує це місце, коли створює об’єкт функції."
   },
   "le_title": {
-    "ru": "Лексическое окружение (Lexical Environment)",
+    "ru": "Lexical Environment",
     "eng": "Lexical Environment",
-    "ua": "Лексичне оточення (Lexical Environment)"
+    "ua": "Lexical Environment"
   },
   "le_1": {
-    "ru": "Каждый раз, когда функцию вызывают, движок ещё до выполнения первой строки её тела создаёт для этого вызова **^^Lexical Environment^^** (лексическое окружение). Lexical Environment состоит из двух частей.",
-    "eng": "Every time a function is called, the engine creates a **^^Lexical Environment^^** for that call before running the first line of its body. A Lexical Environment consists of two parts.",
-    "ua": "Щоразу, коли функцію викликають, рушій ще до виконання першого рядка її тіла створює для цього виклику **^^Lexical Environment^^** (лексичне оточення). Lexical Environment складається з двох частин."
+    "ru": "При каждом вызове функции ещё до выполнения первой строчки её кода движок создаёт **^^Lexical Environment^^** (лексическое окружение). **^^Lexical Environment^^** состоит из двух частей.",
+    "eng": "Each time a function is called, before the first line of its code is executed, the engine creates a **^^Lexical Environment^^**. A **^^Lexical Environment^^** consists of two parts.",
+    "ua": "Під час кожного виклику функції, ще до виконання першого рядка її коду, движок створює **^^Lexical Environment^^** (лексичне оточення). **^^Lexical Environment^^** складається з двох частин."
   },
   "le_2": {
-    "ru": "![ico-20 green-ok] **^^Environment Record^^** — хранилище имён, объявленных в этой функции, и их значений. Движок заносит туда:",
-    "eng": "![ico-20 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values. The engine puts into it:",
-    "ua": "![ico-20 green-ok] **^^Environment Record^^** — сховище імен, оголошених у цій функції, та їхніх значень. Рушій заносить туди:"
+    "ru": "![ico-25 green-ok] **^^Environment Record^^** — хранилище имён, объявленных в этой функции, и их значений.",
+    "eng": "![ico-25 green-ok] The **^^Environment Record^^** — the store of the names declared in this function and their values.",
+    "ua": "![ico-25 green-ok] **^^Environment Record^^** — сховище імен, оголошених у цій функції, та їхніх значень."
   },
   "le_rec_1": {
     "ru": "параметры функции — в них сразу лежат переданные аргументы;",
@@ -440,24 +450,24 @@
     "ua": "{=white.this} — посилання на контекст виклику: об’єкт, на якому функцію викликали."
   },
   "le_3": {
-    "ru": "![ico-20 green-ok] **~[[OuterEnv]]~** — ссылка на Lexical Environment, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на Lexical Environment вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный Lexical Environment. Не на тот, откуда функцию вызвали.",
-    "eng": "![ico-20 green-ok] **~[[OuterEnv]]~** — a reference to the Lexical Environment the function is **declared** in. For a function declared inside another function, it is the Lexical Environment of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.",
-    "ua": "![ico-20 green-ok] **~[[OuterEnv]]~** — посилання на Lexical Environment, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на Lexical Environment виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний Lexical Environment. Не на той, звідки функцію викликали."
+    "ru": "![ico-25 green-ok] **~[[OuterEnv]]~** — ссылка на **^^Lexical Environment^^**, внутри которого функция **объявлена**. Для функции, объявленной внутри другой функции, — на **^^Lexical Environment^^** вызова этой внешней функции. Для функции, объявленной вне всех функций, — на глобальный Lexical Environment. Не на тот, откуда функцию вызвали.",
+    "eng": "![ico-25 green-ok] **~[[OuterEnv]]~** — a reference to the **^^Lexical Environment^^** the function is **declared** in. For a function declared inside another function, it is the **^^Lexical Environment^^** of the call of that outer function. For a function declared outside all functions, it is the global Lexical Environment. Not the one the function was called from.",
+    "ua": "![ico-25 green-ok] **~[[OuterEnv]]~** — посилання на **^^Lexical Environment^^**, усередині якого функцію **оголошено**. Для функції, оголошеної всередині іншої функції, — на **^^Lexical Environment^^** виклику цієї зовнішньої функції. Для функції, оголошеної поза всіма функціями, — на глобальний **^^Lexical Environment^^**. Не на той, звідки функцію викликали."
   },
   "le_4": {
-    "ru": "Откуда движок берёт эту ссылку? Создавая объект функции, движок записывает в его скрытое свойство **~[[Environment]]~** ссылку на Lexical Environment, в котором он эту функцию создаёт. При каждом вызове функции движок создаёт новый Lexical Environment и записывает в его **~[[OuterEnv]]~** значение **~[[Environment]]~**. Chrome показывает получившуюся цепочку в **~console.dir~** как **~[[Scopes]]~**.",
-    "eng": "Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the Lexical Environment in which it creates the function. On every call of the function the engine creates a new Lexical Environment and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.",
-    "ua": "Звідки рушій бере це посилання? Створюючи об’єкт функції, рушій записує в його приховану властивість **~[[Environment]]~** посилання на Lexical Environment, у якому він цю функцію створює. Під час кожного виклику функції рушій створює новий Lexical Environment і записує в його **~[[OuterEnv]]~** значення **~[[Environment]]~**. Chrome показує отриманий ланцюжок у **~console.dir~** як **~[[Scopes]]~**."
+    "ru": "Откуда движок берёт эту ссылку? Создавая объект функции, движок записывает в его скрытое свойство **~[[Environment]]~** ссылку на **^^Lexical Environment^^**, в котором он эту функцию создаёт. При каждом вызове функции движок создаёт новый **^^Lexical Environment^^** и записывает в его **~[[OuterEnv]]~** значение **~[[Environment]]~**. Chrome показывает получившуюся цепочку в **~console.dir~** как **~[[Scopes]]~**.",
+    "eng": "Where does the engine get this reference? When it creates a function object, the engine writes into its hidden property **~[[Environment]]~** a reference to the **^^Lexical Environment^^** in which it creates the function. On every call of the function the engine creates a new **^^Lexical Environment^^** and writes the value of **~[[Environment]]~** into its **~[[OuterEnv]]~**. Chrome shows the resulting chain in **~console.dir~** as **~[[Scopes]]~**.",
+    "ua": "Звідки рушій бере це посилання? Створюючи об’єкт функції, рушій записує в його приховану властивість **~[[Environment]]~** посилання на **^^Lexical Environment^^**, у якому він цю функцію створює. Під час кожного виклику функції рушій створює новий **^^Lexical Environment^^** і записує в його **~[[OuterEnv]]~** значення **~[[Environment]]~**. Chrome показує отриманий ланцюжок у **~console.dir~** як **~[[Scopes]]~**."
   },
   "le_5": {
-    "ru": "Глобальный Lexical Environment движок создаёт один, до выполнения первой строки программы. Его Environment Record связан с глобальным объектом {=white.window}: туда попадают переменные {=white.var} и функции, объявленные вне всех функций. **~[[OuterEnv]]~** глобального Lexical Environment равен {=white.null}.",
-    "eng": "The engine creates a single global Lexical Environment, before the first line of the program runs. Its Environment Record is tied to the global object {=white.window}: the {=white.var} variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global Lexical Environment is {=white.null}.",
-    "ua": "Глобальний Lexical Environment рушій створює один, до виконання першого рядка програми. Його Environment Record пов’язаний із глобальним об’єктом {=white.window}: туди потрапляють змінні {=white.var} і функції, оголошені поза всіма функціями. **~[[OuterEnv]]~** глобального Lexical Environment дорівнює {=white.null}."
+    "ru": "Глобальный **^^Lexical Environment^^** движок создаёт один, до выполнения первой строки программы. Его Environment Record связан с глобальным объектом {=white.window}: туда попадают переменные {=white.var} и функции, объявленные вне всех функций. **~[[OuterEnv]]~** глобального **^^Lexical Environment^^** равен {=white.null}.",
+    "eng": "The engine creates a single global **^^Lexical Environment^^**, before the first line of the program runs. Its Environment Record is tied to the global object {=white.window}: the {=white.var} variables and the functions declared outside all functions go there. The **~[[OuterEnv]]~** of the global **^^Lexical Environment^^** is {=white.null}.",
+    "ua": "Глобальний **^^Lexical Environment^^** рушій створює один, до виконання першого рядка програми. Його Environment Record пов’язаний із глобальним об’єктом {=white.window}: туди потрапляють змінні {=white.var} і функції, оголошені поза всіма функціями. **~[[OuterEnv]]~** глобального **^^Lexical Environment^^** дорівнює {=white.null}."
   },
   "le_6": {
-    "ru": "**Цепочка областей видимости** — это последовательность Lexical Environment, связанных ссылками **~[[OuterEnv]]~**: Lexical Environment текущего вызова → Lexical Environment вызова внешней функции → … → глобальный Lexical Environment. Движок ищет имя по этой цепочке: в Environment Record первого Lexical Environment, затем второго и так далее. Дошёл до **~[[OuterEnv]]~**, равного {=white.null}, и не нашёл имя — {=white.ReferenceError}.",
-    "eng": "The **scope chain** is the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: the Lexical Environment of the current call → the Lexical Environment of the call of the outer function → … → the global Lexical Environment. The engine looks for a name along this chain: in the Environment Record of the first Lexical Environment, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to {=white.null} without finding the name — {=white.ReferenceError}.",
-    "ua": "**Ланцюжок областей видимості** — це послідовність Lexical Environment, пов’язаних посиланнями **~[[OuterEnv]]~**: Lexical Environment поточного виклику → Lexical Environment виклику зовнішньої функції → … → глобальний Lexical Environment. Рушій шукає ім’я цим ланцюжком: в Environment Record першого Lexical Environment, потім другого і так далі. Дійшов до **~[[OuterEnv]]~**, що дорівнює {=white.null}, і не знайшов ім’я — {=white.ReferenceError}."
+    "ru": "**Цепочка областей видимости** — это последовательность **^^Lexical Environment^^**, связанных ссылками **~[[OuterEnv]]~**: **^^Lexical Environment^^** текущего вызова → **^^Lexical Environment^^** вызова внешней функции → … → глобальный **^^Lexical Environment^^**. Движок ищет имя по этой цепочке: в Environment Record первого **^^Lexical Environment^^**, затем второго и так далее. Дошёл до **~[[OuterEnv]]~**, равного {=white.null}, и не нашёл имя — {=white.ReferenceError}.",
+    "eng": "The **scope chain** is the sequence of Lexical Environments linked by their **~[[OuterEnv]]~** references: the **^^Lexical Environment^^** of the current call → the **^^Lexical Environment^^** of the call of the outer function → … → the global **^^Lexical Environment^^**. The engine looks for a name along this chain: in the Environment Record of the first **^^Lexical Environment^^**, then of the second, and so on. It reaches an **~[[OuterEnv]]~** equal to {=white.null} without finding the name — {=white.ReferenceError}.",
+    "ua": "**Ланцюжок областей видимості** — це послідовність **^^Lexical Environment^^**, пов’язаних посиланнями **~[[OuterEnv]]~**: **^^Lexical Environment^^** поточного виклику → **^^Lexical Environment^^** виклику зовнішньої функції → … → глобальний **^^Lexical Environment^^**. Рушій шукає ім’я цим ланцюжком: в Environment Record першого **^^Lexical Environment^^**, потім другого і так далі. Дійшов до **~[[OuterEnv]]~**, що дорівнює {=white.null}, і не знайшов ім’я — {=white.ReferenceError}."
   },
   "le_pic": {
     "ru": "![](illustrations/lexical-environment-ru.svg)",
