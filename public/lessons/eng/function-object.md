@@ -557,6 +557,12 @@ ___
 
 ### ![ico-20 icon] Scope chain⟪Scope_chain⟫
 
+•••• none
+**Lexical** means "by the text of the code": what you can see just by reading the program, before it runs.
+••••
+
+§§**Lexical scope** is a rule: which variables a function can see is set by where the function is written in the code, not by where it is called from.§§
+
 Functions can be nested within one another, like matryoshka dolls. Function B is declared within function A, and function C is declared within function B, and so on.
 
 ••••
@@ -703,8 +709,6 @@ function roomA () {
 
 Now **~askAlex~** is written inside **~roomA~**, and **~alex~** is outside it. The call works.
 
-That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside: it sees everything in those braces and in all the braces around them. But it can’t look into someone else’s braces, inside other functions. The engine remembers this place when it creates the function object.
-
 ___
 
 ### ![ico-20 icon] Lexical Environment⟪Lexical_Environment⟫
@@ -739,12 +743,11 @@ The **scope chain** is the sequence of **^^Lexical Environments^^** linked by th
 
 The diagram shows the call **~pinkRoom()~** from the fruit example. The engine looks for the variable ~_apple_~. The **^^Environment Record^^** of the call **~pinkRoom()~** holds only ~_grapes_~. Along ~_[[OuterEnv]]_~ the engine moves to the **^^Lexical Environment^^** of the call **~yellowRoom()~**: ~_orange_~ is there. Then, again along ~_[[OuterEnv]]_~, to the **^^Lexical Environment^^** of the call **~blueRoom()~**: ~_pear_~ is there. Once more along ~_[[OuterEnv]]_~, to the global **^^Lexical Environment^^**: ~_apple_~ is found. Had it not been there either, there would be nowhere further to look: the ~_[[OuterEnv]]_~ of the global **^^Lexical Environment^^** is ~_null_~, and the engine would throw a **^^_ReferenceError_^^**.
 
-![ico-20 warn] Four concepts that are easy to mix up:
+![ico-20 warn] Three concepts that are easy to mix up:
 
 | **^^Lexical Environment^^** | **^^Environment Record^^** + ~_[[OuterEnv]]_~ _(a structure in memory, one for each call)_ |
 | Scope chain | nested **^^Lexical Environments^^** linked by ~_[[OuterEnv]]_~ references from the inside out: from the **^^Lexical Environment^^** of the current call to the global one |
 | Scope | all the variables from the **^^Environment Record^^** of every **^^Lexical Environment^^** in the chain |
-| Lexical scope | the rule by which the scope chain is built |
 
 ![](illustrations/scope-basket-eng.svg)
 
@@ -794,7 +797,7 @@ ___
 ### ![ico-20 icon] The effect of closure⟪The_effect_of_closure⟫
 
 •••• warn
-A closure is not an artificial construct, but a natural side-effect of the way three elements interact in JavaScript: lexical scope, functions as objects, and the garbage collector (memory cleaning).
+A closure is not an artificial construct, but a natural side-effect of the way three elements interact in JavaScript: the place where a function is written, functions as objects, and the garbage collector (memory cleaning).
 ••••
 
 Normally the **^^Lexical Environment^^** of a function call exists while the call lasts: once the call is over, the garbage collector removes it together with all its variables.
@@ -984,7 +987,7 @@ function delegate () {
 < 25
 ~~~
 
-![](illustrations/hoisting-delegate.svg)
+![](illustrations/hoisting-delegate-eng.svg)
 
 •••• none
 Now we can pay off a debt from the lesson [Functions](page/function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty **_var_** box. The function gets into it at step 2, when the engine reaches that line.
@@ -1029,9 +1032,9 @@ ___
 | Call context | the object the function is called on; inside the function it is available as ~_this_~. Decided on every call: the object before the dot, or **~window~** if there is none | [![ico-20 link]](page/function-object#The_call_context_and_this) |
 | Scope | all the names the code of a function can refer to: the names in the **^^Environment Record^^** of every **^^Lexical Environment^^** of its scope chain | [![ico-20 link]](page/function-object#Scope) |
 | Scope chain | the sequence of **^^Lexical Environments^^** linked by their ~_[[OuterEnv]]_~ references: from the **^^Lexical Environment^^** of the current call through the **^^Lexical Environments^^** of the calls of the outer functions to the global one. The engine looks for a name along it; not found — **^^_ReferenceError_^^** | [![ico-20 link]](page/function-object#Scope_chain) |
-| Lexical scope | the rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the **^^Lexical Environment^^** | [![ico-20 link]](page/function-object#Encapsulation) |
+| Lexical scope | a rule: which variables a function can see is set by where the function is written in the code, not by where it is called from. "Lexical" means "by the text of the code". Not to be confused with the **^^Lexical Environment^^**: that is a structure in memory | [![ico-20 link]](page/function-object#Scope_chain) |
 | Encapsulation | hiding data: the variables declared inside a function can’t be accessed from outside; only the code of that function and of the functions declared inside it can reach them | [![ico-20 link]](page/function-object#Encapsulation) |
-| **^^Lexical Environment^^** | the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the **^^Environment Record^^** and the ~_[[OuterEnv]]_~ reference. Not to be confused with the lexical scope: that is a rule, not a structure | [![ico-20 link]](page/function-object#Lexical_Environment) |
+| **^^Lexical Environment^^** | the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the **^^Environment Record^^** and the ~_[[OuterEnv]]_~ reference | [![ico-20 link]](page/function-object#Lexical_Environment) |
 | **^^Environment Record^^** | a part of the **^^Lexical Environment^^**: the names declared in the function and their values — the parameters with the arguments, ~_arguments_~, the **~_var_~** variables, the functions declared with a _function declaration_, and ~_this_~ | [![ico-20 link]](page/function-object#Lexical_Environment) |
 | ~_[[OuterEnv]]_~ | a part of the **^^Lexical Environment^^**: a reference to the **^^Lexical Environment^^** the function is declared in. For the global **^^Lexical Environment^^** it is ~_null_~ | [![ico-20 link]](page/function-object#Lexical_Environment) |
 | ~_[[Environment]]_~ | a hidden property of the function object: a reference to the **^^Lexical Environment^^** the engine created the function in. On every call the engine writes it into the ~_[[OuterEnv]]_~ of the new **^^Lexical Environment^^** | [![ico-20 link]](page/function-object#Lexical_Environment) |

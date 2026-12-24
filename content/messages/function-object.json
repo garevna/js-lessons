@@ -329,6 +329,16 @@
     "eng": "Scope chain",
     "ua": "Ланцюжок областей видимості"
   },
+  "lex_word": {
+    "ru": "**Лексический** — значит «по тексту кода»: то, что видно, просто читая программу, ещё до её запуска.",
+    "eng": "**Lexical** means \"by the text of the code\": what you can see just by reading the program, before it runs.",
+    "ua": "**Лексичний** — означає «за текстом коду»: те, що видно, просто читаючи програму, ще до її запуску."
+  },
+  "lex_rule": {
+    "ru": "**Лексическая область видимости** — это правило: какие переменные видны функции, определяет место, где функция написана в коде, а не место, откуда её вызвали.",
+    "eng": "**Lexical scope** is a rule: which variables a function can see is set by where the function is written in the code, not by where it is called from.",
+    "ua": "**Лексична область видимості** — це правило: які змінні бачить функція, визначає місце, де функцію написано в коді, а не місце, звідки її викликали."
+  },
   "scope_8": {
     "ru": "Функции бывают вложены друг в друга, как матрёшки. Внутри функции А объявлена фунция Б, а внутри функции Б объявлена функция В, и т.д.",
     "eng": "Functions can be nested within one another, like matryoshka dolls. Function B is declared within function A, and function C is declared within function B, and so on.",
@@ -403,11 +413,6 @@
     "ru": "Теперь **~askAlex~** написана внутри **~roomA~**, и **~alex~** для неё — снаружи. Вызов сработал.",
     "eng": "Now **~askAlex~** is written inside **~roomA~**, and **~alex~** is outside it. The call works.",
     "ua": "Тепер **~askAlex~** написано всередині **~roomA~**, і **~alex~** для неї — назовні. Виклик спрацював."
-  },
-  "lex_3": {
-    "ru": "Поэтому такую область видимости называют **лексической**: её видно прямо по тексту программы. Посмотрите, внутри каких фигурных скобок написана функция: всё, что лежит в этих скобках и во всех скобках снаружи них, она видит. А в чужие скобки, внутрь других функций, заглянуть не может. Движок запоминает это место, когда создаёт объект функции.",
-    "eng": "That’s why this kind of scope is called **lexical**: you can see it right in the text of the program. Look at which curly braces the function is written inside: it sees everything in those braces and in all the braces around them. But it can’t look into someone else’s braces, inside other functions. The engine remembers this place when it creates the function object.",
-    "ua": "Тому таку область видимості називають **лексичною**: її видно просто з тексту програми. Подивіться, всередині яких фігурних дужок написано функцію: усе, що лежить у цих дужках і в усіх дужках назовні від них, вона бачить. А в чужі дужки, всередину інших функцій, зазирнути не може. Рушій запам’ятовує це місце, коли створює об’єкт функції."
   },
   "le_title": {
     "ru": "Lexical Environment",
@@ -510,9 +515,9 @@
     "ua": "Рушій шукає ~_apple_~ ланцюжком і зупиняється на першому знайденому імені — в Environment Record виклику **~yellowRoom()~**. До глобального Lexical Environment він не доходить. Це називається **затінення** (shadowing): ближче ім’я закриває дальше. Глобальна ~_apple_~ нікуди не зникла: у глобальному коді це, як і раніше, ~'red apple'~."
   },
   "le_d_0": {
-    "ru": "![ico-20 warn] Четыре понятия, которые легко спутать:",
-    "eng": "![ico-20 warn] Four concepts that are easy to mix up:",
-    "ua": "![ico-20 warn] Чотири поняття, які легко сплутати:"
+    "ru": "![ico-20 warn] Три понятия, которые легко спутать:",
+    "eng": "![ico-20 warn] Three concepts that are easy to mix up:",
+    "ua": "![ico-20 warn] Три поняття, які легко сплутати:"
   },
   "le_d_1_k": {
     "ru": "Lexical Environment",
@@ -544,16 +549,6 @@
     "eng": "all the variables from the Environment Record of every Lexical Environment in the chain",
     "ua": "усі змінні з Environment Record кожного Lexical Environment у ланцюжку"
   },
-  "le_d_4_k": {
-    "ru": "Лексическая область видимости",
-    "eng": "Lexical scope",
-    "ua": "Лексична область видимості"
-  },
-  "le_d_4_v": {
-    "ru": "правило построения цепочки областей видимости",
-    "eng": "the rule by which the scope chain is built",
-    "ua": "правило побудови ланцюжка областей видимості"
-  },
   "le_8": {
     "ru": "![ico-20 warn] Каждый вызов функции создаёт новый Lexical Environment. Поэтому значения переменных прошлого вызова в следующем недоступны. Когда вызов закончился, на его Lexical Environment обычно никто не ссылается, и сборщик мусора его удаляет. Что бывает, когда ссылка остаётся, — в следующем разделе.",
     "eng": "![ico-20 warn] Every call of a function creates a new Lexical Environment. That is why the values of the variables of the previous call are not available in the next one. When a call is over, usually nothing references its Lexical Environment, and the garbage collector removes it. What happens when a reference remains is the next section.",
@@ -565,9 +560,9 @@
     "ua": "Ефект замикання"
   },
   "closure_1": {
-    "ru": "Замыкание (Closure) — это не искусственный приём, а естественный побочный эффект того, как в JavaScript взаимодействуют три вещи: лексическая область видимости, функции как объекты и сборщик мусора (очистка памяти).",
-    "eng": "A closure is not an artificial construct, but a natural side-effect of the way three elements interact in JavaScript: lexical scope, functions as objects, and the garbage collector (memory cleaning).",
-    "ua": "Замкнення (Closure) — це не штучний прийом, а природний побічний ефект взаємодії трьох елементів у JavaScript: лексичної області видимості, функцій як об’єктів та збирача сміття (очищення пам’яті)."
+    "ru": "Замыкание (Closure) — это не искусственный приём, а естественный побочный эффект того, как в JavaScript взаимодействуют три вещи: место, где функция написана, функции как объекты и сборщик мусора (очистка памяти).",
+    "eng": "A closure is not an artificial construct, but a natural side-effect of the way three elements interact in JavaScript: the place where a function is written, functions as objects, and the garbage collector (memory cleaning).",
+    "ua": "Замкнення (Closure) — це не штучний прийом, а природний побічний ефект взаємодії трьох елементів у JavaScript: місця, де функцію написано, функцій як об’єктів та збирача сміття (очищення пам’яті)."
   },
   "closure_2": {
     "ru": "Обычно Lexical Environment вызова функции существует, пока идёт этот вызов: вызов закончился — сборщик мусора удаляет его вместе со всеми переменными.",
@@ -764,6 +759,11 @@
     "eng": "The engine doesn’t care where the var stands — even at the very end, after ~return~. A harder puzzle: try to guess what the console prints before you open the demo and look at the diagram below it.",
     "ua": "Рушію байдуже, де стоїть var — хоч у самому кінці, після return. Задачка складніша: спробуйте вгадати, що виведе консоль, перш ніж відкрити демо й дивитися схему під ним."
   },
+  "hoist_pic": {
+    "ru": "![](illustrations/hoisting-delegate-ru.svg)",
+    "eng": "![](illustrations/hoisting-delegate-eng.svg)",
+    "ua": "![](illustrations/hoisting-delegate-ua.svg)"
+  },
   "hoist_5": {
     "ru": "Теперь вернём долг из урока [Функции](page/function): там мы обещали объяснить, чем _function declaration_ отличается от _function expression_. Вся разница — в шаге 1. _Function declaration_ движок грузит в машину сразу готовой функцией. А при _function expression_ на шаге 1 появляется только пустая коробка var. Функция попадёт в неё на шаге 2, когда движок дойдёт до этой строки.",
     "eng": "Now we can pay off a debt from the lesson [Functions](page/function): there we promised to explain how a _function declaration_ differs from a _function expression_. The whole difference is in step 1. The engine loads a _function declaration_ into the car as a ready-made function. With an _function expression_, step 1 brings only an empty var box. The function gets into it at step 2, when the engine reaches that line.",
@@ -910,14 +910,14 @@
     "ua": "Лексична область видимості (lexical scope)"
   },
   "gl_7_v": {
-    "ru": "правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment (лексическим окружением)",
-    "eng": "the rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the Lexical Environment",
-    "ua": "правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment (лексичним оточенням)"
+    "ru": "правило: какие переменные видны функции, определяет место, где функция написана в коде, а не место, откуда её вызвали. «Лексическая» — значит «по тексту кода». Не путать с Lexical Environment (лексическим окружением): это структура в памяти",
+    "eng": "a rule: which variables a function can see is set by where the function is written in the code, not by where it is called from. \"Lexical\" means \"by the text of the code\". Not to be confused with the Lexical Environment: that is a structure in memory",
+    "ua": "правило: які змінні бачить функція, визначає місце, де функцію написано в коді, а не місце, звідки її викликали. «Лексична» — означає «за текстом коду». Не плутати з Lexical Environment (лексичним оточенням): це структура в пам’яті"
   },
   "gl_7_s": {
-    "ru": "[![ico-20 link]](page/function-object#Encapsulation)",
-    "eng": "[![ico-20 link]](page/function-object#Encapsulation)",
-    "ua": "[![ico-20 link]](page/function-object#Encapsulation)"
+    "ru": "[![ico-20 link]](page/function-object#Scope_chain)",
+    "eng": "[![ico-20 link]](page/function-object#Scope_chain)",
+    "ua": "[![ico-20 link]](page/function-object#Scope_chain)"
   },
   "gl_8_k": {
     "ru": "Инкапсуляция",
@@ -940,9 +940,9 @@
     "ua": "Lexical Environment (лексичне оточення)"
   },
   "gl_9_v": {
-    "ru": "структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]. Не путать с лексической областью видимости: это правило, а не структура",
-    "eng": "the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference. Not to be confused with the lexical scope: that is a rule, not a structure",
-    "ua": "структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]. Не плутати з лексичною областю видимості: це правило, а не структура"
+    "ru": "структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]",
+    "eng": "the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference",
+    "ua": "структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]"
   },
   "gl_9_s": {
     "ru": "[![ico-20 link]](page/function-object#Lexical_Environment)",

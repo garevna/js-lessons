@@ -924,6 +924,7 @@ are chosen to be legible on `#000` and would be shouting on the page.
 | `↑↑sup↑↑` `↓↓sub↓↓` | superscript, subscript |
 | `••…••` | a dark panel |
 | `◘◘…◘◘` | a bordered panel |
+| `§§…§§` | a rule: thick coloured border on the left, a light tint behind |
 | `○○…○○` | a slogan block |
 | `◧` `◨` | the `\|\|` operator, which cannot be written directly |
 

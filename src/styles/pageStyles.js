@@ -76,6 +76,14 @@ hr {
   align-items: center;
 }
 
+.rule {
+  margin: 24px 0;
+  padding: 16px 24px;
+  border-left: solid 8px #09b;
+  border-radius: 16px;
+  background: #0099bb14;
+}
+
 .chip {
   display: inline-block;
   border-radius: 28px;

@@ -557,6 +557,12 @@ ___
 
 ### ![ico-20 icon] {{scope_chain}}
 
+•••• none
+{{lex_word}}
+••••
+
+§§{{lex_rule}}§§
+
 {{scope_8}}
 
 ••••
@@ -703,8 +709,6 @@ function roomA () {
 
 {{lex_4}}
 
-{{lex_3}}
-
 ___
 
 ### ![ico-20 icon] {{le_title}}
@@ -744,7 +748,6 @@ ___
 | {{le_d_1_k}} | {{le_d_1_v}} |
 | {{le_d_2_k}} | {{le_d_2_v}} |
 | {{le_d_3_k}} | {{le_d_3_v}} |
-| {{le_d_4_k}} | {{le_d_4_v}} |
 
 {{le_scope_pic}}
 
@@ -984,7 +987,7 @@ function delegate () {
 < 25
 ~~~
 
-![](illustrations/hoisting-delegate.svg)
+{{hoist_pic}}
 
 •••• none
 {{hoist_5}}

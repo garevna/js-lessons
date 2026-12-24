@@ -9,6 +9,13 @@ export const pageSymbols = [
     reg: '◘◘',
     tag: ['<figure class="bordered">', '</figure>']
   },
+  // A rule of the language, stated once where the lesson introduces it:
+  // §§**Lexical scope**: which variables a function can see…§§
+  {
+    symb: '§§',
+    reg: '§§',
+    tag: ['<figure class="rule">', '</figure>']
+  },
   // Chips: a version of the standard, and whether a method changes what it
   // is called on. ◇◇ES2023◇◇, ▲▲changes the array▲▲, △△leaves it alone△△.
   {
