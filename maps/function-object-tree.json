@@ -285,12 +285,12 @@
         "eng": "Object creation"
       },
       "desc": {
-        "ru": "Правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment (лексическим окружением).",
-        "ua": "Правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment (лексичним оточенням).",
-        "eng": "The rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the Lexical Environment."
+        "ru": "Правило: какие переменные видны функции, определяет место, где функция написана в коде, а не место, откуда её вызвали. «Лексическая» — значит «по тексту кода». Не путать с Lexical Environment (лексическим окружением): это структура в памяти.",
+        "ua": "Правило: які змінні бачить функція, визначає місце, де функцію написано в коді, а не місце, звідки її викликали. «Лексична» — означає «за текстом коду». Не плутати з Lexical Environment (лексичним оточенням): це структура в пам’яті.",
+        "eng": "A rule: which variables a function can see is set by where the function is written in the code, not by where it is called from. \"Lexical\" means \"by the text of the code\". Not to be confused with the Lexical Environment: that is a structure in memory."
       },
       "refs": [
-        "function-object#Encapsulation"
+        "function-object#Scope_chain"
       ]
     },
     {
@@ -335,9 +335,9 @@
         "eng": "Execution context"
       },
       "desc": {
-        "ru": "Структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]. По-русски — лексическое окружение. Не путать с лексической областью видимости: это правило, а не структура.",
-        "ua": "Структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]. Українською — лексичне оточення. Не плутати з лексичною областю видимості: це правило, а не структура.",
-        "eng": "The structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference. Not to be confused with the lexical scope: that is a rule, not a structure."
+        "ru": "Структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]. По-русски — лексическое окружение.",
+        "ua": "Структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]. Українською — лексичне оточення.",
+        "eng": "The structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference."
       },
       "refs": [
         "function-object#Lexical_Environment"
