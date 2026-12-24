@@ -159,7 +159,7 @@ var group = ['Ann', 'Bob']
 
 The array **~['Ann', 'Bob']~** is still in the heap, but nobody holds a reference to it any more. There is no way to reach it — and on its next round the garbage collector will clear it away. We can’t call the collector ourselves: the engine decides when it comes.
 
-![ico-20 warn] Remember the rule, we will need it again: **while there is a reference to an object, the garbage collector won’t remove it.**
+§§Remember the rule, we will need it again: **while there is a reference to an object, the garbage collector won’t remove it.**§§
 
 ___
 

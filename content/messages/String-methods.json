@@ -70,9 +70,9 @@
     "ua": "![ico-20 warn] Якщо вказаний підрядок не буде знайдено в поточному рядку, то метод ~⟦f2⟧~ поверне значення **-1**"
   },
   "immutable": {
-    "ru": "![ico-20 warn] И главное правило этого урока: строки **неизменяемы** (immutable). Ни один метод не меняет исходную строку — каждый возвращает новую. Хотите сохранить результат — положите его в переменную.",
-    "eng": "![ico-20 warn] And the main rule of this lesson: strings are **immutable**. No method changes the original string — each one returns a new string. If you want to keep the result, put it in a variable.",
-    "ua": "![ico-20 warn] І головне правило цього уроку: рядки **незмінні** (immutable). Жоден метод не змінює вихідний рядок — кожен повертає новий. Хочете зберегти результат — покладіть його в змінну."
+    "ru": "И главное правило этого урока: строки **неизменяемы** (immutable). Ни один метод не меняет исходную строку — каждый возвращает новую. Хотите сохранить результат — положите его в переменную.",
+    "eng": "And the main rule of this lesson: strings are **immutable**. No method changes the original string — each one returns a new string. If you want to keep the result, put it in a variable.",
+    "ua": "І головне правило цього уроку: рядки **незмінні** (immutable). Жоден метод не змінює вихідний рядок — кожен повертає новий. Хочете зберегти результат — покладіть його в змінну."
   },
   "immutable_2": {
     "ru": "Присваивание **~hero[0] = 'C'~** движок молча проигнорирует, а **~toUpperCase~** вернёт новую строку, не тронув старую. Catman не случится.",

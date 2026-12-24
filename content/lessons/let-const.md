@@ -173,7 +173,7 @@ ___
 {{p16}}
 {{p17}}
 {{p18}}
-{{p19}}
+§§{{p19}}§§
 
 ◘◘![ico-25 cap] **6**◘◘
 
@@ -188,7 +188,7 @@ XXX = 55
 ! Uncaught TypeError: Assignment to constant variable.
 ~~~
 
-{{p20}}
+§§{{p20}}§§
 
 ◘◘![ico-25 cap] **7**◘◘
 

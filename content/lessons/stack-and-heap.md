@@ -159,7 +159,7 @@ var group = ['Ann', 'Bob']
 
 {{gc_2}}
 
-{{gc_rule}}
+§§{{gc_rule}}§§
 
 ___
 

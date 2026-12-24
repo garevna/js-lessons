@@ -103,7 +103,7 @@ ___
 
 {{p11}}
 
-{{immutable}}
+§§{{immutable}}§§
 
 ~~~demo
 > var hero = 'Batman'
