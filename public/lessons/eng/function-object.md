@@ -739,12 +739,53 @@ The **scope chain** is the sequence of **^^Lexical Environments^^** linked by th
 
 The diagram shows the call **~pinkRoom()~** from the fruit example. The engine looks for the variable ~_apple_~. The **^^Environment Record^^** of the call **~pinkRoom()~** holds only ~_grapes_~. Along ~_[[OuterEnv]]_~ the engine moves to the **^^Lexical Environment^^** of the call **~yellowRoom()~**: ~_orange_~ is there. Then, again along ~_[[OuterEnv]]_~, to the **^^Lexical Environment^^** of the call **~blueRoom()~**: ~_pear_~ is there. Once more along ~_[[OuterEnv]]_~, to the global **^^Lexical Environment^^**: ~_apple_~ is found. Had it not been there either, there would be nowhere further to look: the ~_[[OuterEnv]]_~ of the global **^^Lexical Environment^^** is ~_null_~, and the engine would throw a **^^_ReferenceError_^^**.
 
-![ico-20 warn] Four concepts that are easy to mix up. Here is how they differ, for the function **~askAlex~**:
+![ico-20 warn] Four concepts that are easy to mix up:
 
-| **^^Lexical Environment^^** | a structure in memory, one per call: the **^^Environment Record^^** of the call **~askAlex()~** (~_arguments_~, ~_this_~) and the ~_[[OuterEnv]]_~ — a reference to the **^^Lexical Environment^^** of the call **~roomA()~** |
-| Scope chain | the sequence of **^^Lexical Environments^^** along the ~_[[OuterEnv]]_~ references: the call **~askAlex()~** → the call **~roomA()~** → the global one |
-| Scope | all the names in the **^^Environment Record^^** of every **^^Lexical Environment^^** of this chain: ~_arguments_~, **~alex~**, **~askAlex~**, **~roomA~** and all the global names |
-| Lexical scope | not a structure but the rule the chain is built by: the ~_[[OuterEnv]]_~ leads to where **~askAlex~** is declared (in **~roomA~**), not to where it is called from |
+| **^^Lexical Environment^^** | **^^Environment Record^^** + ~_[[OuterEnv]]_~ _(a structure in memory, one for each call)_ |
+| Scope chain | nested **^^Lexical Environments^^** linked by ~_[[OuterEnv]]_~ references from the inside out: from the **^^Lexical Environment^^** of the current call to the global one |
+| Scope | all the variables from the **^^Environment Record^^** of every **^^Lexical Environment^^** in the chain |
+| Lexical scope | the rule by which the scope chain is built |
+
+![](illustrations/scope-basket-eng.svg)
+
+What if the same name is declared in several **^^Environment Records^^** of the chain? Let’s declare ~_apple_~ in **~yellowRoom~** as well: the global ~_apple_~ is a red apple, and the one in **~yellowRoom~** is green.
+
+◘◘![ico-25 cap] **20**◘◘
+
+~~~js
+var apple = 'red apple'
+
+function blueRoom () {
+  var pear = 'pear'
+  return yellowRoom
+
+  function yellowRoom () {
+    var orange = 'orange'
+    var apple = 'green apple'
+    return pinkRoom
+
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+  }
+}
+~~~
+
+~~~demo
+> var yellow = blueRoom()
+< undefined
+> var pink = yellow()
+< undefined
+> pink()
+< (4) ['green apple', 'pear', 'orange', 'grapes']
+> apple
+< 'red apple'
+~~~
+
+![](illustrations/scope-nearest-eng.svg)
+
+The engine looks for ~_apple_~ along the chain and stops at the first name it finds — in the **^^Environment Record^^** of the call **~yellowRoom()~**. It never reaches the global **^^Lexical Environment^^**. This is called **shadowing**: the nearer name hides the farther one. The global ~_apple_~ has not gone anywhere: in global code it is still ~'red apple'~.
 
 ![ico-20 warn] Every call of a function creates a new **^^Lexical Environment^^**. That is why the values of the variables of the previous call are not available in the next one. When a call is over, usually nothing references its **^^Lexical Environment^^**, and the garbage collector removes it. What happens when a reference remains is the next section.
 
@@ -766,9 +807,9 @@ This effect — keeping access to the **^^Lexical Environment^^** of the parent 
 ^^According to the ECMAScript specification, a function retains a reference to the entire **Lexical Environment**; however, in practice, modern engines (V8, SpiderMonkey) apply optimisations and retain in memory only those variables that are actually used by nested functions.^^
 ^^^
 
-◘◘![ico-25 cap] **20**◘◘
-
 The next example shows how a closure works in practice. The **~_initCard_~** function creates a bank card: it declares the variables **~pin~** and **~sum~** inside itself, and five functions to work with them. It returns an object holding references to only four of these functions:
+
+◘◘![ico-25 cap] **21**◘◘
 
 ~~~js
 function initCard () {
@@ -888,7 +929,7 @@ ___
 
 Step 1 happens **before** the first line of the body. That’s why a variable can be used before the engine has reached its declaration: the box is already there, just empty.
 
-◘◘![ico-25 cap] **21**◘◘
+◘◘![ico-25 cap] **22**◘◘
 
 ~~~js
 function snack () {
@@ -919,7 +960,7 @@ From the outside it looks as if the declaration had been “lifted” to the top
 
 The engine doesn’t care where the **~_var_~** stands — even at the very end, after **~_return_~**. A harder puzzle: try to guess what the console prints before you open the demo and look at the diagram below it.
 
-◘◘![ico-25 cap] **22**◘◘
+◘◘![ico-25 cap] **23**◘◘
 
 ~~~js
 function delegate () {

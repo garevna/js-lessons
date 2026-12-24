@@ -489,10 +489,30 @@
     "eng": "The diagram shows the call **~pinkRoom()~** from the fruit example. The engine looks for the variable ~_apple_~. The Environment Record of the call **~pinkRoom()~** holds only ~_grapes_~. Along [[OuterEnv]] the engine moves to the Lexical Environment of the call **~yellowRoom()~**: ~_orange_~ is there. Then, again along [[OuterEnv]], to the Lexical Environment of the call **~blueRoom()~**: ~_pear_~ is there. Once more along [[OuterEnv]], to the global Lexical Environment: ~_apple_~ is found. Had it not been there either, there would be nowhere further to look: the [[OuterEnv]] of the global Lexical Environment is null, and the engine would throw a ReferenceError.",
     "ua": "На схемі — виклик **~pinkRoom()~** із прикладу з фруктами. Рушій шукає змінну ~_apple_~. В Environment Record виклику **~pinkRoom()~** — лише ~_grapes_~. За [[OuterEnv]] рушій переходить у Lexical Environment виклику **~yellowRoom()~**: там ~_orange_~. Далі, знову за [[OuterEnv]], — у Lexical Environment виклику **~blueRoom()~**: там ~_pear_~. Ще раз за [[OuterEnv]] — у глобальний Lexical Environment: ~_apple_~ знайшлася. Якби її не було й там, шукати далі було б ніде: [[OuterEnv]] глобального Lexical Environment дорівнює null, і рушій видав би ReferenceError."
   },
+  "le_scope_pic": {
+    "ru": "![](illustrations/scope-basket-ru.svg)",
+    "eng": "![](illustrations/scope-basket-eng.svg)",
+    "ua": "![](illustrations/scope-basket-ua.svg)"
+  },
+  "le_shadow_1": {
+    "ru": "А если одно и то же имя объявлено в нескольких Environment Record цепочки? Объявим ~_apple_~ ещё и в **~yellowRoom~**: глобальная ~_apple_~ — красное яблоко, а в **~yellowRoom~** — зелёное.",
+    "eng": "What if the same name is declared in several Environment Records of the chain? Let’s declare ~_apple_~ in **~yellowRoom~** as well: the global ~_apple_~ is a red apple, and the one in **~yellowRoom~** is green.",
+    "ua": "А якщо одне й те саме ім’я оголошено в кількох Environment Record ланцюжка? Оголосимо ~_apple_~ ще й у **~yellowRoom~**: глобальна ~_apple_~ — червоне яблуко, а в **~yellowRoom~** — зелене."
+  },
+  "le_shadow_pic": {
+    "ru": "![](illustrations/scope-nearest-ru.svg)",
+    "eng": "![](illustrations/scope-nearest-eng.svg)",
+    "ua": "![](illustrations/scope-nearest-ua.svg)"
+  },
+  "le_shadow_2": {
+    "ru": "Движок ищет ~_apple_~ по цепочке и останавливается на первом найденном имени — в Environment Record вызова **~yellowRoom()~**. До глобального Lexical Environment он не доходит. Это называется **затенение** (shadowing): ближнее имя закрывает дальнее. Глобальная ~_apple_~ никуда не делась: в глобальном коде это по-прежнему ~'red apple'~.",
+    "eng": "The engine looks for ~_apple_~ along the chain and stops at the first name it finds — in the Environment Record of the call **~yellowRoom()~**. It never reaches the global Lexical Environment. This is called **shadowing**: the nearer name hides the farther one. The global ~_apple_~ has not gone anywhere: in global code it is still ~'red apple'~.",
+    "ua": "Рушій шукає ~_apple_~ ланцюжком і зупиняється на першому знайденому імені — в Environment Record виклику **~yellowRoom()~**. До глобального Lexical Environment він не доходить. Це називається **затінення** (shadowing): ближче ім’я закриває дальше. Глобальна ~_apple_~ нікуди не зникла: у глобальному коді це, як і раніше, ~'red apple'~."
+  },
   "le_d_0": {
-    "ru": "![ico-20 warn] Четыре понятия, которые легко спутать. Вот чем они отличаются на примере функции **~askAlex~**:",
-    "eng": "![ico-20 warn] Four concepts that are easy to mix up. Here is how they differ, for the function **~askAlex~**:",
-    "ua": "![ico-20 warn] Чотири поняття, які легко сплутати. Ось чим вони відрізняються на прикладі функції **~askAlex~**:"
+    "ru": "![ico-20 warn] Четыре понятия, которые легко спутать:",
+    "eng": "![ico-20 warn] Four concepts that are easy to mix up:",
+    "ua": "![ico-20 warn] Чотири поняття, які легко сплутати:"
   },
   "le_d_1_k": {
     "ru": "Lexical Environment",
@@ -500,9 +520,9 @@
     "ua": "Lexical Environment"
   },
   "le_d_1_v": {
-    "ru": "структура в памяти, одна на один вызов: Environment Record вызова **~askAlex()~** (arguments, this) и [[OuterEnv]] — ссылка на Lexical Environment вызова **~roomA()~**",
-    "eng": "a structure in memory, one per call: the Environment Record of the call **~askAlex()~** (~arguments~, ~this~) and the [[OuterEnv]] — a reference to the Lexical Environment of the call **~roomA()~**",
-    "ua": "структура в пам’яті, одна на один виклик: Environment Record виклику **~askAlex()~** (arguments, this) і [[OuterEnv]] — посилання на Lexical Environment виклику **~roomA()~**"
+    "ru": "Environment Record + [[OuterEnv]] _(структура в памяти, одна на каждый вызов)_",
+    "eng": "Environment Record + [[OuterEnv]] _(a structure in memory, one for each call)_",
+    "ua": "Environment Record + [[OuterEnv]] _(структура в пам’яті, одна на кожен виклик)_"
   },
   "le_d_2_k": {
     "ru": "Цепочка областей видимости",
@@ -510,9 +530,9 @@
     "ua": "Ланцюжок областей видимості"
   },
   "le_d_2_v": {
-    "ru": "последовательность Lexical Environment по ссылкам [[OuterEnv]]: вызов **~askAlex()~** → вызов **~roomA()~** → глобальный",
-    "eng": "the sequence of Lexical Environments along the [[OuterEnv]] references: the call **~askAlex()~** → the call **~roomA()~** → the global one",
-    "ua": "послідовність Lexical Environment за посиланнями [[OuterEnv]]: виклик **~askAlex()~** → виклик **~roomA()~** → глобальний"
+    "ru": "вложенные Lexical Environment, связанные ссылками [[OuterEnv]] изнутри наружу: от Lexical Environment текущего вызова до глобального",
+    "eng": "nested Lexical Environments linked by [[OuterEnv]] references from the inside out: from the Lexical Environment of the current call to the global one",
+    "ua": "вкладені Lexical Environment, пов’язані посиланнями [[OuterEnv]] зсередини назовні: від Lexical Environment поточного виклику до глобального"
   },
   "le_d_3_k": {
     "ru": "Область видимости",
@@ -520,9 +540,9 @@
     "ua": "Область видимості"
   },
   "le_d_3_v": {
-    "ru": "все имена из Environment Record каждого Lexical Environment этой цепочки: arguments, **~alex~**, **~askAlex~**, **~roomA~** и все глобальные имена",
-    "eng": "all the names in the Environment Record of every Lexical Environment of this chain: ~arguments~, **~alex~**, **~askAlex~**, **~roomA~** and all the global names",
-    "ua": "усі імена з Environment Record кожного Lexical Environment цього ланцюжка: arguments, **~alex~**, **~askAlex~**, **~roomA~** і всі глобальні імена"
+    "ru": "все переменные из Environment Record каждого Lexical Environment в цепочке",
+    "eng": "all the variables from the Environment Record of every Lexical Environment in the chain",
+    "ua": "усі змінні з Environment Record кожного Lexical Environment у ланцюжку"
   },
   "le_d_4_k": {
     "ru": "Лексическая область видимости",
@@ -530,9 +550,9 @@
     "ua": "Лексична область видимості"
   },
   "le_d_4_v": {
-    "ru": "не структура, а правило, по которому строится цепочка: [[OuterEnv]] ведёт туда, где **~askAlex~** объявлена (в **~roomA~**), а не туда, откуда её вызвали",
-    "eng": "not a structure but the rule the chain is built by: the [[OuterEnv]] leads to where **~askAlex~** is declared (in **~roomA~**), not to where it is called from",
-    "ua": "не структура, а правило, за яким будується ланцюжок: [[OuterEnv]] веде туди, де **~askAlex~** оголошено (у **~roomA~**), а не туди, звідки її викликали"
+    "ru": "правило построения цепочки областей видимости",
+    "eng": "the rule by which the scope chain is built",
+    "ua": "правило побудови ланцюжка областей видимості"
   },
   "le_8": {
     "ru": "![ico-20 warn] Каждый вызов функции создаёт новый Lexical Environment. Поэтому значения переменных прошлого вызова в следующем недоступны. Когда вызов закончился, на его Lexical Environment обычно никто не ссылается, и сборщик мусора его удаляет. Что бывает, когда ссылка остаётся, — в следующем разделе.",

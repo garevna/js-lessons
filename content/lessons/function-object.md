@@ -746,6 +746,47 @@ ___
 | {{le_d_3_k}} | {{le_d_3_v}} |
 | {{le_d_4_k}} | {{le_d_4_v}} |
 
+{{le_scope_pic}}
+
+{{le_shadow_1}}
+
+◘◘![ico-25 cap] **20**◘◘
+
+~~~js
+var apple = 'red apple'
+
+function blueRoom () {
+  var pear = 'pear'
+  return yellowRoom
+
+  function yellowRoom () {
+    var orange = 'orange'
+    var apple = 'green apple'
+    return pinkRoom
+
+    function pinkRoom () {
+      var grapes = 'grapes'
+      return [apple, pear, orange, grapes]
+    }
+  }
+}
+~~~
+
+~~~demo
+> var yellow = blueRoom()
+< undefined
+> var pink = yellow()
+< undefined
+> pink()
+< (4) ['green apple', 'pear', 'orange', 'grapes']
+> apple
+< 'red apple'
+~~~
+
+{{le_shadow_pic}}
+
+{{le_shadow_2}}
+
 {{le_8}}
 
 ___
@@ -766,9 +807,9 @@ ___
 {{closure_7}}
 ^^^
 
-◘◘![ico-25 cap] **20**◘◘
-
 {{closure_8}}
+
+◘◘![ico-25 cap] **21**◘◘
 
 ~~~js
 function initCard () {
@@ -888,7 +929,7 @@ ___
 
 {{hoist_1}}
 
-◘◘![ico-25 cap] **21**◘◘
+◘◘![ico-25 cap] **22**◘◘
 
 ~~~js
 function snack () {
@@ -919,7 +960,7 @@ function snack () {
 
 {{hoist_4}}
 
-◘◘![ico-25 cap] **22**◘◘
+◘◘![ico-25 cap] **23**◘◘
 
 ~~~js
 function delegate () {
