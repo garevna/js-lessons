@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 674" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Область видимости pinkRoom. Lexical Environment вложены друг в друга: глобальный — apple, внутри вызов blueRoom() — pear, внутри вызов yellowRoom() — orange, внутри вызов pinkRoom() — grapes. Каждый [[OuterEnv]] ведёт во внешний Lexical Environment, у глобального [[OuterEnv]] равен null. Из всех Environment Record имена высыпаются в корзину scope: всё, что может найти pinkRoom, — grapes, orange, pear, apple.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+    </marker>
+    <marker id="arrowSmall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+    </marker>
+    <marker id="arrow-ef4444" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef4444" />
+    </marker>
+    <marker id="arrow-2563eb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-f97316" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#f97316" />
+    </marker>
+    <marker id="arrow-c026d3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c026d3" />
+    </marker>
+    <clipPath id="basketClip">
+      <path d="M 432 486 L 672 486 L 644 610 L 460 610 Z" />
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+
+  <rect x="1" y="1" width="718" height="672" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+  <text x="360" y="52" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">Область видимости <tspan class="mono" style="fill:#be185d">pinkRoom</tspan></text>
+
+
+  <rect x="24" y="84" width="400" height="372" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <rect x="24" y="84" width="8" height="372" rx="4" fill="#22c55e" />
+  <text x="44" y="108" class="sans" style="font-size:15px;fill:#0f172a;font-weight:700">глобальный</text>
+  <text x="412" y="108" class="mono" text-anchor="end" style="font-size:11px;fill:#94a3b8">[[OuterEnv]]: null</text>
+  <text x="44" y="130" class="sans" style="font-size:12px;fill:#64748b">Environment Record</text>
+
+  <rect x="44" y="136" width="77" height="24" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <circle cx="56" cy="148" r="6" fill="#ef4444" />
+  <text x="68" y="153" class="mono" style="font-size:14px;fill:#0f172a">apple</text>
+
+  <rect x="40" y="168" width="336" height="276" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <rect x="40" y="168" width="8" height="276" rx="4" fill="#3b82f6" />
+  <text x="60" y="192" class="mono" style="font-size:15px;fill:#0f172a;font-weight:700">blueRoom()</text>
+  <text x="364" y="192" class="mono" text-anchor="end" style="font-size:11px;fill:#94a3b8">[[OuterEnv]]</text>
+  <text x="60" y="214" class="sans" style="font-size:12px;fill:#64748b">Environment Record</text>
+
+  <line x1="378" y1="188" x2="420" y2="188" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowSmall)" />
+
+  <rect x="60" y="220" width="68" height="24" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <circle cx="72" cy="232" r="6" fill="#2563eb" />
+  <text x="84" y="237" class="mono" style="font-size:14px;fill:#0f172a">pear</text>
+
+  <rect x="56" y="252" width="272" height="180" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <rect x="56" y="252" width="8" height="180" rx="4" fill="#eab308" />
+  <text x="76" y="276" class="mono" style="font-size:15px;fill:#0f172a;font-weight:700">yellowRoom()</text>
+  <text x="316" y="276" class="mono" text-anchor="end" style="font-size:11px;fill:#94a3b8">[[OuterEnv]]</text>
+  <text x="76" y="298" class="sans" style="font-size:12px;fill:#64748b">Environment Record</text>
+
+  <line x1="330" y1="272" x2="372" y2="272" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowSmall)" />
+
+  <rect x="76" y="304" width="86" height="24" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <circle cx="88" cy="316" r="6" fill="#f97316" />
+  <text x="100" y="321" class="mono" style="font-size:14px;fill:#0f172a">orange</text>
+
+  <rect x="72" y="336" width="208" height="84" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <rect x="72" y="336" width="8" height="84" rx="4" fill="#ec4899" />
+  <text x="92" y="360" class="mono" style="font-size:15px;fill:#0f172a;font-weight:700">pinkRoom()</text>
+  <text x="268" y="360" class="mono" text-anchor="end" style="font-size:11px;fill:#94a3b8">[[OuterEnv]]</text>
+  <text x="92" y="382" class="sans" style="font-size:12px;fill:#64748b">Environment Record</text>
+
+  <line x1="282" y1="356" x2="324" y2="356" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowSmall)" />
+
+  <rect x="92" y="388" width="86" height="24" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <circle cx="104" cy="400" r="6" fill="#c026d3" />
+  <text x="116" y="405" class="mono" style="font-size:14px;fill:#0f172a">grapes</text>
+
+  <path d="M 125 148 H 618 Q 630 148 630 160 V 468" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-ef4444)" />
+
+  <path d="M 132 232 H 566 Q 578 232 578 244 V 468" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-2563eb)" />
+
+  <path d="M 166 316 H 514 Q 526 316 526 328 V 468" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-f97316)" />
+
+  <path d="M 182 400 H 462 Q 474 400 474 412 V 468" fill="none" stroke="#c026d3" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow-c026d3)" />
+
+  <path d="M 432 486 L 672 486 L 644 610 L 460 610 Z" fill="#fdf6ec" />
+  <g clip-path="url(#basketClip)" opacity="0.7">
+    <line x1="442.9090909090909" y1="486" x2="468.3636363636364" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="464.72727272727275" y1="486" x2="485.0909090909091" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="486.54545454545456" y1="486" x2="501.8181818181818" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="508.3636363636364" y1="486" x2="518.5454545454545" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="530.1818181818181" y1="486" x2="535.2727272727273" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="552" y1="486" x2="552" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="573.8181818181819" y1="486" x2="568.7272727272727" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="595.6363636363636" y1="486" x2="585.4545454545455" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="617.4545454545455" y1="486" x2="602.1818181818181" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="639.2727272727273" y1="486" x2="618.9090909090909" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="661.0909090909091" y1="486" x2="635.6363636363636" y2="610" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="312" y1="508" x2="792" y2="508" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="312" y1="530" x2="792" y2="530" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="312" y1="552" x2="792" y2="552" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="312" y1="574" x2="792" y2="574" stroke="#d8b98c" stroke-width="1.5" />
+    <line x1="312" y1="596" x2="792" y2="596" stroke="#d8b98c" stroke-width="1.5" />
+  </g>
+  <path d="M 432 486 L 672 486 L 644 610 L 460 610 Z" fill="none" stroke="#a8763e" stroke-width="2" stroke-linejoin="round" />
+  <rect x="424" y="472" width="256" height="28" rx="8" fill="#f3e3c8" stroke="#a8763e" stroke-width="2" />
+  <text x="552" y="492" class="mono" text-anchor="middle" style="font-size:16px;fill:#7c4a1e;font-weight:700;letter-spacing:2px">scope</text>
+  <rect x="462" y="514" width="86" height="28" rx="8" fill="#ffffff" stroke="#e2c9a4" stroke-width="1" />
+  <circle cx="474" cy="528" r="6" fill="#c026d3" />
+  <text x="486" y="533" class="mono" style="font-size:15px;fill:#0f172a">grapes</text>
+  <rect x="556" y="514" width="86" height="28" rx="8" fill="#ffffff" stroke="#e2c9a4" stroke-width="1" />
+  <circle cx="568" cy="528" r="6" fill="#f97316" />
+  <text x="580" y="533" class="mono" style="font-size:15px;fill:#0f172a">orange</text>
+  <rect x="475.5" y="558" width="68" height="28" rx="8" fill="#ffffff" stroke="#e2c9a4" stroke-width="1" />
+  <circle cx="487.5" cy="572" r="6" fill="#2563eb" />
+  <text x="499.5" y="577" class="mono" style="font-size:15px;fill:#0f172a">pear</text>
+  <rect x="551.5" y="558" width="77" height="28" rx="8" fill="#ffffff" stroke="#e2c9a4" stroke-width="1" />
+  <circle cx="563.5" cy="572" r="6" fill="#ef4444" />
+  <text x="575.5" y="577" class="mono" style="font-size:15px;fill:#0f172a">apple</text>
+  <text x="552" y="646" class="sans" text-anchor="middle" style="font-size:16px;fill:#334155;font-weight:700">всё, что может найти <tspan class="mono" style="fill:#0f172a">pinkRoom</tspan></text>
+</svg>

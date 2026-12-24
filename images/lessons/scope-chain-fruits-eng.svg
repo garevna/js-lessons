@@ -25,7 +25,7 @@
 
   <rect x="96" y="134" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="108" y="155" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
-  <circle cx="340" cy="150" r="6" fill="#8b5cf6" />
+  <circle cx="340" cy="150" r="6" fill="#c026d3" />
   <text x="352" y="155" class="mono" style="font-size:15px;fill:#0f172a">grapes</text>
 
   <rect x="96" y="174" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
@@ -73,7 +73,7 @@
 
   <rect x="96" y="486" width="336" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
   <text x="108" y="507" class="sans" style="font-size:13px;fill:#64748b">Environment Record</text>
-  <circle cx="340" cy="502" r="6" fill="#a3e635" />
+  <circle cx="340" cy="502" r="6" fill="#2563eb" />
   <text x="352" y="507" class="mono" style="font-size:15px;fill:#0f172a">pear</text>
 
   <rect x="96" y="526" width="336" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1" />
