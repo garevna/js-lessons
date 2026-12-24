@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Closure. The call of the parent function appears at the bottom. The Lexical Environment of the call comes out of it to the upper left. The code is running: the child function comes out to the upper right; its [[Environment]] is a reference to that Lexical Environment. The call is over and goes down, and a closure appears around the Lexical Environment. The garbage collector rises into the place of the call: it is referenced — no removing.</title>
+  <defs>
+    <clipPath id="stage"><rect width="900" height="560" rx="8" /></clipPath>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060b17" />
+      <stop offset="50%" stop-color="#0b152b" />
+      <stop offset="100%" stop-color="#060b17" />
+    </linearGradient>
+    <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182b4d" stroke-width="1" opacity="0.55" />
+      <circle cx="0" cy="0" r="1.2" fill="#2b4e80" opacity="0.6" />
+    </pattern>
+    <filter id="glowCyan" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowMagenta" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowYellow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <radialGradient id="outerGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#14332a" />
+      <stop offset="100%" stop-color="#0b1b2c" />
+    </radialGradient>
+    <radialGradient id="fnGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2c1942" />
+      <stop offset="100%" stop-color="#101529" />
+    </radialGradient>
+    <radialGradient id="leGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#132d4a" />
+      <stop offset="100%" stop-color="#0a1324" />
+    </radialGradient>
+    <radialGradient id="charGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#eab308" />
+    </radialGradient>
+    <radialGradient id="bandanaGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fb7185" />
+      <stop offset="100%" stop-color="#be123c" />
+    </radialGradient>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+    /* Постоянное лёгкое движение */
+    @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(40px, 40px); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+    @keyframes flicker { 0%, 100% { opacity: 0.55; stroke-dashoffset: 0; } 25% { opacity: 1; } 50% { opacity: 0.7; stroke-dashoffset: 40; } 75% { opacity: 1; } }
+    @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .grid { animation: drift 12s linear infinite; }
+    .bob { animation: bob 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .breathe { animation: breathe 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .flicker { animation: flicker 1.8s linear infinite; }
+    .hop { animation: hop 1.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .blink { animation: blink 1s ease-in-out infinite; }
+    @keyframes a-call { 0% { opacity: 0; transform: scale(0.6); } 0% { opacity: 0; transform: scale(0.6); } 3.75% { opacity: 1; transform: none; } 50% { opacity: 1; transform: none; } 57.5% { opacity: 0; transform: translateY(240px) scale(0.8); } 100% { opacity: 0; } }
+    .a-call { animation: a-call 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-le { 0% { opacity: 0; transform: translate(214px, 244px) scale(0.3); } 6.25% { opacity: 0; transform: translate(214px, 244px) scale(0.3); } 15% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-le { animation: a-le 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-run { 0% { opacity: 0; transform: scale(0.6); } 16.25% { opacity: 0; transform: scale(0.6); } 18.75% { opacity: 1; transform: none; } 40% { opacity: 1; transform: none; } 42.5% { opacity: 0; transform: none; } 100% { opacity: 0; } }
+    .a-run { animation: a-run 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-child { 0% { opacity: 0; transform: translate(-226px, 244px) scale(0.3); } 20% { opacity: 0; transform: translate(-226px, 244px) scale(0.3); } 28.75% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-child { animation: a-child 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-arrow { 0% { stroke-dashoffset: 100; opacity: 1; } 30% { stroke-dashoffset: 100; opacity: 1; } 36.25% { stroke-dashoffset: 0; opacity: 1; } 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    .a-arrow { animation: a-arrow 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-head { 0% { opacity: 0; transform: none; } 35.63% { opacity: 0; transform: none; } 37.5% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-head { animation: a-head 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-done { 0% { opacity: 0; transform: scale(0.6); } 42.5% { opacity: 0; transform: scale(0.6); } 45% { opacity: 1; transform: none; } 50% { opacity: 1; transform: none; } 57.5% { opacity: 0; transform: translateY(240px); } 100% { opacity: 0; } }
+    .a-done { animation: a-done 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-closure { 0% { opacity: 0; transform: scale(0.85); } 52.5% { opacity: 0; transform: scale(0.85); } 58.75% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-closure { animation: a-closure 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-gc { 0% { opacity: 0; transform: translateY(180px); } 57.5% { opacity: 0; transform: translateY(180px); } 63.75% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-gc { animation: a-gc 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @keyframes a-bubble { 0% { opacity: 0; transform: scale(0.5); } 66.25% { opacity: 0; transform: scale(0.5); } 70% { opacity: 1; transform: none; } 95% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+    .a-bubble { animation: a-bubble 16s ease-in-out infinite both; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .a-call, .a-run, .a-done { opacity: 0; }
+    }
+  </style>
+
+  <rect width="900" height="560" rx="8" fill="url(#bgGrad)" />
+  <g clip-path="url(#stage)"><rect class="grid" x="-40" y="-40" width="980" height="640" fill="url(#gridPattern)" /></g>
+
+  <!-- Замыкание: мерцающий контур вокруг Lexical Environment -->
+  <g class="a-closure">
+    <circle class="flicker" cx="236" cy="196" r="146" fill="none" stroke="#e879f9" stroke-width="3" stroke-dasharray="14 8" filter="url(#glowMagenta)" />
+    <circle cx="236" cy="196" r="160" fill="none" stroke="#e879f9" stroke-width="1.2" stroke-dasharray="4 10" opacity="0.5" />
+    <rect x="140" y="324" width="192" height="36" rx="18" fill="#170e29" stroke="#e879f9" stroke-width="1.6" />
+    <text x="236" y="348" text-anchor="middle" class="sans" style="font-size:18px;fill:#f5d0fe;font-weight:700;letter-spacing:3px">CLOSURE</text>
+  </g>
+
+  <!-- Lexical Environment вызова -->
+  <g class="a-le">
+    <g class="breathe">
+      <circle cx="236" cy="196" r="120" fill="url(#leGrad)" stroke="#22d3ee" stroke-width="3.4" filter="url(#glowCyan)" />
+      <text x="236" y="194" text-anchor="middle" class="sans" style="font-size:21px;fill:#67e8f9;font-weight:700">Lexical Environment</text>
+      <text x="236" y="220" text-anchor="middle" class="sans" style="font-size:15px;fill:#bae6fd">of the parent function call</text>
+    </g>
+  </g>
+
+  <!-- Дочерняя функция -->
+  <g class="a-child">
+    <g class="bob">
+      <circle cx="676" cy="196" r="104" fill="url(#fnGrad)" stroke="#e879f9" stroke-width="3.4" filter="url(#glowMagenta)" />
+      <text x="676" y="174" text-anchor="middle" class="sans" style="font-size:21px;fill:#fdf4ff;font-weight:700">child</text>
+      <text x="676" y="200" text-anchor="middle" class="sans" style="font-size:21px;fill:#fdf4ff;font-weight:700">function</text>
+      <rect x="594" y="214" width="164" height="32" rx="8" fill="#170e29" stroke="#e879f9" stroke-width="1.4" />
+      <text x="676" y="236" text-anchor="middle" class="mono" style="font-size:16px;fill:#f5d0fe">[[Environment]]</text>
+    </g>
+  </g>
+
+  <!-- Стрелка [[Environment]] → Lexical Environment -->
+  <path class="a-arrow" pathLength="100" stroke-dasharray="100" d="M 594 230 C 526 230, 436 230, 368 230" fill="none" stroke="#e879f9" stroke-width="3.4" />
+  <path class="a-head" d="M 354 230 l 16 -9 l 0 18 z" fill="#e879f9" />
+
+  <!-- Вызов родительской функции -->
+  <g class="a-call">
+    <circle cx="450" cy="440" r="104" fill="none" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="7 7" opacity="0.45" />
+    <circle cx="450" cy="440" r="92" fill="url(#outerGrad)" stroke="#4ade80" stroke-width="2.8" />
+    <text x="450" y="420" text-anchor="middle" class="sans" style="font-size:18px;fill:#86efac;font-weight:700">the call of</text>
+      <text x="450" y="444" text-anchor="middle" class="sans" style="font-size:18px;fill:#86efac;font-weight:700">the parent</text>
+      <text x="450" y="468" text-anchor="middle" class="sans" style="font-size:18px;fill:#86efac;font-weight:700">function</text>
+  </g>
+  <!-- Состояние вызова -->
+  <g class="a-run">
+    <g class="blink">
+      <rect x="343" y="298" width="214" height="32" rx="8" fill="#0c241d" stroke="#4ade80" stroke-width="1.4" />
+      <text x="450" y="320" text-anchor="middle" class="sans" style="font-size:16px;fill:#86efac;font-weight:700">the code is running</text>
+    </g>
+  </g>
+  <g class="a-done">
+    <rect x="357" y="298" width="186" height="32" rx="8" fill="#1a1d2b" stroke="#94a3b8" stroke-width="1.4" />
+    <text x="450" y="320" text-anchor="middle" class="sans" style="font-size:16px;fill:#e2e8f0;font-weight:700">the call is over</text>
+  </g>
+
+  <!-- Сборщик мусора поднимается на место вызова -->
+  <g class="a-gc">
+    <g class="hop">
+      <g transform="translate(450, 452) scale(1.25)">
+        <ellipse cx="0" cy="54" rx="56" ry="11" fill="#0f253d" stroke="#22d3ee" stroke-width="1.4" opacity="0.8" />
+        <circle cx="0" cy="-36" r="24" fill="url(#charGrad)" stroke="#fef08a" stroke-width="2.4" filter="url(#glowYellow)" />
+        <path d="M -23 -42 Q 0 -60 23 -42 L 21 -31 Q 0 -46 -21 -31 Z" fill="url(#bandanaGrad)" stroke="#fda4af" stroke-width="1.4" />
+        <path d="M -22 -39 L -40 -47 L -35 -34 Z" fill="#e11d48" />
+        <path d="M -22 -36 L -42 -29 L -33 -21 Z" fill="#be123c" />
+        <rect x="-15" y="-12" width="30" height="42" rx="11" fill="url(#charGrad)" stroke="#fef08a" stroke-width="2.2" />
+        <path d="M -15 -2 L -38 -24" stroke="#facc15" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M 15 -2 L 38 -24" stroke="#facc15" stroke-width="7.5" stroke-linecap="round" />
+        <path d="M -7 30 L -16 52" stroke="#eab308" stroke-width="8" stroke-linecap="round" />
+        <path d="M 7 30 L 16 52" stroke="#eab308" stroke-width="8" stroke-linecap="round" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Выноска сборщика: справа от него, хвостик влево -->
+  <g class="a-bubble">
+    <path d="M 542 340 H 735 a 8 8 0 0 1 8 8 V 428 a 8 8 0 0 1 -8 8 H 542 a 8 8 0 0 1 -8 -8 V 400 L 516 388 L 534 376 V 348 a 8 8 0 0 1 8 -8 Z" fill="#0e1a30" stroke="#fde047" stroke-width="1.6" stroke-linejoin="round" />
+    <text x="550" y="368" class="sans" style="font-size:16px;fill:#fef08a;font-weight:700">garbage collector:</text>
+    <text x="550" y="396" class="sans" style="font-size:17px;fill:#e2e8f0">it is referenced —</text>
+    <text x="550" y="420" class="sans" style="font-size:17px;fill:#e2e8f0">no removing</text>
+  </g>
+</svg>
