@@ -594,6 +594,11 @@
     "eng": "This effect — keeping access to the Lexical Environment of the parent function after its call is over — is called a **^^closure^^**.",
     "ua": "Цей ефект — збереження доступу до Lexical Environment батьківської функції після завершення її виклику — і називається **^^замиканням^^**."
   },
+  "closure_pic": {
+    "ru": "![](illustrations/closure-ru.svg)",
+    "eng": "![](illustrations/closure-eng.svg)",
+    "ua": "![](illustrations/closure-ua.svg)"
+  },
   "closure_7": {
     "ru": "^^По спецификации ECMAScript, функция сохраняет ссылку на Lexical Environment целиком, однако на практике современные движки (V8, SpiderMonkey) применяют оптимизацию и оставляют в памяти только те переменные, которые реально используются вложенными функциями.^^",
     "eng": "^^According to the ECMAScript specification, a function retains a reference to the entire Lexical Environment; however, in practice, modern engines (V8, SpiderMonkey) apply optimisations and retain in memory only those variables that are actually used by nested functions.^^",
@@ -820,9 +825,9 @@
     "ua": "функція: об’єкт, який можна викликати. typeof для нього повертає **~'function'~**"
   },
   "gl_1_s": {
-    "ru": "[Вызываемый объект](page/function-object#Invocable_object)",
-    "eng": "[Invocable object](page/function-object#Invocable_object)",
-    "ua": "[Об’єкт, що викликається](page/function-object#Invocable_object)"
+    "ru": "[![ico-20 link]](page/function-object#Invocable_object)",
+    "eng": "[![ico-20 link]](page/function-object#Invocable_object)",
+    "ua": "[![ico-20 link]](page/function-object#Invocable_object)"
   },
   "gl_2_k": {
     "ru": "Объект первого класса",
@@ -835,9 +840,9 @@
     "ua": "значення, яке можна присвоїти змінній, зберегти в структурі даних, передати аргументом у функцію і повернути з функції. Функції в JavaScript — об’єкти першого класу"
   },
   "gl_2_s": {
-    "ru": "[Объект первого класса](page/function-object#First-class_object)",
-    "eng": "[First-class object](page/function-object#First-class_object)",
-    "ua": "[Об’єкт першого класу](page/function-object#First-class_object)"
+    "ru": "[![ico-20 link]](page/function-object#First-class_object)",
+    "eng": "[![ico-20 link]](page/function-object#First-class_object)",
+    "ua": "[![ico-20 link]](page/function-object#First-class_object)"
   },
   "gl_3_k": {
     "ru": "arguments",
@@ -850,9 +855,9 @@
     "ua": "об’єкт, який рушій створює під час кожного виклику функції: усі передані аргументи за індексами, їхня кількість — у **~length~**. Не масив"
   },
   "gl_3_s": {
-    "ru": "[Объект arguments](page/function-object#The_arguments_object)",
-    "eng": "[The arguments object](page/function-object#The_arguments_object)",
-    "ua": "[Об’єкт arguments](page/function-object#The_arguments_object)"
+    "ru": "[![ico-20 link]](page/function-object#The_arguments_object)",
+    "eng": "[![ico-20 link]](page/function-object#The_arguments_object)",
+    "ua": "[![ico-20 link]](page/function-object#The_arguments_object)"
   },
   "gl_4_k": {
     "ru": "Контекст вызова",
@@ -865,9 +870,9 @@
     "ua": "об’єкт, на якому викликано функцію; усередині функції він доступний через this. Визначається під час кожного виклику: об’єкт перед крапкою, а якщо його немає — window"
   },
   "gl_4_s": {
-    "ru": "[Контекст вызова и this](page/function-object#The_call_context_and_this)",
-    "eng": "[The call context and this](page/function-object#The_call_context_and_this)",
-    "ua": "[Контекст виклику і this](page/function-object#The_call_context_and_this)"
+    "ru": "[![ico-20 link]](page/function-object#The_call_context_and_this)",
+    "eng": "[![ico-20 link]](page/function-object#The_call_context_and_this)",
+    "ua": "[![ico-20 link]](page/function-object#The_call_context_and_this)"
   },
   "gl_5_k": {
     "ru": "Область видимости (scope)",
@@ -880,9 +885,9 @@
     "ua": "усі імена, до яких може звернутися код функції: імена з Environment Record кожного Lexical Environment її ланцюжка областей видимості"
   },
   "gl_5_s": {
-    "ru": "[Область видимости](page/function-object#Scope)",
-    "eng": "[Scope](page/function-object#Scope)",
-    "ua": "[Область видимості](page/function-object#Scope)"
+    "ru": "[![ico-20 link]](page/function-object#Scope)",
+    "eng": "[![ico-20 link]](page/function-object#Scope)",
+    "ua": "[![ico-20 link]](page/function-object#Scope)"
   },
   "gl_6_k": {
     "ru": "Цепочка областей видимости (scope chain)",
@@ -895,9 +900,9 @@
     "ua": "послідовність Lexical Environment, пов’язаних посиланнями [[OuterEnv]]: від Lexical Environment поточного виклику через Lexical Environment викликів зовнішніх функцій до глобального. Нею рушій шукає ім’я; не знайшов — ReferenceError"
   },
   "gl_6_s": {
-    "ru": "[Цепочка областей видимости](page/function-object#Scope_chain)",
-    "eng": "[Scope chain](page/function-object#Scope_chain)",
-    "ua": "[Ланцюжок областей видимості](page/function-object#Scope_chain)"
+    "ru": "[![ico-20 link]](page/function-object#Scope_chain)",
+    "eng": "[![ico-20 link]](page/function-object#Scope_chain)",
+    "ua": "[![ico-20 link]](page/function-object#Scope_chain)"
   },
   "gl_7_k": {
     "ru": "Лексическая область видимости (lexical scope)",
@@ -905,14 +910,14 @@
     "ua": "Лексична область видимості (lexical scope)"
   },
   "gl_7_v": {
-    "ru": "правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment",
+    "ru": "правило: цепочку областей видимости функции определяет место, где функция объявлена в коде, а не место, откуда её вызвали. Это правило, а не структура в памяти: не путать с Lexical Environment (лексическим окружением)",
     "eng": "the rule: a function’s scope chain is set by where the function is declared in the code, not by where it is called from. It is a rule, not a structure in memory: not to be confused with the Lexical Environment",
-    "ua": "правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment"
+    "ua": "правило: ланцюжок областей видимості функції визначає місце, де функцію оголошено в коді, а не місце, звідки її викликали. Це правило, а не структура в пам’яті: не плутати з Lexical Environment (лексичним оточенням)"
   },
   "gl_7_s": {
-    "ru": "[Инкапсуляция](page/function-object#Encapsulation)",
-    "eng": "[Encapsulation](page/function-object#Encapsulation)",
-    "ua": "[Інкапсуляція](page/function-object#Encapsulation)"
+    "ru": "[![ico-20 link]](page/function-object#Encapsulation)",
+    "eng": "[![ico-20 link]](page/function-object#Encapsulation)",
+    "ua": "[![ico-20 link]](page/function-object#Encapsulation)"
   },
   "gl_8_k": {
     "ru": "Инкапсуляция",
@@ -925,9 +930,9 @@
     "ua": "приховування даних: до змінних, оголошених усередині функції, немає доступу ззовні; доступ до них є лише в коду цієї функції та функцій, оголошених усередині неї"
   },
   "gl_8_s": {
-    "ru": "[Инкапсуляция](page/function-object#Encapsulation)",
-    "eng": "[Encapsulation](page/function-object#Encapsulation)",
-    "ua": "[Інкапсуляція](page/function-object#Encapsulation)"
+    "ru": "[![ico-20 link]](page/function-object#Encapsulation)",
+    "eng": "[![ico-20 link]](page/function-object#Encapsulation)",
+    "ua": "[![ico-20 link]](page/function-object#Encapsulation)"
   },
   "gl_9_k": {
     "ru": "Lexical Environment (лексическое окружение)",
@@ -935,14 +940,14 @@
     "ua": "Lexical Environment (лексичне оточення)"
   },
   "gl_9_v": {
-    "ru": "структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]",
-    "eng": "the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference",
-    "ua": "структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]"
+    "ru": "структура, которую движок создаёт при каждом вызове функции до выполнения её тела (и одну — для глобального кода). Состоит из Environment Record и ссылки [[OuterEnv]]. Не путать с лексической областью видимости: это правило, а не структура",
+    "eng": "the structure the engine creates on every call of a function before running its body (and a single one for the global code). It consists of the Environment Record and the [[OuterEnv]] reference. Not to be confused with the lexical scope: that is a rule, not a structure",
+    "ua": "структура, яку рушій створює під час кожного виклику функції до виконання її тіла (і одну — для глобального коду). Складається з Environment Record і посилання [[OuterEnv]]. Не плутати з лексичною областю видимості: це правило, а не структура"
   },
   "gl_9_s": {
-    "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
-    "eng": "[Lexical Environment](page/function-object#Lexical_Environment)",
-    "ua": "[Лексичне оточення](page/function-object#Lexical_Environment)"
+    "ru": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "eng": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "ua": "[![ico-20 link]](page/function-object#Lexical_Environment)"
   },
   "gl_10_k": {
     "ru": "Environment Record",
@@ -955,9 +960,9 @@
     "ua": "частина Lexical Environment: імена, оголошені у функції, та їхні значення — параметри з аргументами, arguments, змінні var, функції, оголошені через _function declaration_, і this"
   },
   "gl_10_s": {
-    "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
-    "eng": "[Lexical Environment](page/function-object#Lexical_Environment)",
-    "ua": "[Лексичне оточення](page/function-object#Lexical_Environment)"
+    "ru": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "eng": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "ua": "[![ico-20 link]](page/function-object#Lexical_Environment)"
   },
   "gl_11_k": {
     "ru": "[[OuterEnv]]",
@@ -970,9 +975,9 @@
     "ua": "частина Lexical Environment: посилання на Lexical Environment, усередині якого оголошено функцію. У глобального Lexical Environment дорівнює null"
   },
   "gl_11_s": {
-    "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
-    "eng": "[Lexical Environment](page/function-object#Lexical_Environment)",
-    "ua": "[Лексичне оточення](page/function-object#Lexical_Environment)"
+    "ru": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "eng": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "ua": "[![ico-20 link]](page/function-object#Lexical_Environment)"
   },
   "gl_12_k": {
     "ru": "[[Environment]]",
@@ -985,9 +990,9 @@
     "ua": "прихована властивість об’єкта функції: посилання на Lexical Environment, у якому рушій створив цю функцію. Під час кожного виклику рушій записує його в [[OuterEnv]] нового Lexical Environment"
   },
   "gl_12_s": {
-    "ru": "[Лексическое окружение](page/function-object#Lexical_Environment)",
-    "eng": "[Lexical Environment](page/function-object#Lexical_Environment)",
-    "ua": "[Лексичне оточення](page/function-object#Lexical_Environment)"
+    "ru": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "eng": "[![ico-20 link]](page/function-object#Lexical_Environment)",
+    "ua": "[![ico-20 link]](page/function-object#Lexical_Environment)"
   },
   "gl_13_k": {
     "ru": "Замыкание (closure)",
@@ -1000,9 +1005,9 @@
     "ua": "ефект: функція, оголошена всередині іншої функції, зберігає в [[Environment]] посилання на Lexical Environment виклику зовнішньої функції. Тому цей Lexical Environment і весь ланцюжок над ним лишаються в пам’яті, поки доступна внутрішня функція, — і після завершення виклику зовнішньої"
   },
   "gl_13_s": {
-    "ru": "[Эффект замыкания](page/function-object#The_effect_of_closure)",
-    "eng": "[The effect of closure](page/function-object#The_effect_of_closure)",
-    "ua": "[Ефект замикання](page/function-object#The_effect_of_closure)"
+    "ru": "[![ico-20 link]](page/function-object#The_effect_of_closure)",
+    "eng": "[![ico-20 link]](page/function-object#The_effect_of_closure)",
+    "ua": "[![ico-20 link]](page/function-object#The_effect_of_closure)"
   },
   "gl_14_k": {
     "ru": "Контекст исполнения",
@@ -1015,9 +1020,9 @@
     "ua": "службова структура, яку рушій створює на кожен виклик функції (і одну — для глобального коду) до виконання першого рядка. Містить Lexical Environment цього виклику і місце в коді, де зараз іде виконання"
   },
   "gl_14_s": {
-    "ru": "[Контекст исполнения](page/function-object#The_execution_context)",
-    "eng": "[The execution context](page/function-object#The_execution_context)",
-    "ua": "[Контекст виконання](page/function-object#The_execution_context)"
+    "ru": "[![ico-20 link]](page/function-object#The_execution_context)",
+    "eng": "[![ico-20 link]](page/function-object#The_execution_context)",
+    "ua": "[![ico-20 link]](page/function-object#The_execution_context)"
   },
   "gl_15_k": {
     "ru": "hoisting",
@@ -1030,9 +1035,9 @@
     "ua": "наслідок того, що рушій заповнює Environment Record до виконання тіла функції: змінні var уже є, зі значенням undefined, а функції, оголошені через _function declaration_, уже готові"
   },
   "gl_15_s": {
-    "ru": "[hoisting](page/function-object#hoisting)",
-    "eng": "[hoisting](page/function-object#hoisting)",
-    "ua": "[hoisting](page/function-object#hoisting)"
+    "ru": "[![ico-20 link]](page/function-object#hoisting)",
+    "eng": "[![ico-20 link]](page/function-object#hoisting)",
+    "ua": "[![ico-20 link]](page/function-object#hoisting)"
   },
   "gl_16_k": {
     "ru": "Стек вызовов",
@@ -1045,9 +1050,9 @@
     "ua": "стек контекстів виконання. Згори — контекст функції, яка виконується зараз, унизу — глобальний. Виклик кладе новий контекст нагору, завершення виклику його знімає"
   },
   "gl_16_s": {
-    "ru": "[Стек вызовов](page/function-object#The_call_stack)",
-    "eng": "[The call stack](page/function-object#The_call_stack)",
-    "ua": "[Стек викликів](page/function-object#The_call_stack)"
+    "ru": "[![ico-20 link]](page/function-object#The_call_stack)",
+    "eng": "[![ico-20 link]](page/function-object#The_call_stack)",
+    "ua": "[![ico-20 link]](page/function-object#The_call_stack)"
   },
   "test01Question": {
     "ru": "Что выведет консоль?",

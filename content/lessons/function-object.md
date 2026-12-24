@@ -803,6 +803,8 @@ ___
 {{closure_5}}
 {{closure_6}}
 
+{{closure_pic}}
+
 ^^^[Closure]
 {{closure_7}}
 ^^^
