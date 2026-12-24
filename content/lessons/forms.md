@@ -47,7 +47,7 @@
 
 {{p11}}
 
-____________________
+___
 
 ## ![ico-25 icon] Event Handlers
 
@@ -65,7 +65,7 @@ demo.style.color = 'blue'
 document.body.appendChild(demo)
 ~~~
 
-____________________________
+___
 
 ### ![ico-20 icon] Secondary functions
 
@@ -89,7 +89,7 @@ function inputClickHandler (event) {
 }
 ~~~
 
-__________________________________
+___
 
 ### ![ico-20 icon] text
 
@@ -117,7 +117,7 @@ document.body.appendChild(clr)
 clr.onchange = inputValueChangedHandler
 ~~~
 
-_____________________________
+___
 
 ## ![ico-25 icon] {{p15}}
 
@@ -150,11 +150,11 @@ for (var i = 0; i < 3; i++) {
 }
 ~~~
 
-________________________
+___
 
 {{p23}}
 
-__________________________________
+___
 
 ### ![ico-20 icon] checkbox
 
@@ -172,11 +172,11 @@ for (var i = 0; i < 3; i++) {
 }
 ~~~
 
-_____________________________
+___
 
 {{p24}}
 
-_____________________________
+___
 
 ## ![ico-25 icon] select
 
@@ -224,6 +224,6 @@ groupMembers.onchange = function (ev) {
 }
 ~~~
 
-___________________________
+___
 
 ※※※tests ⟦f18⟧※※※

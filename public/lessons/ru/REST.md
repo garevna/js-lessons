@@ -2,7 +2,7 @@
 
 **Representational State Transfer**
 
-__________________________________
+___
 
 Обычно URL указывает на _ресурс_
 
@@ -14,7 +14,7 @@ __________________________________
 ![ico-25 cap] **GET в формате JSON-строки**: ^^http://ptsv2.com/t/garevna/d/940001/json^^
 ![ico-25 cap] **GET в текстовом формате**: ^^http://ptsv2.com/t/garevna/d/940001/text^^
 
-________________________________________
+___
 
 ## ![ico-25 icon] Автор концепции⟪avtor_kontseptsyy⟫
 
@@ -25,7 +25,7 @@ ________________________________________
 
 @@@@
 
-______________________________
+___
 
 ## ![ico-25 icon] HATEOAS⟪HATEOAS⟫
 
@@ -47,11 +47,11 @@ ______________________________
 
 Сервер может изменить структуру баз данных, технологию доступа к данным - клиент от этого не пострадает, для него будут работать все те же ~endpoint~-ы
 
-___________________________________
+___
 
 ^^**~Hypermedia~** — это способ структурирования информации и доступа к её элементам с помощью _~гиперсвязей~_^^
 
-_____________________________________
+___
 
 ## ![ico-25 icon] Понятие endpoint⟪ponyatye_endpoint⟫
 
@@ -118,7 +118,7 @@ showImage()
 
 {{{REST-endpoints.js}}}
 
-___________________________________
+___
 
 Еще один пример REST API
 
@@ -136,7 +136,7 @@ http://api.weatherstack.com/current?access_key=xxxxxxxx&query=Kharkiv
 Ответ вы будете получать в формате JSON<br>Даже с иконками
 ![](illustrations/REST-01.webp)
 @@@@
-___________________________________
+___
 
 ## ![ico-25 icon] endpoints для самостоятельной работы с REST API⟪endpoints_dlya_samostoyatelʹnoi_raboti_s_REST_API⟫
 
@@ -162,7 +162,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users/all')
   ► [[Prototype]]: Object
 ~~~
 
-_______________________
+___
 
 Получить юзера по ~id === begemot~:
 
@@ -184,7 +184,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/begemot'
   ► [[Prototype]]: Object
 ~~~
 
-_______________________________
+___
 
 **Поиск данных по значению одного из ключей**
 
@@ -228,7 +228,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users?age=^18
   ► [[Prototype]]: Array(0)
 ~~~
 
-___________________________________
+___
 
 ### ![ico-20 icon] POST | PUT | PATCH | DELETE⟪POST___PUT___PATCH___DELETE⟫
 
@@ -264,7 +264,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {error: 475, message: "987145 allready exist"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**PUT**◘◘
 
@@ -290,7 +290,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {name: "Helen", age: 20, speciality: "florist"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**PATCH**◘◘
 
@@ -314,7 +314,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {name: "Helen", age: 20, speciality: "florist", hobby: "flowers"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**DELETE**◘◘
 

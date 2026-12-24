@@ -47,7 +47,7 @@
 
 Свойство  **~checked~**  принимает логическое значение  **~_true_~**  или  **~_false_~**
 
-____________________
+___
 
 ## ![ico-25 icon] Event Handlers⟪Event_Handlers⟫
 
@@ -65,7 +65,7 @@ demo.style.color = 'blue'
 document.body.appendChild(demo)
 ~~~
 
-____________________________
+___
 
 ### ![ico-20 icon] Secondary functions⟪Secondary_functions⟫
 
@@ -89,7 +89,7 @@ function inputClickHandler (event) {
 }
 ~~~
 
-__________________________________
+___
 
 ### ![ico-20 icon] text⟪text⟫
 
@@ -117,7 +117,7 @@ document.body.appendChild(clr)
 clr.onchange = inputValueChangedHandler
 ~~~
 
-_____________________________
+___
 
 ## ![ico-25 icon] Переключатели⟪pereklyuchately⟫
 
@@ -150,11 +150,11 @@ for (var i = 0; i < 3; i++) {
 }
 ~~~
 
-________________________
+___
 
 [:::Пример 5:::](https://jsfiddle.net/npso86uy/2/)
 
-__________________________________
+___
 
 ### ![ico-20 icon] checkbox⟪checkbox⟫
 
@@ -172,11 +172,11 @@ for (var i = 0; i < 3; i++) {
 }
 ~~~
 
-_____________________________
+___
 
 [:::Пример 7:::](https://jsfiddle.net/npso86uy/3/)
 
-_____________________________
+___
 
 ## ![ico-25 icon] select⟪select⟫
 
@@ -224,6 +224,6 @@ groupMembers.onchange = function (ev) {
 }
 ~~~
 
-___________________________
+___
 
 ※※※tests https://garevna.github.io/js-quiz/#forms※※※

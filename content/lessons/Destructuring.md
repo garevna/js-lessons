@@ -18,7 +18,7 @@
 
 {{p10}}
 
-_______________________________________________________________
+___
 
 ## ![ico-25 icon] {{common.arrays}}
 
@@ -46,7 +46,7 @@ console.info(sin30)  // 0.8660254037844386
 console.info(cos30)  // 0.5
 ~~~
 
-___________________________________________________________
+___
 
 ### ![ico-20 icon] {{p12}}
 
@@ -66,7 +66,7 @@ console.info(y)  // 9
 console.info(z)  // 5
 ~~~
 
-___________________________________________________________
+___
 
 ### ![ico-20 icon] {{p15}}
 
@@ -96,7 +96,7 @@ const calcAngleData = (funcs => deg => funcs.map(func => Math[func](deg)))(['sin
 console.log(calcAngleData(Math.PI/3))
 ~~~
 
-___________________________
+___
 
 ### ![ico-20 icon] {{p18}}
 
@@ -142,7 +142,7 @@ const array = ['undefined', 'number', 'boolean', 'string', 'function', 'symbol',
 ["boolean", "function", "number", "object", "string", "symbol", "undefined"]
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Date()
 
@@ -168,7 +168,7 @@ user.birthday = '27.05.2001'
 const userBirthday = new Date(...user.birthday.split('.').reverse())
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] {{common.objects}}
 
@@ -232,7 +232,7 @@ console.log(employed)   // true
 
 {{p35}}
 
-____________________________________________________________________
+___
 
 ◘◘![ico-20 cap] 7◘◘
 
@@ -314,7 +314,7 @@ const { family: { mother: { hobby: [, motherLastHobby] } } } = user
 console.log(motherLastHobby)  // walks
 ~~~
 
-____________________________________________________________________
+___
 
 ## ![ico-25 icon] {{p37}}
 
@@ -359,7 +359,7 @@ console.log(rest30)
 (3) [0.5000000000000001, 1.7320508075688767, 0.808448792630022]
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-20 icon] {{p44}}
 
@@ -391,7 +391,7 @@ console.log (userWithoutPass)
   ► [[Prototype]]: Object
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-20 icon] {{p45}}
 
@@ -420,7 +420,7 @@ const second = [10, 20, 30]
 const clone = new Array(...first, ...second)
 ~~~
 
-___________________________
+___
 
 ## ![ico-20 icon] Immutability
 
@@ -453,7 +453,7 @@ console.log(numbers)
 console.log(result)
 ~~~
 
-____________________________________________________________
+___
 
 {{p60}}
 
@@ -481,7 +481,7 @@ console.log(third)   // <p class="paragraph">3</p>
 console.log(forth)   // <p class="paragraph">4</p>
 ~~~
 
-____________________________________________________________________
+___
 
 {{p62}}
 
@@ -524,7 +524,7 @@ const [demo, btnReg, btnSignIn, nameElem, passElem, title] = ['demo', 'registrat
   .map(id => document.getElementById(id))
 ~~~
 
-_______________________________________________________________________
+___
 
 {{p65}}
 
@@ -552,7 +552,7 @@ lettersCounter('htkolkhlfottko')
   ► [[Prototype]]: Object
 ~~~
 
-___________________________________________________________________
+___
 
 ### ![ico-30 icon] Other samples
 
@@ -577,7 +577,7 @@ const user = {
 func(...user)   // 26
 ~~~
 
-______________________________________________________________
+___
 
 ◘◘![ico-20 cap] 18◘◘
 
@@ -611,7 +611,7 @@ test()  // 12
 test({ a: 5, b: 7, c: 8 })  // 20
 ~~~
 
-_________________________
+___
 
 ### ![ico-30 hw] {{common.exercise}}
 
@@ -629,8 +629,8 @@ function second () {
 second() || console.log(...[first(), second()])
 ~~~
 
-_______________________________________________________________________________
+___
 
 [![ico-25 hw] Quiz](quiz/destructuring)
 
-_______________________________________________________________________________
+___

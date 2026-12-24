@@ -46,14 +46,14 @@ for (var x of arr) {
 
 {{p16}}
 
-_________________________
+___
 
 ### ![ico-25 icon] {{p17}}
 
 [%%%SHA1%%%](https://passwordsgenerator.net/sha1-hash-generator/) 
 [%%%SHA2%%%](https://passwordsgenerator.net/sha256-hash-generator/)
 
-___________________
+___
 
 ### ![ico-30 git] js-sha1
 
@@ -61,7 +61,7 @@ ___________________
 
 ••![ico-30 bash] $ npm install js-sha1••
 
-_________________
+___
 
 ## ![ico-25 icon] SHA256
 
@@ -87,7 +87,7 @@ var hash = Sha256.hash(text)
 
 ^^^
 
-_______________________
+___
 
 ## ![ico-25 icon] SHA384
 
@@ -107,7 +107,7 @@ script.integrity = 'sha384-yXrIdlO1CBJknfDtCtDe2tmWWNl5xK30aTz62nLkEpEIBRD3OGi7+
 document.head.appendChild(script)
 ~~~
 
-______________________________
+___
 
 ## ![ico-25 icon] integrity
 
@@ -125,7 +125,7 @@ ______________________________
 {{p33}}
 {{p34}}
 
-___________________________________
+___
 
 ## ![ico-25 hw] {{p35}}
 

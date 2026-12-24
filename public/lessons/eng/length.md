@@ -40,7 +40,7 @@ However, whilst an application is running, arrays may, firstly, be very large (c
 
 ••Let’s return to our example with the class. Suppose a group of schoolchildren have been taken on a trip to a museum. At the museum entrance, a strict lady checks the length of the list of pupils who are to be admitted and counts those who have actually turned up at the museum. If the number of those present is greater than the number on the list, it is unlikely that the ticket inspector will let in those who are not on the list.••
 
-____________________________
+___
 
 ![ico-30 hw] **Exercises**
 

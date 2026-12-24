@@ -16,7 +16,7 @@ When a user opens a page in a browser, they see pixels.<br>These pixels are rend
 
 @@@@
 
-_____________________________
+___
 
 ## ![ico-25 icon] The **window** object⟪The_**window**_object⟫
 
@@ -75,7 +75,7 @@ window['commodities']  //  ► &lt;section id="commodities">...&lt;/section>
 window['phone']        //  ► &lt;figure id="phone">&lt;/figure>
 ~~~
 
-________________________________________________
+___
 
 **_viewport_** – the part of the browser window where the web page is displayed
 ^^(excluding the browser’s own toolbars and controls)^^
@@ -130,7 +130,7 @@ for (var prop of props) console.log(window[prop])
 
 Each of these objects has its own properties and methods
 
-_____________________________________
+___
 
 ### ![ico-20 icon] navigator⟪navigator⟫
 
@@ -192,7 +192,7 @@ if (!navigator.geolocation) {
 
 {{{BOM-geolocation.js}}}
 
-_____________________________________
+___
 
 ### ![ico-20 icon] console⟪console⟫
 
@@ -222,12 +222,12 @@ What happened?
 
 ^^^
 
-______________________________________
+___
 
 ### ![ico-20 icon] screen⟪screen⟫
 
 ![](illustrations/screen-properties.png)
-______________________________________
+___
 
 ### ![ico-20 icon] location⟪location⟫
 
@@ -295,7 +295,7 @@ location.href = 'https://translate.google.com'
 What happened?
 
 ^^^
-______________________________________
+___
 
 ### ![ico-20 icon] history⟪history⟫
 
@@ -341,7 +341,7 @@ window.history.go(-2)
 
 Note that the **~history.&#95;&#95;proto&#95;&#95;~** property is a link to **~History()~**, and the **~history.&#95;&#95;proto&#95;&#95;.&#95;&#95;proto&#95;&#95;~** property is a link to **~Object~**
 
-___________________________________________
+___
 
 ### ![ico-20 icon] document⟪document⟫
 
@@ -401,6 +401,6 @@ What happened?
 
 ^^^
 
-_________________________________________________________
+___
 
 ※※※exercises test/bom※※※

@@ -24,7 +24,7 @@ console.log('valueOf' in sample)  // true
 
 {{p8}}
 
-___________________________________
+___
 
 ## ![ico-25 icon] {{common.arrays}}
 
@@ -38,7 +38,7 @@ var arr = [1, 2, 3]
 5 in [1, 2, 3] // false
 ~~~
 
-_________________________________
+___
 
 ## ![ico-25 icon] {{p9}}
 
@@ -81,7 +81,7 @@ var bool = true
 'valueOf' in bool   // TypeError
 ~~~
 
-__________________________________
+___
 
 ## ![ico-25 icon] null | undefined
 

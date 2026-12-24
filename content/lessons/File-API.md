@@ -51,6 +51,6 @@ console.log(input.files[0])
 
 {{p20}}
 
-___________________________________
+___
 
 [![ico-30 hw] Quiz](quiz/file-API)

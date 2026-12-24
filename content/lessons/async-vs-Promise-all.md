@@ -61,7 +61,7 @@ time: 1001.474365234375ms
 
 ~~~
 
-_________________________________
+___
 
 ![ico-25 cap] **{{common.example}} 2**
 
@@ -108,5 +108,5 @@ getAllData('figures', 'colors', 'diameters')
 
 {{p17}}
 
-_______________________
+___
 ※※※tests quiz/async※※※

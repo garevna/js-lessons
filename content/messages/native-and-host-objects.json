@@ -1,677 +1,832 @@
 {
-  "p1": {
+  "title": {
     "ru": "Объекты JS",
     "eng": "JS objects",
     "ua": "Об’єкти JS"
   },
-  "p2": {
+  "nh_title": {
     "ru": "Нативные и хост-объекты JS",
     "eng": "Native and host JS objects",
     "ua": "Нативні та хост-об’єкти JS"
   },
-  "p3": {
-    "ru": "Нативные объекты определяются спецификацией языка",
-    "eng": "Native objects are defined by the language specification",
-    "ua": "Нативні об’єкти визначаються специфікацією мови"
+  "nh_1": {
+    "ru": "Вспомним театр из урока [Стек и куча](page/stack-and-heap): функции — актёры, стек вызовов — сцена. Труппа гастролирует: играет то в одном театре, то в другом. Свой реквизит она возит с собой в чемодане, а здание, свет и занавес в каждом театре свои.",
+    "eng": "Remember the theatre from the lesson [The stack and the heap](page/stack-and-heap): functions are actors, the call stack is the stage. The company is on tour: it plays in one theatre, then in another. It carries its own props in a suitcase, but the building, the lights and the curtain are different in every theatre.",
+    "ua": "Згадаймо театр з уроку [Стек і купа](page/stack-and-heap): функції — актори, стек викликів — сцена. Трупа гастролює: грає то в одному театрі, то в іншому. Свій реквізит вона возить із собою у валізі, а будівля, світло й завіса в кожному театрі свої."
   },
-  "p4": {
-    "ru": "Нативные объекты представлены **встроенными объектами**",
-    "eng": "Native objects are represented by **built-in objects**",
-    "ua": "Нативні об’єкти представлені **вбудованими об’єктами**"
+  "nh_2": {
+    "ru": "**Нативные** объекты — реквизит из чемодана. Они описаны в спецификации языка, и движок приносит их готовыми в любую среду: в браузер, в Node.js. Такие готовые объекты называют **встроенными**. Нативными будут и объекты, которые создаёт наш код.",
+    "eng": "**Native** objects are the props from the suitcase. They are described in the language specification, and the engine brings them ready-made to any environment: to the browser, to Node.js. Such ready-made objects are called **built-in**. The objects our code creates are native too.",
+    "ua": "**Нативні** об’єкти — реквізит із валізи. Їх описано в специфікації мови, і рушій приносить їх готовими в будь-яке середовище: у браузер, у Node.js. Такі готові об’єкти називають **вбудованими**. Нативними будуть і об’єкти, які створює наш код."
   },
-  "p5": {
+  "nh_native_list": {
     "ru": "Встроенные объекты",
     "eng": "Built-in objects",
     "ua": "Вбудовані об’єкти"
   },
-  "p6": {
+  "nh_ctors": {
     "ru": "**Конструкторы**",
     "eng": "**Constructors**",
     "ua": "**Конструктори**"
   },
-  "p7": {
-    "ru": "и объектами, которые создаются в процессе работы кода",
-    "eng": "and objects created whilst the code is running",
-    "ua": "та об’єктами, що створюються під час виконання коду"
+  "nh_3": {
+    "ru": "**Хост-объекты** — здание театра. Их даёт среда, в которой работает код: host по-английски — «хозяин», тот, кто принимает труппу. В браузере это объекты BOM и DOM:",
+    "eng": "**Host objects** are the theatre building. They are provided by the environment the code runs in: the host is the one who receives the company. In the browser these are the BOM and DOM objects:",
+    "ua": "**Хост-об’єкти** — будівля театру. Їх дає середовище, у якому працює код: host англійською — «господар», той, хто приймає трупу. У браузері це об’єкти BOM і DOM:"
   },
-  "p8": {
-    "ru": "**host-объекты** - это объекты среды, в которой функционирует код",
-    "eng": "**Host objects** are objects of the environment in which the code operates",
-    "ua": "**Хост-об’єкти** — це об’єкти середовища, в якому функціонує код"
-  },
-  "p9": {
-    "ru": "К   host-объектам относятся объекты **BOM** и **DOM**",
-    "eng": "Host objects include **BOM** and **DOM** objects",
-    "ua": "До   хост-об’єктів належать об’єкти **BOM** та **DOM**"
-  },
-  "p10": {
-    "ru": "host-объекты",
+  "nh_host_list": {
+    "ru": "Хост-объекты",
     "eng": "Host objects",
     "ua": "Хост-об’єкти"
   },
-  "p11": {
-    "ru": "**Конструкторы**",
-    "eng": "**Constructors**",
-    "ua": "**Конструктори**"
+  "nh_pic": {
+    "ru": "![](illustrations/native-host-ru.svg)",
+    "eng": "![](illustrations/native-host-eng.svg)",
+    "ua": "![](illustrations/native-host-ua.svg)"
   },
-  "p12": {
-    "ru": "![ico-20 warn] ^^Поскольку конструкторы - это функции, для получения дерева их свойств нужно использовать метод ⟦f0⟧ ( а не ⟦f1⟧ )^^",
-    "eng": "![ico-20 warn] ^^As constructors are functions, you must use the ⟦f0⟧ method (rather than ⟦f1⟧) to retrieve their property tree^^",
-    "ua": "![ico-20 warn] ^^Оскільки конструктори — це функції, для отримання дерева їхніх властивостей потрібно використовувати метод ⟦f0⟧ (а не ⟦f1⟧)^^"
+  "nh_4": {
+    "ru": "Обе строки дали **~'object'~**. Но запустите их в Node.js — вторая даст **~'undefined'~**: в этом театре **~window~** нет. А **~Math~** есть везде: он приехал в чемодане.",
+    "eng": "Both lines gave **~'object'~**. But run them in Node.js and the second one gives **~'undefined'~**: there is no **~window~** in that theatre. **~Math~**, though, is everywhere: it came in the suitcase.",
+    "ua": "Обидва рядки дали **~'object'~**. Але запустіть їх у Node.js — другий дасть **~'undefined'~**: у цьому театрі **~window~** немає. А **~Math~** є всюди: він приїхав у валізі."
   },
-  "p13": {
-    "ru": "Создать нативный объект JS можно двумя способами:",
-    "eng": "There are two ways to create a native JS object:",
-    "ua": "Створити нативний об’єкт JS можна двома способами:"
+  "nh_dir": {
+    "ru": "![ico-20 warn] Конструкторы — это функции, поэтому **~console.log~** покажет лишь **~ƒ Promise() { [native code] }~**. Чтобы развернуть дерево их свойств, используйте **~console.dir~**:",
+    "eng": "![ico-20 warn] Constructors are functions, so **~console.log~** shows only **~ƒ Promise() { [native code] }~**. To unfold the tree of their properties, use **~console.dir~**:",
+    "ua": "![ico-20 warn] Конструктори — це функції, тому **~console.log~** покаже лише **~ƒ Promise() { [native code] }~**. Щоб розгорнути дерево їхніх властивостей, використовуйте **~console.dir~**:"
   },
-  "p14": {
-    "ru": "![ico-20 green-ok] С помощью литерала объекта",
-    "eng": "![ico-20 green-ok] Using an object literal",
-    "ua": "![ico-20 green-ok] За допомогою літералу об’єкта"
+  "nh_ways": {
+    "ru": "Создать объект можно двумя способами:",
+    "eng": "An object can be created in two ways:",
+    "ua": "Створити об’єкт можна двома способами:"
   },
-  "p15": {
-    "ru": "![ico-20 green-ok] С помощью конструктора",
-    "eng": "![ico-20 green-ok] Using a constructor",
-    "ua": "![ico-20 green-ok] За допомогою конструктора"
+  "nh_way_1": {
+    "ru": "![ico-20 green-ok] литералом объекта",
+    "eng": "![ico-20 green-ok] with an object literal",
+    "ua": "![ico-20 green-ok] літералом об’єкта"
   },
-  "p16": {
+  "nh_way_2": {
+    "ru": "![ico-20 green-ok] конструктором",
+    "eng": "![ico-20 green-ok] with a constructor",
+    "ua": "![ico-20 green-ok] конструктором"
+  },
+  "lit_title": {
     "ru": "Литерал объекта",
     "eng": "Object literal",
     "ua": "Літерал об’єкта"
   },
-  "p17": {
-    "ru": "В литеральной нотации объект описывается внутри блока фигурных скобок:",
-    "eng": "In literal notation, an object is defined within a block of curly brackets:",
-    "ua": "У літеральній нотації об’єкт описується всередині блоку фігурних дужок:"
+  "lit_1": {
+    "ru": "Объект в фигурных скобках мы уже записывали в уроке [Структуры данных](page/data-structures#Objects): свойства через запятую, каждое — **~имя: значение~**, доступ — через точку или в квадратных скобках. Такая запись называется **литералом объекта**: объект записан прямо в коде. Встретив литерал, движок создаёт объект в куче и возвращает ссылку на него:",
+    "eng": "We already wrote objects in curly braces in the lesson [Data structures](page/data-structures#Objects): properties separated by commas, each one **~name: value~**, access with a dot or in square brackets. Such a notation is called an **object literal**: the object is written right in the code. When the engine meets a literal, it creates an object in the heap and returns a reference to it:",
+    "ua": "Об’єкт у фігурних дужках ми вже записували в уроці [Структури даних](page/data-structures#Objects): властивості через кому, кожна — **~ім’я: значення~**, доступ — через крапку або у квадратних дужках. Такий запис називається **літералом об’єкта**: об’єкт записано просто в коді. Зустрівши літерал, рушій створює об’єкт у купі й повертає посилання на нього:"
   },
-  "p18": {
-    "ru": "Все эти свойства доступны извне:",
-    "eng": "All these properties are accessible from outside:",
-    "ua": "Усі ці властивості доступні ззовні:"
+  "lit_2": {
+    "ru": "Здесь нам важно другое: прочитать и изменить свойство может любой код, у которого есть ссылка на **~figure~**.",
+    "eng": "What matters here is something else: any code that has a reference to **~figure~** can read and change the property.",
+    "ua": "Тут нам важливе інше: прочитати й змінити властивість може будь-який код, у якого є посилання на **~figure~**."
   },
-  "p19": {
-    "ru": "![ico-20 pin] Свойства объектов, заданных литералом, являются **публичными**, поскольку они доступны извне",
-    "eng": "![ico-20 pin] The properties of objects defined using a literal are **public**, as they are accessible from outside",
-    "ua": "![ico-20 pin] Властивості об’єктів, заданих літералом, є **публічними**, оскільки вони доступні ззовні"
+  "lit_public": {
+    "ru": "Такие свойства называют **публичными**: они открыты всем, у кого есть ссылка на объект. Как спрятать данные от чужих глаз, разберём в разделе [Публичные и приватные свойства](page/native-and-host-objects#Public_and_private_properties).",
+    "eng": "Such properties are called **public**: they are open to anyone who has a reference to the object. How to hide data from prying eyes is covered in the section [Public and private properties](page/native-and-host-objects#Public_and_private_properties).",
+    "ua": "Такі властивості називають **публічними**: вони відкриті всім, у кого є посилання на об’єкт. Як сховати дані від чужих очей, розберемо в розділі [Публічні та приватні властивості](page/native-and-host-objects#Public_and_private_properties)."
   },
-  "p20": {
-    "ru": "![ico-25 cap] Хотя всегда есть способ это обойти ![ico-25 smile]",
-    "eng": "![ico-25 cap] Although there’s always a way round it ![ico-25 smile]",
-    "ua": "![ico-25 cap] Хоча завжди є спосіб це обійти ![ico-25 smile]"
-  },
-  "p21": {
-    "ru": "^^В этом примере при создании объекта запрашивается ввод токена доступа, который будет сохранен в замыкании метода **testToken**^^",
-    "eng": "^^In this example, when creating the object, you’re prompted to enter an access token, which will be stored in the body of the **testToken** method^^",
-    "ua": "^^У цьому прикладі під час створення об’єкта запитується введення токена доступу, який буде збережено в замиканні методу **testToken**^^"
-  },
-  "p22": {
-    "ru": "^^при попытке получения доступа к странице (свойству **page**) будет вызван метод **testToken**, который запросит токен доступа и сверит его со значением, хранящимся в замыкании^^",
-    "eng": "^^When attempting to access the page (the **page** property), the **testToken** method will be called, which will request an access token and verify it against the value stored in the closure^^",
-    "ua": "^^при спробі отримати доступ до сторінки (властивості **page**) буде викликано метод **testToken**, який запросить токен доступу та звірить його зі значенням, що зберігається у замиканні^^"
-  },
-  "p23": {
-    "ru": "^^Если значения совпадут, то на страницу будет выведено ![ico-25 green-ok]^^",
-    "eng": "^^If the values match, ![ico-25 green-ok] will be displayed on the page^^",
-    "ua": "^^Якщо значення збігатимуться, то на сторінці з’явиться ![ico-25 green-ok]^^"
-  },
-  "p24": {
-    "ru": "^^В противном случае на страницу будет выведено ![ico-25 err]^^",
-    "eng": "^^Otherwise, ![ico-25 err] will be displayed on the page^^",
-    "ua": "^^В іншому разі на сторінці з’явиться ![ico-25 err]^^"
-  },
-  "p25": {
+  "own_title": {
     "ru": "Собственные свойства",
-    "eng": "Inherent properties",
+    "eng": "Own properties",
     "ua": "Власні властивості"
   },
-  "p26": {
-    "ru": "Собственные свойства _инкапсулированы_ в экземпляре",
-    "eng": "Instance properties are _encapsulated_ within the instance",
-    "ua": "Власні властивості _інкапсульовані_ в екземплярі"
+  "own_1": {
+    "ru": "Каждый объект — как капсула: его свойства лежат внутри и принадлежат только ему. Создадим вторую капсулу — с теми же именами свойств, но с другими значениями:",
+    "eng": "Every object is like a capsule: its properties lie inside and belong to it alone. Let’s create a second capsule, with the same property names but different values:",
+    "ua": "Кожен об’єкт — як капсула: його властивості лежать усередині й належать лише йому. Створімо другу капсулу — з тими самими іменами властивостей, але з іншими значеннями:"
   },
-  "p27": {
-    "ru": "Например, экземпляр **~⟦f2⟧~** выступает в роли \"капсюлы\", в которой свойства **~⟦f3⟧~**,  **~⟦f4⟧~**  и  **~⟦f5⟧~**  отделены от таких же свойств других экземпляров",
-    "eng": "For example, the instance **~⟦f2⟧~** acts as a ‘capsule’ in which the properties **~⟦f3⟧~**, **~⟦f4⟧~** and **~⟦f5⟧~**  are separated from the same properties of other instances",
-    "ua": "Наприклад, екземпляр **~⟦f2⟧~** виступає в ролі «капсули», в якій властивості **~⟦f3⟧~**,  **~⟦f4⟧~**  та  **~⟦f5⟧~**  відокремлені від таких самих властивостей інших екземплярів"
+  "own_2": {
+    "ru": "Имена у **~figure~** и **~figure2~** одинаковые, а значения у каждой капсулы свои: поменяем **~radius~** у **~figure2~** — у **~figure~** ничего не изменится. Свойства, которые лежат в самом объекте, называются **собственными**.",
+    "eng": "**~figure~** and **~figure2~** have the same names, but each capsule has its own values: change **~radius~** in **~figure2~** and nothing changes in **~figure~**. Properties that lie in the object itself are called **own** properties.",
+    "ua": "Імена у **~figure~** і **~figure2~** однакові, а значення в кожної капсули свої: змінимо **~radius~** у **~figure2~** — у **~figure~** нічого не зміниться. Властивості, які лежать у самому об’єкті, називаються **власними**."
   },
-  "p28": {
-    "ru": "Можно создать объект  **~⟦f6⟧~**  с таким же набором свойств, но с другими значениями этих свойств:",
-    "eng": "It is possible to create an object **~⟦f6⟧~** with the same set of properties, but with different values for those properties:",
-    "ua": "Можна створити об’єкт **~⟦f6⟧~** з таким самим набором властивостей, але з іншими значеннями цих властивостей:"
-  },
-  "p29": {
-    "ru": "У экземпляров **~⟦f2⟧~** и **~⟦f6⟧~** одинаковый набор свойств ( имена свойств совпадают )",
-    "eng": "The instances **~⟦f2⟧~** and **~⟦f6⟧~** have the same set of properties (the property names are the same)",
-    "ua": "У екземплярів **~⟦f2⟧~** та **~⟦f6⟧~** однаковий набір властивостей (імена властивостей збігаються)"
-  },
-  "p30": {
-    "ru": "Однако значения этих свойств в каждом экземпляре отличаются",
-    "eng": "However, the values of these properties differ in each instance",
-    "ua": "Однак значення цих властивостей у кожному екземплярі відрізняються"
-  },
-  "p31": {
-    "ru": "Итак, **_собственные свойства экземпляра - это свойства, инкапсюлированные в этом экземпляре_**",
-    "eng": "Therefore, **_an instance’s own properties are the properties encapsulated within that instance_**",
-    "ua": "Отже, **_власні властивості екземпляра — це властивості, інкапсульовані в цьому екземплярі_**"
-  },
-  "p32": {
-    "ru": "^^свойства  **_~⟦f3⟧~_**,  **_~⟦f4⟧~_**  и  **_~⟦f5⟧~_**  являются **собственными** свойствами экземпляров  **~⟦f2⟧~**  и  **~⟦f6⟧~** потому, что их значения локализованы внутри \"капсюлы\" под именем экземпляра )^^",
-    "eng": "^^The properties  **_~⟦f3⟧~_**,  **_~⟦f4⟧~_**  and  **_~⟦f5⟧~_**  are **own** properties of the instances  **~⟦f2⟧~**  and  ** ~⟦f6⟧~** because their values are localised within the ‘capsule’ under the instance’s name )^^",
-    "ua": "^^властивості  **_~⟦f3⟧~_**,  **_~⟦f4⟧~_**  та  **_~⟦f5⟧~_**  є **власними** властивостями екземплярів  **~⟦f2⟧~**  та  ** ~⟦f6⟧~**, оскільки їхні значення локалізовані всередині «капсули» під ім’ям екземпляра )^^"
-  },
-  "p33": {
-    "ru": "Перечислимые свойства",
-    "eng": "Iterable properties",
-    "ua": "Перелічувані властивості"
-  },
-  "p34": {
-    "ru": "**Перечислимые** свойства экземпляра - это свойства, которые итерируются оператором цикла  **~⟦f7⟧~**",
-    "eng": "**Iterable** properties of an instance are properties that can be iterated over using the loop operator  **~⟦f7⟧~**",
-    "ua": "**Перелічувані** властивості екземпляра — це властивості, які ітеруються оператором циклу  **~⟦f7⟧~**"
-  },
-  "p35": {
-    "ru": "![ico-20 warn] По умолчанию свойства нативных объектов, создаваемых в процессе выполнения кода, являются перечислимыми",
-    "eng": "![ico-20 warn] By default, the properties of native objects created during code execution are iterable",
-    "ua": "![ico-20 warn] За замовчуванням властивості нативних об’єктів, що створюються під час виконання коду, є перелічуваними"
-  },
-  "p36": {
-    "ru": "![ico-20 warn] Свойства встроенных нативных объектов являются неперечислимыми",
-    "eng": "![ico-20 warn] Properties of built-in native objects are non-iterable",
-    "ua": "![ico-20 warn] Властивості вбудованих нативних об’єктів є неперелічуваними"
-  },
-  "p37": {
-    "ru": "В консоль будут выведены",
-    "eng": "The following will be printed to the console",
-    "ua": "У консоль будуть виведені"
-  },
-  "p38": {
-    "ru": "![ico-20 pin] Итак, с помощью литерала объекта можно создать **публичные собственные перечислимые** свойства экземпляра",
-    "eng": "![ico-20 pin] So, using an object literal, you can create **public, own, enumerable** properties of an instance",
-    "ua": "![ico-20 pin] Отже, за допомогою літералу об’єкта можна створити **публічні власні перелічувані** властивості екземпляра"
-  },
-  "p39": {
-    "ru": "Очевидно, у каждого из этих терминов есть антоним, т.е. должны существовать _приватные_, _несобственные_ и _неперечислимые_ свойства",
-    "eng": "Clearly, each of these terms has an antonym; that is, there must be _private_, _non-ownership_ and _non-enumerable_ properties",
-    "ua": "Очевидно, що кожен із цих термінів має антонім, тобто мають існувати _приватні_, _невласні_ та _неперелічувані_ властивості"
-  },
-  "p40": {
-    "ru": "![ico-20 pin] **Приватные свойства** можно создать с помощью **конструктора**",
-    "eng": "![ico-20 pin] **Private properties** can be created using a ~constructor~",
-    "ua": "![ico-20 pin] **Приватні властивості** можна створити за допомогою **конструктора**"
-  },
-  "p41": {
-    "ru": "![ico-20 pin] _Несобственные свойства_ - это **унаследованные** свойства",
-    "eng": "![ico-20 pin] _Non-ownership properties_ are **inherited** properties",
-    "ua": "![ico-20 pin] _Невласні властивості_ — це **успадковані** властивості"
-  },
-  "p42": {
-    "ru": "^^Что касается создания **_неперечислимых_** свойств - мы еще вернемся к этой теме далее^^",
-    "eng": "^^As for creating **_non-enumerable_** properties – we’ll come back to this topic later^^",
-    "ua": "^^Щодо створення **_неперелічуваних_** властивостей — ми ще повернемося до цієї теми далі^^"
-  },
-  "p43": {
+  "inh_title": {
     "ru": "Унаследованные свойства",
     "eng": "Inherited properties",
     "ua": "Успадковані властивості"
   },
-  "p44": {
-    "ru": "Если \"развернуть\" экземпляр **figure** в консоли, то помимо собственных перечислимых свойств ~⟦f5⟧~, ~⟦f4⟧~ и ~⟦f3⟧~ мы увидим свойство **~⟦f8⟧~**, которое не было выведено в консоль, когда мы итерировали объект оператором ~⟦f7⟧~",
-    "eng": "If you ‘unpack’ an instance of **figure** in the console, then in addition to its own enumerable properties ~⟦f5⟧~, ~⟦f4⟧~ and ~⟦f3⟧~, we will see the property **~⟦f8⟧~**, which was not printed to the console when we iterated over the object using the ~⟦f7⟧~ statement",
-    "ua": "Якщо «розгорнути» екземпляр **figure** у консолі, то крім власних перелічуваних властивостей ~⟦f5⟧~, ~⟦f4⟧~ та ~⟦f3⟧~ ми побачимо властивість **~⟦f8⟧~**, яка не була виведена в консоль, коли ми ітерували об’єкт оператором ~⟦f7⟧~"
+  "inh_1": {
+    "ru": "А теперь фокус ![ico-25 smile] Мы не писали в **~figure~** ни одного метода. Но вызовем:",
+    "eng": "And now a trick ![ico-25 smile] We didn’t write a single method in **~figure~**. But let’s call one:",
+    "ua": "А тепер фокус ![ico-25 smile] Ми не писали у **~figure~** жодного методу. Але викличемо:"
   },
-  "p45": {
-    "ru": "Вывод - это свойство **неперечислимое**",
-    "eng": "The output is a **non-enumerable** property",
-    "ua": "Висновок — це властивість **неперелічувана**"
+  "inh_2": {
+    "ru": "Метода **~toString~** в самом **~figure~** нет — и всё же движок его нашёл. Не найдя свойство среди собственных, движок идёт по скрытой ссылке **~[[Prototype]]~** к другому объекту — **прототипу** — и ищет там. Свойства, найденные так, называются **унаследованными**. Ссылку **~[[Prototype]]~** видно в консоли, если развернуть объект. Это та самая строчка, которую мы видели ещё в уроке [Структуры данных](page/data-structures#Objects) и обещали разобраться позже:",
+    "eng": "There is no **~toString~** method in **~figure~** itself, and yet the engine found it. Not finding a property among the own ones, the engine follows the hidden **~[[Prototype]]~** reference to another object, the **prototype**, and looks there. Properties found this way are called **inherited**. You can see the **~[[Prototype]]~** reference in the console if you unfold the object. It is the very line we saw back in the lesson [Data structures](page/data-structures#Objects) and promised to sort out later:",
+    "ua": "Методу **~toString~** у самому **~figure~** немає — і все ж рушій його знайшов. Не знайшовши властивість серед власних, рушій іде за прихованим посиланням **~[[Prototype]]~** до іншого об’єкта — **прототипу** — і шукає там. Властивості, знайдені так, називаються **успадкованими**. Посилання **~[[Prototype]]~** видно в консолі, якщо розгорнути об’єкт. Це той самий рядок, який ми бачили ще в уроці [Структури даних](page/data-structures#Objects) і обіцяли розібратися пізніше:"
   },
-  "p46": {
-    "ru": "Разберемся, является ли это свойство собственным",
-    "eng": "Let’s examine whether this is an intrinsic property",
-    "ua": "З’ясуємо, чи є ця властивість власною"
+  "inh_3": {
+    "ru": "Даже у пустого объекта то же самое:",
+    "eng": "Even an empty object has the same:",
+    "ua": "Навіть у порожнього об’єкта те саме:"
   },
-  "p47": {
-    "ru": "Значением этого свойства является ссылка на встроенный нативный объект (конструктор) ⟦f9⟧",
-    "eng": "The value of this property is a reference to a built-in native object (constructor) ~⟦f9⟧~",
-    "ua": "Значенням цієї властивості є посилання на вбудований нативний об’єкт (конструктор) ⟦f9⟧"
+  "inh_4": {
+    "ru": "Ба! Знакомые все лица! ![ico-25 smile] Откуда это наследство, кто его оставил и где оно хранится — тема следующего урока, [Модель наследования JS](page/inheritance-model). В старом коде вы встретите **~&#95;&#95;proto&#95;&#95;~** — это способ добраться до той же ссылки **~[[Prototype]]~**.",
+    "eng": "Well, well, familiar faces! ![ico-25 smile] Where this inheritance comes from, who left it and where it is kept is the topic of the next lesson, [JS inheritance model](page/inheritance-model). In old code you’ll meet **~&#95;&#95;proto&#95;&#95;~**: it is a way to reach the same **~[[Prototype]]~** reference.",
+    "ua": "Ба! Знайомі все обличчя! ![ico-25 smile] Звідки ця спадщина, хто її залишив і де вона зберігається — тема наступного уроку, [Модель успадкування JS](page/inheritance-model). У старому коді ви зустрінете **~&#95;&#95;proto&#95;&#95;~** — це спосіб дістатися до того самого посилання **~[[Prototype]]~**."
   },
-  "p48": {
-    "ru": "Если развернуть свойство **~⟦f8⟧~**, то в консоли мы увидим следующую картину:",
-    "eng": "If we expand the property **~⟦f8⟧~**, we will see the following in the console:",
-    "ua": "Якщо розгорнути властивість **~⟦f8⟧~**, то в консолі ми побачимо таку картину:"
+  "inh_5": {
+    "ru": "Как узнать, лежит ли свойство в самом объекте? У каждого объекта есть метод **~hasOwnProperty~**: он отвечает true, если свойство с таким именем — собственное. И присмотритесь к последней строке ![ico-25 smile]",
+    "eng": "How do you find out whether a property lies in the object itself? Every object has the method **~hasOwnProperty~**: it answers true if the property with that name is an own one. And look closely at the last line ![ico-25 smile]",
+    "ua": "Як дізнатися, чи лежить властивість у самому об’єкті? У кожного об’єкта є метод **~hasOwnProperty~**: він відповідає true, якщо властивість із таким ім’ям — власна. І придивіться до останнього рядка ![ico-25 smile]"
   },
-  "p49": {
-    "ru": "Первое, что обращает внимание - наш экземпляр создан конструктором ⟦f9⟧:",
-    "eng": "The first thing that catches the eye is that our instance was created by the constructor ~⟦f9⟧~:",
-    "ua": "Перше, що привертає увагу, — наш екземпляр створено конструктором ⟦f9⟧:"
+  "inh_6": {
+    "ru": "**~hasOwnProperty~** и сам унаследованный: в **~figure~** его нет, движок находит его по ссылке **~[[Prototype]]~** — так же, как **~toString~**.",
+    "eng": "**~hasOwnProperty~** is inherited itself: it is not in **~figure~**, the engine finds it through the **~[[Prototype]]~** reference, just like **~toString~**.",
+    "ua": "**~hasOwnProperty~** і сам успадкований: у **~figure~** його немає, рушій знаходить його за посиланням **~[[Prototype]]~** — так само, як **~toString~**."
   },
-  "p50": {
-    "ru": "Давайте развернем ⟦f9⟧ в консоли",
-    "eng": "Let’s expand ~⟦f9⟧~ in the console",
-    "ua": "Давайте розгорнемо ⟦f9⟧ у консолі"
+  "enum_title": {
+    "ru": "Перечислимые свойства",
+    "eng": "Enumerable properties",
+    "ua": "Перелічувані властивості"
   },
-  "p51": {
-    "ru": "^^для этого используем метод ⟦f0⟧, поскольку **~⟦f10⟧~** - это конструктор, т.е. функция, и метод ⟦f11⟧ вернет нам ••_ ƒ_ Object() { [native code] }••^^",
-    "eng": "^^To do this, we’ll use the method ⟦f0⟧, as **~⟦f10⟧~** is a constructor—i.e. a function—and the method ⟦f11⟧ will return ••_ ƒ_ Object() { [native code] }••^^",
-    "ua": "^^для цього використовуємо метод ⟦f0⟧, оскільки **~⟦f10⟧~** — це конструктор, тобто функція, і метод ⟦f11⟧ поверне нам ••_ ƒ_ Object() { [native code] }••^^"
+  "enum_1": {
+    "ru": "Цикл **~for...in~** перебирает свойства объекта по именам. Но показывает не все, а только **перечислимые**:",
+    "eng": "The **~for...in~** loop goes through the properties of an object by name. But it shows not all of them, only the **enumerable** ones:",
+    "ua": "Цикл **~for...in~** перебирає властивості об’єкта за іменами. Але показує не всі, а лише **перелічувані**:"
   },
-  "p52": {
-    "ru": "Обратите внимание на свойство ⟦f12⟧ конструктора ⟦f9⟧",
-    "eng": "Note the ~⟦f12⟧~ property of the ~⟦f9⟧~ constructor",
-    "ua": "Зверніть увагу на властивість ⟦f12⟧ конструктора ⟦f9⟧"
+  "enum_2": {
+    "ru": "Свойства, которые создаём мы сами, по умолчанию перечислимые. А встроенные методы вроде **~toString~** — неперечислимые, поэтому цикл их и не показал. ![ico-20 warn] **~for...in~** заглядывает и в унаследованные свойства — но только в перечислимые. У **~figure~** таких нет.",
+    "eng": "Properties we create ourselves are enumerable by default. Built-in methods like **~toString~** are non-enumerable, which is why the loop didn’t show them. ![ico-20 warn] **~for...in~** also looks into inherited properties, but only enumerable ones. **~figure~** has none.",
+    "ua": "Властивості, які створюємо ми самі, за замовчуванням перелічувані. А вбудовані методи на кшталт **~toString~** — неперелічувані, тому цикл їх і не показав. ![ico-20 warn] **~for...in~** зазирає й в успадковані властивості — але лише в перелічувані. У **~figure~** таких немає."
   },
-  "p53": {
-    "ru": "Это объект",
-    "eng": "This is an object",
-    "ua": "Це об’єкт"
+  "enum_3": {
+    "ru": "Как сделать свойство неперечислимым, разберём в уроке [Статические методы конструктора Object](page/Object-static-props#Object.defineProperty).",
+    "eng": "How to make a property non-enumerable is covered in the lesson [Static methods of the Object constructor](page/Object-static-props#Object.defineProperty).",
+    "ua": "Як зробити властивість неперелічуваною, розберемо в уроці [Статичні методи конструктора Object](page/Object-static-props#Object.defineProperty)."
   },
-  "p54": {
-    "ru": "Развернем этот объект, и посмотрим на его содержимое:",
-    "eng": "Let’s unpack this object and look at its contents:",
-    "ua": "Розгорнемо цей об’єкт і подивимося на його вміст:"
+  "traits_1": {
+    "ru": "Итак, у каждого свойства три признака: где оно лежит, видит ли его **~for...in~** и кто может до него дотянуться. Литерал создаёт свойства **собственные, перечислимые и публичные**:",
+    "eng": "So every property has three traits: where it lies, whether **~for...in~** sees it, and who can reach it. A literal creates properties that are **own, enumerable and public**:",
+    "ua": "Отже, у кожної властивості три ознаки: де вона лежить, чи бачить її **~for...in~** і хто може до неї дотягнутися. Літерал створює властивості **власні, перелічувані й публічні**:"
   },
-  "p55": {
-    "ru": "![ico-20 warn] оно полностью совпадает с тем, что мы обнаружили ранее в свойстве **~⟦f8⟧~** экземпляра **figure**",
-    "eng": "![ico-20 warn] it is exactly the same as what we found earlier in the **~⟦f8⟧~** property of the **figure** instance",
-    "ua": "![ico-20 warn] воно повністю збігається з тим, що ми виявили раніше у властивості **~⟦f8⟧~** екземпляра **figure**"
+  "traits_pic": {
+    "ru": "![](illustrations/property-traits-ru.svg)",
+    "eng": "![](illustrations/property-traits-eng.svg)",
+    "ua": "![](illustrations/property-traits-ua.svg)"
   },
-  "p56": {
-    "ru": "Пойдем далее, и заглянем в экземпляр **figure2**",
-    "eng": "Let’s move on and take a look at the **figure2** instance",
-    "ua": "Продовжимо далі та заглянемо в екземпляр **figure2**"
+  "ctor_1": {
+    "ru": "Второй способ — конструктор. Это обычная функция, которую вызывают с ключевым словом **~new~**. Встретив **~new~**, движок создаёт новый пустой объект и вызывает функцию так, что **~this~** внутри неё ссылается на этот объект. Когда тело функции выполнено, движок возвращает новый объект — **~return~** писать не нужно. Подробно, по шагам, — в разделе [Что делает new](page/inheritance-model#What_new_does) следующего урока.",
+    "eng": "The second way is a constructor. It is an ordinary function called with the keyword **~new~**. When the engine meets **~new~**, it creates a new empty object and calls the function so that **~this~** inside it refers to that object. When the function body has been executed, the engine returns the new object; there is no need to write **~return~**. In detail, step by step, in the section [What new does](page/inheritance-model#What_new_does) of the next lesson.",
+    "ua": "Другий спосіб — конструктор. Це звичайна функція, яку викликають із ключовим словом **~new~**. Зустрівши **~new~**, рушій створює новий порожній об’єкт і викликає функцію так, що **~this~** усередині неї посилається на цей об’єкт. Коли тіло функції виконано, рушій повертає новий об’єкт — **~return~** писати не треба. Докладно, по кроках, — у розділі [Що робить new](page/inheritance-model#What_new_does) наступного уроку."
   },
-  "p57": {
-    "ru": "Там мы тоже обнаружим свойство **~⟦f8⟧~**",
-    "eng": "There, we’ll also find the **~⟦f8⟧~** property",
-    "ua": "Там ми теж виявимо властивість **~⟦f8⟧~**"
+  "ctor_name": {
+    "ru": "![ico-20 warn] Имена конструкторов принято начинать с заглавной буквы: так сразу видно, что функцию вызывают с **~new~**.",
+    "eng": "![ico-20 warn] Constructor names conventionally start with a capital letter: that way you see at once that the function is called with **~new~**.",
+    "ua": "![ico-20 warn] Імена конструкторів прийнято починати з великої літери: так одразу видно, що функцію викликають із **~new~**."
   },
-  "p58": {
-    "ru": "и его содержимое будет точно таким же, как у экземпляра **figure**",
-    "eng": "and its contents will be exactly the same as those of the **figure** instance",
-    "ua": "і його вміст буде точно таким самим, як у екземпляра **figure**"
+  "ctor_2": {
+    "ru": "Всё, что конструктор записал в **~this~**, стало собственными свойствами нового объекта — публичными и перечислимыми, как в литерале. Объекты, созданные одним конструктором, называют его **экземплярами**: **~circle~** и **~dot~** — экземпляры **~Figure~**.",
+    "eng": "Everything the constructor wrote into **~this~** became own properties of the new object, public and enumerable, as in a literal. Objects created by one constructor are called its **instances**: **~circle~** and **~dot~** are instances of **~Figure~**.",
+    "ua": "Усе, що конструктор записав у **~this~**, стало власними властивостями нового об’єкта — публічними й перелічуваними, як у літералі. Об’єкти, створені одним конструктором, називають його **екземплярами**: **~circle~** і **~dot~** — екземпляри **~Figure~**."
   },
-  "p59": {
-    "ru": "Создадим пустой объект",
-    "eng": "Let’s create an empty object",
-    "ua": "Створимо порожній об’єкт"
+  "ctor_rule": {
+    "ru": "**this в конструкторе**: при вызове с new this ссылается на новый объект, который движок вернёт после выполнения тела функции.",
+    "eng": "**this in a constructor**: in a call with new, this refers to the new object, which the engine returns once the function body has been executed.",
+    "ua": "**this у конструкторі**: під час виклику з new this посилається на новий об’єкт, який рушій поверне після виконання тіла функції."
   },
-  "p60": {
-    "ru": "и развернем его в консоли",
-    "eng": "and log it to the console",
-    "ua": "і розгорнемо його в консолі"
+  "ctor_fn_title": {
+    "ru": "Конструктор Function",
+    "eng": "The Function constructor",
+    "ua": "Конструктор Function"
   },
-  "p61": {
-    "ru": "Ба! знакомые все лица! ![ico-25 smile]",
-    "eng": "Lo and behold! Familiar faces all round! ![ico-25 smile]",
-    "ua": "Ба! Усі обличчя знайомі! ![ico-25 smile]"
+  "ctor_fn_1": {
+    "ru": "Даже функцию можно создать конструктором — встроенным конструктором **~Function~**. Последний аргумент — тело функции строкой, остальные — имена параметров:",
+    "eng": "Even a function can be created with a constructor, the built-in **~Function~** constructor. The last argument is the function body as a string, the others are parameter names:",
+    "ua": "Навіть функцію можна створити конструктором — вбудованим конструктором **~Function~**. Останній аргумент — тіло функції рядком, решта — імена параметрів:"
   },
-  "p62": {
-    "ru": "Мы видим все то же свойство **~⟦f8⟧~**",
-    "eng": "We see the very same **~⟦f8⟧~** property",
-    "ua": "Ми бачимо те саме властивість **~⟦f8⟧~**"
+  "ctor_fn_2": {
+    "ru": "![ico-20 warn] Так почти не пишут: тело в строке движок разбирает только тогда, когда вызывают **~new Function~**, и опечатку в нём заранее не увидеть. Но это хорошее напоминание: функция — тоже объект, и у неё есть свой конструктор.",
+    "eng": "![ico-20 warn] This is hardly ever written: the engine parses the body in the string only when **~new Function~** is called, so a typo in it can’t be seen in advance. But it is a good reminder: a function is an object too, and it has its own constructor.",
+    "ua": "![ico-20 warn] Так майже не пишуть: тіло в рядку рушій розбирає лише тоді, коли викликають **~new Function~**, і помилку в ньому заздалегідь не побачити. Але це гарне нагадування: функція — теж об’єкт, і в неї є свій конструктор."
   },
-  "p63": {
-    "ru": "У всех нативных объектов JS по умолчанию есть это свойство",
-    "eng": "All native JS objects have this property by default",
-    "ua": "У всіх нативних об’єктів JS за замовчуванням є ця властивість"
-  },
-  "p64": {
-    "ru": "![ico-20 warn] Свойство **~⟦f8⟧~** создаваемых _литералом_ объектов JS - это ссылка на свойство ⟦f12⟧ конструктора ⟦f9⟧",
-    "eng": "![ico-20 warn] The **~⟦f8⟧~** property of JS objects created using a _literal_ is a reference to the ~⟦f12⟧~ property of the ~⟦f9⟧~ constructor",
-    "ua": "![ico-20 warn] Властивість **~⟦f8⟧~** об’єктів JS, що створюються _літералом_, — це посилання на властивість ⟦f12⟧ конструктора ⟦f9⟧"
-  },
-  "p65": {
-    "ru": "А что там со _встроенными_ нативными объектами?",
-    "eng": "But what about _built-in_ native objects?",
-    "ua": "А що там із _вбудованими_ нативними об’єктами?"
-  },
-  "p66": {
-    "ru": "Разверните в консоли объект Array",
-    "eng": "Log the ~Array~ object to the console",
-    "ua": "Розгорніть у консолі об’єкт Array"
-  },
-  "p67": {
-    "ru": "и вы увидите цепочку протипов",
-    "eng": "and you’ll see a chain of prototypes",
-    "ua": "і ви побачите ланцюжок прототипів"
-  },
-  "p68": {
-    "ru": "Последним \"звеном\" в цепочке прототипов всегда будет ⟦f9⟧",
-    "eng": "The final ‘link’ in the prototype chain will always be ~⟦f9⟧~",
-    "ua": "Останньою «ланкою» у ланцюжку прототипів завжди буде ⟦f9⟧"
-  },
-  "p69": {
-    "ru": "\"Жирная точка\" в конце цепочки прототипов - ⟦f13⟧",
-    "eng": "The ‘full stop’ at the end of the prototype chain is ⟦f13⟧",
-    "ua": "«Жирна крапка» наприкінці ланцюжка прототипів — ⟦f13⟧"
-  },
-  "p70": {
-    "ru": "Аналогичная картина будет с любым встроенным конструктором",
-    "eng": "The same pattern applies to any built-in constructor",
-    "ua": "Аналогічна ситуація буде з будь-яким вбудованим конструктором"
-  },
-  "p71": {
-    "ru": "![ico-20 pin] У встроенных объектов, которые не являются конструкторами ( типа Math ) цепочка протипов будет короче: свойство **~⟦f8⟧~** будет ссылкой на ⟦f9⟧",
-    "eng": "![ico-20 pin] For built-in objects that are not constructors (such as Math), the prototype chain will be shorter: the property **~⟦f8⟧~** will be a reference to ~⟦f9⟧~",
-    "ua": "![ico-20 pin] У вбудованих об’єктів, які не є конструкторами (наприклад, Math), ланцюжок прототипів буде коротшим: властивість **~⟦f8⟧~** буде посиланням на ⟦f9⟧"
-  },
-  "p72": {
-    "ru": "выведите в консоль все нативные встроенные объекты и отследите в цепочке прототипов ссылку на ⟦f9⟧",
-    "eng": "Print all native built-in objects to the console and trace the reference to ~⟦f9⟧~ in the prototype chain",
-    "ua": "виведіть у консоль усі нативні вбудовані об’єкти та відстежте у ланцюжку прототипів посилання на ⟦f9⟧"
-  },
-  "p73": {
-    "ru": "Настало время разобраться с тем, что же такое конструктор",
-    "eng": "It’s time to get to grips with what a constructor actually is",
-    "ua": "Настав час розібратися з тим, що ж таке конструктор"
-  },
-  "p74": {
-    "ru": "![ico-25 warn] Это функция (_отсюда следует, что там можно что-то спрятать_)",
-    "eng": "![ico-25 warn] It is a function (_which means you can hide something inside it_)",
-    "ua": "![ico-25 warn] Це функція (_звідси випливає, що там можна щось заховати_)"
-  },
-  "p75": {
-    "ru": "![ico-25 warn] Чтобы она работала как **конструктор**, при вызове  перед ее именем нужно указать ключевое слово ⟦f14⟧, и в этом случае:",
-    "eng": "![ico-25 warn] For it to act as a ~constructor~, you must prefix its name with the keyword ~⟦f14⟧~ when calling it; in this case:",
-    "ua": "![ico-25 warn] Щоб вона працювала як **конструктор**, під час виклику перед її іменем потрібно вказати ключове слово ⟦f14⟧, і в цьому випадку:"
-  },
-  "p76": {
-    "ru": "![ico-20 green-ok] ей не нужен оператор ⟦f15⟧, но при этом она вернет **экземпляр** объекта",
-    "eng": "![ico-20 green-ok] it does not require the ~⟦f15⟧~ statement, but it will return an **instance** of the object",
-    "ua": "![ico-20 green-ok] їй не потрібен оператор ⟦f15⟧, але при цьому вона поверне **екземпляр** об’єкта"
-  },
-  "p77": {
-    "ru": "![ico-20 green-ok] внутри нее ⟦f16⟧ будет указывать не на _глобальный объект_, а на возвращаемый **экземпляр**",
-    "eng": "![ico-20 green-ok] inside it, ~⟦f16⟧~ will refer not to the _global object_, but to the returned **instance**",
-    "ua": "![ico-20 green-ok] всередині неї ⟦f16⟧ вказуватиме не на _глобальний об’єкт_, а на **екземпляр**, що повертається"
-  },
-  "p78": {
-    "ru": "![ico-20 green-ok] всё, что она запишет в ⟦f16⟧, станет _собственными_ свойствами и методами **экземпляра**. А переменные и функции, объявленные внутри неё, экземпляру не достанутся — они останутся внутри функции (_вот где можно что-то спрятать_)",
-    "eng": "![ico-20 green-ok] whatever it writes into ~⟦f16⟧~ becomes the _own_ properties and methods of the **instance**. The variables and functions declared inside it, though, do not go to the instance — they stay inside the function (_that is where something can be hidden_)",
-    "ua": "![ico-20 green-ok] усе, що вона запише в ⟦f16⟧, стане _власними_ властивостями й методами **екземпляра**. А змінні та функції, оголошені всередині неї, екземпляру не дістануться — вони лишаться всередині функції (_ось де можна щось сховати_)"
-  },
-  "p79": {
-    "ru": "![ico-20 green-ok] у неё есть свойство ⟦f12⟧ (_которое бывает только у функций_)",
-    "eng": "![ico-20 green-ok] it has a ~⟦f12⟧~ property (_which only functions have_)",
-    "ua": "![ico-20 green-ok] у неї є властивість ⟦f12⟧ (_яка буває лише у функцій_)"
-  },
-  "p80": {
-    "ru": "![ico-20 green-ok] то, что мы поместим в свойство ⟦f12⟧, _унаследуют_ все экземпляры",
-    "eng": "![ico-20 green-ok] Whatever we place in the property ~⟦f12⟧~ will be _inherited_ by all instances",
-    "ua": "![ico-20 green-ok] те, що ми помістимо у властивість ⟦f12⟧, _успадкують_ усі екземпляри"
-  },
-  "p81": {
-    "ru": "![ico-25 warn] Имена конструкторов принято начинать с заглавной литеры",
-    "eng": "![ico-25 warn] It is customary for constructor names to begin with a capital letter",
-    "ua": "![ico-25 warn] Імена конструкторів зазвичай починають з великої літери"
-  },
-  "p82": {
-    "ru": "Выведем в консоль экземпляр **obj**:",
-    "eng": "Let’s print the instance **obj** to the console:",
-    "ua": "Виведемо в консоль екземпляр **obj**:"
-  },
-  "p83": {
-    "ru": "• мы создали пустой объект класса **Sample** ^^(точнее, мы создали экземпляр объекта)^^",
-    "eng": "• We have created an empty object of the **Sample** class ^^(more precisely, we have created an instance of the object)^^",
-    "ua": "• ми створили порожній об’єкт класу **Sample** ^^(точніше, ми створили екземпляр об’єкта)^^"
-  },
-  "p84": {
-    "ru": "• у него нет собственных свойств ^^(потому что конструктор ничего не записал в this)^^",
-    "eng": "• it has no own properties ^^(because the constructor wrote nothing into ~this~)^^",
-    "ua": "• у нього немає власних властивостей ^^(бо конструктор нічого не записав у this)^^"
-  },
-  "p85": {
-    "ru": "• у него есть _цепочка прототипов_ - это вложенные одно в другое свойства  **~⟦f8⟧~**",
-    "eng": "• It has a _prototype chain_ – these are properties nested one within the other  **~⟦f8⟧~**",
-    "ua": "• у нього є _ланцюжок прототипів_ — це властивості, вкладені одна в одну  **~⟦f8⟧~**"
-  },
-  "p86": {
-    "ru": "• первое \"звено\" в цепочке прототипов - это ссылка на свойство ⟦f12⟧ функции-конструктора **Sample**",
-    "eng": "• The first ‘link’ in the prototype chain is a reference to the property ~⟦f12⟧~ of the **Sample** constructor function",
-    "ua": "• перша «ланка» у ланцюжку прототипів — це посилання на властивість ⟦f12⟧ функції-конструктора **Sample**"
-  },
-  "p87": {
-    "ru": "• свойство ⟦f12⟧  функции-конструктора **Sample**  является объектом",
-    "eng": "• The property ~⟦f12⟧~ of the constructor function **Sample** is an object",
-    "ua": "• властивість ⟦f12⟧  функції-конструктора **Sample**  є об’єктом"
-  },
-  "p88": {
-    "ru": "• это значит, что у него тоже есть свойство **~⟦f8⟧~**",
-    "eng": "• This means that it also has a property **~⟦f8⟧~**",
-    "ua": "• це означає, що у нього теж є властивість **~⟦f8⟧~**"
-  },
-  "p89": {
-    "ru": "• это вложенное свойство **~⟦f8⟧~** - следующее \"звено\" в цепочке прототипов",
-    "eng": "• This is the nested property **~⟦f8⟧~** – the next ‘link’ in the prototype chain",
-    "ua": "• це вкладене властивість **~⟦f8⟧~** — наступна «ланка» у ланцюжку прототипів"
-  },
-  "p90": {
-    "ru": "• оно является ссылкой на Object",
-    "eng": "• It is a reference to ~Object~",
-    "ua": "• воно є посиланням на Object"
-  },
-  "p91": {
-    "ru": "Мы можем добавить свойства в ⟦f12⟧ конструктора **Sample**",
-    "eng": "We can add properties to ~⟦f12⟧~ of the **Sample** constructor",
-    "ua": "Ми можемо додати властивості до ⟦f12⟧ конструктора **Sample**"
-  },
-  "p92": {
-    "ru": "Если теперь вывести в консоль экземпляр **obj**, то в его свойстве **~⟦f8⟧~** мы обнаружим новое перечислимое свойство **_~⟦f17⟧~_** (_унаследованный метод_)",
-    "eng": "If we now print the instance **obj** to the console, we will find a new enumerable property **_~⟦f17⟧~_** (_inherited method_) in its **~⟦f8⟧~** property",
-    "ua": "Якщо тепер вивести в консоль екземпляр **obj**, то в його властивості **~⟦f8⟧~** ми виявимо нову перелічувану властивість **_~⟦f17⟧~_** (_успадкований метод_)"
-  },
-  "p93": {
-    "ru": "Вызовем этот метод:",
-    "eng": "Let’s call this method:",
-    "ua": "Викличемо цей метод:"
-  },
-  "p94": {
-    "ru": "и обнаружим, что у экземпляра **obj** появилось новое _собственное перечислимое_ свойство **name**",
-    "eng": "and we’ll find that the **obj** instance now has a new _own enumerable_ property **name**",
-    "ua": "і побачимо, що в екземпляра **obj** з’явилася нова _власна перелічувана_ властивість **name**"
-  },
-  "p95": {
-    "ru": "![ico-20 warn] При обращении к свойству сначала оно ищется среди собственных свойств экземпляра, и если не будет найдено, то поиск будет продолжен среди свойств прототипа, и так далее, пока не закончится цепочка прототипов",
-    "eng": "![ico-20 warn] When accessing a property, it is first searched for amongst the instance’s own properties; if not found, the search continues amongst the prototype’s properties, and so on, until the prototype chain ends",
-    "ua": "![ico-20 warn] Під час звернення до властивості спочатку її шукають серед власних властивостей екземпляра, і якщо її не буде знайдено, то пошук продовжиться серед властивостей прототипу, і так далі, доки не закінчиться ланцюжок прототипів"
-  },
-  "p96": {
-    "ru": "![ico-25 pin] Конструктор позволяет создавать экземпляры объектов, имеющих не только публичные, но и приватные свойства и методы",
-    "eng": "![ico-25 pin] The constructor allows you to create instances of objects that have not only public but also private properties and methods",
-    "ua": "![ico-25 pin] Конструктор дозволяє створювати екземпляри об’єктів, що мають не тільки публічні, але й приватні властивості та методи"
-  },
-  "p97": {
-    "ru": "**Конструктор Function**",
-    "eng": "**The Function Constructor**",
-    "ua": "**Конструктор Function**"
-  },
-  "p98": {
+  "priv_title": {
     "ru": "Публичные и приватные свойства",
     "eng": "Public and private properties",
     "ua": "Публічні та приватні властивості"
   },
-  "p99": {
-    "ru": "Конструктор - это функция, из чего следует, что с помощью конструктора можно \"спрятать\" переменные и функции",
-    "eng": "A constructor is a function; it follows, therefore, that a constructor can be used to ‘hide’ variables and functions",
-    "ua": "Конструктор — це функція, з чого випливає, що за допомогою конструктора можна «сховати» змінні та функції"
+  "priv_1": {
+    "ru": "Конструктор — это функция. А функция, как мы знаем из урока [Функция как объект](page/function-object#The_effect_of_closure), умеет хранить свои переменные так, что снаружи их не видно. Этим и пользуются, чтобы спрятать данные:",
+    "eng": "A constructor is a function. And a function, as we know from the lesson [Function as an object](page/function-object#The_effect_of_closure), can keep its variables so that they can’t be seen from outside. That is what is used to hide data:",
+    "ua": "Конструктор — це функція. А функція, як ми знаємо з уроку [Функція як об’єкт](page/function-object#The_effect_of_closure), уміє зберігати свої змінні так, що ззовні їх не видно. Цим і користуються, щоб сховати дані:"
   },
-  "p100": {
-    "ru": "где спрятать? - в экземпляре, созданном с помощью этого конструктора",
-    "eng": "Where can they be hidden? – Within an instance created using that constructor",
-    "ua": "Де сховати? — в екземплярі, створеному за допомогою цього конструктора"
+  "priv_2": {
+    "ru": "**~name~**, **~age~** и **~changeName~** конструктор записал в **~this~** — это публичные свойства **~lena~**: их видно снаружи. А **~showName~** — просто функция, объявленная внутри конструктора. В объект она не попала: **~lena.showName~** — undefined.",
+    "eng": "The constructor wrote **~name~**, **~age~** and **~changeName~** into **~this~**: these are public properties of **~lena~**, visible from outside. But **~showName~** is just a function declared inside the constructor. It didn’t get into the object: **~lena.showName~** is undefined.",
+    "ua": "**~name~**, **~age~** і **~changeName~** конструктор записав у **~this~** — це публічні властивості **~lena~**: їх видно ззовні. А **~showName~** — просто функція, оголошена всередині конструктора. В об’єкт вона не потрапила: **~lena.showName~** — undefined."
   },
-  "p101": {
-    "ru": "Как мы уже знаем, конструктор создает **_собственные_** свойства и методы экземпляров путем объявления переменных и функций",
-    "eng": "As we already know, a constructor creates **_its own_** properties and methods for instances by declaring variables and functions",
-    "ua": "Як ми вже знаємо, конструктор створює **_власні_** властивості та методи екземплярів шляхом оголошення змінних і функцій"
+  "priv_3": {
+    "ru": "Как же **~changeName~** до неё дотягивается? Это замыкание. При вызове **~new Girl('Helen', 18)~** движок создаёт Lexical Environment этого вызова, и **~showName~** лежит в его Environment Record. Функция **~changeName~** создана во время того же вызова, поэтому её [[Environment]] ссылается на этот Lexical Environment. Вызов завершён, а Lexical Environment остаётся в памяти: на него есть ссылка. По ней движок и находит **~showName~**, когда выполняет **~changeName~**.",
+    "eng": "So how does **~changeName~** reach it? It is a closure. In the call **~new Girl('Helen', 18)~** the engine creates the Lexical Environment of that call, and **~showName~** lies in its Environment Record. The function **~changeName~** was created during the same call, so its [[Environment]] refers to that Lexical Environment. The call is over, but the Lexical Environment stays in memory: there is a reference to it. Through it the engine finds **~showName~** when it executes **~changeName~**.",
+    "ua": "Як же **~changeName~** до неї дотягується? Це замикання. Під час виклику **~new Girl('Helen', 18)~** рушій створює Lexical Environment цього виклику, і **~showName~** лежить у його Environment Record. Функцію **~changeName~** створено під час того самого виклику, тому її [[Environment]] посилається на цей Lexical Environment. Виклик завершено, а Lexical Environment залишається в пам’яті: на нього є посилання. За ним рушій і знаходить **~showName~**, коли виконує **~changeName~**."
   },
-  "p102": {
-    "ru": "![ico-25 pin] Все свойства, объявленные в конструкторе с ключевым словом  ⟦f16⟧, будут **_публичными_**",
-    "eng": "![ico-25 pin] All properties declared in the constructor with the keyword  ~⟦f16⟧~ will be **_public_**",
-    "ua": "![ico-25 pin] Усі властивості, оголошені в конструкторі з ключовим словом  ⟦f16⟧, будуть **_публічними_**"
+  "priv_4": {
+    "ru": "Такие переменные и функции по привычке называют **приватными** свойствами. Строго говоря, это не свойства объекта: в самом объекте их нет, они лежат в Lexical Environment вызова конструктора.",
+    "eng": "Such variables and functions are called **private** properties out of habit. Strictly speaking, they are not properties of the object: they are not in the object at all, they lie in the Lexical Environment of the constructor call.",
+    "ua": "Такі змінні й функції за звичкою називають **приватними** властивостями. Строго кажучи, це не властивості об’єкта: у самому об’єкті їх немає, вони лежать у Lexical Environment виклику конструктора."
   },
-  "p103": {
-    "ru": "![ico-25 pin] Все свойства, объявленные в конструкторе с ключевым словом  ⟦f18⟧ или ⟦f19⟧, будут **_приватными_**",
-    "eng": "![ico-25 pin] All properties declared in the constructor using the keyword  ⟦f18⟧ or ~⟦f19⟧~ will be **_private_**",
-    "ua": "![ico-25 pin] Усі властивості, оголошені в конструкторі з ключовим словом  ⟦f18⟧ або ⟦f19⟧, будуть **_приватними_**"
+  "priv_rule": {
+    "ru": "**Публичное и приватное**: то, что конструктор записал в this, — публичные свойства экземпляра. Переменные и функции, объявленные внутри конструктора, — приватные: до них дотягиваются только методы, созданные во время того же вызова.",
+    "eng": "**Public and private**: what the constructor wrote into this are the public properties of the instance. Variables and functions declared inside the constructor are private: only the methods created during the same call can reach them.",
+    "ua": "**Публічне й приватне**: те, що конструктор записав у this, — публічні властивості екземпляра. Змінні й функції, оголошені всередині конструктора, — приватні: до них дотягуються лише методи, створені під час того самого виклику."
   },
-  "p104": {
-    "ru": "К публичным свойствам и методам экземпляра всегда есть доступ из внешнего окружения",
-    "eng": "An instance’s public properties and methods are always accessible from the external environment",
-    "ua": "До публічних властивостей та методів екземпляра завжди є доступ із зовнішнього середовища"
+  "priv_this": {
+    "ru": "![ico-20 warn] Ещё одна деталь. **~showName~** вызвана без точки: **~showName(this.name)~**. Значит, её контекст вызова — **~window~**, а не **~lena~**, и **~this~** внутри неё на экземпляр не указывает. Поэтому имя ей передают аргументом.",
+    "eng": "![ico-20 warn] One more detail. **~showName~** is called without a dot: **~showName(this.name)~**. So its call context is **~window~**, not **~lena~**, and **~this~** inside it doesn’t point to the instance. That is why the name is passed to it as an argument.",
+    "ua": "![ico-20 warn] Ще одна деталь. **~showName~** викликано без крапки: **~showName(this.name)~**. Отже, її контекст виклику — **~window~**, а не **~lena~**, і **~this~** усередині неї на екземпляр не вказує. Тому ім’я їй передають аргументом."
   },
-  "p105": {
-    "ru": "Достаточно использовать _имя экземпляра_ + \".\" + _имя свойства_ (_метода_)",
-    "eng": "Simply use _instance name_ + “.” + _property name_ (_method name_)",
-    "ua": "Достатньо використати _ім’я екземпляра_ + «.» + _ім’я властивості_ (_методу_)"
+  "bag_1": {
+    "ru": "А теперь — дамская сумочка ![ico-25 smile] Деньги, документы и всякие мелочи лежат во внутреннем кармане на молнии. Снаружи видно только то, что хозяйка выложила сама:",
+    "eng": "And now a lady’s handbag ![ico-25 smile] Money, documents and all sorts of little things are in the zipped inner pocket. From outside you see only what the owner has put out herself:",
+    "ua": "А тепер — дамська сумочка ![ico-25 smile] Гроші, документи й усякі дрібниці лежать у внутрішній кишені на блискавці. Ззовні видно лише те, що господиня виклала сама:"
   },
-  "p106": {
-    "ru": "^^при вызове метода нужно еще добавить круглые скобки после его имени^^",
-    "eng": "^^When calling a method, you must also add round brackets after its name^^",
-    "ua": "^^під час виклику методу потрібно ще додати круглі дужки після його імені^^"
+  "bag_2": {
+    "ru": "Сумочка создана с ключевой фразой **~keyword~**. Конструктор её запомнил: **~keyword~** — параметр, а параметры тоже лежат в Lexical Environment вызова. Попробуем заглянуть внутрь:",
+    "eng": "The handbag was created with the key phrase **~keyword~**. The constructor remembered it: **~keyword~** is a parameter, and parameters lie in the Lexical Environment of the call too. Let’s try to peek inside:",
+    "ua": "Сумочку створено з ключовою фразою **~keyword~**. Конструктор її запам’ятав: **~keyword~** — параметр, а параметри теж лежать у Lexical Environment виклику. Спробуймо зазирнути всередину:"
   },
-  "p107": {
-    "ru": "Приватные свойства (и методы) экземпляра недоступны извне",
-    "eng": "An instance’s private properties (and methods) are not accessible from outside",
-    "ua": "Приватні властивості (та методи) екземпляра недоступні ззовні"
+  "bag_3": {
+    "ru": "**~money~**, **~documents~**, **~accessories~** и **~getMoney~** — во внутреннем кармане: снаружи **~myCase.money~** — undefined. Публичных свойств три: **~content~**, пока null, и два метода. **~payment~** — оплата: сверяет пароль с **~keyword~** и только тогда вызывает **~getMoney~**, которая уменьшает **~money~**. **~rummage~** — таможенный досмотр: выкладывает содержимое в публичное **~content~** на обозрение.",
+    "eng": "**~money~**, **~documents~**, **~accessories~** and **~getMoney~** are in the inner pocket: from outside **~myCase.money~** is undefined. There are three public properties: **~content~**, null for now, and two methods. **~payment~** is the payment: it checks the password against **~keyword~** and only then calls **~getMoney~**, which reduces **~money~**. **~rummage~** is the customs check: it lays the contents out in the public **~content~** for everyone to see.",
+    "ua": "**~money~**, **~documents~**, **~accessories~** і **~getMoney~** — у внутрішній кишені: ззовні **~myCase.money~** — undefined. Публічних властивостей три: **~content~**, поки null, і два методи. **~payment~** — оплата: звіряє пароль із **~keyword~** і лише тоді викликає **~getMoney~**, яка зменшує **~money~**. **~rummage~** — митний огляд: викладає вміст у публічне **~content~** на загальний огляд."
   },
-  "p108": {
-    "ru": "Они не отображаются в консоли при выводе объекта",
-    "eng": "They are not displayed in the console when the object is printed",
-    "ua": "Вони не відображаються в консолі під час виведення об’єкта"
+  "bag_pic": {
+    "ru": "![](illustrations/handbag-ru.svg)",
+    "eng": "![](illustrations/handbag-eng.svg)",
+    "ua": "![](illustrations/handbag-ua.svg)"
   },
-  "p109": {
-    "ru": "В этом примере **_~⟦f20⟧~_**  и **_~⟦f21⟧~_** являются **_приватными_** свойствами экземпляра **~⟦f22⟧~**",
-    "eng": "In this example, **_~⟦f20⟧~_** and **_~⟦f21⟧~_** are **_private_** properties of the instance **~⟦f22⟧~**",
-    "ua": "У цьому прикладі **_~⟦f20⟧~_**  та **_~⟦f21⟧~_** є **_приватними_** властивостями екземпляра **~⟦f22⟧~**"
+  "bag_4": {
+    "ru": "Ключ от внутреннего кармана есть только у методов самой сумочки: они созданы во время вызова **~new Bag(...)~** и через замыкание видят всё, что в нём объявлено.",
+    "eng": "Only the handbag’s own methods have the key to the inner pocket: they were created during the call **~new Bag(...)~** and through the closure they see everything declared in it.",
+    "ua": "Ключ від внутрішньої кишені є лише в методів самої сумочки: їх створено під час виклику **~new Bag(...)~**, і через замикання вони бачать усе, що в ньому оголошено."
   },
-  "p110": {
-    "ru": "**_~⟦f23⟧~_**, **_~⟦f24⟧~_** и **_~⟦f25⟧~_** являются **_публичными_** свойствами экземпляра **~⟦f22⟧~**",
-    "eng": "**_~⟦f23⟧~_**, **_~⟦f24⟧~_** and **_~⟦f25⟧~_** are **_public_** properties of the instance **~⟦f22⟧~**",
-    "ua": "**_~⟦f23⟧~_**, **_~⟦f24⟧~_** та **_~⟦f25⟧~_** є **_публічними_** властивостями екземпляра **~⟦f22⟧~**"
+  "enc_1": {
+    "ru": "Так публичные и приватные свойства и методы оказываются в одной капсуле — объекте. Это и есть **инкапсуляция** (encapsulation).",
+    "eng": "This is how public and private properties and methods end up in one capsule, the object. That is **encapsulation**.",
+    "ua": "Так публічні й приватні властивості та методи опиняються в одній капсулі — об’єкті. Це і є **інкапсуляція** (encapsulation)."
   },
-  "p111": {
-    "ru": "В публичных методах экземпляра (**_~⟦f25⟧~_**)  ⟦f16⟧  будет ссылкой на экземпляр (**~⟦f22⟧~**)",
-    "eng": "In the public methods of the instance (**_~⟦f25⟧~_**),  ~⟦f16⟧~  will be a reference to the instance (**~⟦f22⟧~**)",
-    "ua": "У публічних методах екземпляра (**_~⟦f25⟧~_**)  ⟦f16⟧  буде посиланням на екземпляр (**~⟦f22⟧~**)"
+  "enc_2": {
+    "ru": "Под одним именем — именем объекта — собрано всё, что описывает его состояние и меняет его. А имена внутри капсулы не мешают таким же именам снаружи: у каждой капсулы своё пространство имён.",
+    "eng": "Under one name, the object’s name, everything that describes its state and changes it is gathered. And the names inside the capsule don’t clash with the same names outside: every capsule has its own namespace.",
+    "ua": "Під одним ім’ям — ім’ям об’єкта — зібрано все, що описує його стан і змінює його. А імена всередині капсули не заважають таким самим іменам ззовні: у кожної капсули свій простір імен."
   },
-  "p112": {
-    "ru": "![ico-20 warn] в приватных методах (**_~⟦f21⟧~_**) экземпляра контекстом вызова будет *глобальный объект* ⟦f26⟧",
-    "eng": "![ico-20 warn] In the instance’s private methods (**_~⟦f21⟧~_**), the call context will be the *global object* ~⟦f26⟧~",
-    "ua": "![ico-20 warn] у приватних методах (**_~⟦f21⟧~_**) екземпляра контекстом виклику буде *глобальний об’єкт* ⟦f26⟧"
+  "sheet": {
+    "ru": "Глоссарий",
+    "eng": "Glossary",
+    "ua": "Глосарій"
   },
-  "p113": {
-    "ru": "(т.е. внутри метода **_~⟦f21⟧~_** **~⟦f16⟧~**  будет ссылкой на объект ⟦f26⟧)",
-    "eng": "(i.e. within the method **_~⟦f21⟧~_** ** ~⟦f16⟧~**  will be a reference to the object ~⟦f26⟧~)",
-    "ua": "(тобто всередині методу **_~⟦f21⟧~_** ** ~⟦f16⟧~**  буде посиланням на об’єкт ⟦f26⟧)"
+  "gl_1_k": {
+    "ru": "Нативные объекты",
+    "eng": "Native objects",
+    "ua": "Нативні об’єкти"
   },
-  "p114": {
-    "ru": "^^Конструктор **~⟦f27⟧~**  создает объект с приватными свойствами  **~⟦f28⟧~**,  **~⟦f29⟧~** и  **~⟦f30⟧~**^^",
-    "eng": "^^The constructor **~⟦f27⟧~**  creates an object with private properties  **~⟦f28⟧~**,  **~⟦f29⟧~** and **~⟦f30⟧~**^^",
-    "ua": "^^Конструктор **~⟦f27⟧~**  створює об’єкт із приватними властивостями  **~⟦f28⟧~**,  **~⟦f29⟧~** та  **~⟦f30⟧~**^^"
+  "gl_1_v": {
+    "ru": "объекты, описанные в спецификации языка: встроенные и те, что создаёт наш код. Есть в любой среде — в браузере, в Node.js",
+    "eng": "objects described in the language specification: the built-in ones and those our code creates. They exist in any environment, in the browser, in Node.js",
+    "ua": "об’єкти, описані в специфікації мови: вбудовані й ті, що створює наш код. Є в будь-якому середовищі — у браузері, у Node.js"
   },
-  "p115": {
-    "ru": "^^С его помощью создаем экземпляр **myCase**^^",
-    "eng": "^^We use it to create an instance of **myCase**^^",
-    "ua": "^^За його допомогою створюємо екземпляр **myCase**^^"
+  "gl_1_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)"
   },
-  "p116": {
-    "ru": "^^При создании экземпляра передаем ему ключевую фразу для доступа к содержимому сумочки '_это я, твоя хозяйка_'^^",
-    "eng": "^^When creating the instance, we pass it the key phrase to access the contents of the handbag: ‘_it’s me, your mistress_’^^",
-    "ua": "^^Під час створення екземпляра передаємо йому ключову фразу для доступу до вмісту сумочки “_це я, твоя господиня_”^^"
+  "gl_2_k": {
+    "ru": "Встроенные объекты",
+    "eng": "Built-in objects",
+    "ua": "Вбудовані об’єкти"
   },
-  "p117": {
-    "ru": "^^Поскольку свойства  **~⟦f28⟧~**,  **~⟦f29⟧~** и  **~⟦f30⟧~** приватные,  \"сумка закрыта\"^^",
-    "eng": "^^As the properties **~⟦f28⟧~**, **~⟦f29⟧~** and **~⟦f30⟧~** are private, “the handbag is locked”^^",
-    "ua": "^^Оскільки властивості  **~⟦f28⟧~**,  **~⟦f29⟧~** та  **~⟦f30⟧~** є приватними,  «сумочка закрита»^^"
+  "gl_2_v": {
+    "ru": "нативные объекты, которые движок приносит готовыми: **~Math~**, **~JSON~**, **~Array~**, **~Date~**, **~Promise~**…",
+    "eng": "native objects the engine brings ready-made: **~Math~**, **~JSON~**, **~Array~**, **~Date~**, **~Promise~**…",
+    "ua": "нативні об’єкти, які рушій приносить готовими: **~Math~**, **~JSON~**, **~Array~**, **~Date~**, **~Promise~**…"
   },
-  "p118": {
-    "ru": "^^Посторонним нет доступа к ее содержимому^^",
-    "eng": "^^Outsiders have no access to its contents^^",
-    "ua": "^^Стороннім немає доступу до її вмісту^^"
+  "gl_2_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)"
   },
-  "p119": {
-    "ru": "^^Публичное свойство **~⟦f31⟧~** изначально имеет значение  **~⟦f13⟧~**^^",
-    "eng": "^^The public property **~⟦f31⟧~** initially has the value  **~⟦f13⟧~**^^",
-    "ua": "^^Публічна властивість **~⟦f31⟧~** спочатку має значення  **~⟦f13⟧~**^^"
+  "gl_3_k": {
+    "ru": "Хост-объекты",
+    "eng": "Host objects",
+    "ua": "Хост-об’єкти"
   },
-  "p120": {
-    "ru": "^^Это все, что вы можете увидеть в закрытой сумке^^",
-    "eng": "^^That’s all you can see in the closed handbag^^",
-    "ua": "^^Це все, що ви можете побачити в закритій сумочці^^"
+  "gl_3_v": {
+    "ru": "объекты среды, в которой работает код. В браузере — **~window~**, **~document~**, **~console~**, **~XMLHttpRequest~**…; в другой среде они другие",
+    "eng": "objects of the environment the code runs in. In the browser: **~window~**, **~document~**, **~console~**, **~XMLHttpRequest~**…; in another environment they are different",
+    "ua": "об’єкти середовища, у якому працює код. У браузері — **~window~**, **~document~**, **~console~**, **~XMLHttpRequest~**…; в іншому середовищі вони інші"
   },
-  "p121": {
-    "ru": "^^Если хозяин сумки согласится показать ее содержимое, то оно будет помещено в публичное свойство **~⟦f31⟧~** для обозрения^^",
-    "eng": "^^If the owner of the bag agrees to show its contents, these will be placed in the public property **~⟦f31⟧~** for viewing^^",
-    "ua": "^^Якщо власник сумки погодиться показати її вміст, то його буде розміщено у публічній властивості **~⟦f31⟧~** для перегляду^^"
+  "gl_3_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects)"
   },
-  "p122": {
-    "ru": "^^Функция **~⟦f32⟧~** доступа к деньгам  (приватному свойству **~⟦f28⟧~**) также является приватной, поскольку никто, кроме хозяина, не должен иметь возможность взять деньги из сумки^^",
-    "eng": "^^The function **~⟦f32⟧~** for accessing the money (the private property **~⟦f28⟧~**) is also private, as no one other than the owner should be able to take money from the bag^^",
-    "ua": "^^Функція **~⟦f32⟧~** доступу до грошей  (приватної властивості **~⟦f28⟧~**) також є приватною, оскільки ніхто, крім власника, не повинен мати можливості взяти гроші з сумки^^"
+  "gl_4_k": {
+    "ru": "Литерал объекта",
+    "eng": "Object literal",
+    "ua": "Літерал об’єкта"
   },
-  "p123": {
-    "ru": "^^И есть два публичных метода:^^",
-    "eng": "^^And there are two public methods:^^",
-    "ua": "^^І є два публічні методи:^^"
+  "gl_4_v": {
+    "ru": "объект, записанный прямо в коде: **~{ имя: значение }~**",
+    "eng": "an object written right in the code: **~{ name: value }~**",
+    "ua": "об’єкт, записаний просто в коді: **~{ ім’я: значення }~**"
   },
-  "p124": {
-    "ru": "^^• **payment (_sum_, _key_)** - оплата^^",
-    "eng": "^^• **payment (_sum_, _key_)** – payment^^",
-    "ua": "^^• **payment (_sum_, _key_)** — оплата^^"
+  "gl_4_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Object_literal)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Object_literal)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Object_literal)"
   },
-  "p125": {
-    "ru": "^^• **rummage ()** - таможенный досмотр^^",
-    "eng": "^^• **rummage ()** – customs inspection^^",
-    "ua": "^^• **rummage ()** — митний огляд^^"
+  "gl_5_k": {
+    "ru": "Собственное свойство",
+    "eng": "Own property",
+    "ua": "Власна властивість"
   },
-  "p126": {
-    "ru": "^^В случае совершения платежа с помощью публичного метода  **payment**^^",
-    "eng": "^^When a payment is made using the public method **payment**^^",
-    "ua": "^^У разі здійснення платежу за допомогою публічного методу **payment**^^"
+  "gl_5_v": {
+    "ru": "свойство, которое лежит в самом объекте. Проверка — **~объект.hasOwnProperty('имя')~**",
+    "eng": "a property that lies in the object itself. Check: **~object.hasOwnProperty('name')~**",
+    "ua": "властивість, яка лежить у самому об’єкті. Перевірка — **~об’єкт.hasOwnProperty('ім’я')~**"
   },
-  "p127": {
-    "ru": "^^запрашивается ключевая фраза, сверяется с установленной при создании экземпляра, и если значения совпали, то вызывается приватный метод **~⟦f33⟧~**, который уменьшает приватное свойство **~⟦f28⟧~** на сумму платежа,  после  чего публичный метод **~⟦f34⟧~** с чистой совестью возвращает изъятую сумму^^",
-    "eng": "^^A key phrase is requested, checked against the one set when the instance was created, and if the values match, the private method **~⟦f33⟧~** is called, which decrements the private property ** ~⟦f28⟧~** by the amount of the payment,  whereupon  the public method **~⟦f34⟧~** returns the withdrawn amount with a clear conscience^^",
-    "ua": "^^запитується ключова фраза, порівнюється з тією, що була встановлена під час створення екземпляра, і якщо значення збігаються, то викликається приватний метод **~⟦f33⟧~**, який зменшує приватну властивість ** ~⟦f28⟧~** на суму платежу,  після  чого публічний метод **~⟦f34⟧~** з чистою совістю повертає вилучену суму^^"
+  "gl_5_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Own_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Own_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Own_properties)"
   },
-  "p128": {
-    "ru": "^^Если будет введена неправильная ключевая фраза, то запрос будет отклонен с возвратом ![ico-20 err]^^",
-    "eng": "^^If an incorrect passphrase is entered, the request will be rejected and ![ico-20 err]^^ will be returned",
-    "ua": "^^Якщо буде введено неправильну ключову фразу, то запит буде відхилено з поверненням ![ico-20 err]^^"
+  "gl_6_k": {
+    "ru": "Унаследованное свойство",
+    "eng": "Inherited property",
+    "ua": "Успадкована властивість"
   },
-  "p129": {
-    "ru": "^^В случае таможенного досмотра вызывается публичный метод **rummage()**^^",
-    "eng": "^^In the event of a customs inspection, the public method **rummage()** is called^^",
-    "ua": "^^У разі митного огляду викликається публічний метод **rummage()**^^"
+  "gl_6_v": {
+    "ru": "свойство, которого в объекте нет, но движок находит его в прототипе по ссылке **~[[Prototype]]~**",
+    "eng": "a property that is not in the object, but the engine finds it in the prototype through the **~[[Prototype]]~** reference",
+    "ua": "властивість, якої в об’єкті немає, але рушій знаходить її в прототипі за посиланням **~[[Prototype]]~**"
   },
-  "p130": {
-    "ru": "^^который \"выкладывает на обозрение\" содержимое сумочки (помещает его в публичное свойство **~⟦f31⟧~**)^^",
-    "eng": "^^which ‘displays’ the contents of the handbag (placing them in the public property **~⟦f31⟧~**)^^",
-    "ua": "^^який «викладає на огляд» вміст сумочки (поміщає його в публічну властивість **~⟦f31⟧~**)^^"
+  "gl_6_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)"
   },
-  "p131": {
-    "ru": "^^Теперь работники таможни могут посмотреть содержимое:^^",
-    "eng": "^^Now customs officers can view the contents:^^",
-    "ua": "^^Тепер працівники митниці можуть переглянути вміст:^^"
+  "gl_7_k": {
+    "ru": "**~[[Prototype]]~**",
+    "eng": "**~[[Prototype]]~**",
+    "ua": "**~[[Prototype]]~**"
   },
-  "p132": {
-    "ru": "Таким образом, приватные и публичные свойства и методы помещаются в \"капсулу\" - объект (экземпляр)",
-    "eng": "Thus, private and public properties and methods are placed within a ‘capsule’ – an object (instance)",
-    "ua": "Таким чином, приватні та публічні властивості й методи розміщуються в «капсулі» — об’єкті (екземплярі)"
+  "gl_7_v": {
+    "ru": "скрытая ссылка объекта на его прототип — объект, у которого он наследует свойства. В старом коде до неё добираются через **~&#95;&#95;proto&#95;&#95;~**",
+    "eng": "an object’s hidden reference to its prototype, the object it inherits properties from. Old code reaches it through **~&#95;&#95;proto&#95;&#95;~**",
+    "ua": "приховане посилання об’єкта на його прототип — об’єкт, від якого він успадковує властивості. У старому коді до нього дістаються через **~&#95;&#95;proto&#95;&#95;~**"
   },
-  "p133": {
-    "ru": "Это и есть инкапсуляция (**_encapsultion_**)",
-    "eng": "This is what encapsulation (**_encapsulation_**) is",
-    "ua": "Це й є інкапсуляція (**_encapsulation_**)"
+  "gl_7_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Inherited_properties)"
   },
-  "p134": {
-    "ru": "Имена свойств и методов внутри \"капсулы\" принадлежат к пространству имен объекта",
-    "eng": "The names of properties and methods inside the ‘capsule’ belong to the object’s namespace",
-    "ua": "Імена властивостей і методів усередині «капсули» належать до простору імен об’єкта"
+  "gl_8_k": {
+    "ru": "Перечислимое свойство",
+    "eng": "Enumerable property",
+    "ua": "Перелічувана властивість"
   },
-  "p135": {
-    "ru": "Мы агрегировали под одним именем (именем объекта) всю совокупность переменных и функций, определяющих и изменяющих его (объекта) состояние",
-    "eng": "We have aggregated under a single name (the object’s name) the entire set of variables and functions that define and modify its (the object’s) state",
-    "ua": "Ми об’єднали під одним ім’ям (ім’ям об’єкта) всю сукупність змінних і функцій, що визначають і змінюють його (об’єкта) стан"
+  "gl_8_v": {
+    "ru": "свойство, которое показывает цикл **~for...in~**. Свойства, созданные нами, перечислимы; встроенные методы — нет",
+    "eng": "a property the **~for...in~** loop shows. Properties we create are enumerable; built-in methods are not",
+    "ua": "властивість, яку показує цикл **~for...in~**. Властивості, створені нами, перелічувані; вбудовані методи — ні"
+  },
+  "gl_8_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Enumerable_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Enumerable_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Enumerable_properties)"
+  },
+  "gl_9_k": {
+    "ru": "Конструктор",
+    "eng": "Constructor",
+    "ua": "Конструктор"
+  },
+  "gl_9_v": {
+    "ru": "функция, которую вызывают с **~new~**: движок создаёт новый объект, **~this~** внутри функции ссылается на него, а после выполнения тела движок возвращает этот объект",
+    "eng": "a function called with **~new~**: the engine creates a new object, **~this~** inside the function refers to it, and after the body has run the engine returns that object",
+    "ua": "функція, яку викликають із **~new~**: рушій створює новий об’єкт, **~this~** усередині функції посилається на нього, а після виконання тіла рушій повертає цей об’єкт"
+  },
+  "gl_9_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Constructor)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Constructor)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Constructor)"
+  },
+  "gl_10_k": {
+    "ru": "Экземпляр",
+    "eng": "Instance",
+    "ua": "Екземпляр"
+  },
+  "gl_10_v": {
+    "ru": "объект, созданный конструктором: **~circle~** — экземпляр **~Figure~**",
+    "eng": "an object created by a constructor: **~circle~** is an instance of **~Figure~**",
+    "ua": "об’єкт, створений конструктором: **~circle~** — екземпляр **~Figure~**"
+  },
+  "gl_10_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Constructor)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Constructor)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Constructor)"
+  },
+  "gl_11_k": {
+    "ru": "Публичное свойство",
+    "eng": "Public property",
+    "ua": "Публічна властивість"
+  },
+  "gl_11_v": {
+    "ru": "свойство, записанное в сам объект — в литерале или через **~this~**. Его видит и может изменить любой код, у которого есть ссылка на объект",
+    "eng": "a property written into the object itself, in a literal or through **~this~**. Any code that has a reference to the object can see it and change it",
+    "ua": "властивість, записана в сам об’єкт — у літералі або через **~this~**. Її бачить і може змінити будь-який код, у якого є посилання на об’єкт"
+  },
+  "gl_11_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)"
+  },
+  "gl_12_k": {
+    "ru": "Приватное свойство",
+    "eng": "Private property",
+    "ua": "Приватна властивість"
+  },
+  "gl_12_v": {
+    "ru": "переменная или функция, объявленная внутри конструктора. Строго говоря, не свойство: лежит в Lexical Environment вызова конструктора, и до неё дотягиваются только методы, созданные во время того же вызова, — через замыкание",
+    "eng": "a variable or function declared inside a constructor. Strictly speaking, not a property: it lies in the Lexical Environment of the constructor call, and only the methods created during the same call can reach it, through the closure",
+    "ua": "змінна або функція, оголошена всередині конструктора. Строго кажучи, не властивість: лежить у Lexical Environment виклику конструктора, і до неї дотягуються лише методи, створені під час того самого виклику, — через замикання"
+  },
+  "gl_12_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)"
+  },
+  "gl_13_k": {
+    "ru": "Инкапсуляция",
+    "eng": "Encapsulation",
+    "ua": "Інкапсуляція"
+  },
+  "gl_13_v": {
+    "ru": "объединение в одной капсуле — объекте — данных и методов, которые с ними работают; приватное при этом спрятано от кода снаружи",
+    "eng": "gathering in one capsule, the object, the data and the methods that work with it; what is private stays hidden from the code outside",
+    "ua": "об’єднання в одній капсулі — об’єкті — даних і методів, які з ними працюють; приватне при цьому сховано від коду ззовні"
+  },
+  "gl_13_s": {
+    "ru": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "eng": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)",
+    "ua": "[![ico-20 link]](page/native-and-host-objects#Public_and_private_properties)"
+  },
+  "test01Question": {
+    "ru": "Какой из этих объектов — хост-объект?",
+    "eng": "Which of these objects is a host object?",
+    "ua": "Який із цих об’єктів — хост-об’єкт?"
+  },
+  "test01Variant1": {
+    "ru": "**~Math~**",
+    "eng": "**~Math~**",
+    "ua": "**~Math~**"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. **~Math~** описан в спецификации языка: это встроенный объект, он есть в любой среде.",
+    "eng": "Incorrect. **~Math~** is described in the language specification: it is a built-in object, present in any environment.",
+    "ua": "Неправильно. **~Math~** описано в специфікації мови: це вбудований об’єкт, він є в будь-якому середовищі."
+  },
+  "test01Variant2": {
+    "ru": "**~Array~**",
+    "eng": "**~Array~**",
+    "ua": "**~Array~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Неверно. **~Array~** — встроенный конструктор: его движок приносит с собой.",
+    "eng": "Incorrect. **~Array~** is a built-in constructor: the engine brings it along.",
+    "ua": "Неправильно. **~Array~** — вбудований конструктор: його рушій приносить із собою."
+  },
+  "test01Variant3": {
+    "ru": "**~document~**",
+    "eng": "**~document~**",
+    "ua": "**~document~**"
+  },
+  "test01Variant3Answer": {
+    "ru": "Верно! **~document~** даёт браузер: это объект DOM. В Node.js его нет.",
+    "eng": "That’s right! **~document~** is provided by the browser: it is a DOM object. There is none in Node.js.",
+    "ua": "Правильно! **~document~** дає браузер: це об’єкт DOM. У Node.js його немає."
+  },
+  "test01Variant4": {
+    "ru": "**~Promise~**",
+    "eng": "**~Promise~**",
+    "ua": "**~Promise~**"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~Promise~** описан в спецификации языка — это встроенный конструктор.",
+    "eng": "Incorrect. **~Promise~** is described in the language specification: it is a built-in constructor.",
+    "ua": "Неправильно. **~Promise~** описано в специфікації мови — це вбудований конструктор."
+  },
+  "test02Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What does the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test02Variant1": {
+    "ru": "**~1~**",
+    "eng": "**~1~**",
+    "ua": "**~1~**"
+  },
+  "test02Variant1Answer": {
+    "ru": "Верно! **~a~** и **~b~** — две разные капсулы. Изменили **~x~** у **~b~** — у **~a~** осталось 1.",
+    "eng": "That’s right! **~a~** and **~b~** are two different capsules. We changed **~x~** in **~b~**, and **~a~** still has 1.",
+    "ua": "Правильно! **~a~** і **~b~** — дві різні капсули. Змінили **~x~** у **~b~** — в **~a~** лишилося 1."
+  },
+  "test02Variant2": {
+    "ru": "**~2~**",
+    "eng": "**~2~**",
+    "ua": "**~2~**"
+  },
+  "test02Variant2Answer": {
+    "ru": "Неверно. Так было бы, если бы **~a~** и **~b~** ссылались на один объект. Но каждый литерал создаёт новый объект.",
+    "eng": "Incorrect. That would be so if **~a~** and **~b~** referred to one object. But every literal creates a new object.",
+    "ua": "Неправильно. Так було б, якби **~a~** і **~b~** посилалися на один об’єкт. Але кожен літерал створює новий об’єкт."
+  },
+  "test02Variant3": {
+    "ru": "**~undefined~**",
+    "eng": "**~undefined~**",
+    "ua": "**~undefined~**"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. Свойство **~x~** у **~a~** есть: оно собственное.",
+    "eng": "Incorrect. **~a~** does have the property **~x~**: it is an own property.",
+    "ua": "Неправильно. Властивість **~x~** в **~a~** є: вона власна."
+  },
+  "test02Variant4": {
+    "ru": "**~ReferenceError~**",
+    "eng": "**~ReferenceError~**",
+    "ua": "**~ReferenceError~**"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Переменная **~a~** объявлена, ошибки нет.",
+    "eng": "Incorrect. The variable **~a~** is declared, there is no error.",
+    "ua": "Неправильно. Змінну **~a~** оголошено, помилки немає."
+  },
+  "test03Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What does the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test03Variant1": {
+    "ru": "**~undefined false~**",
+    "eng": "**~undefined false~**",
+    "ua": "**~undefined false~**"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. **~toString~** в **~cat~** нет, но движок находит его в прототипе по ссылке **~[[Prototype]]~**: **~typeof~** даёт **~'function'~**.",
+    "eng": "Incorrect. There is no **~toString~** in **~cat~**, but the engine finds it in the prototype through **~[[Prototype]]~**: **~typeof~** gives **~'function'~**.",
+    "ua": "Неправильно. **~toString~** у **~cat~** немає, але рушій знаходить його в прототипі за посиланням **~[[Prototype]]~**: **~typeof~** дає **~'function'~**."
+  },
+  "test03Variant2": {
+    "ru": "**~function false~**",
+    "eng": "**~function false~**",
+    "ua": "**~function false~**"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! Метод унаследованный: он есть, но лежит не в самом **~cat~**, поэтому **~hasOwnProperty~** отвечает false.",
+    "eng": "That’s right! The method is inherited: it exists, but it doesn’t lie in **~cat~** itself, so **~hasOwnProperty~** answers false.",
+    "ua": "Правильно! Метод успадкований: він є, але лежить не в самому **~cat~**, тому **~hasOwnProperty~** відповідає false."
+  },
+  "test03Variant3": {
+    "ru": "**~function true~**",
+    "eng": "**~function true~**",
+    "ua": "**~function true~**"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. Метод найден, но не в самом **~cat~**: **~hasOwnProperty~** проверяет только собственные свойства.",
+    "eng": "Incorrect. The method is found, but not in **~cat~** itself: **~hasOwnProperty~** checks own properties only.",
+    "ua": "Неправильно. Метод знайдено, але не в самому **~cat~**: **~hasOwnProperty~** перевіряє лише власні властивості."
+  },
+  "test03Variant4": {
+    "ru": "**~undefined true~**",
+    "eng": "**~undefined true~**",
+    "ua": "**~undefined true~**"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Если бы метода не было совсем, **~hasOwnProperty~** тем более ответил бы false.",
+    "eng": "Incorrect. If there were no method at all, **~hasOwnProperty~** would answer false all the more.",
+    "ua": "Неправильно. Якби методу не було зовсім, **~hasOwnProperty~** тим паче відповів би false."
+  },
+  "test04Question": {
+    "ru": "Что выведет цикл?",
+    "eng": "What does the loop print?",
+    "ua": "Що виведе цикл?"
+  },
+  "test04Variant1": {
+    "ru": "**~name~**, **~age~**, **~toString~**",
+    "eng": "**~name~**, **~age~**, **~toString~**",
+    "ua": "**~name~**, **~age~**, **~toString~**"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. **~toString~** унаследованный и неперечислимый: **~for...in~** его не показывает.",
+    "eng": "Incorrect. **~toString~** is inherited and non-enumerable: **~for...in~** doesn’t show it.",
+    "ua": "Неправильно. **~toString~** успадкований і неперелічуваний: **~for...in~** його не показує."
+  },
+  "test04Variant2": {
+    "ru": "**~toString~**",
+    "eng": "**~toString~**",
+    "ua": "**~toString~**"
+  },
+  "test04Variant2Answer": {
+    "ru": "Неверно. Как раз **~toString~** цикл и не покажет, а свои свойства **~cat~** — покажет.",
+    "eng": "Incorrect. **~toString~** is exactly what the loop won’t show, while it will show the properties of **~cat~** itself.",
+    "ua": "Неправильно. Саме **~toString~** цикл і не покаже, а власні властивості **~cat~** — покаже."
+  },
+  "test04Variant3": {
+    "ru": "**~name~**, **~age~**",
+    "eng": "**~name~**, **~age~**",
+    "ua": "**~name~**, **~age~**"
+  },
+  "test04Variant3Answer": {
+    "ru": "Верно! **~name~** и **~age~** созданы литералом — они собственные и перечислимые.",
+    "eng": "That’s right! **~name~** and **~age~** were created by a literal: they are own and enumerable.",
+    "ua": "Правильно! **~name~** і **~age~** створено літералом — вони власні й перелічувані."
+  },
+  "test04Variant4": {
+    "ru": "ничего",
+    "eng": "nothing",
+    "ua": "нічого"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Свойства, созданные литералом, перечислимы — цикл их покажет.",
+    "eng": "Incorrect. Properties created by a literal are enumerable: the loop shows them.",
+    "ua": "Неправильно. Властивості, створені літералом, перелічувані — цикл їх покаже."
+  },
+  "test05Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What does the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test05Variant1": {
+    "ru": "**~red big~**",
+    "eng": "**~red big~**",
+    "ua": "**~red big~**"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. **~size~** — переменная внутри конструктора, в объект она не попала.",
+    "eng": "Incorrect. **~size~** is a variable inside the constructor; it didn’t get into the object.",
+    "ua": "Неправильно. **~size~** — змінна всередині конструктора, в об’єкт вона не потрапила."
+  },
+  "test05Variant2": {
+    "ru": "**~red undefined~**",
+    "eng": "**~red undefined~**",
+    "ua": "**~red undefined~**"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! **~color~** записан в **~this~** — публичное свойство. **~size~** лежит в Lexical Environment вызова конструктора, у **~cup~** такого свойства нет.",
+    "eng": "That’s right! **~color~** was written into **~this~**: a public property. **~size~** lies in the Lexical Environment of the constructor call; **~cup~** has no such property.",
+    "ua": "Правильно! **~color~** записано в **~this~** — публічна властивість. **~size~** лежить у Lexical Environment виклику конструктора, у **~cup~** такої властивості немає."
+  },
+  "test05Variant3": {
+    "ru": "**~undefined undefined~**",
+    "eng": "**~undefined undefined~**",
+    "ua": "**~undefined undefined~**"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. **~color~** конструктор записал в **~this~**, это свойство у **~cup~** есть.",
+    "eng": "Incorrect. The constructor wrote **~color~** into **~this~**; **~cup~** has this property.",
+    "ua": "Неправильно. **~color~** конструктор записав у **~this~**, ця властивість у **~cup~** є."
+  },
+  "test05Variant4": {
+    "ru": "**~ReferenceError~**",
+    "eng": "**~ReferenceError~**",
+    "ua": "**~ReferenceError~**"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Обращение к несуществующему свойству объекта ошибки не даёт — только undefined.",
+    "eng": "Incorrect. Reading a property an object doesn’t have gives no error, just undefined.",
+    "ua": "Неправильно. Звернення до неіснуючої властивості об’єкта помилки не дає — лише undefined."
+  },
+  "test06Question": {
+    "ru": "Что выведет консоль?",
+    "eng": "What does the console print?",
+    "ua": "Що виведе консоль?"
+  },
+  "test06Variant1": {
+    "ru": "**~1 0~**",
+    "eng": "**~1 0~**",
+    "ua": "**~1 0~**"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. **~next~** вызывали дважды, а **~count~** — не свойство объекта.",
+    "eng": "Incorrect. **~next~** was called twice, and **~count~** is not a property of the object.",
+    "ua": "Неправильно. **~next~** викликали двічі, а **~count~** — не властивість об’єкта."
+  },
+  "test06Variant2": {
+    "ru": "**~2 2~**",
+    "eng": "**~2 2~**",
+    "ua": "**~2 2~**"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. **~count~** лежит не в объекте, а в Lexical Environment вызова конструктора: **~counter.count~** — undefined.",
+    "eng": "Incorrect. **~count~** lies not in the object but in the Lexical Environment of the constructor call: **~counter.count~** is undefined.",
+    "ua": "Неправильно. **~count~** лежить не в об’єкті, а в Lexical Environment виклику конструктора: **~counter.count~** — undefined."
+  },
+  "test06Variant3": {
+    "ru": "**~2 undefined~**",
+    "eng": "**~2 undefined~**",
+    "ua": "**~2 undefined~**"
+  },
+  "test06Variant3Answer": {
+    "ru": "Верно! Второй вызов **~next~** даёт 2: **~count~** хранится в замыкании и между вызовами не пропадает. А в самом объекте свойства **~count~** нет.",
+    "eng": "That’s right! The second call of **~next~** gives 2: **~count~** is kept in the closure and doesn’t vanish between calls. And the object itself has no **~count~** property.",
+    "ua": "Правильно! Другий виклик **~next~** дає 2: **~count~** зберігається в замиканні й між викликами не зникає. А в самому об’єкті властивості **~count~** немає."
+  },
+  "test06Variant4": {
+    "ru": "**~1 undefined~**",
+    "eng": "**~1 undefined~**",
+    "ua": "**~1 undefined~**"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Первый вызов уже увеличил **~count~** до 1, второй даёт 2.",
+    "eng": "Incorrect. The first call already raised **~count~** to 1; the second gives 2.",
+    "ua": "Неправильно. Перший виклик уже збільшив **~count~** до 1, другий дає 2."
+  },
+  "test07Question": {
+    "ru": "Где лежит переменная, объявленная через var внутри конструктора?",
+    "eng": "Where does a variable declared with var inside a constructor lie?",
+    "ua": "Де лежить змінна, оголошена через var усередині конструктора?"
+  },
+  "test07Variant1": {
+    "ru": "в объекте, как неперечислимое свойство",
+    "eng": "in the object, as a non-enumerable property",
+    "ua": "в об’єкті, як неперелічувана властивість"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. В объекте её нет совсем — ни перечислимой, ни неперечислимой.",
+    "eng": "Incorrect. It is not in the object at all, neither enumerable nor non-enumerable.",
+    "ua": "Неправильно. В об’єкті її немає зовсім — ні перелічуваної, ні неперелічуваної."
+  },
+  "test07Variant2": {
+    "ru": "в прототипе объекта",
+    "eng": "in the object’s prototype",
+    "ua": "у прототипі об’єкта"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. В прототипе лежит наследство, а не переменные конструктора.",
+    "eng": "Incorrect. The prototype holds the inheritance, not the constructor’s variables.",
+    "ua": "Неправильно. У прототипі лежить спадщина, а не змінні конструктора."
+  },
+  "test07Variant3": {
+    "ru": "в Lexical Environment вызова конструктора",
+    "eng": "in the Lexical Environment of the constructor call",
+    "ua": "у Lexical Environment виклику конструктора"
+  },
+  "test07Variant3Answer": {
+    "ru": "Верно! Её видят методы, созданные во время того же вызова: их [[Environment]] ссылается на этот Lexical Environment.",
+    "eng": "That’s right! The methods created during the same call see it: their [[Environment]] refers to that Lexical Environment.",
+    "ua": "Правильно! Її бачать методи, створені під час того самого виклику: їхнє [[Environment]] посилається на цей Lexical Environment."
+  },
+  "test07Variant4": {
+    "ru": "в глобальном объекте **~window~**",
+    "eng": "in the global object **~window~**",
+    "ua": "у глобальному об’єкті **~window~**"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. В **~window~** попадают глобальные переменные, а эта объявлена внутри функции.",
+    "eng": "Incorrect. Global variables go into **~window~**, and this one is declared inside a function.",
+    "ua": "Неправильно. У **~window~** потрапляють глобальні змінні, а цю оголошено всередині функції."
+  },
+  "quest01Task": {
+    "ru": "Копилка **~PiggyBank~** честно считает монеты — но кто угодно может переписать **~coins~** напрямую: **~pig.coins = 1000~**, и копилка поверит. Спрячь монеты так, чтобы класть и считать их можно было только методами **~put~** и **~total~**.",
+    "eng": "The **~PiggyBank~** counts coins honestly, but anyone can overwrite **~coins~** directly: **~pig.coins = 1000~**, and the piggy bank believes it. Hide the coins so that they can be put in and counted only with the methods **~put~** and **~total~**.",
+    "ua": "Скарбничка **~PiggyBank~** чесно рахує монети — але будь-хто може переписати **~coins~** напряму: **~pig.coins = 1000~**, і скарбничка повірить. Сховай монети так, щоб класти й рахувати їх можна було лише методами **~put~** і **~total~**."
+  },
+  "quest01Check1": {
+    "ru": "монет не видно снаружи",
+    "eng": "the coins can’t be seen from outside",
+    "ua": "монет не видно ззовні"
+  },
+  "quest01Check2": {
+    "ru": "**~put~** и **~total~** работают",
+    "eng": "**~put~** and **~total~** work",
+    "ua": "**~put~** і **~total~** працюють"
+  },
+  "quest01Check3": {
+    "ru": "у каждой копилки свои монеты",
+    "eng": "every piggy bank has its own coins",
+    "ua": "у кожної скарбнички свої монети"
+  },
+  "quest02Task": {
+    "ru": "Питомец **~Pet~** должен представляться: **~'Tom: meow'~**. Сейчас он говорит **~'Tom: undefined'~**, а если его переименовать — по-прежнему называет старое имя. Почини.",
+    "eng": "A **~Pet~** should introduce itself: **~'Tom: meow'~**. Right now it says **~'Tom: undefined'~**, and if you rename it, it still says the old name. Fix it.",
+    "ua": "Улюбленець **~Pet~** має представлятися: **~'Tom: meow'~**. Зараз він каже **~'Tom: undefined'~**, а якщо його перейменувати — досі називає старе ім’я. Полагодь."
+  },
+  "quest02Check1": {
+    "ru": "Tom говорит meow",
+    "eng": "Tom says meow",
+    "ua": "Tom каже meow"
+  },
+  "quest02Check2": {
+    "ru": "звук — публичное свойство",
+    "eng": "the sound is a public property",
+    "ua": "звук — публічна властивість"
+  },
+  "quest02Check3": {
+    "ru": "после переименования звучит новое имя",
+    "eng": "after renaming, the new name is heard",
+    "ua": "після перейменування звучить нове ім’я"
   }
 }

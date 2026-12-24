@@ -130,9 +130,14 @@
     "ua": "Завдання: перевірити парність і правильність розміщення дужок у рядку"
   },
   "p22": {
-    "ru": "(для упрощения задачи будем считать, что в тестируемой строке только скобки)\nМетод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт undefined. Подробнее о них — в уроке [«Методы массивов»](page/Array-methods).",
-    "eng": "(To simplify the task, we will assume that the string under test contains only brackets)\nThe method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns undefined. More on them in the lesson [“Methods of arrays”](page/Array-methods).",
-    "ua": "(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)\nМетод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне undefined. Докладніше про них — в уроці [«Методи масивів»](page/Array-methods)."
+    "ru": "(для упрощения задачи будем считать, что в тестируемой строке только скобки)",
+    "eng": "(To simplify the task, we will assume that the string under test contains only brackets)",
+    "ua": "(для спрощення завдання вважатимемо, що в тестованому рядку є лише дужки)"
+  },
+  "p22_2": {
+    "ru": "^^Метод **~push~** добавляет элемент в конец массива, а **~pop~** забирает из массива последний элемент и возвращает его; если массив пуст, **~pop~** вернёт undefined. Подробнее о них — в уроке^^ [«Методы массивов»](page/Array-methods).",
+    "eng": "^^The method **~push~** adds an element to the end of an array, and **~pop~** takes the last element out of the array and returns it; if the array is empty, **~pop~** returns undefined. More on them in the lesson^^ [“Methods of arrays”](page/Array-methods).",
+    "ua": "^^Метод **~push~** додає елемент у кінець масиву, а **~pop~** забирає з масиву останній елемент і повертає його; якщо масив порожній, **~pop~** поверне undefined. Докладніше про них — в уроці^^ [«Методи масивів»](page/Array-methods)."
   },
   "p23": {
     "ru": "^^На каждой итерации в консоль выводится очередной элемент итерабельного объекта ~⟦f1⟧~^^",
@@ -960,9 +965,9 @@
     "ua": "^^Зверніть увагу: **~for...of~** бачить і ті елементи, що додані до масиву під час перебору. Щоразу, беручи наступний елемент, рушій звіряється з поточною довжиною масиву. Тому без break цикл не закінчився б ніколи. А скільки ітерацій буде насправді, заздалегідь не скажеш: це вирішує Math.random().^^"
   },
   "inherited_note": {
-    "ru": "^^![ico-20 warn] Кроме собственных свойств объекта, **~for...in~** перебирает и перечислимые свойства, унаследованные от прототипа. Что это такое, разберём в уроке [«Модель наследования JS»](page/inheritance-model).^^",
-    "eng": "^^![ico-20 warn] Besides the object’s own properties, **~for...in~** also goes through the enumerable properties inherited from its prototype. What that means is covered in the lesson [“JS inheritance model”](page/inheritance-model).^^",
-    "ua": "^^![ico-20 warn] Окрім власних властивостей об’єкта, **~for...in~** перебирає й перелічувані властивості, успадковані від прототипу. Що це таке, розберемо в уроці [«Модель успадкування JS»](page/inheritance-model).^^"
+    "ru": "^^![ico-20 warn] Кроме собственных свойств объекта, **~for...in~** перебирает и перечислимые свойства, унаследованные от прототипа. Что это такое, разберём в уроке^^ [«Модель наследования JS»](page/inheritance-model).",
+    "eng": "^^![ico-20 warn] Besides the object’s own properties, **~for...in~** also goes through the enumerable properties inherited from its prototype. What that means is covered in the lesson^^ [“JS inheritance model”](page/inheritance-model).",
+    "ua": "^^![ico-20 warn] Окрім власних властивостей об’єкта, **~for...in~** перебирає й перелічувані властивості, успадковані від прототипу. Що це таке, розберемо в уроці^^ [«Модель успадкування JS»](page/inheritance-model)."
   },
   "summary": {
     "ru": "Что когда выбирать",

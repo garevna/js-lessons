@@ -6,7 +6,7 @@
 
 {{p2}}
 
-_____________________
+___
 
 {{p3}}
 
@@ -109,7 +109,7 @@ insertCustomElements()
 
 {{p16}}
 
-_____________________________________
+___
 
 ### ![ico-25 cap] {{common.example}} 2
 
@@ -155,7 +155,7 @@ customElements.define('circle-element', CircleElement)
 
 {{p21}}
 
-____________________________________________
+___
 
 {{p22}}
 
@@ -182,7 +182,7 @@ const collection = document.getElementsByTagName('circle-element')
 for (const elem of collection) elem.setStyle()
 ~~~
 
-_________________________
+___
 
 {{p28}}
 
@@ -191,7 +191,7 @@ _________________________
 {{p30}}
 {{p31}}
 
-________________________________
+___
 
 ### ![ico-25 cap] {{common.example}} 3
 
@@ -266,7 +266,7 @@ for (const x of ['blue', 'red', 'green', 'yellow']) {
 }
 ~~~
 
-___________________________________
+___
 
 [![ico-25 cap]](https://garevna.github.io/js-samples/#22)
 

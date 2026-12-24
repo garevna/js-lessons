@@ -34,7 +34,7 @@ var z = y + ++x
 {{p10}}
 {{p11}}
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] {{p12}}
 
@@ -138,6 +138,6 @@ var z = --y + ++x
 
 ♣♣♣♣
 
-______________________________________________________________
+___
 
 [![ico-20 link] ^^MDN^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators)

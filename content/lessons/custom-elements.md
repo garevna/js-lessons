@@ -95,7 +95,7 @@ console.dir(CustomElementRegistry)
 
 {{p12}}
 
-______________________________________________
+___
 
 ## ![ico-25 icon] customElements.define()
 
@@ -108,7 +108,7 @@ ______________________________________________
 customElements.define('sample-custom-element', SampleCustomElement)
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-25 icon] {{common.example}} 1
 
@@ -186,7 +186,7 @@ const elem = document.body
   .appendChild(document.createElement('sample-element'))
 ~~~
 
-________________________________________________
+___
 
 ### ![ico-25 icon] {{common.example}} 2
 
@@ -294,7 +294,7 @@ class WordsCounter extends HTMLElement {
 }
 customElements.define('words-counter', WordsCounter)
 ~~~~
-__________________________________________________
+___
 
 ### ![ico-25 icon] {{common.example}} 4
 

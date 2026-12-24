@@ -8,7 +8,7 @@ The repository contains over 600,000 packages
 Open-source developers around the world use **npm**
 to share and borrow packages
 
-_______________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] Installation⟪Installation⟫
 
@@ -16,7 +16,7 @@ As **npm** is included with **Node.js**, you need to install [![ico-70 node]](ht
 
 Next, open a ![ico-25 bash]
 
-___________________________________________________________________________________________________
+___
 
 ## ![ico-40 npm] Commands⟪Commands⟫
 
@@ -35,7 +35,7 @@ The folder for global package installation
 
 ![](illustrations/npm-root.png)
 
-_____________________________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm init⟪npm_init⟫
 
@@ -67,7 +67,7 @@ This command will create the file [**~package.json~**](https://docs.npmjs.com/fi
 ^^As you’ll be able to edit the **~package.json~** file later on,^^
 ^^you don’t need to worry too much about the initial settings^^ ![ico-20 wink]
 
-_________________________________________________________________________________________________
+___
 
 ### ![ico-40 npm] package.json⟪package.json⟫
 
@@ -79,7 +79,7 @@ All packages required for the project will be listed in the sections
 | ![ico-20 folder] | **~dependencies~**    | ^^**package dependencies**<br>these packages will be directly included in the application build^^ |
 | ![ico-20 folder] | **~devDependencies~** | ^^**packages required during the build phase**<br>these are not embedded in the application itself^^ |
 
-____________________________________________________________________________________________
+___
 
 ### ![ico-40 npm] .npmrc⟪.npmrc⟫
 
@@ -105,7 +105,7 @@ and to save dependencies specifying the exact package version:
 
 ••![ico-20 bash] npm config set save-exact=true••
 
-___________________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm install⟪npm_install⟫
 
@@ -123,7 +123,7 @@ In your projects, you’ll use various packages that make life easier ![ico-20 w
 
 ^^To do this, you’ll need the **~npm install~** command^^
 
-___________________________________________________________________________
+___
 
 ![ico-20 npm] The **~-g~** option allows you to install a package **globally** so that it is available to all your applications
 
@@ -137,7 +137,7 @@ ___________________________________________________________________________
 
 ![ico-20 speach] ^^_Local_ – this means the package will be installed in the directory (project folder) you are currently in when you run the command  **~npm~**^^
 
-_____________________________________________________________________________________
+___
 
 ![ico-20 npm] When installing packages with the _~--save~_  or _~--save-dev~_
 
@@ -150,7 +150,7 @@ ________________________________________________________________________________
 ^^will install the loader  **~css-loader~**  globally^^
 ^^and add the corresponding entry to **_~devDependencies~_**^^
 
-_____________________________________________________________________
+___
 
 ### ![ico-30 folder] node_modules⟪node_modules⟫
 
@@ -170,7 +170,7 @@ All locally installed packages will be located in the ![ico-20 dir] **~node_modu
 ^^and all the packages listed in package.json will be installed^^
 ^^in accordance with the specified versions^^
 
-_______________________________________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm run⟪npm_run⟫
 
@@ -196,7 +196,7 @@ This command runs the specified script
 }
 ~~~
 
-_______________________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm list⟪npm_list⟫
 
@@ -214,7 +214,7 @@ To display a brief list (without details for each package), use the **~--depth=0
 
 ![](http://icecream.me/uploads/ca3c97a33ec377e15452bfcc82615ab9.png)
 
-__________________________________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm search⟪npm_search⟫
 
@@ -224,7 +224,7 @@ ________________________________________________________________________________
 
 ![](https://lh4.googleusercontent.com/oo2pdarDWkeQdqJVNbF8-LI4Z0Ki6DpzQsNyaRdY7zsjKByhVHDNw2t9v2RoUNw1HAUhj6YhlUAX3kYfemfira5X2Zgmp2MYIX0SJXAI0Iviv4LJRUl3DLCoJFirCr9lh3TcnQBEs1sQkRU)
 
-____________________________________________________________________________
+___
 
 ### ![ico-40 npm] npm link⟪npm_link⟫
 
@@ -268,7 +268,7 @@ To remove an established link, use the command:
 ••![ico-20 bash] npm unlink images••
 ••![ico-20 bash] ls -al $(npm root -g)••
 
-____________________________________________________________________________________
+___
 
 ## ![ico-40 npm] package-lock.json⟪package-lock.json⟫
 
@@ -288,7 +288,7 @@ Every time a new dependency is installed, npm automatically updates the lock fil
 
 ![](http://icecream.me/uploads/e5b85cfcb24ca4d34562e1e2ae37ae54.png)
 
-____________________________________________________________________________________________________________________
+___
 
 ## ![ico-40 npm] npm shrinkwrap⟪npm_shrinkwrap⟫
 

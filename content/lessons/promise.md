@@ -1,10 +1,10 @@
 # ![ico-35 study] Promise
 
-__________________________________________________________________________________________
+___
 
 [►►►callback►►►](page/Event-Loop#Callback)
 
-__________________________________________________________________________________________
+___
 
 ## ![ico-30 icon] {{common._constructor}}
 
@@ -29,7 +29,7 @@ const promise = new Promise ()
     Uncaught TypeError: Promise resolver undefined is not a function
 ~~~
 
-__________________________________________________________________________________________
+___
 
 ### ![ico-25 icon] {{p4}}
 
@@ -58,7 +58,7 @@ End
 {{p10}}
 {{p11}}
 
-_____________________________________
+___
 
 ### ![ico-25 icon] {{p12}}
 
@@ -89,7 +89,7 @@ Promise starts
 
 {{p16}}
 
-__________________________________________
+___
 
 ### ![ico-25 icon] {{p17}}
 
@@ -158,7 +158,7 @@ console.log(promise)
 | **pending** | **fulfilled** | **rejected** |
 {{p27}}
 
-_________________________________________
+___
 
 ![ico-35 coffee]
 
@@ -187,7 +187,7 @@ _________________________________________
 
 {{p40}}
 
-_______________________________________________________
+___
 
 ### ![ico-25 icon] {{p41}}
 
@@ -288,7 +288,7 @@ Access granted.
 Access denied.
 Finally
 ~~~
-______________________________________________
+___
 
 ## ![ico-30 icon] {{p59}}
 
@@ -423,7 +423,7 @@ first.then(() => second.then(console.log).then(third))
 
 {{{promise-04.js}}}
 
-__________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] {{p98}}
 
@@ -509,7 +509,7 @@ promise.then(console.log)
 ![](illustrations/promises-collection.png)
 @@@@
 
-__________________________________________
+___
 
 ### ![ico-20 icon] Promise.all
 
@@ -564,7 +564,7 @@ Promise.all(promises)
   .then(() => console.log(results))
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.allSettled
 
@@ -586,7 +586,7 @@ Promise.allSettled(promises)
 
 {{{promise-all-settled-01.js}}}
 
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.any
 
@@ -653,7 +653,7 @@ Promise.any(promises)
 ~~~
 
 {{p130}}
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.race
 
@@ -702,7 +702,7 @@ Promise.race(promises).then(show)
 ~~~
 
 {{{promise-race.js}}}
-__________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] {{common.examples}}
 
@@ -722,7 +722,7 @@ navigator.getBattery()
 })
 ~~~
 
-__________________________________________________________________________________________
+___
 
 ◘◘![ico-25 cap] **11**◘◘
 
@@ -762,7 +762,7 @@ new Promise(resolve => resolve())
   .then(girlSpeak)
 ~~~
 
-______________________________________________________________
+___
 
 {{p139}}
 
@@ -830,10 +830,10 @@ for (let num = 0; num < 10; num++) {
 
 {{{promise-12.js}}}
 
-________________________________
+___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
 
-__________________________________________________________________________________________
+___
 
 [![ico-30 hw] **Quiz**](quiz/promise)

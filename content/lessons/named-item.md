@@ -4,7 +4,7 @@
 
 ^^^[HTML Collections]
 {{p2}}
-__________________________
+___
 
 ^^![ico-20 green-ok] document.forms^^
 ^^![ico-20 green-ok] document.images^^
@@ -57,7 +57,7 @@ document.all.namedItem('fonts')
 
 {{p5}}
 
-_________________________________________
+___
 
 ### ![ico-25 cap] {{common.example}} 2
 
@@ -73,7 +73,7 @@ console.log(document.all.namedItem('div'))
 
 {{p7}}
 
-________________________________________________
+___
 
 ### ![ico-25 cap] {{common.example}} 3
 
@@ -110,7 +110,7 @@ function testNamedItem (tagName) {
 
 {{p11}}
 
-_____________________________________________________
+___
 
 ^^^[HTMLCollections]
 

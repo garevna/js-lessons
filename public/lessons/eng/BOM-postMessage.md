@@ -3,7 +3,7 @@
 ## ![ico-25 icon] window.postMessage()⟪window.postMessage⟫
 
 ^^![ico-20 warn] To understand this section, you need to familiarise yourself with the browser’s event model^^
-___________________________________________________
+___
 
 ^^All properties of the **window** object that begin with **~on~** allow you to bind functions to window events^^
 
@@ -63,7 +63,7 @@ window.postMessage('Hello!')
 ^^The **_~target~_** property of the **~event~** object will contain a reference to the window (tab) that received the message^^
 
 ^^It’s time to find out how to send a message from one open browser tab to another^^
-_____________________________________
+___
 
 **~postMessage()~** – a method that allows you to send a message from one open browser window to another
 
@@ -114,7 +114,7 @@ childWin.onmessage = function (event) {
 childWin.postMessage('Hello, I\'m listening to you', '*')
 ~~~
 
-____________________________________________
+___
 
 **Full example code**
 
@@ -134,4 +134,4 @@ childWin.onmessage = function (event) {
 
 childWin.postMessage('Hello, I\'m listening to you', '*')
 ~~~
-________________________________________________
+___

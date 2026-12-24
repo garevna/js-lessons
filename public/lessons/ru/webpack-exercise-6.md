@@ -25,7 +25,7 @@ webpack может встраивать ресурсы с помощью заг�
 
 В случае использования опции ~limit~ загрузчик **~url-loader~** передает возможные дополнительные параметры для **~file-loader~**
 
-__________________________________________
+___
 
 ## ![ico-25 hw] Упражнение 6⟪Exercise_6⟫
 
@@ -90,7 +90,7 @@ body {
 }
 ~~~
 
-_________________________________
+___
 
 ### ![ico-20 npm] file-loader⟪file-loader⟫
 
@@ -137,7 +137,7 @@ module.exports = {
 }
 ~~~
 
-___________________________________
+___
 
 ![ico-20 webpack] **Сборка**
 
@@ -148,7 +148,7 @@ ___________________________________
 
 ![](https://lh6.googleusercontent.com/FLcLBZEePLxKPVswXVtkXHofTK2I1wShlFTaWFenTxPXaZRzf1yPSyX8S8mF_sonwERGkos305ZJssSk6Yz04nwPhwK8BVz2jg87eOicg479pjgNiVesfU2x4UH8mOaWJshcN-pZLewfgLI)
 
-_________________________________
+___
 
 ![ico-25 cap] встраивание файлов ~.jpg~ и ~.png~ размером менее 25 КБ
 
@@ -216,7 +216,7 @@ module.exports = {
 
 Файлы были конвертированы в строку base64 и встроены в сборку
 
-_______________________________________________________________
+___
 
 [%%%file-loader%%%](https://www.npmjs.com/package/file-loader)
 [%%%url-loader%%%](http://docs.w3cub.com/webpack/loaders/url-loader/)

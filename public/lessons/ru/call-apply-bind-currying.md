@@ -301,6 +301,6 @@ sample = sample.getSelf
 sample()
 ~~~
 
-____
+___
 
 ※※※tests quiz/call-apply-bind※※※

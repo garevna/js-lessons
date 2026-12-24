@@ -25,7 +25,7 @@ var reader = new FileReader()
 
 {{p4}}
 
-______________________________________
+___
 
 ![ico-20 green-ok] **readyState**
 
@@ -34,7 +34,7 @@ ______________________________________
 {{p6}}
 {{p7}}
 
-______________________________________
+___
 
 ![ico-20 green-ok] **result**
 
@@ -82,7 +82,7 @@ var fileReader = new FileReader()
 picture.src = URL.createObjectURL(selected)
 ~~~
 
-____________________________________________________________
+___
 
 {{p14}}
 
@@ -141,7 +141,7 @@ selector.onchange = function handleFiles (event) {
 const fileReader = new FileReader()
 ~~~
 
-_____________________________________________________
+___
 
 {{p15}}
 

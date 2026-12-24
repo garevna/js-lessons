@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Два театри: «Браузер» із хост-об’єктами window, document, history, XMLHttpRequest і «Node.js» із хост-об’єктами process, Buffer, require, module. В обидва театри їде одна й та сама валіза з нативними об’єктами: Math, JSON, Array, Date, Promise, Map.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="1" y="1" width="958" height="538" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <text x="480" y="44" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">Валіза їде на гастролі</text>
+  <path d="M 48 128 L 246 72 L 444 128 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round" />
+  <rect x="56" y="128" width="380" height="120" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <path d="M 56 136 q 24 36 0 104" fill="#fecdd3" stroke="none" /><path d="M 436 136 q -24 36 0 104" fill="#fecdd3" stroke="none" />
+  <text x="246" y="116" class="sans" text-anchor="middle" style="font-size:16px;fill:#075985;font-weight:700">театр «Браузер»</text>
+  <rect x="88" y="156" width="81.6" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="100" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">window</text>
+  <rect x="181.6" y="156" width="100.8" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="193.6" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">document</text>
+  <rect x="294.4" y="156" width="91.2" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="306.4" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">history</text>
+  <rect x="88" y="200" width="158.4" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="100" y="222" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">XMLHttpRequest</text>
+  <path d="M 516 128 L 714 72 L 912 128 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-linejoin="round" />
+  <rect x="524" y="128" width="380" height="120" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <path d="M 524 136 q 24 36 0 104" fill="#fecdd3" stroke="none" /><path d="M 904 136 q -24 36 0 104" fill="#fecdd3" stroke="none" />
+  <text x="714" y="116" class="sans" text-anchor="middle" style="font-size:16px;fill:#075985;font-weight:700">театр «Node.js»</text>
+  <rect x="556" y="156" width="91.2" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="568" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">process</text>
+  <rect x="659.2" y="156" width="81.6" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="671.2" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Buffer</text>
+  <rect x="752.8000000000001" y="156" width="91.2" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="764.8000000000001" y="178" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">require</text>
+  <rect x="556" y="200" width="81.6" height="32" rx="8" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="568" y="222" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">module</text>
+  <text x="480" y="284" class="sans" text-anchor="middle" style="font-size:16px;fill:#075985;font-weight:600">хост-об’єкти: у кожного театру свої</text>
+  <path d="M 380 380 C 300 360, 250 320, 246 256" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)" />
+  <path d="M 580 380 C 660 360, 710 320, 714 256" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)" />
+  <path d="M 440 360 v -14 a 8 8 0 0 1 8 -8 h 64 a 8 8 0 0 1 8 8 v 14" fill="none" stroke="#b45309" stroke-width="3" />
+  <rect x="280" y="360" width="400" height="112" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2" />
+  <line x1="296" y1="360" x2="296" y2="472" stroke="#fcd34d" stroke-width="2" /><line x1="664" y1="360" x2="664" y2="472" stroke="#fcd34d" stroke-width="2" />
+  <rect x="316" y="380" width="62.4" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="328" y="402" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Math</text>
+  <rect x="390.4" y="380" width="62.4" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="402.4" y="402" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">JSON</text>
+  <rect x="464.79999999999995" y="380" width="72" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="476.79999999999995" y="402" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Array</text>
+  <rect x="548.8" y="380" width="62.4" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="560.8" y="402" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Date</text>
+  <rect x="316" y="424" width="91.2" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="328" y="446" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Promise</text>
+  <rect x="419.2" y="424" width="52.8" height="32" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5" />
+  <text x="431.2" y="446" class="mono" text-anchor="start" style="font-size:16px;fill:#0f172a;font-weight:400">Map</text>
+  <text x="480" y="508" class="sans" text-anchor="middle" style="font-size:16px;fill:#92400e;font-weight:600">нативні об’єкти: валіза одна й та сама</text>
+</svg>

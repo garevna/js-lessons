@@ -55,7 +55,7 @@ undefined // основной поток завершил работу, стек
 3
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 clock] setInterval
 
@@ -102,7 +102,7 @@ var interval = setInterval(() => {
 
 {{{Timers-3.js}}}
 
-_________________________________________
+___
 
 {{p15}}
 
@@ -120,7 +120,7 @@ const interval = setInterval(() => counter++, 1)
 
 {{{Timers-4.js}}}
 
-___________________________________________
+___
 
 {{p18}}
 {{p19}}
@@ -211,7 +211,7 @@ document.body.onclick = () => clearInterval(timer)
 
 {{p27}}
 
-____________________________________________
+___
 
 ## ![ico-25 icon] requestAnimationFrame
 
@@ -328,7 +328,7 @@ figure2.move()
 
 {{{Timers-7.js}}}
 
-______________________________________________
+___
 
 ◘◘![ico-25 cap] ** 8**◘◘
 
@@ -353,7 +353,7 @@ requestAnimationFrame(recurse.bind(null, message))
 
 {{{requestAnimationFrame-5.js}}}
 
-__________________________________________
+___
 
 {{p41}}
 
@@ -390,7 +390,7 @@ messages
 ~~~
 
 {{{requestAnimationFrame-6.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] Debounce
 
@@ -453,7 +453,7 @@ section.onclick = (function () {
 
 {{{Timers-10.js}}}
 
-_________________________________________________________
+___
 
 ## ![ico-25 icon] {{common.examples}}
 
@@ -551,7 +551,7 @@ demo.dispatchEvent(new Event('click'))
 
 {{{Timers-requestAnimationFrame.js}}}
 
-___________________________________________________
+___
 
 ◘◘![ico-25 cap] **12**◘◘
 
@@ -583,7 +583,7 @@ recurse(200)
 ~~~
 
 {{{Timers-requestAnimationFrame-1.js}}}
-______________________________________________
+___
 
 ![ico-25 cap] **13**
 

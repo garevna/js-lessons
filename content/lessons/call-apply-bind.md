@@ -1,6 +1,6 @@
 # ![ico-30 study] {{p1}}
 
-____________________________________________
+___
 
 ## ![ico-25 icon] {{p2}}
 
@@ -39,7 +39,7 @@ console.dir(func)
   ► [[Prototype]]: ƒ ()
 ~~~
 
-________________________________
+___
 
 ## ![ico-25 icon] {{p8}}
 
@@ -123,7 +123,7 @@ console.dir(func)
 
 {{p14}}
 
-_________________________________
+___
 
 {{p15}}
 
@@ -157,7 +157,7 @@ I'm sample
 I'm figure
 ~~~
 
-____________________________________
+___
 
 ## ![ico-25 icon] {{common.call_context}}
 
@@ -200,7 +200,7 @@ say()       // window
 obj.say()   // google
 ~~~
 
-_____________________________________________
+___
 
 {{p24}}
 
@@ -215,7 +215,7 @@ getName.getName = getName
 
 getName.getName()
 ~~~
-_____________________________________________
+___
 
 ## ![ico-25 icon] {{p25}}
 
@@ -281,7 +281,7 @@ figure ► Arguments(3) [ 9, false, "Hello", callee: ƒ, Symbol(Symbol.iterator
 sample ► Arguments(3) [ 5, 1, "Bye", callee: ƒ, Symbol(Symbol.iterator): ƒ ]
 ~~~
 
-________________________________________
+___
 
 ### ![ico-20 icon] apply()
 
@@ -306,7 +306,7 @@ figure ► Arguments(3) [ 9, false, "Hello", callee: ƒ, Symbol(Symbol.iterator
 sample ► Arguments(3) [ 5, 1, "Bye", callee: ƒ, Symbol(Symbol.iterator): ƒ ]
 ~~~
 
-__________________________________________________
+___
 
 {{p36}}
 {{p37}}
@@ -351,13 +351,13 @@ sample
 
 ~~~
 
-_____________________________
+___
 
 {{p38}}
 {{p39}}
 {{p40}}
 
-______________________________________________________________________________
+___
 
 ### ![ico-20 icon] bind()
 
@@ -408,7 +408,7 @@ userSay('Bye')  // Figaro: Bye
 
 {{p46}}
 
-____________________________
+___
 
 ◘◘![ico-25 cap] ** 9**◘◘
 
@@ -443,12 +443,12 @@ funcs[2]()
 ? The function func is called 3 times within the context of the object google
 ~~~
 
-_____________________________
+___
 
 {{p50}}
 {{p51}}
 
-____________________________________
+___
 
 {{p52}}
 
@@ -471,7 +471,7 @@ bloom.google()
 ? The function func is called 6 times within the context of the object google
 ~~~
 
-_______________________________
+___
 
 {{p56}}
 
@@ -484,7 +484,7 @@ bloom.google()
 {{p57}}
 {{p58}}
 
-_________________________________________
+___
 
 ## ![ico-25 smile] {{p59}}
 
@@ -502,6 +502,6 @@ sample = sample.getSelf
 sample()
 ~~~
 
-_________________________
+___
 
 ※※※tests ⟦f12⟧※※※

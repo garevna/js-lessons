@@ -16,7 +16,7 @@
 
 @@@@
 
-_____________________________
+___
 
 ## ![ico-25 icon] {{p6}}
 
@@ -75,7 +75,7 @@ window['commodities']  //  ► &lt;section id="commodities">...&lt;/section>
 window['phone']        //  ► &lt;figure id="phone">&lt;/figure>
 ~~~
 
-________________________________________________
+___
 
 {{p20}}
 {{p21}}
@@ -130,7 +130,7 @@ for (var prop of props) console.log(window[prop])
 
 {{p27}}
 
-_____________________________________
+___
 
 ### ![ico-20 icon] navigator
 
@@ -192,7 +192,7 @@ if (!navigator.geolocation) {
 
 {{{BOM-geolocation.js}}}
 
-_____________________________________
+___
 
 ### ![ico-20 icon] console
 
@@ -222,12 +222,12 @@ console.timeEnd('for')
 
 ^^^
 
-______________________________________
+___
 
 ### ![ico-20 icon] screen
 
 ![](illustrations/screen-properties.png)
-______________________________________
+___
 
 ### ![ico-20 icon] location
 
@@ -295,7 +295,7 @@ location.href = 'https://translate.google.com'
 {{p41}}
 
 ^^^
-______________________________________
+___
 
 ### ![ico-20 icon] history
 
@@ -341,7 +341,7 @@ window.history.go(-2)
 
 {{p48}}
 
-___________________________________________
+___
 
 ### ![ico-20 icon] document
 
@@ -401,6 +401,6 @@ newWin.document.write(html)
 
 ^^^
 
-_________________________________________________________
+___
 
 ※※※exercises ⟦f10⟧※※※

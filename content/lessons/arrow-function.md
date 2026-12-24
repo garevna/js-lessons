@@ -19,7 +19,7 @@ const multiply = (x, y) => x * y
 multiply(2, 5)  // 10
 ~~~
 
-______________________
+___
 
 {{p5}}
 
@@ -39,7 +39,7 @@ const sayHi = name => console.info(`Hi, ${name}`)
 const sayHi = () => console.info('Hi, user')
 ~~~
 
-________________________________________
+___
 
 {{p8}}
 
@@ -123,7 +123,7 @@ const getAnswer = getAnswerTemplate
   .bind(null, ['who', 'what', 'where'], ['Irina', 'develop', 'Kharkiv'], 'I don\'t undestand your question')
 ~~~
 
-____________________________________________________
+___
 
 ## ![ico-25 icon] {{p17}}
 
@@ -190,7 +190,7 @@ const obj = new (() => {})
     TypeError: (intermediate value) is not a constructor
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] arguments
 
@@ -226,7 +226,7 @@ testArguments(5, false)
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-20 icon] {{common.call_context}}
 
@@ -342,7 +342,7 @@ this.showName = () => console.log(this.name)
 {{p60}}
 {{p61}}
 
-__________________________________
+___
 
 #### ![ico-20 icon] {{p62}}
 
@@ -373,7 +373,7 @@ const user = fabric.call(template, {}, 'Piter')
 ~~~js
 user.showName()  // Robert
 ~~~
-____________________________________________________
+___
 
 {{p67}}
 
@@ -383,7 +383,7 @@ ____________________________________________________
 
 {{p71}}
 
-_____________________________________________________
+___
 
 ## ![ico-20 icon] {{common.examples}}
 
@@ -438,6 +438,6 @@ const getUser = (getName = prompt.bind(null, 'User name'), getAge = prompt.bind(
 }))(message => prompt(message))
 ~~~
 
-____________________________________________________________________
+___
 
 ※※※tests ⟦f17⟧※※※

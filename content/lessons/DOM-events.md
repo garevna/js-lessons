@@ -63,7 +63,7 @@ for (var prop in HTMLElement.prototype) {
 
 {{p14}}
 
-__________________________________________________________________
+___
 
 ![ico-25 cap] **DOMNodeInserted**
 
@@ -102,7 +102,7 @@ document.body.appendChild(document.createElement('div'))
   ► [[Prototype]]: MutationEvent
 ~~~~
 
-______________________________________________________
+___
 
 {{p15}}
 
@@ -136,7 +136,7 @@ ______________________________________________________
 
 {{p21}}
 
-________________________
+___
 
 {{p22}}
 {{p23}}
@@ -181,14 +181,14 @@ var divs = pictures.map(picture => {
 
 {{{DOM-events-1.js}}}
 
-_________________________________
+___
 
 {{p29}}
 
 [HTML DOM Events](external/mdn-dom-events)
 [JavaScript Events](external/w3-dom-events)
 
-_________________________________________
+___
 
 ## ![ico-25 icon] {{p30}}
 
@@ -200,7 +200,7 @@ _________________________________________
 var userEvent = new Event('user')
 ~~~
 
-___________________________________
+___
 
 ## ![ico-25 icon] dispatchEvent
 
@@ -215,7 +215,7 @@ document.body.onclick = function (event) {
 document.body.dispatchEvent(new Event('click'))
 ~~~
 
-_________________________________
+___
 
 ## ![ico-25 icon] CustomEvent
 
@@ -256,7 +256,7 @@ btn.onclick = function (event) {
 }
 ~~~
 
-______________________________________
+___
 
 ## ![ico-25 icon] event handler
 
@@ -281,13 +281,13 @@ elem.onmouseover = function (ev) { ... }
 
 {{p42}}
 
-_________________________________________
+___
 
 ### ![ico-20 icon] event.screenX &#124; event.screenY
 
 {{p43}}
 
-_________________________________________________
+___
 
 ### ![ico-20 icon] event.clientX &#124; event.clientY
 
@@ -297,7 +297,7 @@ _________________________________________________
 
 {{p45}}
 
-_______________________________
+___
 
 ### ![ico-20 icon] event.pageX &#124; event.pageY
 
@@ -305,13 +305,13 @@ _______________________________
 
 {{p47}}
 
-_________________________
+___
 
 ### ![ico-20 icon] eventPhase
 
 [:::eventPhase:::](external/event-phase)
 
-____________________________
+___
 
 ## ![ico-25 icon] eventListener
 
@@ -337,7 +337,7 @@ ____________________________
 
 {{p57}}
 
-_________________________________________________________________
+___
 
 ## ![ico-25 icon] addEventListener
 
@@ -346,7 +346,7 @@ _________________________________________________________________
 
 {{p59}}
 
-_______________________
+___
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -357,7 +357,7 @@ document.getElementById('sample')
   })
 ~~~
 
-______________________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -390,11 +390,11 @@ circle.addEventListener('click', function (event) {
 
 {{{DOM-events-2.js}}}
 
-_______________________
+___
 
 {{p61}}
 
-_____________________________
+___
 
 ◘◘![ico-25 cap] ** 3**◘◘
 
@@ -419,7 +419,7 @@ document.body.addEventListener('click', callback, true)
 
 {{{DOM-events-3.js}}}
 
-_________________________________________________
+___
 
 ### ![ico-20 icon] preventDefault()
 
@@ -431,7 +431,7 @@ _________________________________________________
 
 {{p65}}
 
-_______________________
+___
 
 ◘◘![ico-25 cap] ** 4**◘◘
 
@@ -449,7 +449,7 @@ elem.addEventListener('click', function (event) {
 })
 ~~~
 
-___________________________________
+___
 
 ### ![ico-20 icon] stopPropagation()
 
@@ -457,7 +457,7 @@ ___________________________________
 
 {{p67}}
 
-__________________
+___
 
 {{p68}}
 
@@ -517,7 +517,7 @@ event.stopPropagation()
 {{p70}}
 
 
-____________________________________
+___
 
 ### ![ico-20 icon] stopImmediatePropagation()
 
@@ -525,7 +525,7 @@ ____________________________________
 
 {{p72}}
 
-_______________________
+___
 
 {{p73}}
 
@@ -565,7 +565,7 @@ event.stopImmediatePropagation()
 
 {{p76}}
 
-____________________________________________
+___
 
 ## ![ico-25 icon] removeEventListener
 
@@ -581,7 +581,7 @@ ____________________________________________
 {{p83}}
 {{p84}}
 
-___________________
+___
 
 {{p85}}
 
@@ -599,7 +599,7 @@ document.getElementById('sample')
   })
 ~~~
 
-___________________________________
+___
 
 {{p86}}
 
@@ -613,7 +613,7 @@ elem.addEventListener('click', clickHandler)
 elem.removeEventListener('click', clickHandler)
 ~~~
 
-_________________________
+___
 
 ![ico-25 cap] ** 9**
 
@@ -678,7 +678,7 @@ elem.addEventListener('click', clickHandler)
 
 ^^^
 
-_______________________________________________________
+___
 
 {{p88}}
 {{p89}}
@@ -723,7 +723,7 @@ document.body.onclick = bodyClickHandler
 
 {{{DOM-events.js}}}
 
-____________________________________________________________
+___
 
 {{p92}}
 
@@ -737,10 +737,10 @@ ____________________________________________________________
 
 [:::dispatchEvent:::](external/dispatch-event)
 
-_____________________________________________
+___
 
 ※※※exercises ⟦f24⟧※※※
 
-___________________________
+___
 
 [![ico-30 link] eventListener](external/w3-event-listener)

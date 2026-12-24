@@ -42,7 +42,7 @@ Number.isNaN('привет' / 10)   //  true
 
 {{p12}}
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] {{p13}}
 
@@ -64,7 +64,7 @@ null == ''                // false
 null == []                // false
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] {{p17}}
 
@@ -96,6 +96,6 @@ Infinity * Infinity  // Infinity
 Infinity + Infinity  // Infinity
 ~~~
 
-______________________________________________________________
+___
 
 [![ico-20 link] ^^w3schools^^](https://www.w3schools.com/jsref/jsref_infinity.asp)

@@ -1,6 +1,6 @@
 # ![ico-30 study] Changing the context⟪Changing_the_context⟫
 
-____________________________________________
+___
 
 ## ![ico-25 icon] The Function constructor⟪The_Function_constructor⟫
 
@@ -39,7 +39,7 @@ console.dir(func)
   ► [[Prototype]]: ƒ ()
 ~~~
 
-________________________________
+___
 
 ## ![ico-25 icon] Inheritance⟪Inheritance⟫
 
@@ -123,7 +123,7 @@ console.dir(func)
 
 ![ico-20 pin] Since the **~Function~** constructor is also a function, its **~__proto__~** property is likewise a reference to its own **~_prototype_~** property
 
-_________________________________
+___
 
 A function in JS:
 
@@ -157,7 +157,7 @@ I'm sample
 I'm figure
 ~~~
 
-____________________________________
+___
 
 ## ![ico-25 icon] Call context⟪Call_context⟫
 
@@ -200,7 +200,7 @@ say()       // window
 obj.say()   // google
 ~~~
 
-_____________________________________________
+___
 
 Work out for yourself the context of the method call ~getName~ within the function ~getName~:
 
@@ -215,7 +215,7 @@ getName.getName = getName
 
 getName.getName()
 ~~~
-_____________________________________________
+___
 
 ## ![ico-25 icon] Changing the context⟪Changing_the_context_2⟫
 
@@ -281,7 +281,7 @@ figure ► Arguments(3) [ 9, false, "Hello", callee: ƒ, Symbol(Symbol.iterator
 sample ► Arguments(3) [ 5, 1, "Bye", callee: ƒ, Symbol(Symbol.iterator): ƒ ]
 ~~~
 
-________________________________________
+___
 
 ### ![ico-20 icon] apply()⟪apply⟫
 
@@ -306,7 +306,7 @@ figure ► Arguments(3) [ 9, false, "Hello", callee: ƒ, Symbol(Symbol.iterator
 sample ► Arguments(3) [ 5, 1, "Bye", callee: ƒ, Symbol(Symbol.iterator): ƒ ]
 ~~~
 
-__________________________________________________
+___
 
 Passing an array of arguments rather than a list of their values provides a certain degree of flexibility
 as arrays are passed by reference, and the contents of the array may be dynamically updated from one call to the next
@@ -351,13 +351,13 @@ sample
 
 ~~~
 
-_____________________________
+___
 
 ^^Calls to the **_func_** function are logged in the **args** array^^
 ^^With each call, the **_func_** function receives, as arguments, a complete record of how many times it has been called previously and in what context^^
 ^^Swap the order of the function calls, or add a repeat call to any of the functions, and see what happens^^
 
-______________________________________________________________________________
+___
 
 ### ![ico-20 icon] bind()⟪bind⟫
 
@@ -408,7 +408,7 @@ userSay('Bye')  // Figaro: Bye
 
 That’s the whole mechanism behind the **~bind~** method
 
-____________________________
+___
 
 ◘◘![ico-25 cap] ** 9**◘◘
 
@@ -443,12 +443,12 @@ funcs[2]()
 ? The function func is called 3 times within the context of the object google
 ~~~
 
-_____________________________
+___
 
 ^^It is now impossible to change the call context of the instances **~figureFunc()~**, **~sampleFunc()~** and **~googleFunc()~**,^^
 ^^and when calling these functions, there is no need to explicitly specify the context in which they are called^^
 
-____________________________________
+___
 
 Let’s add another object **bloom** with the methods **~figure()~**, **~sample()~** and **~google()~**:
 
@@ -471,7 +471,7 @@ bloom.google()
 ? The function func is called 6 times within the context of the object google
 ~~~
 
-_______________________________
+___
 
 Despite explicitly specifying the context when calling methods:
 
@@ -484,7 +484,7 @@ bloom.google()
 they are executed in the context that we bound to them previously
 You can attach not only the call context but also the arguments
 
-_________________________________________
+___
 
 ## ![ico-25 smile] A mind-bending test⟪A_mind-bending_test⟫
 
@@ -502,6 +502,6 @@ sample = sample.getSelf
 sample()
 ~~~
 
-_________________________
+___
 
 ※※※tests quiz/call-apply-bind※※※

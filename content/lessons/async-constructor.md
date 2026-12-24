@@ -83,7 +83,7 @@ async ƒ anonymous(
 
 {{p8}}
 
-__________________________________
+___
 
 ## ![ico-25 icon] prototype
 
@@ -113,7 +113,7 @@ sample('Hello', 3)
 console.log('End')
 ~~~
 
-__________________________________
+___
 
 ## ![ico-25 icon] {{p12}}
 
@@ -134,5 +134,5 @@ browser()   // Chrome
 service()   // Firebase
 ~~~
 
-_______________________
+___
 ※※※tests quiz/async※※※

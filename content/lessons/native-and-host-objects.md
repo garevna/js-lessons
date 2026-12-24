@@ -1,83 +1,82 @@
-# ![ico-30 study] {{p1}}
+# ![ico-30 study] {{title}}
 
-_____________________________________________
+___
 
-## ![ico-25 icon] {{p2}}
+## ![ico-25 icon] {{nh_title}}
 
-{{p3}}
+{{nh_1}}
 
-{{p4}}
+{{nh_2}}
 
-^^^[{{p5}}]
-
+^^^[{{nh_native_list}}]
 **{{common.objects}}**
-     Math
-     ^^JSON^^
-{{p6}}
-     ~Array~
-     ~Boolean~
-     ~Number~
-     ~String~
-     ~Function~
+     ~Math~
+     ~JSON~
+{{nh_ctors}}
      ~Object~
+     ~Function~
+     ~Array~
+     ~String~
+     ~Number~
+     ~Boolean~
      ~Date~
+     ~RegExp~
      ~Error~
      ~Map~
      ~Set~
-     ^^FormData^^
      ~Promise~
      ~Proxy~
-     ^^RegExp^^
      ...
 ^^^
 
-{{p7}}
+{{nh_3}}
 
-~~~js
-var obj = {
-  name: 'Google',
-  show: false
-}
-~~~
-
-{{p8}}
-
-{{p9}}
-
-^^^[{{p10}}]
+^^^[{{nh_host_list}}]
 **{{common.objects}}**
      ~window~
      ~document~
-     ^^history^^
-     ^^location^^
+     ~history~
+     ~location~
      ~console~
      ...
-{{p11}}
-     ^^Event^^
-     ^^HTMLElement^^
-     ^^XMLHttpRequest^^
+{{nh_ctors}}
+     ~Event~
+     ~HTMLElement~
+     ~XMLHttpRequest~
+     ~FormData~
      ...
 ^^^
 
-{{p12}}
+{{nh_pic}}
+
+~~~demo
+> typeof Math
+< 'object'
+> typeof window
+< 'object'
+~~~
+
+{{nh_4}}
+
+{{nh_dir}}
 
 ~~~js
 console.dir(Promise)
 console.dir(XMLHttpRequest)
 ~~~
 
-{{p13}}
+{{nh_ways}}
 
-{{p14}}
-{{p15}}
+{{nh_way_1}}
+{{nh_way_2}}
 
-_________________________________
+___
 
-## ![ico-25 icon] {{p16}}
+## ![ico-25 icon] {{lit_title}}
 
-{{p17}}
+{{lit_1}}
 
-![ico-25 cap]
+◘◘![ico-25 cap] **1**◘◘
 
 ~~~js
 var figure = {
@@ -87,388 +86,173 @@ var figure = {
 }
 ~~~
 
-{{p18}}
-
-~~~js
-console.log(figure.type)
-console.log(figure.radius)
-console.log(figure.color)
+~~~demo
+> figure.type
+< 'circle'
+> figure.color = 'blue'
+< 'blue'
+> figure.color
+< 'blue'
 ~~~
 
-{{common.or_this}}
+{{lit_2}}
 
-~~~js
-console.log(figure['type'])
-console.log(figure['radius'])
-console.log(figure['color'])
-~~~
+{{lit_public}}
 
-{{p19}}
+___
 
-{{p20}}
+### ![ico-20 icon] {{own_title}}
 
-^^^[Closure]
+{{own_1}}
 
-~~~js
-var sample = {
-  path: 'https://garevna.github.io/js-lessons/icons/',
-
-  testToken: (function (token) {
-    return function () {
-      return prompt('Input Your Token: ') === token
-    }
-  })(prompt('Set Your Token: ')),
-
-  page: function () {
-    const ico = this.testToken() ? 'green-ok.png' : 'no_entry.png'
-    document.write(`<img src="${this.path}${ico}">`)
-  }
-}
-
-sample.page()
-~~~
-
-{{p21}}
-
-{{p22}}
-
-{{p23}}
-
-{{p24}}
-
-^^^
-
-____________________________________________
-
-### ![ico-20 icon] {{p25}}
-
-{{p26}}
-
-{{p27}}
-
-{{p28}}
-
-◘◘![ico-25 cap] 1◘◘
+◘◘![ico-25 cap] **2**◘◘
 
 ~~~js
 var figure2 = {
-  type: 'triangle',
-  size: 150,
-  color: 'blue'
-}
-~~~
-
-{{p29}}
-
-{{p30}}
-
-{{p31}}
-
-{{p32}}
-
-~~~js
-figure.type       // "circle"
-figure2.type      // "triangle"
-~~~
-
-__________________________________________
-
-### ![ico-20 icon] {{p33}}
-
-{{p34}}
-
-{{p35}}
-{{p36}}
-
-~~~js
-for (var prop in figure) console.log(prop)
-~~~
-
-{{p37}}
-
-~~~console
-type
-size
-color
-~~~
-
-{{p38}}
-
-{{p39}}
-
-{{p40}}
-{{p41}}
-{{p42}}
-
-________________________
-
-### ![ico-20 icon] {{p43}}
-
-◘◘![ico-25 cap] 2◘◘
-
-~~~js
-var figure = {
   type: 'circle',
-  radius: 100,
-  color: 'red'
+  radius: 50,
+  color: 'green'
 }
 ~~~
 
-{{p44}}
+~~~demo
+> figure.radius
+< 100
+> figure2.radius
+< 50
+~~~
+
+{{own_2}}
+
+___
+
+### ![ico-20 icon] {{inh_title}}
+
+{{inh_1}}
+
+~~~demo
+> figure.toString()
+< '[object Object]'
+~~~
+
+{{inh_2}}
 
 ~~~console
-▼{ type: "Окружность", radius: 100, color: "red" }
-    color:"red"
-    radius:100
-    type:"Окружность"
-  ► [[Prototype]]:Object
+▼ {type: 'circle', radius: 100, color: 'blue'}
+    color: "blue"
+    radius: 100
+    type: "circle"
+  ► [[Prototype]]: Object
 ~~~
 
-{{p45}}
+{{inh_3}}
 
-{{p46}}
-
-{{p47}}
-
-{{p48}}
-
-^^^[__proto__]
-
-~~~console
-▼ [[Prototype]]
-   ► constructor: ƒ Object()
-   ► hasOwnProperty: ƒ hasOwnProperty()
-   ► isPrototypeOf: ƒ isPrototypeOf()
-   ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-   ► toLocaleString: ƒ toLocaleString()
-   ► toString: ƒ toString()
-   ► valueOf: ƒ valueOf()
-   ► __defineGetter__ ƒ __defineGetter__)
-   ► __defineSetter__ ƒ __defineSetter__)
-   ► __lookupGetter__ ƒ __lookupGetter__)
-   ► __lookupSetter__: ƒ __lookupSetter__()
-   ► get __proto__: ƒ __proto__()
-   ► set __proto__: ƒ __proto__()
+~~~demo
+> var empty = {}
+< undefined
+> empty.toString()
+< '[object Object]'
 ~~~
 
-^^^
+{{inh_4}}
 
-{{p49}}
+{{inh_5}}
 
-~constructor: ƒ Object()~
-
-{{p50}}
-
-{{p51}}
-
-{{p52}}
-
-{{p53}}
-
-{{p54}}
-
-~~~console
-▼ prototype:
-   ► constructor: ƒ Object()
-   ► hasOwnProperty: ƒ hasOwnProperty()
-   ► isPrototypeOf: ƒ isPrototypeOf()
-   ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-   ► toLocaleString: ƒ toLocaleString()
-   ► toString: ƒ toString()
-   ► valueOf: ƒ valueOf()
-   ► __defineGetter__: ƒ __defineGetter__()
-   ► __defineSetter__: ƒ __defineSetter__()
-   ► __lookupGetter__: ƒ __lookupGetter__()
-   ► __lookupSetter__: ƒ __lookupSetter__()
-   ► get __proto__: ƒ __proto__()
-   ► set __proto__: ƒ __proto__()
+~~~demo
+> figure.hasOwnProperty('radius')
+< true
+> figure.hasOwnProperty('toString')
+< false
+> figure.hasOwnProperty('hasOwnProperty')
+< false
 ~~~
 
-{{p55}}
+{{inh_6}}
 
-{{p56}}
+___
 
-{{p57}}
+### ![ico-20 icon] {{enum_title}}
 
-{{p58}}
+{{enum_1}}
 
-{{p59}}
-
-~~~js
-var obj = {}
+~~~demo
+> for (var key in figure) console.log(key)
+< type
+< radius
+< color
 ~~~
 
-{{p60}}
+{{enum_2}}
 
-{{p61}}
+{{enum_3}}
 
-{{p62}}
+{{traits_1}}
 
-{{p63}}
+{{traits_pic}}
 
-{{p64}}
-
-{{p65}}
-
-{{p66}}
-
-~~~js
-console.dir(Array)
-~~~
-
-{{p67}}
-
-{{p68}}
-
-~~~js
-console.dir(Array.__proto__.__proto__)  // Object
-~~~
-
-{{p69}}
-
-{{p70}}
-
-{{p71}}
-
-____________________________
-
-![ico-25 hw] **{{common.exercise}}**
-
-{{p72}}
-
-_________________________
+___
 
 ## ![ico-25 icon] {{common._constructor}}
 
-{{p73}}
+{{ctor_1}}
 
-{{p74}}
-{{p75}}
-{{p76}}
-{{p77}}
-{{p78}}
-{{p79}}
-{{p80}}
+{{ctor_name}}
 
-{{p81}}
-
-___________________________________
-
-◘◘![ico-25 cap] 3◘◘
+◘◘![ico-25 cap] **3**◘◘
 
 ~~~js
-function Sample (params) {}
-
-var obj = new Sample()
-~~~
-
-{{p82}}
-
-~~~console
-▼ Sample {}
-    ▼ [[Prototype]]:
-        ► constructor: ƒ Sample( params )
-        ► [[Prototype]]: Object
-~~~
-
-{{p83}}
-{{p84}}
-{{p85}}
-{{p86}}
-{{p87}}
-{{p88}}
-{{p89}}
-{{p90}}
-
-~~~js
-Sample.prototype
-~~~
-
-~~~console
-▼ {constructor: ƒ}
-    ► constructor: ƒ Sample(params)
-    ► [[Prototype]]: Object
-~~~
-
-{{p91}}
-
-~~~js
-Sample
-  .prototype
-  .setNewProperty = function (propName, propValue) {
-    this[propName] = propValue
-  }
-~~~
-
-{{p92}}
-
-{{p93}}
-
-~~~js
-obj.setNewProperty('name', 'Petro')
-~~~
-
-{{p94}}
-
-{{p95}}
-
-{{p96}}
-
-___________________________________________
-
-{{p97}}
-
-◘◘![ico-20 cap] 4◘◘
-
-~~~js
-var funcText = `
-  var x = 'Hello'
-  var y = 'baby'
-  console.log(x + ', ' + y)
-`
-
-var func = new Function(funcText)
-
-console.log(func)
-func()
-~~~
-
-~~~console
-ƒ anonymous(
-) {
-   var x = 'Hello'
-   var y = 'baby'
-   console.log(x + ', ' + y)
+function Figure (type, radius, color) {
+  this.type = type
+  this.radius = radius
+  this.color = color
 }
-Hello, baby
+
+var circle = new Figure('circle', 100, 'red')
+var dot = new Figure('circle', 2, 'black')
 ~~~
 
-___________________________________
+~~~demo
+> circle.radius
+< 100
+> dot.radius
+< 2
+> dot.hasOwnProperty('color')
+< true
+~~~
 
-## ![ico-25 icon] {{p98}}
+{{ctor_2}}
 
-{{p99}}
-{{p100}}
+§§{{ctor_rule}}§§
 
-{{p101}}
+^^^[{{ctor_fn_title}}]
 
-{{p102}}
+{{ctor_fn_1}}
 
-{{p103}}
-
-{{p104}}
-
-{{p105}}
-{{p106}}
-
-{{p107}}
-
-{{p108}}
-
-◘◘![ico-25 cap] 5◘◘
+◘◘![ico-25 cap] **4**◘◘
 
 ~~~js
-var  Girl = function (name = 'Jane', age = 25) {
+var hello = new Function('name', "return 'Hello, ' + name")
+~~~
+
+~~~demo
+> hello('baby')
+< 'Hello, baby'
+~~~
+
+{{ctor_fn_2}}
+
+^^^
+
+___
+
+## ![ico-25 icon] {{priv_title}}
+
+{{priv_1}}
+
+◘◘![ico-25 cap] **5**◘◘
+
+~~~js
+var Girl = function (name = 'Jane', age = 25) {
   this.name = name
   this.age = age
 
@@ -483,31 +267,35 @@ var  Girl = function (name = 'Jane', age = 25) {
 }
 
 var lena = new Girl('Helen', 18)
-lena.changeName('Mary')
 ~~~
 
-{{p109}}
-
-{{p110}}
-
-{{p111}}
-
-{{p112}}
-
-{{p113}}
-
-___________________________________
-
-◘◘![ico-25 cap] 6◘◘
-
-~~~js
-var girls = []
-
-girls[0] = new Girl('Helen', 18)
-girls[1] = new Girl('Mary', 20)
+~~~demo
+> lena.name
+< 'Helen'
+> lena.showName
+< undefined
+> lena.changeName('Mary')
+< My name is Mary
+< undefined
+> lena.name
+< 'Mary'
 ~~~
 
-◘◘![ico-25 cap] 7◘◘
+{{priv_2}}
+
+{{priv_3}}
+
+{{priv_4}}
+
+§§{{priv_rule}}§§
+
+{{priv_this}}
+
+___
+
+{{bag_1}}
+
+◘◘![ico-25 cap] **6**◘◘
 
 ~~~js
 var Bag = function (keyword) {
@@ -531,79 +319,267 @@ var Bag = function (keyword) {
     money -= sum
   }
 
-  this.payment = function (sum) {
-    if (prompt('Who are you?') !== keyword) return '⛔️'
+  this.payment = function (sum, password) {
+    if (password !== keyword) return '⛔️'
     getMoney(sum)
-    console.info(`Money left in wallet: ${money} uah`)
-    return `Paid: ${sum} uah`
+    return `Paid: ${sum} uah. Left: ${money} uah`
   }
 
   this.rummage = function () {
-    this.content = [
-      documents,
-      accessories,
-      money
-    ]
-    console.log(`Search protocol. Bag contents: ${this.content}`)
+    this.content = [documents, accessories, money]
+    return this.content
   }
 }
 
-var myCase = new Bag('it\'s me, your mistress')
+var myCase = new Bag("it's me, your mistress")
 ~~~
 
-{{p114}}
+{{bag_2}}
 
-{{p115}}
+~~~demo
+> myCase.money
+< undefined
+> myCase.content
+< null
+> myCase.payment(2000, 'open, please')
+< '⛔️'
+> myCase.payment(2000, "it's me, your mistress")
+< 'Paid: 2000 uah. Left: 1000 uah'
+> myCase.rummage()
+< (3) [Array(3), Array(3), 1000]
+~~~
 
-{{p116}}
+{{bag_3}}
 
-{{p117}}
+{{bag_pic}}
 
-{{p118}}
+{{bag_4}}
 
-{{p119}}
+___
 
-{{p120}}
+{{enc_1}}
 
-{{p121}}
+{{enc_2}}
 
-{{p122}}
+___
 
-{{p123}}
+## ![ico-25 icon] {{sheet}}
 
-{{p124}}
-{{p125}}
+| {{gl_1_k}} | {{gl_1_v}} | {{gl_1_s}} |
+| {{gl_2_k}} | {{gl_2_v}} | {{gl_2_s}} |
+| {{gl_3_k}} | {{gl_3_v}} | {{gl_3_s}} |
+| {{gl_4_k}} | {{gl_4_v}} | {{gl_4_s}} |
+| {{gl_5_k}} | {{gl_5_v}} | {{gl_5_s}} |
+| {{gl_6_k}} | {{gl_6_v}} | {{gl_6_s}} |
+| {{gl_7_k}} | {{gl_7_v}} | {{gl_7_s}} |
+| {{gl_8_k}} | {{gl_8_v}} | {{gl_8_s}} |
+| {{gl_9_k}} | {{gl_9_v}} | {{gl_9_s}} |
+| {{gl_10_k}} | {{gl_10_v}} | {{gl_10_s}} |
+| {{gl_11_k}} | {{gl_11_v}} | {{gl_11_s}} |
+| {{gl_12_k}} | {{gl_12_v}} | {{gl_12_s}} |
+| {{gl_13_k}} | {{gl_13_v}} | {{gl_13_s}} |
 
-{{p126}}
+___
+
+## ![ico-25 hw] {{common.tests}}
+
+♣♣♣♣
+? {{test01Question}}
+
+- {{test01Variant1}}
+= {{test01Variant1Answer}}
+
+- {{test01Variant2}}
+= {{test01Variant2Answer}}
+
++ {{test01Variant3}}
+= {{test01Variant3Answer}}
+
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
+
+? {{test02Question}}
 
 ~~~js
-console.log(myCase.payment(2000))
+var a = { x: 1 }
+var b = { x: 1 }
+b.x = 2
+
+console.log(a.x)
 ~~~
 
-{{p127}}
++ {{test02Variant1}}
+= {{test02Variant1Answer}}
 
-{{p128}}
+- {{test02Variant2}}
+= {{test02Variant2Answer}}
 
-{{p129}}
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+
+? {{test03Question}}
 
 ~~~js
-myCase.rummage ()
+var cat = { name: 'Tom' }
+
+console.log(typeof cat.toString, cat.hasOwnProperty('toString'))
 ~~~
 
-{{p130}}
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
 
-{{p131}}
++ {{test03Variant2}}
+= {{test03Variant2Answer}}
+
+- {{test03Variant3}}
+= {{test03Variant3Answer}}
+
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
+
+? {{test04Question}}
 
 ~~~js
-console.log(myCase.content)
+var cat = { name: 'Tom', age: 3 }
+
+for (var key in cat) console.log(key)
 ~~~
 
-_________________________________________
+- {{test04Variant1}}
+= {{test04Variant1Answer}}
 
-{{p132}}
+- {{test04Variant2}}
+= {{test04Variant2Answer}}
 
-{{p133}}
++ {{test04Variant3}}
+= {{test04Variant3Answer}}
 
-{{p134}}
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
 
-{{p135}}
+? {{test05Question}}
+
+~~~js
+function Cup (color) {
+  this.color = color
+  var size = 'big'
+}
+
+var cup = new Cup('red')
+
+console.log(cup.color, cup.size)
+~~~
+
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
+
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
+
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
+
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
+
+? {{test06Question}}
+
+~~~js
+function Counter () {
+  var count = 0
+  this.next = function () {
+    count = count + 1
+    return count
+  }
+}
+
+var counter = new Counter()
+counter.next()
+
+console.log(counter.next(), counter.count)
+~~~
+
+- {{test06Variant1}}
+= {{test06Variant1Answer}}
+
+- {{test06Variant2}}
+= {{test06Variant2Answer}}
+
++ {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
+- {{test07Variant2}}
+= {{test07Variant2Answer}}
+
++ {{test07Variant3}}
+= {{test07Variant3Answer}}
+
+- {{test07Variant4}}
+= {{test07Variant4Answer}}
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+function PiggyBank () {
+  this.coins = 0
+
+  this.put = function (count) {
+    this.coins = this.coins + count
+  }
+
+  this.total = function () {
+    return this.coins
+  }
+}
+
+var pig = new PiggyBank()
+pig.put(5)
+pig.coins = 1000
+console.log(pig.total())
+???
+? 3 | {{quest01Check1}}
+new PiggyBank().coins === undefined
+
+? 3 | {{quest01Check2}}
+(function () { var p = new PiggyBank(); p.put(2); p.put(3); return p.total() === 5 })()
+
+? 2 | {{quest01Check3}}
+(function () { var a = new PiggyBank(); var b = new PiggyBank(); a.put(4); return b.total() === 0 })()
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+function Pet (name, sound) {
+  this.name = name
+  sound = sound
+
+  this.speak = function () {
+    return name + ': ' + this.sound
+  }
+}
+
+var cat = new Pet('Tom', 'meow')
+console.log(cat.speak())
+???
+? 3 | {{quest02Check1}}
+new Pet('Tom', 'meow').speak() === 'Tom: meow'
+
+? 2 | {{quest02Check2}}
+new Pet('Rex', 'woof').sound === 'woof'
+
+? 2 | {{quest02Check3}}
+(function () { var p = new Pet('Tom', 'meow'); p.name = 'Kitty'; return p.speak() === 'Kitty: meow' })()
+♠♠♠♠

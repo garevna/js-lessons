@@ -114,7 +114,7 @@ typeof typeof boolean
 < 'object'
 ~~~
 
-__________________________________________________
+___
 
 ## ![ico-30 icon] Тесты⟪Tests⟫
 
@@ -142,7 +142,7 @@ __________________________________________________
 
 →→→ typeof null | 'number', 'string', 'boolean', 'undefined', 'object' | object →→→
 
-__________________________________________________
+___
 
 ## ![ico-30 icon] Спецификация ECMAScript⟪ECMAScript_Specification⟫
 

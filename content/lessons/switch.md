@@ -29,7 +29,7 @@ switch (season) {
 }
 ~~~
 
-______________
+___
 
 ## ![ico-25 icon] {{howTitle}}
 
@@ -62,7 +62,7 @@ ______________
 < undefined
 ~~~
 
-______________
+___
 
 ## ![ico-25 icon] {{groupTitle}}
 
@@ -99,7 +99,7 @@ switch (month) {
 
 {{groupNote}}
 
-______________
+___
 
 ## ![ico-25 icon] {{breakTitle}}
 
@@ -129,7 +129,7 @@ switch (drink) {
 
 {{break4}}
 
-______________
+___
 
 ## ![ico-25 hw] {{common.tests}}
 
@@ -302,7 +302,7 @@ console.log(price)
 
 ♣♣♣♣
 
-______________
+___
 
 [![ico-30 hw] **Quiz**](quiz/switch)
 [![ico-20 link] w3schools](https://www.w3schools.com/js/js_switch.asp)

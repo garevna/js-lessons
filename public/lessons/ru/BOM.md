@@ -16,7 +16,7 @@
 
 @@@@
 
-_____________________________
+___
 
 ## ![ico-25 icon] Объект window⟪The_**window**_object⟫
 
@@ -75,7 +75,7 @@ window['commodities']  //  ► &lt;section id="commodities">...&lt;/section>
 window['phone']        //  ► &lt;figure id="phone">&lt;/figure>
 ~~~
 
-________________________________________________
+___
 
 **_viewport_** - часть окна браузера, где отображается веб-страница
 ^^( без панелей и элементов управления самого браузера )^^
@@ -130,7 +130,7 @@ for (var prop of props) console.log(window[prop])
 
 У каждого из этих объектов есть свои свойства и методы
 
-_____________________________________
+___
 
 ### ![ico-20 icon] navigator⟪navigator⟫
 
@@ -192,7 +192,7 @@ if (!navigator.geolocation) {
 
 {{{BOM-geolocation.js}}}
 
-_____________________________________
+___
 
 ### ![ico-20 icon] console⟪console⟫
 
@@ -222,12 +222,12 @@ console.timeEnd('for')
 
 ^^^
 
-______________________________________
+___
 
 ### ![ico-20 icon] screen⟪screen⟫
 
 ![](illustrations/screen-properties.png)
-______________________________________
+___
 
 ### ![ico-20 icon] location⟪location⟫
 
@@ -295,7 +295,7 @@ location.href = 'https://translate.google.com'
 Что произошло?
 
 ^^^
-______________________________________
+___
 
 ### ![ico-20 icon] history⟪history⟫
 
@@ -341,7 +341,7 @@ window.history.go(-2)
 
 Обратите внимание, что свойство **~history.&#95;&#95;proto&#95;&#95;~** является ссылкой на **~History()~**, а свойство **~history.&#95;&#95;proto&#95;&#95;.&#95;&#95;proto&#95;&#95;~** является ссылкой на  **~Object~**
 
-___________________________________________
+___
 
 ### ![ico-20 icon] document⟪document⟫
 
@@ -401,6 +401,6 @@ newWin.document.write(html)
 
 ^^^
 
-_________________________________________________________
+___
 
 ※※※exercises test/bom※※※

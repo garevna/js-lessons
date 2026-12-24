@@ -1,10 +1,10 @@
 # ![ico-35 study] Promise⟪Promise⟫
 
-__________________________________________________________________________________________
+___
 
 [►►►callback►►►](page/Event-Loop#Callback)
 
-__________________________________________________________________________________________
+___
 
 ## ![ico-30 icon] Constructor⟪Constructor⟫
 
@@ -29,7 +29,7 @@ const promise = new Promise ()
     Uncaught TypeError: Promise resolver undefined is not a function
 ~~~
 
-__________________________________________________________________________________________
+___
 
 ### ![ico-25 icon] Instance⟪Instance⟫
 
@@ -58,7 +58,7 @@ End
 So, we passed a function to the constructor **~Promise~**, and it called it.
 No asynchronous behaviour so far.
 
-_____________________________________
+___
 
 ### ![ico-25 icon] Static methods⟪Static_methods⟫
 
@@ -89,7 +89,7 @@ Ok, we have received an instance whose state is no longer “~pending~”, but �
 
 And the result is no longer ~_undefined_~, but "**Hello**".
 
-__________________________________________
+___
 
 ### ![ico-25 icon] Prototypal methods⟪Prototypal_methods⟫
 
@@ -158,7 +158,7 @@ will be equivalent to the expression:
 | **pending** | **fulfilled** | **rejected** |
 It makes sense, since the method's job is to pass a callback function to the **Event Loop**, and if there's nothing to pass, the method will do nothing.
 
-_________________________________________
+___
 
 ![ico-35 coffee]
 
@@ -187,7 +187,7 @@ And we’re peckish.
 
 Let’s try out the prototype methods available to the constructor instance **~Promise~**.
 
-_______________________________________________________
+___
 
 ### ![ico-25 icon] catch⟪catch⟫
 
@@ -288,7 +288,7 @@ Access granted.
 Access denied.
 Finally
 ~~~
-______________________________________________
+___
 
 ## ![ico-30 icon] then⟪then_2⟫
 
@@ -423,7 +423,7 @@ first.then(() => second.then(console.log).then(third))
 
 {{{promise-04.js}}}
 
-__________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] finally⟪finally_2⟫
 
@@ -509,7 +509,7 @@ In other words, we will ‘pack’ several ‘magic boxes’ into a single ‘ma
 ![](illustrations/promises-collection.png)
 @@@@
 
-__________________________________________
+___
 
 ### ![ico-20 icon] Promise.all⟪Promise.all⟫
 
@@ -564,7 +564,7 @@ Promise.all(promises)
   .then(() => console.log(results))
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.allSettled⟪Promise.allSettled⟫
 
@@ -586,7 +586,7 @@ Promise.allSettled(promises)
 
 {{{promise-all-settled-01.js}}}
 
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.any⟪Promise.any⟫
 
@@ -653,7 +653,7 @@ Promise.any(promises)
 ~~~
 
 and then we’ll see the correct image on the page.
-______________________________________________
+___
 
 ### ![ico-20 icon] Promise.race⟪Promise.race⟫
 
@@ -702,7 +702,7 @@ Promise.race(promises).then(show)
 ~~~
 
 {{{promise-race.js}}}
-__________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
@@ -722,7 +722,7 @@ navigator.getBattery()
 })
 ~~~
 
-__________________________________________________________________________________________
+___
 
 ◘◘![ico-25 cap] **11**◘◘
 
@@ -762,7 +762,7 @@ new Promise(resolve => resolve())
   .then(girlSpeak)
 ~~~
 
-______________________________________________________________
+___
 
 So, you'll have to send callbacks for the result, and there's no other way to get the contents out of the box.
 
@@ -830,10 +830,10 @@ for (let num = 0; num < 10; num++) {
 
 {{{promise-12.js}}}
 
-________________________________
+___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
 
-__________________________________________________________________________________________
+___
 
 [![ico-30 hw] **Quiz**](quiz/promise)

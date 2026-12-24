@@ -27,7 +27,7 @@ Description: Я - новый символ, который ты только чт
 toString: Symbol(Я - новый символ, который ты только что создал)
 ~~~
 
-_____________________________________
+___
 
 ## ![ico-25 study] Имена свойств объекта⟪ymena_svoistv_obъekta⟫
 
@@ -87,7 +87,7 @@ console.log(JSON.parse(JSON.stringify(obj)))
   ► [[Prototype]]: Object
 ~~~
 
-___________________________________________
+___
 
 ## ![ico-25 study] Symbol.for⟪Symbol.for⟫
 
@@ -184,7 +184,7 @@ console.log(usersInterface.users)
     length: 7
   ► [[Prototype]]: Array(0)
 ~~~
-__________________________
+___
 
 ◘◘![ico-20 cap] ** 6**◘◘
 
@@ -224,5 +224,5 @@ console.log(usersInterface.users)
   ► [[Prototype]]: Array(0)
 ~~~
 
-____________________________________________
+___
 

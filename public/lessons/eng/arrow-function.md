@@ -19,7 +19,7 @@ const multiply = (x, y) => x * y
 multiply(2, 5)  // 10
 ~~~
 
-______________________
+___
 
 ![ico-20 green-ok] If the body of the function consists of just one operation, you can skip the curly braces.
 
@@ -39,7 +39,7 @@ const sayHi = name => console.info(`Hi, ${name}`)
 const sayHi = () => console.info('Hi, user')
 ~~~
 
-________________________________________
+___
 
 ![ico-20 green-ok] In an arrow function, the arrow **~=>~** serves as the return operator.
 
@@ -123,7 +123,7 @@ const getAnswer = getAnswerTemplate
   .bind(null, ['who', 'what', 'where'], ['Irina', 'develop', 'Kharkiv'], 'I don\'t undestand your question')
 ~~~
 
-____________________________________________________
+___
 
 ## ![ico-25 icon] Key features of arrow functions⟪Key_features_of_arrow_functions⟫
 
@@ -190,7 +190,7 @@ const obj = new (() => {})
     TypeError: (intermediate value) is not a constructor
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] arguments⟪arguments⟫
 
@@ -226,7 +226,7 @@ As a result of the code running, the object ~_arguments_~ of the function **_tes
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-20 icon] Call context⟪Call_context⟫
 
@@ -342,7 +342,7 @@ this.showName = () => console.log(this.name)
 will take place in the context of the instance **~user~**.
 This means that the arrow function on the right-hand side of the assignment statement will inherit the context of the object **~user~**.
 
-__________________________________
+___
 
 #### ![ico-20 icon] Factory⟪Factory⟫
 
@@ -373,7 +373,7 @@ Let’s check:
 ~~~js
 user.showName()  // Robert
 ~~~
-____________________________________________________
+___
 
 **Output**:
 
@@ -383,7 +383,7 @@ that ~_this_~ will always refer to the instance.
 
 Otherwise, using an arrow function will cause you a whole host of problems with the method’s call context.
 
-_____________________________________________________
+___
 
 ## ![ico-20 icon] Examples⟪Examples⟫
 
@@ -438,6 +438,6 @@ const getUser = (getName = prompt.bind(null, 'User name'), getAge = prompt.bind(
 }))(message => prompt(message))
 ~~~
 
-____________________________________________________________________
+___
 
 ※※※tests quiz/arrowFunctions※※※

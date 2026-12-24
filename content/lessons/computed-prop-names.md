@@ -2,7 +2,7 @@
 
 **ES6**
 
-________________________________________________
+___
 
 {{p2}}
 
@@ -19,7 +19,7 @@ console.log(bag.prop2)  // 🍄
 console.log(bag.prop3)  // 🎓
 ~~~
 
-__________________________________________
+___
 
 ![ico-25 cap] **{{common.example}} 2**
 
@@ -37,7 +37,7 @@ console.log(bag.prop____2)  // 🍄
 console.log(bag.prop____3)  // 🎓
 ~~~
 
-__________________________________________
+___
 
 ![ico-25 cap] **{{common.example}} 3**
 
@@ -53,7 +53,7 @@ console.log(bag.____clock)  // ⏰
 console.log(bag.____book)   // 📖
 ~~~
 
-__________________________________________
+___
 
 ![ico-25 cap] **{{common.example}} 4**
 
@@ -72,7 +72,7 @@ console.log(sample.monkey)
 console.log(sample.chicken)
 ~~~
 
-__________________________________________
+___
 
 ![ico-25 cap] **{{common.example}} 5**
 

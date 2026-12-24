@@ -76,7 +76,7 @@ const permissions = Symbol.for(JSON.stringify({
 • defineProperty
 • construct
 
-__________________________________
+___
 
 ## ![ico-25 icon] Перехоплення new: пастка construct⟪Intercepting_new:_the_construct_trap⟫
 
@@ -180,6 +180,6 @@ const Config = new Proxy(class Config {}, {
 
 ~_this_~ усередині пастки — сам об’єкт-обробник, тому створений екземпляр ми зберігаємо просто в ньому.
 
-__________________________________
+___
 
 [%%%MDN%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)

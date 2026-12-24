@@ -11,7 +11,7 @@
 
 {{p5}}
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Throttling
 
@@ -95,7 +95,7 @@ btn.onclick = showPictureThrottle
 
 {{{throttling-and-debouncing-1.js}}}
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Debouncing
 

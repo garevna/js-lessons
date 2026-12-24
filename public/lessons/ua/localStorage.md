@@ -1,6 +1,6 @@
 # ![ico-30 study] Дані на клієнті⟪Data_on_the_client⟫
 
-_______________________________________
+___
 
 ## ![ico-25 icon] localStorage⟪localStorage⟫
 
@@ -8,19 +8,19 @@ _______________________________________
 ^^Властивість глобального об’єкта **window**^^
 ^^Об’єм 5 Мб^^
 
-___________________________________
+___
 
 ![ico-25 google]
 
 ![](https://lh3.googleusercontent.com/PiqN6DSsKBOXC4M6ziRLdGzKX97HdnP071HwE5J-ooSgqOLK5MXqn118vTcPS-pSpeCqVvDtu-XNYyDrEhFwC5PDpaeBXuQi9o1t63CdNE4KJPTpmpTsuV5u_mbRUDBmsBDzRwYAQSKfTjY)
 
-________________________________
+___
 
 ![ico-25 mozilla]
 
 ![](https://lh4.googleusercontent.com/iugMdt41GkC9IgOugs_E9vAkMsTGwx_WDI1jm_SHqMmllPKRPOD59Jgvt5Viff0vo_eV8_kRNXDfoWMDQrgUqV0CSr-2Gh1w9RybES4oEh6VUz3TBNNx7n5iVmow7zZHjpgDOXi44O-fw0A)
 
-____________________________
+___
 
 ### ![ico-20 icon] Методи⟪Methods⟫
 
@@ -109,7 +109,7 @@ localStorage.removeItem('circle')
 
 ^^^
 
-___________________________
+___
 
 ![ico-25 cap] ** 1**
 
@@ -122,7 +122,7 @@ while (k < localStorage.length) {
 }
 ~~~
 
-_______________________
+___
 
 ![ico-25 cap] ** 2**
 
@@ -158,7 +158,7 @@ removeItem
 clear
 ~~~
 
-______________________
+___
 
 ![ico-25 cap] ** 3**
 
@@ -176,7 +176,7 @@ Storage.prototype.getItemList = function () {
 
 ^^Як бачите, ми можемо розширювати функціональність об’єкта ~localStorage~^^
 
-_____________________
+___
 
 ### ![ico-20 icon]  Events⟪Events⟫
 
@@ -192,6 +192,6 @@ window.addEventListener('storage', function () {
 
 Прикріпіть обробник і змініть вміст ~localStorage~ у консолі
 
-___________________________________
+___
 
 ※※※tests https://garevna.github.io/js-quiz/#localStorage※※※

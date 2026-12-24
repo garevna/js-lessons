@@ -47,7 +47,7 @@
 
 ☼☼☼ Юзер видит пиксели, верстальщик - теги, а дев - объекты ☼☼☼
 
-_________________________________________
+___
 
 ## ![ico-30 icon] Цепочка прототипов⟪tsepochka_prototypov⟫
 
@@ -375,7 +375,7 @@ console.dir(document)
     xmlVersion: null
   ► [[Prototype]]: HTMLDocument
 ~~~~
-______________________
+___
 
 ## ![ico-30 icon] Свойства объекта document⟪svoistva_obъekta_document⟫
 
@@ -405,7 +405,7 @@ activeElement: HTMLElement
 lastChild: HTMLElement
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-25 icon] HTMLCollection vs NodeList⟪HTMLCollection_vs_NodeList⟫
 
@@ -479,7 +479,7 @@ console.log(test(document.body))
   ► [[Prototype]]: Object
 ~~~
 
-_____________________________________________
+___
 
 ![ico-30 coffee] Чтобы понять главное отличие **HTMLCollection** от **NodeList**, рассмотрим пример.
 
@@ -534,7 +534,7 @@ console.log(document.body.childNodes)
   ► [[Prototype]]: NodeList
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] Strings⟪Strings⟫
 
@@ -582,7 +582,7 @@ console.log(getStrings(document))
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] Other objects⟪Other_objects⟫
 
@@ -623,7 +623,7 @@ console.log(getObjects())
   timeline: "DocumentTimeline"
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 icon] Event handlers⟪Event_handlers⟫
 
@@ -690,7 +690,7 @@ document.onscroll = console.log
 
 Как видите, **даже события браузер моделирует для нас как объекты**.
 
-____________________________________________
+___
 
 ## ![ico-30 icon] Constructor Node⟪Constructor_Node⟫
 
@@ -772,7 +772,7 @@ console.dir(Node.prototype)
   ► [[Prototype]]: EventTarget
 ~~~~
 
-_________________________________________
+___
 
 ### ![ico-25 icon] Типы узлов дерева DOM⟪typi_uzlov_dereva_DOM⟫
 
@@ -816,7 +816,7 @@ document.body.nodeType
 ~~~console
 1
 ~~~
-_______________________________________
+___
 
 ### ![ico-25 icon] Node.prototype methods⟪Node.prototype_methods⟫
 
@@ -885,7 +885,7 @@ parent.removeChild(elem)
 При удалении потомка удаляемый элемент будет доступен до тех пор, пока "жива" ссылка на него (переменная **~elem~**).
 Это означает, что вы сможете в любой удобный момент вставить этот элемент туда, куда вам нужно.
 
-____________________________________________
+___
 
 ## ![ico-30 icon] Методы объекта document⟪metodi_obъekta_document⟫
 
@@ -985,7 +985,7 @@ Node type:  1
 Tag name:  DIV
 ~~~
 
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createTextNode⟪document.createTextNode⟫
 
@@ -1023,7 +1023,7 @@ var script = document.body
 script.appendChild(document.createTextNode(`alert('Hello')`))
 ~~~
 
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createComment⟪document.createComment⟫
 
@@ -1037,7 +1037,7 @@ console.log(comment)
 ~~~console
 &lt;!--Some text will be here.-->
 ~~~
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createDocumentFragment⟪document.createDocumentFragment⟫
 
@@ -1071,7 +1071,7 @@ console.log(section)
   &lt;p>job&lt;/p>
 &lt;/section>
 ~~~
-_____________________________________________
+___
 
 ### ![ico-25 icon] Методы поиска элементов⟪metodi_poyska_alementov⟫
 
@@ -1137,7 +1137,7 @@ document
   ► [[Prototype]]: HTMLCollection
 ~~~
 
-____________________________________________
+___
 
 ![ico-25 coffee] ** 2**
 
@@ -1152,20 +1152,20 @@ document.getElementsByClassName('screen-reader-text', 'visually-hidden')
 
 Получив один раз ссылку на объект класса **HTMLCollection**, вы можете рассчитывать на то, что этот объект будет отображать актуальное состояние страницы, т.е. любые изменения в документе (удаление или добавление элементов) будут отображаться в вашем объекте класса **HTMLCollection**.
 
-____________________________________________
+___
 
 #### ![ico-20 icon] append | remove⟪append___remove⟫
 
-_________________________________________
+___
 
 Как видите, мы нашли конструктор, который обеспечивает объект **~document~** методами. И достаточно щедро.
 Однако не все эти методы рекомендуется использовать.
 Проверьте их сначала на [**MDN**](https://developer.mozilla.org/en-US/docs/Web/API/Document).
-________________________________________
+___
 
 ### ![ico-25 icon] Методы поиска элементов⟪metodi_poyska_alementov_2⟫
 
-______________________________________
+___
 
 ### ![ico-25 icon] element.querySelector⟪element.querySelector⟫
 
@@ -1208,7 +1208,7 @@ console.dir(section.querySelector('[title]'))
 ► div
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-25 icon] element.querySelectorAll⟪element.querySelectorAll⟫
 
@@ -1231,7 +1231,7 @@ section.querySelectorAll('*')
   ► [[Prototype]]: NodeList
 ~~~
 
-_________________________________________________
+___
 
 ## ![ico-30 hw] Тесты⟪Tests⟫
 
@@ -1245,7 +1245,7 @@ elem.tagName = 'div'
 
 →→→ Какой элемент появится в DOM? | p, div, 'будет сгенерировано исключение' | p→→→
 
-____________________________________________
+___
 
 ◘◘![ico-25 hw]** 2**◘◘
 ~~~js
@@ -1254,7 +1254,7 @@ document.title = 'DOM'
 
 →→→ Что изменится после выполнения скрипта? | 'ничего', 'текст на странице', 'надпись на вкладке' | надпись на вкладке→→→
 
-_________________________________________________
+___
 
 ◘◘![ico-25 hw]** 3**◘◘
 ~~~js
@@ -1274,13 +1274,13 @@ for (var text of paragraph) {
 
 →→→ Сколько элементов будет добавлено на страницу? | 0, 3, 1, 4 | 4→→→
 
-_________________________________________
+___
 
 ◘◘![ico-25 hw]** 4**◘◘
 
 →→→ Какой тип данных у свойства innerHTML элемента DOM? | 'boolean', 'undefined', 'string', 'function', 'number', 'object' | string→→→
 
-_________________________________________________
+___
 
 ![ico-25 hw]** 5**
 
@@ -1300,7 +1300,7 @@ document.write('<h3 style="color: #09b">Hello!</h3>')
 
 →→→ Сколько элементов находятся в теле документа? | 0, 1, 2, 3 | 1→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 6**
 
@@ -1315,7 +1315,7 @@ paragraph.appendChild(document.createElement('span'))
 
 →→→ Сколько элементов находятся в теле документа? | 0, 1, 2, 3 | 2→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 7**
 
@@ -1330,7 +1330,7 @@ document.createElement('div')
 
 →→→ Сколько элементов появится в теле документа? | 0, 1, 2, 3 | 0→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 8**
 
@@ -1350,7 +1350,7 @@ for (var elem of document.body.children) {
 
 →→→ Что появится в консоли? | 1, 2, 3, 8, 9 | 3→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 9**
 
@@ -1363,7 +1363,7 @@ for (var node of document.head.childNodes) console.log(node.nodeType)
 
 →→→ Что появится в консоли? | 1, 2, 3, 8, 9 | 8→→→
 
-_____________________________________________
+___
 
 ◘◘![ico-25 hw] **10**◘◘
 
@@ -1387,7 +1387,7 @@ elems.forEach(function (elem) {
 
 →→→ Что итерирует функция showProto? | 'массив html-элементов', 'свойства html-элемента', 'цепочку прототипов html-элемента' | цепочку прототипов html-элемента→→→
 
-___________________________________
+___
 
 [![ico-20 link] **^^Типы узлов дерева DOM^^**](external/w3-node-types)
 

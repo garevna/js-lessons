@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns⟪Design_Patterns⟫
 
-_____________________________________
+___
 
 ## ![ico-25 icon] Pattern Observer⟪Pattern_Observer⟫
 
@@ -18,7 +18,7 @@ _____________________________________
 
 Як сповістити модуль, відповідальний за представлення даних користувачеві, про зміну даних моделі?
 
-_______________________________
+___
 
 ## ![ico-30 cap] Example 1⟪Example_1⟫
 
@@ -53,7 +53,7 @@ const observed = inputs
 
 Так, користувач може в будь-який момент змінити дані моделі.
 
-_________________________________________________________
+___
 
 ### ![ico-25 cap] createSubscriber⟪createSubscriber⟫
 
@@ -70,7 +70,7 @@ function createSubscriber (prop, tagName, container = section) {
 }
 ~~~
 
-___________________________________________
+___
 
 ### ![ico-25 cap] Class Observer⟪Class_Observer⟫
 
@@ -137,7 +137,7 @@ observer.subscribe(createSubscriber('author', 'small'))
 
 Тепер при зміні значень у полях _~input~_ створені підписники реактивно оновлюватимуться.
 
-_____________________________________
+___
 
 Якщо "підписати" на оновлення даних моделі метод **~console.log~**:
 
@@ -157,12 +157,12 @@ observer.subscibe(null)
 
 ••Invalide subscriber••
 
-_________________________________________
+___
 
 ### ![ico-25 slider-button] Demo 1⟪Demo_1⟫
 
 {{{pattern-observer.js}}}
-____________________________________________________
+___
 
 ### ![ico-25 icon] Full code snippet⟪Full_code_snippet⟫
 
@@ -236,7 +236,7 @@ observer.subscribe(createSubscriber('message', 'p')),
 observer.subscribe(createSubscriber('author', 'small'))
 ~~~~
 
-____________________________________________________
+___
 
 ## ![ico-30 cap] Example 2⟪Example_2⟫
 

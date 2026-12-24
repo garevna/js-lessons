@@ -76,7 +76,7 @@ const permissions = Symbol.for(JSON.stringify({
 • defineProperty
 • construct
 
-__________________________________
+___
 
 ## ![ico-25 icon] {{constructHead}}
 
@@ -180,6 +180,6 @@ const Config = new Proxy(class Config {}, {
 
 {{singletonNote}}
 
-__________________________________
+___
 
 [%%%MDN%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)

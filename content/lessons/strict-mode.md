@@ -17,7 +17,7 @@ function sample () {
 
 {{p3}}
 
-________________________________________________
+___
 
 ## ![ico-25 error] {{p4}}
 
@@ -52,7 +52,7 @@ function sample () {
 
 ^^^
 
-_________________________________
+___
 
 ### ![ico-20 warn] {{p13}}
 
@@ -82,7 +82,7 @@ delete sum
 
 ••![ico-20 error] Uncaught SyntaxError: Delete of an unqualified identifier in strict mode.••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] {{p14}}
 
@@ -104,7 +104,7 @@ var x = 010
 
 ••![ico-20 error] Uncaught SyntaxError: Octal literals are not allowed in strict mode.••
 
-__________________________________________________
+___
 
 ### ![ico-20 warn] {{p15}}
 
@@ -126,7 +126,7 @@ var x = '\010'
 
 ••![ico-20 error] Uncaught SyntaxError: Octal escape sequences are not allowed in strict mode.••
 
-_________________________________________
+___
 
 ### ![ico-20 warn] {{p16}}
 
@@ -158,7 +158,7 @@ sample.x = 5
 
 ••![ico-20 error] Uncaught TypeError: Cannot assign to read only property 'x' of object '#&lt;Object>'••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] {{p17}}
 
@@ -192,7 +192,7 @@ obj.x = 5
 
 ••![ico-20 error] Uncaught TypeError: Cannot set property x of #<Object> which has only a getter••
 
-_________________________________________________
+___
 
 ### ![ico-20 warn] {{p18}}
 
@@ -214,7 +214,7 @@ delete Object.prototype
 
 ••![ico-20 error] Uncaught TypeError: Cannot delete property 'prototype' of function Object() { [native code] }••
 
-_______________________________________________
+___
 
 ### ![ico-20 warn] {{p19}}
 
@@ -236,7 +236,7 @@ var eval = 7
 
 ••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
 
-_______________________________________
+___
 
 ### ![ico-20 warn] {{p20}}
 
@@ -258,7 +258,7 @@ var arguments = 7
 
 ••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
 
-_____________________________________________
+___
 
 ### ![ico-20 warn] {{p21}}
 

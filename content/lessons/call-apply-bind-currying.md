@@ -298,6 +298,6 @@ sample = sample.getSelf
 sample()
 ~~~
 
-____
+___
 
 ※※※tests ⟦f1⟧※※※

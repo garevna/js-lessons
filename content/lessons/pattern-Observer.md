@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns
 
-_____________________________________
+___
 
 ## ![ico-25 icon] Pattern Observer
 
@@ -18,7 +18,7 @@ _____________________________________
 
 {{p7}}
 
-_______________________________
+___
 
 ## ![ico-30 cap] Example 1
 
@@ -53,7 +53,7 @@ const observed = inputs
 
 {{p11}}
 
-_________________________________________________________
+___
 
 ### ![ico-25 cap] createSubscriber
 
@@ -70,7 +70,7 @@ function createSubscriber (prop, tagName, container = section) {
 }
 ~~~
 
-___________________________________________
+___
 
 ### ![ico-25 cap] Class Observer
 
@@ -137,7 +137,7 @@ observer.subscribe(createSubscriber('author', 'small'))
 
 {{p24}}
 
-_____________________________________
+___
 
 {{p25}}
 
@@ -157,12 +157,12 @@ observer.subscibe(null)
 
 ••Invalide subscriber••
 
-_________________________________________
+___
 
 ### ![ico-25 slider-button] Demo 1
 
 {{{pattern-observer.js}}}
-____________________________________________________
+___
 
 ### ![ico-25 icon] Full code snippet
 
@@ -236,7 +236,7 @@ observer.subscribe(createSubscriber('message', 'p')),
 observer.subscribe(createSubscriber('author', 'small'))
 ~~~~
 
-____________________________________________________
+___
 
 ## ![ico-30 cap] Example 2
 

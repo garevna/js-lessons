@@ -47,7 +47,7 @@ var year = 2019
 window.year       //  вернет 2019
 ~~~
 
-_________________________________________________________
+___
 
 ### ![ico-20 file] The charCodeAt() method⟪The_charCodeAt_method⟫
 
@@ -69,12 +69,12 @@ userName.charCodeAt(4)                 // 1083
 ^^**1083** is the decimal code for the character *‘л’* – the fourth character from the start of the string ^^
 ^^(character numbering starts from zero)^^
 
-_________________________________________________________________________
+___
 
 [![ico-20 link] w3schools](https://www.w3schools.com/jsref/jsref_charCodeAt.asp)
 [![ico-20 link] Коды символов](https://www.ascii.cl/htmlcodes.htm)
 
-___________________________________________________________________________
+___
 
 ### ![ico-20 file] The push() method⟪The_push_method⟫
 
@@ -107,10 +107,10 @@ z = users.push('Henry')
 
 the value of the variable ** z ** will be 4
 
-______________________________
+___
 
 ※※※exercises https://docs.google.com/forms/d/e/1FAIpQLSfhSiifjcwm7tLhcQftjAXByl-O93y3o31i91wAMr-uvi-MzQ/viewform※※※
 
-_________________________________________________________________
+___
 
 [![ico-20 link] ^^w3schools^^](https://www.w3schools.com/jsref/jsref_push.asp)

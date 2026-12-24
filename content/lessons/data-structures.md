@@ -37,7 +37,7 @@ var students = group
 {{p20}}
 {{p21}}
 
-_________________________________________________
+___
 
 ## ![ico-30 icon] {{common.arrays}}
 
@@ -94,7 +94,7 @@ array[4] = 'father'
 ► (5) [3.14, false, 'mother', null, 'father']
 ~~~
 
-___________________________________
+___
 
 {{p42}}
 
@@ -139,7 +139,7 @@ collection.length
 5
 ~~~
 
-_________________________________________
+___
 
 ### ![ico-25 hw] Tests
 
@@ -198,7 +198,7 @@ var hello = 'Hi ' + students[1] + '!'
 
 →→→ hello | 'Hi !', 'Hi Frodo!', 'Hi Stephan!', 'Hi Madelin!', 'Hi Helen!' | Hi Stephan!→→→
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] {{common.objects}}
 
@@ -292,7 +292,7 @@ delete human.hobby
 
 {{p71}}
 
-________________________________________________________
+___
 
 ### ![ico-25 hw] Tests
 
@@ -456,6 +456,6 @@ var  students = [
 
 →→→ students[4].homeworks[1] | 7, 10, 8, 4, 5, 9, undefinded | 5 →→→
 
-________________________________________________________
+___
 
 [![ico-20 link] MDN](external/mdn-data-structures)

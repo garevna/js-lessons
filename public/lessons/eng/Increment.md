@@ -34,7 +34,7 @@ var z = y + ++x
 ^^first, the value of the variable **x** will become ~0 + 1 = 1~^^
 ^^and then the value of the variable **z** will be calculated: ~2 + 1 = 3~^^.
 
-________________________________________________________
+___
 
 ## ![ico-25 icon] Decrement⟪Decrement⟫
 
@@ -138,6 +138,6 @@ var z = --y + ++x
 
 ♣♣♣♣
 
-______________________________________________________________
+___
 
 [![ico-20 link] ^^MDN^^](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Arithmetic_Operators)

@@ -114,7 +114,7 @@ Another peculiarity of ~_null_~ value is that if you use strict equality, then ~
 < 'object'
 ~~~
 
-__________________________________________________
+___
 
 ## ![ico-30 icon] Tests⟪Tests⟫
 
@@ -142,7 +142,7 @@ __________________________________________________
 
 →→→ typeof null | 'number', 'string', 'boolean', 'undefined', 'object' | object →→→
 
-__________________________________________________
+___
 
 ## ![ico-30 icon] ECMAScript Specification⟪ECMAScript_Specification⟫
 

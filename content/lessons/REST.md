@@ -2,7 +2,7 @@
 
 **Representational State Transfer**
 
-__________________________________
+___
 
 {{p1}}
 
@@ -14,7 +14,7 @@ __________________________________
 {{p4}}
 {{p5}}
 
-________________________________________
+___
 
 ## ![ico-25 icon] {{p6}}
 
@@ -25,7 +25,7 @@ ________________________________________
 
 @@@@
 
-______________________________
+___
 
 ## ![ico-25 icon] HATEOAS
 
@@ -47,11 +47,11 @@ ______________________________
 
 {{p16}}
 
-___________________________________
+___
 
 {{p17}}
 
-_____________________________________
+___
 
 ## ![ico-25 icon] {{p18}}
 
@@ -118,7 +118,7 @@ showImage()
 
 {{{REST-endpoints.js}}}
 
-___________________________________
+___
 
 {{p38}}
 
@@ -136,7 +136,7 @@ http://api.weatherstack.com/current?access_key=xxxxxxxx&query=Kharkiv
 {{p42}}
 ![](illustrations/REST-01.webp)
 @@@@
-___________________________________
+___
 
 ## ![ico-25 icon] {{p43}}
 
@@ -162,7 +162,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users/all')
   ► [[Prototype]]: Object
 ~~~
 
-_______________________
+___
 
 {{p45}}
 
@@ -184,7 +184,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/begemot'
   ► [[Prototype]]: Object
 ~~~
 
-_______________________________
+___
 
 {{p46}}
 
@@ -228,7 +228,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users?age=^18
   ► [[Prototype]]: Array(0)
 ~~~
 
-___________________________________
+___
 
 ### ![ico-20 icon] POST | PUT | PATCH | DELETE
 
@@ -264,7 +264,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {error: 475, message: "987145 allready exist"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**PUT**◘◘
 
@@ -290,7 +290,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {name: "Helen", age: 20, speciality: "florist"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**PATCH**◘◘
 
@@ -314,7 +314,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/user/987145',
 ► {name: "Helen", age: 20, speciality: "florist", hobby: "flowers"}
 ~~~
 
-___________________________________
+___
 
 ◘◘**DELETE**◘◘
 

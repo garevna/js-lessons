@@ -37,7 +37,7 @@ They differ in the way of organising access to data structure elements.
 In arrays, the elements are strictly arranged in order, and they are accessed by their sequence number inside the collection.
 In objects, there is no strict ordering, and instead of a sequence number, the elements of such a collection (structure) have unique identifiers by which we can find them in the collection.
 
-_________________________________________________
+___
 
 ## ![ico-30 icon] Arrays⟪Arrays⟫
 
@@ -94,7 +94,7 @@ After this assignment, our array will be like this:
 ► (5) [3.14, false, 'mother', null, 'father']
 ~~~
 
-___________________________________
+___
 
 If we now perform the following assignment:
 
@@ -139,7 +139,7 @@ collection.length
 5
 ~~~
 
-_________________________________________
+___
 
 ### ![ico-25 hw] Tests⟪Tests⟫
 
@@ -198,7 +198,7 @@ var hello = 'Hi ' + students[1] + '!'
 
 →→→ hello | 'Hi !', 'Hi Frodo!', 'Hi Stephan!', 'Hi Madelin!', 'Hi Helen!' | Hi Stephan!→→→
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Objects⟪Objects⟫
 
@@ -292,7 +292,7 @@ delete human.hobby
 
 This operator applies only to object properties, and returns the boolean value **~_true_~** or **~_false_~** depending on whether deletion has occurred or not.
 
-________________________________________________________
+___
 
 ### ![ico-25 hw] Tests⟪Tests_2⟫
 
@@ -456,6 +456,6 @@ var  students = [
 
 →→→ students[4].homeworks[1] | 7, 10, 8, 4, 5, 9, undefinded | 5 →→→
 
-________________________________________________________
+___
 
 [![ico-20 link] MDN](external/mdn-data-structures)

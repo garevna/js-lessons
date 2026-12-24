@@ -47,7 +47,7 @@
 
 ☼☼☼ {{p28}} ☼☼☼
 
-_________________________________________
+___
 
 ## ![ico-30 icon] {{p29}}
 
@@ -375,7 +375,7 @@ console.dir(document)
     xmlVersion: null
   ► [[Prototype]]: HTMLDocument
 ~~~~
-______________________
+___
 
 ## ![ico-30 icon] {{p50}}
 
@@ -405,7 +405,7 @@ activeElement: HTMLElement
 lastChild: HTMLElement
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-25 icon] HTMLCollection vs NodeList
 
@@ -479,7 +479,7 @@ console.log(test(document.body))
   ► [[Prototype]]: Object
 ~~~
 
-_____________________________________________
+___
 
 {{p57}}
 
@@ -534,7 +534,7 @@ console.log(document.body.childNodes)
   ► [[Prototype]]: NodeList
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] Strings
 
@@ -582,7 +582,7 @@ console.log(getStrings(document))
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] Other objects
 
@@ -623,7 +623,7 @@ console.log(getObjects())
   timeline: "DocumentTimeline"
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 icon] Event handlers
 
@@ -690,7 +690,7 @@ document.onscroll = console.log
 
 {{p80}}
 
-____________________________________________
+___
 
 ## ![ico-30 icon] Constructor Node
 
@@ -772,7 +772,7 @@ console.dir(Node.prototype)
   ► [[Prototype]]: EventTarget
 ~~~~
 
-_________________________________________
+___
 
 ### ![ico-25 icon] {{p83}}
 
@@ -816,7 +816,7 @@ document.body.nodeType
 ~~~console
 1
 ~~~
-_______________________________________
+___
 
 ### ![ico-25 icon] Node.prototype methods
 
@@ -885,7 +885,7 @@ parent.removeChild(elem)
 {{p104}}
 {{p105}}
 
-____________________________________________
+___
 
 ## ![ico-30 icon] {{p106}}
 
@@ -985,7 +985,7 @@ Node type:  1
 Tag name:  DIV
 ~~~
 
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createTextNode
 
@@ -1023,7 +1023,7 @@ var script = document.body
 script.appendChild(document.createTextNode(`alert('Hello')`))
 ~~~
 
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createComment
 
@@ -1037,7 +1037,7 @@ console.log(comment)
 ~~~console
 &lt;!--Some text will be here.-->
 ~~~
-____________________________________________
+___
 
 #### ![ico-20 icon] document.createDocumentFragment
 
@@ -1071,7 +1071,7 @@ console.log(section)
   &lt;p>job&lt;/p>
 &lt;/section>
 ~~~
-_____________________________________________
+___
 
 ### ![ico-25 icon] {{p129}}
 
@@ -1137,7 +1137,7 @@ document
   ► [[Prototype]]: HTMLCollection
 ~~~
 
-____________________________________________
+___
 
 ![ico-25 coffee] ** 2**
 
@@ -1152,20 +1152,20 @@ document.getElementsByClassName('screen-reader-text', 'visually-hidden')
 
 {{p140}}
 
-____________________________________________
+___
 
 #### ![ico-20 icon] append | remove
 
-_________________________________________
+___
 
 {{p141}}
 {{p142}}
 {{p143}}
-________________________________________
+___
 
 ### ![ico-25 icon] {{p144}}
 
-______________________________________
+___
 
 ### ![ico-25 icon] element.querySelector
 
@@ -1208,7 +1208,7 @@ console.dir(section.querySelector('[title]'))
 ► div
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-25 icon] element.querySelectorAll
 
@@ -1231,7 +1231,7 @@ section.querySelectorAll('*')
   ► [[Prototype]]: NodeList
 ~~~
 
-_________________________________________________
+___
 
 ## ![ico-30 hw] {{common.tests}}
 
@@ -1245,7 +1245,7 @@ elem.tagName = 'div'
 
 →→→ {{p149}} | {{p150}} | {{p151}}→→→
 
-____________________________________________
+___
 
 ◘◘![ico-25 hw]** 2**◘◘
 ~~~js
@@ -1254,7 +1254,7 @@ document.title = 'DOM'
 
 →→→ {{p152}} | {{p153}} | {{p154}}→→→
 
-_________________________________________________
+___
 
 ◘◘![ico-25 hw]** 3**◘◘
 ~~~js
@@ -1274,13 +1274,13 @@ for (var text of paragraph) {
 
 →→→ {{p155}} | {{p156}} | {{p157}}→→→
 
-_________________________________________
+___
 
 ◘◘![ico-25 hw]** 4**◘◘
 
 →→→ {{p158}} | {{p159}} | {{p160}}→→→
 
-_________________________________________________
+___
 
 ![ico-25 hw]** 5**
 
@@ -1300,7 +1300,7 @@ document.write('<h3 style="color: #09b">Hello!</h3>')
 
 →→→ {{p163}} | {{p164}} | {{p165}}→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 6**
 
@@ -1315,7 +1315,7 @@ paragraph.appendChild(document.createElement('span'))
 
 →→→ {{p167}} | {{p168}} | {{p169}}→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 7**
 
@@ -1330,7 +1330,7 @@ document.createElement('div')
 
 →→→ {{p171}} | {{p172}} | {{p173}}→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 8**
 
@@ -1350,7 +1350,7 @@ for (var elem of document.body.children) {
 
 →→→ {{p175}} | {{p176}} | {{p177}}→→→
 
-_____________________________________________
+___
 
 ![ico-25 hw]** 9**
 
@@ -1363,7 +1363,7 @@ for (var node of document.head.childNodes) console.log(node.nodeType)
 
 →→→ {{p179}} | {{p180}} | {{p181}}→→→
 
-_____________________________________________
+___
 
 ◘◘![ico-25 hw] **10**◘◘
 
@@ -1387,7 +1387,7 @@ elems.forEach(function (elem) {
 
 →→→ {{p182}} | {{p183}} | {{p184}}→→→
 
-___________________________________
+___
 
 {{p185}}
 

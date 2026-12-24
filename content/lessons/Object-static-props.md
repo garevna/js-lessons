@@ -1,6 +1,6 @@
 # ![ico-30 study] {{p1}}
 
-__________________________________
+___
 
 ## ![ico-25 icon] Object.assign()
 
@@ -17,7 +17,7 @@ Object.assign(target, ...sources)
 {{p6}}
 {{p7}}
 
-_________________________________________________
+___
 
 ♦♦♦1♦♦♦
 
@@ -34,7 +34,7 @@ var newObject = Object.assign({}, { name: 'Егор', age: 25 }, { write: true, 
 }
 ~~~
 
-_________________________________
+___
 
 ♦♦♦2♦♦♦
 
@@ -79,7 +79,7 @@ target.attrs.color = '#fa0'
 
 ![](illustrations/Object-assign-01.png)
 
-_______________________
+___
 
 ## ![ico-25 icon] Object.create()
 
@@ -105,7 +105,7 @@ var circle = Object.create(figure)
 var emptyObject = Object.create(null)
 ~~~
 
-________________________
+___
 
 {{p17}}
 {{p18}}
@@ -161,7 +161,7 @@ var circle = Object.create(new Figure('circle'), {
 circle instanceof Figure  // true
 ~~~
 
-_________________________________________________________
+___
 
 ♦♦♦5♦♦♦
 
@@ -215,7 +215,7 @@ Creator.call(obj, 'sample',  75)
 
 ![](illustrations/Object-static-props-01.png)
 
-________________________________________________________
+___
 
 ♦♦♦6♦♦♦
 
@@ -257,7 +257,7 @@ worker instanceof Human   // true
 worker instanceof Object  // true
 ~~~
 
-_______________________________________________________
+___
 
 ♦♦♦7♦♦♦
 
@@ -301,7 +301,7 @@ sample instanceof Object      // true
 
 {{p25}}
 
-____________________________________________________
+___
 
 ♦♦♦8♦♦♦
 
@@ -387,7 +387,7 @@ redCup.wash() // The tableware has been washed.
 
 {{p35}}
 
-_________________________________________________________________________
+___
 
 ~&#95;&#95;proto&#95;&#95;~  vs  ~Object.create()~
 
@@ -478,11 +478,11 @@ yellowCup instanceof Object       // true
 
 {{p42}}
 
-_____________________________________________________________________________
+___
 
 [![ico-30 hw] Quiz](quiz/#Object.create)
 
-_____________________________________________________________________________
+___
 
 ## ![ico-25 icon] Object.defineProperty()
 
@@ -514,7 +514,7 @@ Object.keys(sample)
 ► (3) ["name", "size", "color"]
 ~~~
 
-______________________________________________________________________
+___
 
 ### ![ico-20 icon] {{p47}}
 
@@ -546,7 +546,7 @@ Object.defineProperty(sample, 'operation', {
   ► [[Prototype]]: Object
 ~~~
 
-___________________________________________________________
+___
 
 ♦♦♦12♦♦♦
 
@@ -591,7 +591,7 @@ console.log(Object.getOwnPropertyDescriptor(thing, 'priceUAH'))
   ► [[Prototype]]: Object
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 icon] Object.defineProperties()
 
@@ -646,7 +646,7 @@ sample.owner = sample
 
 ![](illustrations/Object-static-props-08.png)
 
-____________________________
+___
 
 ## ![ico-25 icon] Object.entries()
 
@@ -679,7 +679,7 @@ console.log(Object.entries(obj))
   ► [[Prototype]]: Array(0)
 ~~~
 
-________________________________________
+___
 
 ♦♦♦13♦♦♦
 
@@ -703,7 +703,7 @@ Object.entries(obj)
   .forEach(prop => elem.style[prop[0]] = prop[1])
 ~~~
 
-____________________
+___
 
 ♦♦♦14♦♦♦
 
@@ -730,7 +730,7 @@ obj = {
 }
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 icon] Object.freeze()
 
@@ -746,7 +746,7 @@ string.split(' ') // ["Welcome", "to", "JS!"]
 console.log(string) // "Welcome to JS!"
 ~~~
 
-_______________________________________________________________________
+___
 
 {{p58}}
 
@@ -760,7 +760,7 @@ food.push('meat')
 console.log(food) // ["milk", "apple", "soup", "meat"]
 ~~~
 
-_______________________________________________________________________
+___
 
 {{p59}}
 
@@ -778,7 +778,7 @@ provider.addProp('browser', 'Chrome')
 console.log(provider) // { name: "Google", browser: "Chrome" }
 ~~~
 
-____________________________________________________
+___
 
 {{p60}}
 
@@ -921,7 +921,7 @@ Object.getOwnPropertyDescriptor(provider, 'service')
 {{p76}}
 
 ^^^
-_________________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] Object.getOwnPropertyDescriptor()
 
@@ -943,7 +943,7 @@ ________________________________________________________________________________
 {{p89}}
 {{p90}}
 
-_________________________________________________________________
+___
 
 ♦♦♦22♦♦♦
 
@@ -969,7 +969,7 @@ Object.getOwnPropertyDescriptor(newObject, 'getName')
   ► [[Prototype]]: Object
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 icon] Object.getOwnPropertyDescriptors()
 
@@ -1003,7 +1003,7 @@ Object.getOwnPropertyDescriptors(obj)
   ► [[Prototype]]: Object
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 icon] Object.getOwnPropertyNames()
 
@@ -1022,7 +1022,7 @@ Object.getOwnPropertyNames(newObject)
 
 (6) ["name", "age", "write", "read", "getName", "setName"]
 ~~~
-____________________________
+___
 
 ## ![ico-25 icon] Object.keys()
 
@@ -1088,7 +1088,7 @@ console.log(Object.keys(man))
 console.log(man.employed)           // true
 console.log(man.__proto__.employed) // false
 ~~~
-____________________________
+___
 
 ## ![ico-25 icon] Object.setPrototypeOf()
 
@@ -1198,7 +1198,7 @@ Object.setPrototypeOf(user, proto)
 console.log(user.getName()) // user
 console.log(user.valueOf()) // 0
 ~~~
-____________________________
+___
 
 ## ![ico-25 icon] Object.values()
 
@@ -1223,7 +1223,7 @@ console.log(Object.values(obj))
 
 (5) ["first", "circle", "red", 100, Array(2)]
 ~~~
-____________________________
+___
 
 ^^![ico-25 icon] Object.getOwnPropertySymbols()^^
 ^^![ico-25 icon] Object.getPrototypeOf()^^
@@ -1234,6 +1234,6 @@ ____________________________
 ^^![ico-25 icon] Object.seal()^^
 
 [![ico-30 link] MDN](external/mdn-object-static-props)
-____________________________
+___
 
 [![ico-30 hw] Quiz](quiz/Object)

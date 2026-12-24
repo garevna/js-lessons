@@ -120,7 +120,7 @@ console.log(sigma)
 var person = 'Piter',  hobby = 'football',  age = 30
 ~~~
 
-______________________________________________________________
+___
 
 ## ![ico-30 icon] {{p35}}
 

@@ -68,7 +68,7 @@ document.body
 
 That’s it!
 
-___________________________________________________________
+___
 
 Full code snippet:
 
@@ -109,6 +109,6 @@ document.body
   }))(codeText))
 ~~~~
 
-_____________________________________________________________________
+___
 
 [![ico-25 cap] ** 2**](https://repl.it/@garevna/web-component)

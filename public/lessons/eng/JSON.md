@@ -32,7 +32,7 @@ It has only two methods:
         ► set __proto__: ƒ __proto__()
 ~~~~
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.stringify()⟪JSON.stringify⟫
 
@@ -151,7 +151,7 @@ console.log(JSON.stringify(user, null, 2))
 
 As can be seen from the example, ~_Infinity_~, ~_undefined_~ and **Symbol**, as well as object methods, are discarded during serialization.
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.parse()⟪JSON.parse⟫
 
@@ -189,7 +189,7 @@ JSON.parse(x)
   ► [[Prototype]]: Object
 ~~~
 
-___________________
+___
 
 ## ![ico-25 icon] Deep copy⟪Deep_copy⟫
 

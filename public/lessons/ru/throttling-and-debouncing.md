@@ -11,7 +11,7 @@
 
 Для ограничения числа вызовов такой функции можно использовать прием "дроссель" (**throttling**).
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Throttling⟪Throttling⟫
 
@@ -95,7 +95,7 @@ btn.onclick = showPictureThrottle
 
 {{{throttling-and-debouncing-1.js}}}
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Debouncing⟪Debouncing⟫
 

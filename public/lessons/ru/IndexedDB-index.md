@@ -1,6 +1,6 @@
 # ![ico-30 study] indexedDB⟪indexedDB⟫
 
-______________________________________________________
+___
 
 ## ![ico-25 icon] Индекс⟪yndeks⟫
 
@@ -79,7 +79,7 @@ console.dir(IDBIndex)
 
 ^^Их значения будут установлены в момент создания индекса^^
 
-_______________________________
+___
 
 Унаследованные методы экземпляра **IDBIndex** частично "перекрывают" унаследованные методы экземпляра **IDBObjectStore**:
 
@@ -88,7 +88,7 @@ _______________________________
 | **getKey**     | **getAllKeys**    |
 | **openCursor** | **openKeyCursor** |
 
-___________________________________________
+___
 
 ### ![ico-20 icon] Создание индексов⟪sozdanye_yndeksov⟫
 
@@ -111,7 +111,7 @@ ___________________________________________
 
 ^^^
 
-____________________________________________________________________
+___
 
 ◘◘![ico-20 cap] ** 1**◘◘
 
@@ -184,7 +184,7 @@ callUsers().then(resp => console.log(resp))
 | 0 | ► ["dancing"]          | 2           | ► { name: "Andry",birthYear: 1998, family: {...}, hobby: Array(1) }   |
 | 1 | ► ["footbal","fising"] | 1           | ► { name: "Stephan",birthYear: 1995, family: {...}, hobby: Array(2) } |
 
-________________________________________
+___
 
 #### multiEntry⟪multiEntry⟫
 
@@ -213,7 +213,7 @@ const createUsersDB = users => new Promise((resolve, reject) => {
 
 ![ico-20 warn] Теперь каждое значение из массива **hobby** входит в индекс отдельным ключом
 
-___________________________________________________________
+___
 
 В нашем распоряжении есть endpoint: **~https://js-lessons-sandbox.garevna-dev.workers.dev/json-server/lessons~**
 

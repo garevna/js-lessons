@@ -42,7 +42,7 @@ const config = { childList: true }
 
 Теперь осталось определить элементы, мутации которых мы будем отслеживать
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] resolve | reject⟪resolve___reject⟫
 
@@ -94,7 +94,7 @@ this.createContainer('response')
 this.createContainer('error')
 ~~~
 
-_____________________________________________________________________
+___
 
 ### ![ico-20 icon] Кастомный конструктор⟪Custom_constructor⟫
 
@@ -146,7 +146,7 @@ CustomPromise.prototype.getObserver = function () {
 }
 ~~~
 
-_____________________________________________________________
+___
 
 ### ![ico-20 icon] Пример использования⟪Example_of_use⟫
 
@@ -169,6 +169,6 @@ promise
 
 {{{promise.js}}}
 
-________________________________________________
+___
 
 [%%%Тесты%%%](https://garevna.github.io/js-quiz/#promise)

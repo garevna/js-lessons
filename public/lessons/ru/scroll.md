@@ -18,11 +18,11 @@
 
 {{{offset-left.js}}}
 
-_____________________________________
+___
 
 [:::Пример 1:::](https://garevna.github.io/js-samples/chanks/scroll.html)
 
-_____________________________________
+___
 
 ### ![ico-30 hw] Упражнение⟪Exercise⟫
 
@@ -118,7 +118,7 @@ section.onclick = movie
 
 {{{scroll-1.js}}}
 
-__________________________________________________
+___
 
 ## ![ico-20 icon] getBoundingClientRect()⟪getBoundingClientRect⟫
 

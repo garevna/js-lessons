@@ -12,7 +12,7 @@
 
 {{p4}}
 
-_____________________________
+___
 
 {{p5}}
 
@@ -21,7 +21,7 @@ _____________________________
 ![](https://lh4.googleusercontent.com/kLZ2AUHmxj_tGElT44CKZEDXYqZ9fKOUbciuV5XDf-tRnKiPT0njS1rJnurGUEI7QGfFLNL6UYRa-noaqWmZ1QcUG_7bKBAYWMSLntBIcA-Kop3T3W-y4w1e-moZvWG-ndn0IPJwtWAOmlE)
 
 ^^^
-_________________________________________________
+___
 
 {{p6}}
 
@@ -37,7 +37,7 @@ _________________________________________________
 
 {{p11}}
 
-____________________________________________
+___
 
 ### ![ico-25 cap] curl
 
@@ -50,7 +50,7 @@ $ curl https://jsonplaceholder.typicode.com/comments?postId=1
 
 ![](https://lh6.googleusercontent.com/RRQtfUSawytMqnSDIF4k8wpz1oDzkM8-RxWqBR3XN5PR18HS3jOfGfAyNVYe587xnJL0NoPfy7V1MbovDbOpPuJ0nFj0O-LZinvj2dmdBb1yLKFtRwMcKf7tXimuD0nEB0ZECxD7oPr7liU)
 
-_____________________________________________
+___
 
 ### ![ico-25 cap] fetch
 

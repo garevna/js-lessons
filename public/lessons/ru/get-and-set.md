@@ -34,7 +34,7 @@ sample.years = 20
 console.log(sample.birth)
 ~~~
 
-_______________________________
+___
 
 ## ![ico-25 cap] PriceUAH⟪PriceUAH⟫
 
@@ -215,7 +215,7 @@ const commodities = [
 ~~~
 
 ^^^
-_____________________________________________________
+___
 
 Для вычисляемых свойств "под капотом" операция присваивания заменяется вызовом функции-сеттера.
 
@@ -242,7 +242,7 @@ var commodity = {
 
 ~► Uncaught RangeError: Maximum call stack size exceeded~
 
-____________________________________________________________
+___
 
 ## ![ico-25 cap] Calculator (sample)⟪Calculator_(sample)⟫
 
@@ -300,7 +300,7 @@ calculator.result = '5 - 8 '
 
 {{{get-and-set-calculator.js}}}
 
-__________________________________________
+___
 
 ## ![ico-25 cap] Human states⟪Human_states⟫
 

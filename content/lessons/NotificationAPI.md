@@ -21,7 +21,7 @@
   ► [[Prototype]]: ƒ EventTarget()
 ~~~
 
-___________________________________________
+___
 
 ## ![ico-25 icon] permission
 
@@ -61,7 +61,7 @@ Notification.requestPermission()
 {{p17}}
 
 ^^^
-____________________________
+___
 
 ## ![ico-25 icon] {{p18}}
 
@@ -175,7 +175,7 @@ function showNotification (data) {
 ~~~
 
 [:::Live Demo:::](https://garevna.github.io/js-samples/#45)
-______________________________________________________________
+___
 
 ## ![ico-25 icon] Notification from Worker
 

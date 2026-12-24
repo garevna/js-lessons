@@ -17,7 +17,7 @@ The **function-argument** of the method has three optional formal parameters:
 
 [►►►Let's look deeper?►►►](page/Array-iterating-methods-theory.md)
 
-_____________________________________________________
+___
 
 ## ![ico-30 icon] forEach()⟪forEach⟫
 
@@ -64,7 +64,7 @@ people.forEach((currentValue, index) => console.log(`${index + 1}: ${currentValu
 3: Elena
 4: Andrey
 ~~~
-_______________________________
+___
 
 ![ico-25 warn] If you are not yet familiar with **~_async_~**-stuff (promises and asynchronous functions), then come back to the next example later.
 
@@ -131,12 +131,12 @@ Piter
 ~~~
 
 The question arises, why do this if we already have a functional “wrapper” for the **~for...of~** loop?
-_____________________
+___
 
 It should also be noted that sometimes using the loop operator **~for...of~** is more convenient than calling the **~forEach~** method.
 For example, if you want to use the **~_continue_~** | **~_break_~** operators, then your choice is the **~for...of~** operator.
 
-__________________________________________
+___
 
 The third formal parameter of **function-argument** is quite problematic.
 It is a reference to the original array.
@@ -188,7 +188,7 @@ console.log(users)
 This is a side effect of mutating the **users** array.
 At each iteration, the length of the array is reduced by 1, and the **~forEach~** method compares the current index value with the length of the array, and stops the loop when the index value becomes equal to the length of the array. After two iterations, the index value will be 2, and the length of the array will also be 2.
 
-___________________________
+___
 
 Mutations of the source array can occur even without passing a reference to the source array. This is due to the fact that if the array elements have a **reference data type**, then the **function-argument** of the method will receive not a value, but a ~reference~, and this creates the possibility of mutations of array elements by ~reference~.
 
@@ -212,7 +212,7 @@ Robert: 29
 Stephan: 41
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 icon] Function-argument call context⟪Function-argument_call_context⟫
 
@@ -243,7 +243,7 @@ const intervals = [[1, 8], [2, 3], [4, 7], [5, 6]]
 intervals.forEach(interval => console.log(this), intervals)
 ~~~
 
-_____________________
+___
 
 ^^Suppose we want to pass a reference to the array **~res~**, where the results of calculations should be placed:^^
 
@@ -260,7 +260,7 @@ numbers.forEach(function (numb, ind) {
 
 ^^Such operations do not make much sense, since for this we have the <a href="#map()">![ico-20 link]**map**</a> method, which will be discussed later.^^
 
-_________________________________
+___
 
 ◘◘![ico-25 cap] ** 9**◘◘
 
@@ -296,7 +296,7 @@ tags.forEach((tag, index) => {
 
 {{{Array-iteration-methods-1.js}}}
 
-_____________________
+___
 
 ### ![ico-20 icon] Examples with the ~map~ method⟪Examples_with_the_~map~_method⟫
 
@@ -344,7 +344,7 @@ and which can be called with one (missing second) argument.
 
 {{{Array-iteration-methods-3.js}}}
 
-____________________
+___
 
 ![ico-25 memo] Exercise
 
@@ -357,7 +357,7 @@ Array.from(document.styleSheets)
   .forEach(sheet => sheet.href && Array.from(sheet.cssRules).forEach(callback))
 ~~~
 
-______________________
+___
 
 ## ![ico-30 icon] map()⟪map⟫
 
@@ -382,7 +382,7 @@ users.map(user => `${user.name}: ${new Date().getFullYear() - user.birthYear}`)
 ~~~console
 ► (5) ['Mary: 26', 'Piter: 23', 'Robert: 20', 'Helen: 25', 'Stephan: 22']
 ~~~
-_______________________________
+___
 
 Just like in the **~forEach()~** method, in the **~map()~** method, the argument function has three optional formal parameters.
 ![ico-20 green-ok] The **arr** argument will contain a reference to the original array.
@@ -416,7 +416,7 @@ users.map((user, index, arr) => {
   ► [[Prototype]]: Array(0)
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-20 icon] Examples using the `map` method⟪Examples_using_the_-map-_method⟫
 
@@ -442,7 +442,7 @@ You should get the following result:
   ► [[Prototype]]: Array(0)
 ~~~
 
-______________________________________________
+___
 
 Click on [![ico-20 link] **_link_**](https://developer.mozilla.org/en-US/docs/Web/API/Window/location?name=garevna,date=10.07.2018)
 
@@ -471,7 +471,7 @@ You should get the following result:
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________
+___
 
 ◘◘![ico-25 cap] ** 4**◘◘
 
@@ -487,7 +487,7 @@ ______________________________________________
   }))
 ~~~
 
-______________________________________________
+___
 
 ◘◘![ico-25 cap] ** 5**◘◘
 
@@ -529,7 +529,7 @@ funcs
     length: 3
   ► [[Prototype]]: Array(0)
 ~~~
-__________________________
+___
 
 ## ![ico-25 icon] filter()⟪filter⟫
 
@@ -585,7 +585,7 @@ getTransactionMode('add')          // 'readwrite'
 getTransactionMode('getAllKeys')  // 'readonly'
 ~~~
 
-_________________________________
+___
 
 ## ![ico-25 icon] find()⟪find⟫
 
@@ -613,7 +613,7 @@ cards.find(card => card.cash > 4000)
   ► [[Prototype]]: Object
 ~~~
 
-___________________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -634,7 +634,7 @@ getTransactionMode('add')          // 'readwrite'
 getTransactionMode('getAllKeys')  // 'readonly'
 ~~~
 
-_________________________
+___
 
 ## ![ico-25 icon] findIndex()⟪findIndex⟫
 
@@ -673,7 +673,7 @@ const sample = () => Math.random() > 0.5 ? 'success' : 'failure'
 functions.findIndex(func => func.toString() === sample.toString())
 ~~~
 
-_______________________
+___
 
 ## ![ico-25 icon] every()⟪every⟫
 
@@ -711,7 +711,7 @@ console.log(res)
 ^^In this example, the array **people** is checked to see if it contains residents who are **not** from Ukraine.^^
 ^^The variable **res** will have a value of **_false_**, since the array contains elements that do not satisfy the given condition.^^
 
-______________________________________________
+___
 
 ## ![ico-25 icon] some()⟪some⟫
 
@@ -761,7 +761,7 @@ people
   .length > 0
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 icon] reduce()⟪reduce⟫
 
@@ -797,7 +797,7 @@ Therefore, on each iteration, the value of the **accumulator variable** will sim
 
 •• 1 * 2 * 2 * 2 * 2 = 16 ••
 
-_____________________________________
+___
 
 ![ico-25 cap] Now let’s invite the second formal parameter of the **function argument** to join the party:
 
@@ -809,7 +809,7 @@ The initial value of the **accumulator variable** will be ** 1** ^^(the value of
 
 •• 1 * 2 * 3 * 4 * 5 = 120 ••
 
-____________________________
+___
 
 ![ico-25 cap] It’s time to put the initial value of the **accumulator variable** into action:
 
@@ -821,7 +821,7 @@ ____________________________
 
 We now have this marvellous little machine at our disposal.
 
-_________________________________
+___
 
 ![ico-25 cap] Let’s dig a bit deeper. Let’s use the third formal parameter of the **function-argument**:
 
@@ -833,7 +833,7 @@ Here, the method **~reduce~** performs the following sequence of calculations:
 
 •• ((((10 + 0) * 2 + 1) * 3 + 2) * 4 + 3) * 5 + 4 = 1319 ••
 
-_________________________________________
+___
 
 So far, we have been looking at an array of numbers and a numerical value for the **accumulator variable**.
 
@@ -860,7 +860,7 @@ To do this, we must specify the initial value of the accumulator, since the valu
   ► [[Prototype]]: Object
 ~~~
 
-___________________
+___
 
 Now let's reduce an array of objects to a string.
 
@@ -885,7 +885,7 @@ Robert: 45
 Andrew: 24
 ~~~
 
-_____________________________________
+___
 
 Now let's count how many times each character appears in the string and return an object:
 
@@ -901,7 +901,7 @@ string
 ~~~
 
 {{{Array-iteration-methods-reduce-2.js}}}
-_____________________________________
+___
 
 Now let's count how many residents of each country are in the list.
 
@@ -931,7 +931,7 @@ const result = people
 
 {{{Array-iteration-methods-reduce-1.js}}}
 
-__________________________________________
+___
 
 ◘◘![ico-20 cap] ** 5**◘◘
 
@@ -957,7 +957,7 @@ parseInt(5000000000000000000000) // 5
 
 {{{Array-iteration-methods-reduce-3.js}}}
 
-_________________________________________
+___
 
 ◘◘![ico-20 cap] ** 6**◘◘
 
@@ -968,7 +968,7 @@ _________________________________________
 
 {{{Array-iteration-methods-reduce-4.js}}}
 
-_____________________________________
+___
 
 The function passed to the **reduce** method as its first mandatory argument,
 As with other iterative methods, it can take additional arguments – the index of the current array element and a reference to the source array itself.
@@ -988,7 +988,7 @@ array.reduce((res, item, index, arr) => {
 
 {{{Array-iteration-methods-reduce-5.js}}}
 
-_____________________________________
+___
 
 ### Math.sqrt⟪Math.sqrt⟫
 
@@ -1018,7 +1018,7 @@ Array.prototype.root = function () {
 
 ;[625, 0, 0].root() // 5
 ~~~
-____________________________________________
+___
 
 ◘◘![ico-20 cap] ** 9**◘◘
 
@@ -1031,7 +1031,7 @@ Therefore, the number of iterations (i.e. the number of times the square root wi
 
 {{{Array-iteration-methods-reduce-7.js}}}
 
-_______________________________
+___
 
 ### Math.pow⟪Math.pow⟫
 
@@ -1075,7 +1075,7 @@ Array.prototype.pow = function () {
 [3, 2, 2].pow() // 81
 ~~~
 
-______________________________________
+___
 
 ### ![ico-25 hw] Tests⟪Tests⟫
 
@@ -1101,7 +1101,7 @@ What will the following expressions return:
 
 →→→ [.5].reduce(Math.pow, 49) | null, NaN, 0, 7, 49, 5 | 7 →→→
 
-_________________________________
+___
 
 ## ![ico-25 icon] sort()⟪sort⟫
 
@@ -1209,7 +1209,7 @@ So, unlike other iterative methods, the function passed to the method as its sol
 
 ![ico-20 require] Try to draw a block diagram of the algorithm for sorting an array using the **~sort()~** method.
 
-__________________________
+___
 
 ## ![ico-25 icon] flatMap()⟪flatMap⟫
 
@@ -1260,7 +1260,7 @@ function (item) {
 
 in the first case we received an array of arrays, and in the second we received a “flat” array.
 
-____________________________________________________
+___
 
 ## ![ico-25 icon] keys()⟪keys⟫
 
@@ -1288,7 +1288,7 @@ token Jd7-js15/84
 interest javascript
 ~~~
 
-______________________
+___
 
 ## ![ico-25 icon] values()⟪values⟫
 
@@ -1317,11 +1317,11 @@ do {
 ► (2) ["inerest", "javascript"]
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-30 icon] Examples and tests⟪Examples_and_tests⟫
 
-_________________________________________
+___
 
 ### ![ico-25 cap] Cache amount on cards⟪Cache_amount_on_cards⟫
 
@@ -1338,7 +1338,7 @@ const cards = [
 cards.reduce((result, card) => result + card.cash, 0)  // 10300
 ~~~
 
-___________________________________________________
+___
 
 Let´s create a new card on which we accumulate the account balances of all cards:
 
@@ -1383,7 +1383,7 @@ Now the original map array will be:
 
 ~~~
 
-__________________________________________
+___
 
 ### ![ico-25 cap] Clearing duplicates⟪Clearing_duplicates⟫
 
@@ -1468,7 +1468,7 @@ arr.reduce((result, item) => {
   ► [[Prototype]]: Array(0)
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 cap] Number of nested segments⟪Number_of_nested_segments⟫
 
@@ -1501,7 +1501,7 @@ intervals
 ► (9) [2, 6, 0, 5, 1, 0, 2, 0, 0]
 ~~~
 
-__________________________
+___
 
 ### ![ico-25 cap] Checking paired brackets⟪Checking_paired_brackets⟫
 
@@ -1552,7 +1552,7 @@ String.prototype.testBrackets.toString().testBrackets()  // true
 ~~~
 
 {{{Array-iteration-methods-brackets.js}}}
-___________________________________________________
+___
 
 ### ![ico-25 cap] location⟪location⟫
 
@@ -1577,7 +1577,7 @@ for (const rec in searchObject) {
 
 [:::**Live demo**:::](samples/11)
 
-_____________________________________________
+___
 
 ### ![ico-25 cap] getComputedStyle⟪getComputedStyle⟫
 
@@ -1589,6 +1589,6 @@ Array.from(document.getElementsByClassName('interlanguage-link'))
   .forEach(item => console.log(item['font-family']))
 ~~~
 
-________________________________________________
+___
 
 ※※※tests quiz/arrayIterationMethods※※※

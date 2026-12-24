@@ -64,7 +64,7 @@ Hello
 
 {{p14}}
 
-__________________________________
+___
 
 ## ![ico-25 icon] {{p15}}
 
@@ -153,7 +153,7 @@ sayHello().then(resolve)
 {{p34}}
 {{p35}}
 
-_________________________
+___
 
 ### ![ico-20 icon] {{p36}}
 
@@ -212,7 +212,7 @@ sigma().then(response => console.log(response))
 
 {{p46}}
 
-__________________________________
+___
 
 ### ![ico-20 icon] {{p47}}
 
@@ -257,7 +257,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users/all')
   .then(console.log)
 ~~~
 
-_________________________________
+___
 
 {{p49}}
 
@@ -358,5 +358,5 @@ getLogin().then(console.log, console.error)
 
 {{{async-is-good-5.js}}}
 
-_______________________
+___
 ※※※tests quiz/async※※※

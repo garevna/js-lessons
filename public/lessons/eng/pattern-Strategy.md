@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns⟪Design_Patterns⟫
 
-_____________________________________
+___
 
 ### ![ico-20 icon] Strategy⟪Strategy⟫
 
@@ -8,7 +8,7 @@ This is a **behavioral** pattern.
 
 It allows you to describe several strategies of the object's behavior with the ability to choose the desired strategy.
 
-_______________________________
+___
 
 First, let's create a few helper modules, which you can then import into the main module of the class.
 
@@ -90,7 +90,7 @@ export function arrayFieldError (key) {
 }
 ~~~
 ^^^
-____________________________________
+___
 
 ^^^[helpers/testStrategy.js]
 ~~~js
@@ -122,7 +122,7 @@ export function testStrategy (strategyName, data, key) {
 }
 ~~~
 ^^^
-____________________________________
+___
 
 Let's create a **SortStrategy** class.
 An instance of this class will sort the resulting array of objects according to the specified strategy.

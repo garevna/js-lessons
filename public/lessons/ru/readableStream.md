@@ -9,7 +9,7 @@
 
 [![ico-20 link] MDN](https://developer.mozilla.org/en-US/docs/Web/API/Streams_API)
 
-____________________________________________________
+___
 
 ## ![ico-25 icon] Интерфейсы Streams API⟪ynterfeisi_Streams_API⟫
 
@@ -104,7 +104,7 @@ const textStream = new ReadableStream({
 
 ^^Метод **~enqueue()~** помещает переданный ему аргументом фрагмент данных ( ~chunk~ ) в управляемый контроллером поток^^
 
-________________________________________
+___
 
 ![ico-25 cap] ** 2**
 
@@ -237,7 +237,7 @@ async function readStream (stream, container) {
 
 [![ico-70 youtube]](https://youtu.be/OJOOBgqbsmk)
 
-_______________________________________________
+___
 
 ![ico-25 cap] ** 3**
 
@@ -285,7 +285,7 @@ avatars.pushUser = function (chank) {
 readStream(stream, avatars)
 ~~~
 
-____________________________________________
+___
 
 ## ![ico-25 icon] fetch⟪fetch⟫
 

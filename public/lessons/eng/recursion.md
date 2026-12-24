@@ -98,6 +98,6 @@ var circle = function (radius) {
 ~~~
 Call the **circle** function
 
-____________________________
+___
 
 ※※※tests https://garevna.github.io/js-quiz/#recursion※※※

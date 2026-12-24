@@ -16,7 +16,7 @@
 ![ico-20 green-ok] text
 ![ico-20 green-ok] video
 
-_______________________
+___
 
 {{p5}}
 
@@ -39,7 +39,7 @@ _______________________
 ^^• **multipart/form-data**^^
 ^^• **multipart/mixed;** boundary="&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;"^^
 
-___________________
+___
 
 {{p8}}
 {{p9}}
@@ -47,7 +47,7 @@ ___________________
 
 ^^^
 
-________________________________________
+___
 
 ## ![ico-25 icon] {{p11}}
 
@@ -79,7 +79,7 @@ function postData (data, contentType = 'application/json') {
 
 {{p15}}
 
-___________________
+___
 
 ### ![ico-25 cap] application/x-www-form-urlencoded
 
@@ -112,7 +112,7 @@ postData('name=garevna&speciality=frontEnd', 'application/x-www-form-urlencoded'
 }
 ~~~
 
-___________________
+___
 
 ### ![ico-25 cap] application/json
 
@@ -149,7 +149,7 @@ postData(JSON.stringify({
   "url": "https://httpbin.org/post"
 }
 ~~~
-_______________________________
+___
 
 ### ![ico-25 cap] text/plain
 

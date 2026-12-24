@@ -48,7 +48,7 @@ as well as the properties **onmessage** and **onerror**
 
 So it’s all very simple:
 
-__________________________________________
+___
 
 ## ![ico-25 icon] onmessage⟪onmessage⟫
 
@@ -79,7 +79,7 @@ postMessage('message from worker to script')
 worker.postMessage('message from script to worker')
 ~~~
 
-______________________________________________________________
+___
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -123,7 +123,7 @@ Please note a very important point:
 ^^as the data circulates within the browser rather than being sent via _http_^^
 
 {{{web-worker-sample-1.js}}}
-__________________________________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -158,7 +158,7 @@ onmessage = function (event) {
 ~~~
 
 {{{web-worker-sample-2.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] importScripts⟪importScripts⟫
 
@@ -180,7 +180,7 @@ The worker imports the Sha256 script, which it uses to generate a digest of the 
 The generated digest is sent back to the main script
 
 {{{web-worker-sample-3.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] MessageChannel⟪MessageChannel⟫
 

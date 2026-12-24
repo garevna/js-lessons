@@ -25,7 +25,7 @@
 
 {{p11}}
 
-__________________________________________
+___
 
 ## ![ico-25 hw] {{common.exercise}} 6
 
@@ -90,7 +90,7 @@ body {
 }
 ~~~
 
-_________________________________
+___
 
 ### ![ico-20 npm] file-loader
 
@@ -137,7 +137,7 @@ module.exports = {
 }
 ~~~
 
-___________________________________
+___
 
 ![ico-20 webpack] **{{common.build}}**
 
@@ -148,7 +148,7 @@ ___________________________________
 
 ![](https://lh6.googleusercontent.com/FLcLBZEePLxKPVswXVtkXHofTK2I1wShlFTaWFenTxPXaZRzf1yPSyX8S8mF_sonwERGkos305ZJssSk6Yz04nwPhwK8BVz2jg87eOicg479pjgNiVesfU2x4UH8mOaWJshcN-pZLewfgLI)
 
-_________________________________
+___
 
 {{p23}}
 
@@ -216,7 +216,7 @@ module.exports = {
 
 {{p30}}
 
-_______________________________________________________________
+___
 
 [%%%file-loader%%%](https://www.npmjs.com/package/file-loader)
 [%%%url-loader%%%](http://docs.w3cub.com/webpack/loaders/url-loader/)

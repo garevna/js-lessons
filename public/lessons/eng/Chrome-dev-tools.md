@@ -1,7 +1,7 @@
 # ![ico-30 icon] Chrome DevTools⟪Chrome_DevTools⟫
 
 [![ico-20 link] Chrome DevTools](external/dev-tools)
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Sources⟪Sources⟫
 
@@ -20,7 +20,7 @@ On the right side you see the panel of the debugger itself:
 @@@@ 1
 ![](illustrations/lesson-01-debugger.png)
 @@@@
-_________________________________________________________
+___
 
 You can work not only with the code of an open page in the debugger.
 
@@ -41,7 +41,7 @@ Next, you can paste the snippet code in the center, save the changes (Ctrl+S) an
 ![](illustrations/lesson-01-snippet.png)
 @@@@
 
-________________________________________________________________________
+___
 
 ## ![ico-25 icon] Debugger⟪Debugger⟫
 
@@ -75,7 +75,7 @@ To resume code execution, use the ![ico-40 debug-button] button.
 
 ![](illustrations/lesson-01-debugger.gif)
 
-_______________________________________________________
+___
 
 ![ico20] You can also track changes in variable values in the **~Scope~** section of the debugger:
 • Local - local variables of the function being executed.
@@ -83,7 +83,7 @@ _______________________________________________________
 
 ![ico-20 warn] Keep track of which function is currently being executed in the **~Call Stack~** section.
 
-_____________________________________________________________________________
+___
 
 ### ![ico-25 icon] Event Listener Breakpoints⟪Event_Listener_Breakpoints⟫
 
@@ -91,7 +91,7 @@ In  **Chrome DevTools** , you can also pause code execution when DOM events occu
 
 ![](illustrations/Chrome-devtools-breakpoints.gif)
 
-_____________________________________________________________________________
+___
 
 ## ![ico-25 hw] Tests⟪Tests⟫
 

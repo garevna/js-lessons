@@ -11,7 +11,7 @@ Certain resource-intensive functions (functions that take long enough to execute
 
 To limit the number of calls to such a function, you can use the **throttling** technique.
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Throttling⟪Throttling⟫
 
@@ -95,7 +95,7 @@ You can now click the button – the image will be displayed no more than once p
 
 {{{throttling-and-debouncing-1.js}}}
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Debouncing⟪Debouncing⟫
 

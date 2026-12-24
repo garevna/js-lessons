@@ -48,7 +48,7 @@ const worker = new Worker('worker.js')
 
 Тож усе надзвичайно просто:
 
-__________________________________________
+___
 
 ## ![ico-25 icon] onmessage⟪onmessage⟫
 
@@ -79,7 +79,7 @@ postMessage('message from worker to script')
 worker.postMessage('message from script to worker')
 ~~~
 
-______________________________________________________________
+___
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -123,7 +123,7 @@ onmessage = async function( event ) {
 ^^Оскільки дані циркулюють усередині браузера, а не надсилаються через _http_^^
 
 {{{web-worker-sample-1.js}}}
-__________________________________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -158,7 +158,7 @@ onmessage = function (event) {
 ~~~
 
 {{{web-worker-sample-2.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] importScripts⟪importScripts⟫
 
@@ -180,7 +180,7 @@ worker імпортує скрипт Sha256, який і використову�
 згенерований дайджест надсилається назад до основного скрипту
 
 {{{web-worker-sample-3.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] MessageChannel⟪MessageChannel⟫
 

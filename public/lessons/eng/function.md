@@ -68,7 +68,7 @@ Now, using ~_Shift_ + _Enter_~ we can declare the object:
 < undefined
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 icon] parseInt⟪parseInt⟫
 
@@ -125,7 +125,7 @@ If you pass 16 as the second argument, the first argument will be treated as a n
 
 **The return value will always be a decimal number**.
 
-_____________________________________________________________________
+___
 
 ### ![ico-25 icon] Math library⟪Math_library⟫
 
@@ -277,7 +277,7 @@ var sin = Math.sin(argument)
 
 then we will see ~_undefined_~ in the console again, because the assignment does not return a value.
 
-______________________________________________
+___
 
 So, to call a function we need a function name followed by parentheses.
 In the parentheses we can pass the function ~_arguments_~, i.e. the data that the function will use when calculating the return value.
@@ -298,7 +298,7 @@ Finally, let's see what the **~_typeof_~** operator returns:
 < 'function'
 ~~~
 
-______________________________________________
+___
 
 ## ![ico-30 icon] Declaring a function⟪Declaring_a_function⟫
 
@@ -454,7 +454,7 @@ However, this is not the only way to declare a function.
 
 In fact, the keyword **~_function_~** instead of the keyword **~_var_~** is quite enough for us:
 
-_____________________________________________________________________
+___
 
 This is another way of declaring a function - **function declaration**.
 
@@ -469,7 +469,7 @@ In fact, we have declared a **_~func~_** variable by immediately specifying its 
 The fact that we don't use the assignment operator doesn't mean that assignment doesn't happen. Assignment happens ‘under the bonnet’. That is, a function is created and a reference to it is placed in the **_~func~_** variable.
 ![ico-25 warn] Parentheses after a variable name indicate a function call and can only be used when the variable is a reference to a function.
 
-_________________________________________________
+___
 
 Otherwise, a **^^_TypeError_^^** exception will be generated:
 Otherwise, a **^^_TypeError_^^** exception will be thrown:
@@ -486,7 +486,7 @@ func()
 The engine treats a function call as an expression whose value needs to be evaluated, which requires the function’s code to be executed.
 This means that once the expression ~func()~ has been evaluated, there will be a certain value at the point where it was encountered...
 Let’s look at how this value is determined.
-_________________________________________________
+___
 
 ## ![ico-30 icon] Formal parameters⟪Formal_parameters⟫
 
@@ -580,7 +580,7 @@ Furthermore, you can make the default values of the function parameters **calcul
 
 ![ico-25 warn] Note that **default function parameter values** are usefull when a ~_undefined_~ value (or no value at all) is passed as function arguments.
 
-__________________________________________________________________
+___
 
 ## ![ico-30 icon] Return operator⟪Return_operator⟫
 
@@ -607,7 +607,7 @@ The **~_return_~** operator interrupts function execution, and if the **~_return
 If the operand is not explicitly specified, ~_undefined_~ is implied.
 If an operand is not explicitly specified, ~_undefined_~ is implied.
 
-____________________________________________________________________
+___
 
 ## ![ico-25 icon] Tests⟪Tests⟫
 
@@ -690,10 +690,10 @@ function hexToDecimal (hex = 'FF') {
 ~~~
 
 →→→ hexToDecimal('rob') | undefined, true, false, 0, NaN, 255 | 255→→→
-____________________________________________________________________
+___
 
 [![ico-25 hw] Quiz](quiz/function)
 
-_______________________________________
+___
 [![ico-20 link] w3schools](external/w3-function)
 [![ico-20 link] MDN](external/mdn-function)

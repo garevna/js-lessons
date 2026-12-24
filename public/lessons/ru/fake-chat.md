@@ -1,6 +1,6 @@
 # ![ico-30 hw] Fake chat⟪Fake_chat⟫
 
-_____________________________
+___
 
 ## ![ico-25 icon] db.json⟪db.json⟫
 
@@ -39,7 +39,7 @@ _____________________________
 }
 ~~~
 
-__________________________________________
+___
 
 ## ![ico-25 icon] json-server⟪json-server⟫
 
@@ -60,13 +60,13 @@ Home
   http://localhost:3000      
 ~~~
 
-__________________________
+___
 
 • Открываем в браузере страницу **http://localhost:3000**
 • заходим в _Chrome DevTools_
 • Создаем  snippet
 
-____________________
+___
 
 ## ![ico-25 icon] Переменные и функции⟪peremennie_y_funktsyy⟫
 
@@ -199,7 +199,7 @@ const initChat = async function () {
 }
 ~~~~
 
-__________________________
+___
 
 #### ![ico-20 green-ok] updateChat⟪updateChat⟫
 
@@ -263,7 +263,7 @@ chat.scrollTop = chat.offsetTop
 (мы будем видеть последние сообщения в чате)
 
 
-_______________________________________________
+___
 
 ## ![ico-25 icon] Запуск⟪zapusk⟫
 
@@ -306,7 +306,7 @@ chatInput.onchange = function (event) {
 }
 ~~~~
 
-___________________________
+___
 
 ## ![ico-20 file] Полный код сниппета⟪polnii_kod_snyppeta⟫
 

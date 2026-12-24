@@ -3,7 +3,7 @@
 [%%%**export**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
 [%%%**import**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 
-_______________________________________
+___
 
 {{p2}}
 
@@ -15,7 +15,7 @@ _______________________________________
 
 ## ![ico-25 icon] export
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] {{p6}}
 
@@ -35,7 +35,7 @@ export function elemExist (elemSelector) {
 }
 ~~~
 
-________________________________________________________________
+___
 
 ### ![ico-20 icon] {{p8}}
 
@@ -67,7 +67,7 @@ Object.assign(Sample.prototype, {
 export default Sample
 ~~~
 
-____________________________________________________________
+___
 
 ## ![ico-25 icon] import
 
@@ -120,7 +120,7 @@ import Sample from 'Sample'
 const sample = new Sample()
 ~~~
 
-__________________________________________________________________________
+___
 
 
 ## ![ico-25 hw] {{common.exercise}} 2
@@ -152,7 +152,7 @@ promise.then(response => document.querySelector('.sampleClass').innerText += res
 
 {{p21}}
 
-_______________________________________________________
+___
 
 ## ![ico-25 icon] Dynamic import 
 
@@ -180,7 +180,7 @@ document.body.onclick = async () => {
 
 {{{webpack-es-modules-1.js}}}
 
-__________________
+___
 
 {{p27}}
 
@@ -212,7 +212,7 @@ const scriptImports = async moduleFile => {
 scriptImports('https://garevna.github.io/js-samples/js/index')
 ~~~
 
-____________________________________________
+___
 
 {{p29}}
 

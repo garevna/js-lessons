@@ -36,7 +36,7 @@ you can see that the computer has translated this hostname into an IP address, f
 
 ![](https://github.com/garevna/js-course/blob/master/images/lessons/ping.png?raw=true)
 
-____________________________________________________
+___
 
 
 Any device connected to the Internet has the universal hostname **_localhost_**,
@@ -45,7 +45,7 @@ and the universal IP address for **_localhost_** is the private IP address **~12
 This address is not recognised by the router
 Only the device (computer) ‘sees’ it
 
-____________________________________________________
+___
 
 
 The optional prefix **_www_** in a website’s hostname implies that the internet device or host is responsible for serving an application on the **World Wide Web**
@@ -103,7 +103,7 @@ The **HTTP** (HyperText Transfer Protocol) used by the World Wide Web requires t
 
 ^^So, **_http://127.0.0.1:8080/_**, where **localhost** is replaced by the IP address **127.0.0.1**, will reach the target application, but may not work correctly if the network application expects a request to **localhost**^^
 
-____________________________________________________
+___
 
 
 The _Internet_ is a network infrastructure connecting millions of computers within the _Internet_ network
@@ -112,5 +112,5 @@ Any two computers connected to the Internet can communicate with one another
 The _World Wide Web_ is a way of accessing information via the _Internet_
 The World Wide Web uses the **HTTP** protocol to transfer data
 
-____________________________________________________
+___
 

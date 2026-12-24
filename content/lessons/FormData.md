@@ -2,7 +2,7 @@
 
 {{p1}}
 
-_______________________________________
+___
 
 ## ![ico-25 icon] {{common._constructor}}
 
@@ -36,7 +36,7 @@ formData instanceof FormData   // true
 {{p4}}
 
 {{p5}}
-_____________________________________
+___
 
 ## ![ico-25 icon] {{p6}}
 
@@ -189,19 +189,19 @@ submit.onclick = function (event) {
 }
 ~~~~
 
-________________________________________________
+___
 
 
 [![ico-25 cap] **Live demo**](https://garevna.github.io/js-samples/#29)
 
-________________________________________________
+___
 
 {{p9}}
 
 {{p10}}
 {{p11}}
 
-____________________________________________
+___
 
 ## ![ico-25 icon] {{common.methods}}
 
@@ -323,7 +323,7 @@ console.log(result)
    ► 2: (2) ['speciality', 'dev']
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] {{p20}}
 
@@ -351,7 +351,7 @@ fileSelector.onchange = function (event) {
 }
 ~~~
 
-____________________________________
+___
 
 ### ![ico-20 icon] XMLHttpRequest
 
@@ -390,7 +390,7 @@ data:[<media type>][;base64],<data>
 
 {{p23}}
 
-______________________________________________________
+___
 
 ![ico-25 cap] ** 7**
 
@@ -437,7 +437,7 @@ request.send()
 
 {{p29}}
 
-______________________________________________________________________________
+___
 
 ## ![ico-25 icon] {{p30}}
 
@@ -541,7 +541,7 @@ const { status, result } = response || {}
 status === 200 && document.body.appendChild(result.avatar)
 ~~~
 
-________________________________________________________
+___
 
 ### ![ico-20 icon] POST | PUT | PATCH
 
@@ -590,7 +590,7 @@ fetch(`https://js-lessons-sandbox.garevna-dev.workers.dev/form-data/form/${login
 {{p33}}
 {{p34}}
 
-________________________________________________________
+___
 
 [:::Live Demo:::](https://js-lessons-sandbox.garevna-dev.workers.dev/form-data/)  
 [![ico-50 git] Live Demo](https://garevna.github.io/js-samples/#47)

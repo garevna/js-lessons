@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="100%" role="img" aria-labelledby="title">
+  <title id="title">Три признака свойства. Где лежит: собственное — в самом объекте, унаследованное — в прототипе. Видит ли for...in: перечислимое — видит, неперечислимое — не видит. Кто дотянется: публичное — любой код со ссылкой на объект, приватное — только методы, созданные в конструкторе. Литерал создаёт свойства собственные, перечислимые и публичные.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="1" y="1" width="958" height="378" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <text x="480" y="44" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">Три признака свойства</text>
+  <text x="40" y="114" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">Где лежит?</text>
+  <rect x="272" y="76" width="300" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="292" y="104" class="sans" text-anchor="start" style="font-size:17px;fill:#065f46;font-weight:700">собственное</text>
+  <text x="292" y="126" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">в самом объекте</text>
+  <circle cx="548" cy="108" r="12" fill="#059669" /><path d="M 542 108 l 4 5 l 8 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="596" y="115" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8;font-weight:400">/</text>
+  <rect x="620" y="76" width="300" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="640" y="104" class="sans" text-anchor="start" style="font-size:17px;fill:#475569;font-weight:700">унаследованное</text>
+  <text x="640" y="126" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">в прототипе</text>
+  <text x="40" y="202" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">Видит ли for...in?</text>
+  <rect x="272" y="164" width="300" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="292" y="192" class="sans" text-anchor="start" style="font-size:17px;fill:#065f46;font-weight:700">перечислимое</text>
+  <text x="292" y="214" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">видит</text>
+  <circle cx="548" cy="196" r="12" fill="#059669" /><path d="M 542 196 l 4 5 l 8 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="596" y="203" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8;font-weight:400">/</text>
+  <rect x="620" y="164" width="300" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="640" y="192" class="sans" text-anchor="start" style="font-size:17px;fill:#475569;font-weight:700">неперечислимое</text>
+  <text x="640" y="214" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">не видит</text>
+  <text x="40" y="290" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">Кто дотянется?</text>
+  <rect x="272" y="252" width="300" height="64" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+  <text x="292" y="280" class="sans" text-anchor="start" style="font-size:17px;fill:#065f46;font-weight:700">публичное</text>
+  <text x="292" y="302" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">любой со ссылкой</text>
+  <circle cx="548" cy="284" r="12" fill="#059669" /><path d="M 542 284 l 4 5 l 8 -9" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="596" y="291" class="sans" text-anchor="middle" style="font-size:22px;fill:#94a3b8;font-weight:400">/</text>
+  <rect x="620" y="252" width="300" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="640" y="280" class="sans" text-anchor="start" style="font-size:17px;fill:#475569;font-weight:700">приватное</text>
+  <text x="640" y="302" class="sans" text-anchor="start" style="font-size:14px;fill:#64748b;font-weight:400">методы из конструктора</text>
+  <circle cx="284" cy="350" r="9" fill="#059669" /><path d="M 279 350 l 3 4 l 6 -7" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="302" y="355" class="sans" text-anchor="start" style="font-size:15px;fill:#065f46;font-weight:400">так создаёт свойства литерал</text>
+</svg>

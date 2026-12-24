@@ -32,7 +32,7 @@
         ► set __proto__: ƒ __proto__()
 ~~~~
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.stringify()
 
@@ -151,7 +151,7 @@ console.log(JSON.stringify(user, null, 2))
 
 {{p15}}
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.parse()
 
@@ -189,7 +189,7 @@ JSON.parse(x)
   ► [[Prototype]]: Object
 ~~~
 
-___________________
+___
 
 ## ![ico-25 icon] {{p20}}
 

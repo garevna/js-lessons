@@ -57,7 +57,7 @@
 ^^Скрипт может получать данные ( ~getEntries()~, ~getEntriesByName()~, ~getEntriesByType()~ ) из этого буфера,^^
 ^^а так же динамически создавать и удалять кастомные временные метки ( ~mark~ ) и измерения ( ~measure~ )^^
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] performance.timing⟪performance.timing⟫
 
@@ -75,7 +75,7 @@ console.log(domComplete - domInteractive)
 console.log(domInteractive - domLoading)
 ~~~
 
-_____________________________________________________
+___
 
 ## ![ico-25 icon] Унаследованные методы performance⟪unasledovannie_metodi_performance⟫
 
@@ -112,7 +112,7 @@ _____________________________________________________
 
 ^^^
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] now⟪now⟫
 
@@ -136,7 +136,7 @@ setTimeout(() => console.log(`Стоп: ${performance.now()}`), 2000)
 209385.9999999986 - 207385.50000003306 = 2000.499999965541 (ms)
 ~~~
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] mark⟪mark⟫
 
@@ -174,7 +174,7 @@ console.log(items)
   ► [[Prototype]]: Array(0)
 ~~~
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] measure⟪measure⟫
 
@@ -224,7 +224,7 @@ performance.clearMeasures()
 • clearMarks()
 • clearMeasures()
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] Entries⟪Entries⟫
 
@@ -245,7 +245,7 @@ _______________________________________________________________
 | **paint** | либо **first-paint**, либо **first-contentful-paint** |
 | **frame**, **navigation** | URL документа |
 
-_______________________________________________________________
+___
 
 #### ![ico-20 icon] getEntries⟪getEntries⟫
 
@@ -363,7 +363,7 @@ fetch('https://httpbin.org')
 
 ^^^
 
-_______________________________________________________________
+___
 
 #### ![ico-20 icon] getEntriesByName⟪getEntriesByName⟫
 
@@ -414,7 +414,7 @@ fetch('https://httpbin.org')
 
 ^^^
 
-_______________________________________________________________
+___
 
 ◘◘![ico-20 cap] ** 7**◘◘
 
@@ -450,7 +450,7 @@ console.log(performance.getEntriesByName('start'))
   ► [[Prototype]]: Array(0)
 ~~~
 
-_______________________________________________________________
+___
 
 #### ![ico-20 icon] getEntriesByType⟪getEntriesByType⟫
 
@@ -494,7 +494,7 @@ console.log(performance.getEntriesByType('resource'))
 
 ^^^
 
-_______________________________________________________________
+___
 
 ◘◘![ico-20 cap] ** 9**◘◘
 
@@ -537,7 +537,7 @@ fetch('https://httpbin.org/')
 
 ^^^
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] PerformanceResourceTiming⟪PerformanceResourceTiming⟫
 
@@ -594,11 +594,11 @@ Promise.all(promises)
   .catch(file => console.error(`Error loading file: ${file}`))
 ~~~
 
-______________________________________________________________________
+___
 
 **Результат на странице:**
 
-________________________________
+___
 
 @@@@
 
@@ -621,7 +621,7 @@ ________________________________
 
 @@@@
 
-_______________________________________________________________
+___
 
 ## ![ico-25 icon] Memory allocation⟪Memory_allocation⟫
 

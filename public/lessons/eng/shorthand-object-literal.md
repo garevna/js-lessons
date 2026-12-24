@@ -1,7 +1,7 @@
 # ![ico-30 study] Shorthand form of an object literal⟪Shorthand_form_of_an_object_literal⟫
 
 **ES6**
-________________________________________________
+___
 
 ![ico-25 cap] **Example 1**
 

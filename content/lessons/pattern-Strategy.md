@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns
 
-_____________________________________
+___
 
 ### ![ico-20 icon] Strategy
 
@@ -8,7 +8,7 @@ _____________________________________
 
 {{p2}}
 
-_______________________________
+___
 
 {{p3}}
 
@@ -90,7 +90,7 @@ export function arrayFieldError (key) {
 }
 ~~~
 ^^^
-____________________________________
+___
 
 ^^^[helpers/testStrategy.js]
 ~~~js
@@ -122,7 +122,7 @@ export function testStrategy (strategyName, data, key) {
 }
 ~~~
 ^^^
-____________________________________
+___
 
 {{p5}}
 {{p6}}

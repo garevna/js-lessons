@@ -29,7 +29,7 @@ switch (season) {
 }
 ~~~
 
-______________
+___
 
 ## ![ico-25 icon] How the engine executes switch⟪How_the_engine_executes_switch⟫
 
@@ -62,7 +62,7 @@ When the engine meets **~_switch_~**, it does the following:
 < undefined
 ~~~
 
-______________
+___
 
 ## ![ico-25 icon] Several labels in a row⟪Several_labels_in_a_row⟫
 
@@ -99,7 +99,7 @@ switch (month) {
 
 Suppose **~case 12~** has matched. The engine starts executing the code from there down and reaches the assignment. The labels **~case 1~** and **~case 2~** stand in its way, but it no longer compares them.
 
-______________
+___
 
 ## ![ico-25 icon] What break is for⟪What_break_is_for⟫
 
@@ -129,7 +129,7 @@ The machine works incorrectly: instead of a cappuccino it pours foam alone. Run 
 
 ![ico-25 warn] If a **~_break_~** is left out on purpose, put a comment in its place. Otherwise whoever reads the code after you will take it for a mistake and "fix" it.
 
-______________
+___
 
 ## ![ico-25 hw] Tests⟪Tests⟫
 
@@ -302,7 +302,7 @@ console.log(price)
 
 ♣♣♣♣
 
-______________
+___
 
 [![ico-30 hw] **Quiz**](quiz/switch)
 [![ico-20 link] w3schools](https://www.w3schools.com/js/js_switch.asp)

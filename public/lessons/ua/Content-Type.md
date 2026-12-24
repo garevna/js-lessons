@@ -16,7 +16,7 @@
 ![ico-20 green-ok] text
 ![ico-20 green-ok] video
 
-_______________________
+___
 
 ^^**~multipart~**  - содержимое состоит из нескольких частей, включающих данные различных типов^^
 
@@ -39,7 +39,7 @@ _______________________
 ^^• **multipart/form-data**^^
 ^^• **multipart/mixed;** boundary="&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;"^^
 
-___________________
+___
 
 ^^( в последнем примере строка "&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;&#95;" указывается как разделитель для различных фрагментов контента^^
 ^^В начале каждого фрагмента может быть задана своя строка с полем "Content-Type" )^^
@@ -47,7 +47,7 @@ ___________________
 
 ^^^
 
-________________________________________
+___
 
 ## ![ico-25 icon] Примеры POST-запросов⟪prymeri_POST-zaprosov⟫
 
@@ -79,7 +79,7 @@ function postData (data, contentType = 'application/json') {
 
 и будем вызывать ее с различными значениями аргументов.
 
-___________________
+___
 
 ### ![ico-25 cap] application/x-www-form-urlencoded⟪application/x-www-form-urlencoded⟫
 
@@ -112,7 +112,7 @@ postData('name=garevna&speciality=frontEnd', 'application/x-www-form-urlencoded'
 }
 ~~~
 
-___________________
+___
 
 ### ![ico-25 cap] application/json⟪application/json⟫
 
@@ -149,7 +149,7 @@ postData(JSON.stringify({
   "url": "https://httpbin.org/post"
 }
 ~~~
-_______________________________
+___
 
 ### ![ico-25 cap] text/plain⟪text/plain⟫
 

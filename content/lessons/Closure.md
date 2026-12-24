@@ -96,7 +96,7 @@ first('Happy New Year!')()
 
 {{p12}}
 
-_______________________
+___
 
 ## ![ico-25 icon] IIFE
 
@@ -185,7 +185,7 @@ var user = (function (userName) {
 
 {{p26}}
 
-______________________
+___
 
 {{p27}}
 {{p28}}
@@ -232,7 +232,7 @@ sayHello ('Николай')
 {{p42}}
 {{p43}}
 
-_____________________________
+___
 
 ## ![ico-25 warn] Function
 
@@ -259,7 +259,7 @@ functionConstructor()()   // Global Scope
 functionDeclaration()()   // Closured Scope
 ~~~
 
-_____________________________
+___
 
 ## ![ico-25 warn] Memory Leaks
 
@@ -301,6 +301,6 @@ setInterval(() => globalFunc = closure(), 5)
 {{p57}}
 {{p58}}
 
-_____________________________
+___
 
 ※※※tests ⟦f8⟧※※※

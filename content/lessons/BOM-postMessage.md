@@ -3,7 +3,7 @@
 ## ![ico-25 icon] window.postMessage()
 
 {{p1}}
-___________________________________________________
+___
 
 {{p2}}
 
@@ -63,7 +63,7 @@ window.postMessage('Hello!')
 {{p11}}
 
 {{p12}}
-_____________________________________
+___
 
 {{p13}}
 
@@ -114,7 +114,7 @@ childWin.onmessage = function (event) {
 childWin.postMessage('Hello, I\'m listening to you', '*')
 ~~~
 
-____________________________________________
+___
 
 {{p27}}
 
@@ -134,4 +134,4 @@ childWin.onmessage = function (event) {
 
 childWin.postMessage('Hello, I\'m listening to you', '*')
 ~~~
-________________________________________________
+___

@@ -17,7 +17,7 @@ function sample () {
 
 The ~'use strict'~ directive switches the script’s execution to strict mode ( **~strict mode~** )
 
-________________________________________________
+___
 
 ## ![ico-25 error] In strict mode, you cannot:⟪In_strict_mode,_you_cannot:⟫
 
@@ -52,7 +52,7 @@ then in normal (non-strict) mode, the variable ~someText~ will be created in the
 
 ^^^
 
-_________________________________
+___
 
 ### ![ico-20 warn] Delete variables and functions using the `delete` statement⟪Delete_variables_and_functions_using_the_-delete-_statement⟫
 
@@ -82,7 +82,7 @@ delete sum
 
 ••![ico-20 error] Uncaught **_SyntaxError_**: Delete of an unqualified identifier in strict mode.••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] Assigning octal values⟪Assigning_octal_values⟫
 
@@ -104,7 +104,7 @@ var x = 010
 
 ••![ico-20 error] Uncaught **_SyntaxError_**: Octal literals are not allowed in strict mode.••
 
-__________________________________________________
+___
 
 ### ![ico-20 warn] Use escaped octal values⟪Use_escaped_octal_values⟫
 
@@ -126,7 +126,7 @@ var x = '\010'
 
 ••![ico-20 error] Uncaught **_SyntaxError_**: Octal escape sequences are not allowed in strict mode.••
 
-_________________________________________
+___
 
 ### ![ico-20 warn] Modify the values of non-rewritable properties⟪Modify_the_values_of_non-rewritable_properties⟫
 
@@ -158,7 +158,7 @@ sample.x = 5
 
 ••![ico-20 error] Uncaught **_TypeError_**: Cannot assign to read only property 'x' of object '#&lt;Object>'••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] modifying the values of properties with a getter (but no setter)⟪modifying_the_values_of_properties_with_a_getter_(but_no_setter)⟫
 
@@ -192,7 +192,7 @@ obj.x = 5
 
 ••![ico-20 error] Uncaught **_TypeError_**: Cannot set property x of #<Object> which has only a getter••
 
-_________________________________________________
+___
 
 ### ![ico-20 warn] Delete non-deletable properties⟪Delete_non-deletable_properties⟫
 
@@ -214,7 +214,7 @@ delete Object.prototype
 
 ••![ico-20 error] Uncaught **_TypeError_**: Cannot delete property 'prototype' of function Object() { [native code] }••
 
-_______________________________________________
+___
 
 ### ![ico-20 warn] Use **_eval_** as a variable name⟪Use_**_eval_**_as_a_variable_name⟫
 
@@ -236,7 +236,7 @@ var eval = 7
 
 ••![ico-20 error] Uncaught **_SyntaxError_**: Unexpected eval or arguments in strict mode••
 
-_______________________________________
+___
 
 ### ![ico-20 warn] Use ~_arguments_~ as a variable name⟪Use_~_arguments_~_as_a_variable_name⟫
 
@@ -258,7 +258,7 @@ var arguments = 7
 
 ••![ico-20 error] Uncaught **_SyntaxError_**: Unexpected eval or arguments in strict mode••
 
-_____________________________________________
+___
 
 ### ![ico-20 warn] Use **_arguments.callee_**⟪Use_**_arguments.callee_**⟫
 
