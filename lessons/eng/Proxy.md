@@ -76,7 +76,7 @@ to proxy the object completely, it is worth adding to ~handler~:
 • defineProperty
 • construct
 
-__________________________________
+___
 
 ## ![ico-25 icon] Intercepting new: the construct trap⟪Intercepting_new:_the_construct_trap⟫
 
@@ -180,6 +180,6 @@ const Config = new Proxy(class Config {}, {
 
 ~_this_~ inside a trap is the handler object itself, so the instance that has been made is kept right in it.
 
-__________________________________
+___
 
 [%%%MDN%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)

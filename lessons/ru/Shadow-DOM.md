@@ -14,7 +14,7 @@
 • _Shadow boundary_ - граница между shadow DOM и обычным DOM
 • _Shadow root_ - корневой элемент дерева shadow DOM
 
-_____________________________________
+___
 
 Оперировать элементами shadow DOM можно точно так же, как и обычными DOM элементами:
 
@@ -26,7 +26,7 @@ _____________________________________
 
 Кроме того, все свойства элемента, "спрятанные"  в  его **~shadow DOM~**, не могут быть случайно изменены извне
 
-_______________________________________
+___
 
 ## ![ico-25 icon] attachShadow()⟪attachShadow⟫
 
@@ -40,7 +40,7 @@ const elem = document.createElement('div')
 elem.attachShadow({ mode: 'open' })
 ~~~
 
-____________________________________________
+___
 
 ◘◘![ico-20 cap] ** 1 **◘◘
 
@@ -125,6 +125,6 @@ console.dir(elem.shadowRoot)
 console.dir(elem.shadowRoot) // null
 ~~~
 
-___________________________________________________________
+___
 
 ※※※exercises https://docs.google.com/forms/d/e/1FAIpQLSdjCWOSAVFqZqcm4sy-q-KBFmd1i2BbfYQ0pcZaqYb9YZyv5w/viewform※※※

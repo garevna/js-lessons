@@ -42,7 +42,7 @@ Number.isNaN('привет' / 10)   //  true
 
 ^^**Number.isNaN()**  возвращает **_true_**, если аргумент имеет значение  _NaN_ (приведения типа не происходит)^^
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Значение null⟪The_value_null⟫
 
@@ -64,7 +64,7 @@ null == ''                // false
 null == []                // false
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Значение Infinity⟪The_value_Infinity⟫
 
@@ -96,6 +96,6 @@ Infinity * Infinity  // Infinity
 Infinity + Infinity  // Infinity
 ~~~
 
-______________________________________________________________
+___
 
 [![ico-20 link] ^^w3schools^^](https://www.w3schools.com/jsref/jsref_infinity.asp)

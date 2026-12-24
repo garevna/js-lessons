@@ -25,7 +25,7 @@ This will remind you that ![ico-20 warn] the **first and required argument of an
 • At each iteration, the method will call the **argument function** passed to it.
 • When an **argument function** is called, the method will pass it the value of the current element of the array.
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Cycle decorator⟪Cycle_decorator⟫
 
@@ -72,7 +72,7 @@ Array.prototype.iterate = function (func, index) {
 ;[7, 4, 1].iterate(console.log)
 ~~~
 
-_____________________________________________
+___
 
 If we want the method to return a new array, all we need to do is the next:
 
@@ -105,7 +105,7 @@ const squaring = num => Math.pow(num, 2)
 ► (3) [49, 4, 25]
 ~~~
 
-_____________________________________________
+___
 
 We can create a custom method that filters the source array in accordance with a given condition.
 The function **~func~** should now return a **boolean value**.
@@ -137,7 +137,7 @@ const func = num => num < 10
 ► (3) [7, 20, 8]
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Transferring references⟪Transferring_references⟫
 
@@ -212,7 +212,7 @@ console.log(alter) // []
 Another inconvenience is that we cannot pass arrow functions to the method, since their call context cannot be changed.
 However, arrow functions make the code more concise.
 
-_____________________________________
+___
 
 ### ![ico-20 icon] Passing a reference to the original array to the function-argument⟪Passing_a_reference_to_the_original_array_to_the_function-argument⟫
 
@@ -250,16 +250,16 @@ console.log(sample)
 
 ^^The **sample** function stores a reference to the original **numbers** array in the variable **_arr_**.^^
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Side effects⟪Side_effects⟫
 
 ![ico-20 warn] Pure functions—which is what iterative methods are supposed to be—do not produce any side effects, i.e. they do not modify any external variables.
 Array iterating methods are **higher-order functions** that iterate over a source array, passing one array element at a time as an argument to the function.
 Thus, the function-argument does not have a reference to the original array itself and cannot mutate it.
-_______________________
+___
 ![ico-20 warn] Except the cases when the elements of the source array have a **reference data type**, i.e. The function-argument receives not a value but a reference to an array element.
-______________________
+___
 A new array is always returned (or not an array, as we will see later, or nothing at all).
 The original array is usually not changed.
 That is, initially they were supposed to be pure functions that do not produce any side effects, which distinguishes them from ordinary array methods such as ~push()~, ~concat()~, etc.
@@ -310,7 +310,7 @@ therefore, the function-argument (~user => user.age++~) of the **~iterate~** met
 
 So, **side effects** arise from **passing references instead of values**.
 
-_____________________________________________
+___
 
 The following example shows that you can mutate the argument function itself:
 
@@ -351,7 +351,7 @@ console.dir(storeItem)
   ► [[Prototype]]: ƒ ()
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Idempotency⟪Idempotency⟫
 
@@ -452,7 +452,7 @@ numbers.idempotence(item => item + Math.floor(Math.random() * 100))
 '[5,4,3,7,9,8,2]'
 ~~~
 
-__________________________________
+___
 Try to figure out the following example on your own.
 
 ^^^[![](icons/coffee.png) 11]
@@ -527,7 +527,7 @@ const randomize = item => item + Math.floor(item + Math.random() * 100)
 ► (7) [87, 98, 42, 128, 184, 152, 79]
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
@@ -569,7 +569,7 @@ document.body
   .innerHTML = users.iterate(showUser, jobs).join('')
 ~~~
 
-_____________________________
+___
 
 Passing the second (optional) parameter (the index of the current array element) to the function-argument.
 
@@ -598,7 +598,7 @@ document.body
   .innerHTML = workers.iterate(showSalary, salary).join('')
 ~~~
 
-__________________________________________
+___
 
 ◘◘![ico-20 cap] **13**◘◘
 
@@ -624,7 +624,7 @@ Array.prototype.iterate = function (func) {
 
 arr.iterate(test)
 ~~~
-__________________________________________
+___
 
 Using the second and third optional parameters of the function-argument:
 
@@ -657,10 +657,10 @@ console.log(browsers)
   ► [[Prototype]]: Array(0)
 ~~~
 
-________________________________________________________________
+___
 
 [◄◄◄Array Iterating Methods◄◄◄](page/Array-iterating-methods.md)
 
-________________________________________________________________
+___
 
 [![ico-30 hw] Quiz](quiz/arrayIterationMethods)

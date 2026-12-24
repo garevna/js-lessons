@@ -65,7 +65,7 @@ while (n < 0.5) {
 
 Obviously, this loop will not be infinite, because sooner or later the value of **~Math.random()~** will be greater than 0.5.
 
-______________________
+___
 
 ## ![ico-30 icon] do...while⟪do...while⟫
 
@@ -91,7 +91,7 @@ do {
 } while (rand < .5)
 ~~~
 
-______________________________________________________
+___
 
 ## ![ico-30 icon] Tests⟪Tests⟫
 
@@ -149,6 +149,6 @@ while (true) {
 
 →→→ What will be displayed in console if you type 5 in the modal window? | 24, 0, 120, 20 | 120→→→
 
-________________
+___
 
 [![ico-30 hw] **Quiz**](quiz/while)

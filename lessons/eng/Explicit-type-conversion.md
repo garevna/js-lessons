@@ -26,7 +26,7 @@ Indeed, if the operands of an expression constructed using the logical operators
 < 'number'
 ~~~
 
-______________________________________
+___
 
 ## ![ico-25 icon] Explicit type coercion⟪Explicit_type_coercion⟫
 
@@ -55,7 +55,7 @@ The simplest way to explicitly cast data of any type to the type ~string~, ~numb
 
 The special value ~_NaN_~ (~Not a Number~) means that the result of the operation is not a number, but the result will still be of type **~number~**.
 
-___________________________________________________________________
+___
 
 ### ![ico-20 icon] Explicit type coercion to number⟪Explicit_type_coercion_to_number⟫
 
@@ -165,7 +165,7 @@ So, the constructor function **~Number()~** accepts only primitive values; there
 →→→ Number(null - true) | NaN, null, true, 1, -1, 0 | -1 →→→
 ~~~
 
-______________________________
+___
 
 As we have seen, the constructor function **~Number()~** does not offer sufficient flexibility for converting strings to the **~number~** type.
 
@@ -197,7 +197,7 @@ Unlike the **~Number~** constructor, these functions parse the string even if it
 
 However, if the string begins with characters that cannot be converted to a number, these functions will return ~_NaN_~.
 
-____________________________________________________________________
+___
 
 ### ![ico-20 icon] Explicit conversion to ~boolean~⟪Explicit_conversion_to_~boolean~⟫
 
@@ -224,7 +224,7 @@ ____________________________________________________________________
 
 §§When casting a string to a Boolean type, a simple rule applies: if the length of the string is 0, **~_false_~** is returned; otherwise, **~_true_~** is returned§§
 
-____________________________________________________________________
+___
 
 ### ![ico-20 icon] Explicit coercion to ~string~⟪Explicit_coercion_to_~string~⟫
 
@@ -262,7 +262,7 @@ When casting a number to the type ~string~, you can use the method **~toString()
 < "3a"
 ~~~
 
-____________________________________________________________________
+___
 
 ### ![ico20 icon] Explicit coercion to ~object~⟪Explicit_coercion_to_~object~⟫
 
@@ -294,7 +294,7 @@ Object(array)
 
 No conversion will take place, as the data type of the variable **~y~** is already ~object~
 
-____________________________________________________________________
+___
 
 ## ![ico-25 hw] Tests⟪Tests⟫
 
@@ -332,7 +332,7 @@ ____________________________________________________________________
 →→→ !!5 && !![] | 5, [], undefined, Infinity, false, true | true →→→
 ~~~
 
-____________________________________________________________________
+___
 
 [![ico-20 link] ^^Infinity^^](external/w3-infinity)
 

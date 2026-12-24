@@ -9,7 +9,7 @@
 ![ico-20 pin] does not depend on the state of the environment, because it does not use external variables in its computations
 ••••
 
-__________________________________________
+___
 
 ### ![ico-20 icon] referential transparency⟪referential_transparency⟫
 
@@ -44,7 +44,7 @@ What does referential transparency provide? – optimisation.
 The engine can 'remember' a value that has already been computed for a given set of arguments and when the function is called again with the same set of arguments, return the value that was previously computed.
 ••••
 
-___________________________________________________________
+___
 
 ### ![ico-20 icon] Immutability⟪Immutability⟫
 
@@ -130,7 +130,7 @@ summation()
 [10,35,82]: 82
 ~~~
 
-________________________________________
+___
 
 ### ![ico-20 icon] Idempotence⟪Idempotence⟫
 
@@ -185,7 +185,7 @@ function initArray (array) {
 
 ••Mutations in the system state cause the application to become unstable and make debugging and testing more difficult.••
 
-_______________________________________________________
+___
 
 ## ![ico-25 icon] Higher-order function⟪Higher-order_function⟫
 
@@ -298,7 +298,7 @@ newFunc(elefant, 'sample')
 
 As a result, a new element will appear on the page with the text returned by the **~elefant()~** function.
 
-________________________________
+___
 
 ### ![ico-20 icon] A function as a return value⟪A_function_as_a_return_value⟫
 
@@ -335,7 +335,7 @@ function  First
 function  Second
 ~~~
 
-________________________________________
+___
 
 ### ![ico-20 icon] Chain computations⟪Chain_computations⟫
 

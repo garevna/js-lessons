@@ -46,7 +46,7 @@ In this example, the right part of the assignment operator contains an expressio
 
 In addition to the usual assignment operator, we also have such forms that allow us to reduce the expression in the right part.
 
-_________________________________________________________________
+___
 
 ## ![ico-30 icon] Abbreviated forms of assignment⟪Abbreviated_forms_of_assignment⟫
 
@@ -138,7 +138,7 @@ Would you agree that this is much more convenient?
 < 1
 ~~~
 
-_________________________________________________________________
+___
 
 ## ![ico-30 hw] Tests⟪Tests⟫
 

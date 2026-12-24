@@ -16,7 +16,7 @@
 
 @@@@
 
-_____________________________
+___
 
 ## ![ico-25 icon] Об’єкт window⟪The_**window**_object⟫
 
@@ -75,7 +75,7 @@ window['commodities']  //  ► &lt;section id="commodities">...&lt;/section>
 window['phone']        //  ► &lt;figure id="phone">&lt;/figure>
 ~~~
 
-________________________________________________
+___
 
 **_viewport_** — частина вікна браузера, де відображається веб-сторінка
 ^^( без панелей та елементів керування самого браузера )^^
@@ -130,7 +130,7 @@ for (var prop of props) console.log(window[prop])
 
 Кожен із цих об’єктів має свої властивості та методи
 
-_____________________________________
+___
 
 ### ![ico-20 icon] navigator⟪navigator⟫
 
@@ -192,7 +192,7 @@ if (!navigator.geolocation) {
 
 {{{BOM-geolocation.js}}}
 
-_____________________________________
+___
 
 ### ![ico-20 icon] console⟪console⟫
 
@@ -222,12 +222,12 @@ console.timeEnd('for')
 
 ^^^
 
-______________________________________
+___
 
 ### ![ico-20 icon] screen⟪screen⟫
 
 ![](illustrations/screen-properties.png)
-______________________________________
+___
 
 ### ![ico-20 icon] location⟪location⟫
 
@@ -295,7 +295,7 @@ location.href = 'https://translate.google.com'
 Що сталося?
 
 ^^^
-______________________________________
+___
 
 ### ![ico-20 icon] history⟪history⟫
 
@@ -341,7 +341,7 @@ window.history.go(-2)
 
 Зверніть увагу, що властивість **~history.&#95;&#95;proto&#95;&#95;~** є посиланням на **~History()~**, а властивість **~history.&#95;&#95;proto&#95;&#95;.&#95;&#95;proto&#95;&#95;~** є посиланням на **~Object~**
 
-___________________________________________
+___
 
 ### ![ico-20 icon] document⟪document⟫
 
@@ -401,6 +401,6 @@ newWin.document.write(html)
 
 ^^^
 
-_________________________________________________________
+___
 
 ※※※exercises test/bom※※※

@@ -12,7 +12,7 @@
 
 ![ico-20 warn] Методы ~POST~, ~PUT~, ~PATCH~, ~DELETE~ только имитируются, фактически мы не можем вносить изменения
 
-_____________________________
+___
 
 Перечень **~endpoint~** ( доступных операций с ресурсами )
 
@@ -21,7 +21,7 @@ _____________________________
 ![](https://lh4.googleusercontent.com/kLZ2AUHmxj_tGElT44CKZEDXYqZ9fKOUbciuV5XDf-tRnKiPT0njS1rJnurGUEI7QGfFLNL6UYRa-noaqWmZ1QcUG_7bKBAYWMSLntBIcA-Kop3T3W-y4w1e-moZvWG-ndn0IPJwtWAOmlE)
 
 ^^^
-_________________________________________________
+___
 
 Например, чтобы получить с фейкового сервера все посты, мы должны использовать ссылку:
 
@@ -37,7 +37,7 @@ _________________________________________________
 
 то есть есть некое соглашение, по которому и взаимодействуют две стороны: клиент и сервер
 
-____________________________________________
+___
 
 ### ![ico-25 cap] curl⟪curl⟫
 
@@ -50,7 +50,7 @@ $ curl https://jsonplaceholder.typicode.com/comments?postId=1
 
 ![](https://lh6.googleusercontent.com/RRQtfUSawytMqnSDIF4k8wpz1oDzkM8-RxWqBR3XN5PR18HS3jOfGfAyNVYe587xnJL0NoPfy7V1MbovDbOpPuJ0nFj0O-LZinvj2dmdBb1yLKFtRwMcKf7tXimuD0nEB0ZECxD7oPr7liU)
 
-_____________________________________________
+___
 
 ### ![ico-25 cap] fetch⟪fetch⟫
 

@@ -17,7 +17,7 @@ function sample () {
 
 Директива ~'use strict'~ переводить виконання скрипта в строгий режим ( **~strict mode~** )
 
-________________________________________________
+___
 
 ## ![ico-25 error] У строгому режимі не можна:⟪In_strict_mode,_you_cannot:⟫
 
@@ -52,7 +52,7 @@ function sample () {
 
 ^^^
 
-_________________________________
+___
 
 ### ![ico-20 warn] видаляти змінні та функції оператором  delete⟪Delete_variables_and_functions_using_the_-delete-_statement⟫
 
@@ -82,7 +82,7 @@ delete sum
 
 ••![ico-20 error] Uncaught SyntaxError: Delete of an unqualified identifier in strict mode.••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] присвоювати вісімкові значення⟪Assigning_octal_values⟫
 
@@ -104,7 +104,7 @@ var x = 010
 
 ••![ico-20 error] Uncaught SyntaxError: Octal literals are not allowed in strict mode.••
 
-__________________________________________________
+___
 
 ### ![ico-20 warn] використовувати екрановані вісімкові значення⟪Use_escaped_octal_values⟫
 
@@ -126,7 +126,7 @@ var x = '\010'
 
 ••![ico-20 error] Uncaught SyntaxError: Octal escape sequences are not allowed in strict mode.••
 
-_________________________________________
+___
 
 ### ![ico-20 warn] змінювати значення властивостей, що не підлягають перезапису⟪Modify_the_values_of_non-rewritable_properties⟫
 
@@ -158,7 +158,7 @@ sample.x = 5
 
 ••![ico-20 error] Uncaught TypeError: Cannot assign to read only property 'x' of object '#&lt;**Object**>'••
 
-________________________________________________
+___
 
 ### ![ico-20 warn] змінювати значення властивостей із геттером (без сеттера)⟪modifying_the_values_of_properties_with_a_getter_(but_no_setter)⟫
 
@@ -192,7 +192,7 @@ obj.x = 5
 
 ••![ico-20 error] Uncaught TypeError: Cannot set property x of #<Object> which has only a getter••
 
-_________________________________________________
+___
 
 ### ![ico-20 warn] видаляти властивості, які не можна видалити⟪Delete_non-deletable_properties⟫
 
@@ -214,7 +214,7 @@ delete Object.prototype
 
 ••![ico-20 error] Uncaught TypeError: Cannot delete property 'prototype' of function Object() { [native code] }••
 
-_______________________________________________
+___
 
 ### ![ico-20 warn] використовувати **_eval_** як ім’я змінної⟪Use_**_eval_**_as_a_variable_name⟫
 
@@ -236,7 +236,7 @@ var eval = 7
 
 ••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
 
-_______________________________________
+___
 
 ### ![ico-20 warn] використовувати ~_arguments_~ як ім’я змінної⟪Use_~_arguments_~_as_a_variable_name⟫
 
@@ -258,7 +258,7 @@ var arguments = 7
 
 ••![ico-20 error] Uncaught SyntaxError: Unexpected eval or arguments in strict mode••
 
-_____________________________________________
+___
 
 ### ![ico-20 warn] використовувати **_arguments.callee_**⟪Use_**_arguments.callee_**⟫
 

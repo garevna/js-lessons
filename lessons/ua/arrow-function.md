@@ -19,7 +19,7 @@ const multiply = (x, y) => x * y
 multiply(2, 5)  // 10
 ~~~
 
-______________________
+___
 
 ◘◘![ico-25 cap] ** 1**◘◘
 
@@ -39,7 +39,7 @@ const sayHi = name => console.info(`Hi, ${name}`)
 const sayHi = () => console.info('Hi, user')
 ~~~
 
-________________________________________
+___
 
 ![ico-20 green-ok] При відсутності формальних параметрів круглі дужки обов'язкові:
 
@@ -123,7 +123,7 @@ const getAnswer = getAnswerTemplate
   .bind(null, ['who', 'what', 'where'], ['Irina', 'develop', 'Kharkiv'], 'I don\'t undestand your question')
 ~~~
 
-____________________________________________________
+___
 
 ## ![ico-25 icon] Головні особливості стрілкових функцій⟪Key_features_of_arrow_functions⟫
 
@@ -190,7 +190,7 @@ const obj = new (() => {})
     TypeError: (intermediate value) is not a constructor
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-25 icon] arguments⟪arguments⟫
 
@@ -226,7 +226,7 @@ testArguments(5, false)
   ► [[Prototype]]: Object
 ~~~
 
-______________________________________________________
+___
 
 ### ![ico-20 icon] Контекст виклику⟪Call_context⟫
 
@@ -342,7 +342,7 @@ this.showName = () => console.log(this.name)
 відбуватиметься в контексті екземпляра **~user~**.
 Це означає, що стрілкова функція у правій частині оператора присвоєння отримає контекст об’єкта **~user~**.
 
-__________________________________
+___
 
 #### ![ico-20 icon] Фабрика⟪Factory⟫
 
@@ -373,7 +373,7 @@ const user = fabric.call(template, {}, 'Piter')
 ~~~js
 user.showName()  // Robert
 ~~~
-____________________________________________________
+___
 
 **Висновок**
 
@@ -383,7 +383,7 @@ ____________________________________________________
 
 В іншому випадку використання стрілкової функції створить вам купу проблем із контекстом виклику методу.
 
-_____________________________________________________
+___
 
 ## ![ico-20 icon] Приклади⟪Examples⟫
 
@@ -438,6 +438,6 @@ const getUser = (getName = prompt.bind(null, 'User name'), getAge = prompt.bind(
 }))(message => prompt(message))
 ~~~
 
-____________________________________________________________________
+___
 
 ※※※tests quiz/arrowFunctions※※※

@@ -6,7 +6,7 @@ Each module in the application may have dependencies – modules required for it
 
 Modules (ES6) are files with the .js extension that contain code
 
-____________________________________________________________________
+___
 
 ![ico-25 bash] **Installation**
 
@@ -28,7 +28,7 @@ will install  ~webpack~ and  ~webpack-cli~  in the current directory
 It has now been moved to a separate module and needs to be installed
 It is required to run the build from the command line or via a package manager
 
-_________________________________________________________________________
+___
 
 ![ico-25 webpack] **webpack.config.js**
 
@@ -57,7 +57,7 @@ in the command line:
 }
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 hw] Exercise 1⟪Exercise_1⟫
 
@@ -123,7 +123,7 @@ and within this folder is the minified file  ![ico-20 file] **_main.js_**
 
 Now open the **_index.html_** file in your browser
 
-___________________________________________________________________________
+___
 
 
 ## ![ico-25 webpack] The --watch option⟪The_--watch_option⟫
@@ -139,4 +139,4 @@ The console shows that webpack has automatically rebuilt the application
 
 ![](http://icecream.me/uploads/4af9d3df11f420d5565f8ee17138ad81.png)
 
-______________________________________________________________
+___

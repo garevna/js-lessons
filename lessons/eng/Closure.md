@@ -96,7 +96,7 @@ first('Happy New Year!')()
 
 The result will be: ••‘H*a*p*p*y* *N*e*w* *Y*e*a*r*!’••
 
-_______________________
+___
 
 ## ![ico-25 icon] IIFE⟪IIFE⟫
 
@@ -185,7 +185,7 @@ As a result, the variable `user` will become an object:
 
 The anonymous function was called only once, after which it is removed from memory (as the reference to it is not retained).
 
-______________________
+___
 
 In this example, the anonymous function receives the argument “Hello”, declares the variable **_message_** in its functional scope,
 in which it stores the value of the argument, and returns the anonymous function.
@@ -232,7 +232,7 @@ All variables and functions declared within a module are accessible only within 
 However, in order to ‘hide’ variables and functions within a module, it makes more sense to use currying rather than relying on the side effect of the garbage collector.
 I recommend that you familiarise yourself thoroughly with currying, a technique borrowed from functional programming languages; it is a more correct way not only to ‘hide’ variables within a function (or module), but also to construct elegant chained computations.
 
-_____________________________
+___
 
 ## ![ico-25 warn] Function⟪Function⟫
 
@@ -259,7 +259,7 @@ functionConstructor()()   // Global Scope
 functionDeclaration()()   // Closured Scope
 ~~~
 
-_____________________________
+___
 
 ## ![ico-25 warn] Memory Leaks⟪Memory_Leaks⟫
 
@@ -301,6 +301,6 @@ The reference to ~data~ is captured in the closure ~innerFunc~
 This results in deep nesting of variables within the closure, and ~data~ will be duplicated until
 this leads to a memory overflow (very quickly, as the timer interval is 5 milliseconds)
 
-_____________________________
+___
 
 ※※※tests quiz/closures-timers※※※

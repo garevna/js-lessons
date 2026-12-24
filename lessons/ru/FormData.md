@@ -2,7 +2,7 @@
 
 Объекты класса **FormData** предоставляют интефейс для манипулирования данными форм и могут быть отправлены на сервер с помощью ~XMLHttpRequest~ или ~Fetch API~
 
-_______________________________________
+___
 
 ## ![ico-25 icon] Конструктор⟪Constructor⟫
 
@@ -36,7 +36,7 @@ formData instanceof FormData   // true
 ~append~, **~_delete_~**, ~entries~, ~forEach~, ~get~, ~getAll~, ~has~, ~keys~, ~set~ и ~values~
 
 Эти методы обеспечивают интерфейс для доступа к данным
-_____________________________________
+___
 
 ## ![ico-25 icon] Работа с формами⟪rabota_s_formamy⟫
 
@@ -189,19 +189,19 @@ submit.onclick = function (event) {
 }
 ~~~~
 
-________________________________________________
+___
 
 
 [![ico-25 cap] **Live demo**](https://garevna.github.io/js-samples/#29)
 
-________________________________________________
+___
 
 Обратите внимание, что в этом примере мы делаем скрытые поля формы, которые не отображаются пользователю, однако их содержимое будет включено в объект ~formData~
 
 При этом в форме есть поля, не имеющие атрибута ~name~
 Они отображаются пользователю, однако их содержимое не будет включено в объект ~formData~
 
-____________________________________________
+___
 
 ## ![ico-25 icon] Методы⟪Methods⟫
 
@@ -323,7 +323,7 @@ console.log(result)
    ► 2: (2) ['speciality', 'dev']
 ~~~
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Отправка данных на сервер⟪otpravka_dannikh_na_server⟫
 
@@ -351,7 +351,7 @@ fileSelector.onchange = function (event) {
 }
 ~~~
 
-____________________________________
+___
 
 ### ![ico-20 icon] XMLHttpRequest⟪XMLHttpRequest⟫
 
@@ -390,7 +390,7 @@ data:[<media type>][;base64],<data>
 
 **_base64_** указывает, что содержимое является двоичными данными, закодированными с использованием [схемы **Base64**](https://www.base64encode.org/)
 
-______________________________________________________
+___
 
 ![ico-25 cap] ** 7**
 
@@ -437,7 +437,7 @@ request.send()
 
 будет заменено на выбранное изображение
 
-______________________________________________________________________________
+___
 
 ## ![ico-25 icon] Endpoints для самостоятельной работы⟪Endpoints_dlya_samostoyatelʹnoi_raboti⟫
 
@@ -541,7 +541,7 @@ const { status, result } = response || {}
 status === 200 && document.body.appendChild(result.avatar)
 ~~~
 
-________________________________________________________
+___
 
 ### ![ico-20 icon] POST | PUT | PATCH⟪POST___PUT___PATCH⟫
 
@@ -590,7 +590,7 @@ fetch(`https://js-lessons-sandbox.garevna-dev.workers.dev/form-data/form/${login
 ^^Браузер сам добавит нужный заголовок и разделитель ( ~boundary~ )^^
 ^^В противном случае на сервер приходит пустой объект^^
 
-________________________________________________________
+___
 
 [:::Live Demo:::](https://js-lessons-sandbox.garevna-dev.workers.dev/form-data/)  
 [![ico-50 git] Live Demo](https://garevna.github.io/js-samples/#47)

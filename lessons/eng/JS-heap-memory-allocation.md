@@ -23,7 +23,7 @@ Any longer delay will be frustrating
 
 **Chrome DevTools** provides a detailed analysis of everything that happens whilst the application is loading and launching
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Профиль CPU⟪profylʹ_CPU⟫
 
@@ -57,7 +57,7 @@ _______________________________________________________________________
    ...                      ...                          ...
 ~~~
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Lighthouse⟪Lighthouse⟫
 
@@ -98,7 +98,7 @@ Here is the whole report — scroll it in the window below: the scores, the metr
 
 ![scroll](illustrations/lighthouse-report.png)
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Memory⟪Memory⟫
 
@@ -126,7 +126,7 @@ How much memory is taken at this moment, and by what, is shown by a heap snapsho
 • arrays:                   2 kilobytes
 • typed arrays:             1 kilobyte
 
-_____________________________________________________________
+___
 
 ## ![ico-25 icon] Timing a piece of code⟪Timing_a_piece_of_code⟫
 

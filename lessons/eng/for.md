@@ -61,7 +61,7 @@ for (var index = 0; index < 10; index++) {
 
 All that remains is to fill the loop body with code.
 
-_____________________________________________________________________
+___
 
 ## ![ico-30 icon] Syntax⟪Syntax_2⟫
 
@@ -95,7 +95,7 @@ for (var i = 1; ; i++) {
 
 Here, the condition on the loop variable has been omitted, which would lead to an infinite loop if we hadn’t placed the loop termination condition **~_break_~** inside its body.
 
-_____________________________________________________________________
+___
 
 ## ![ico-25 icon] Directive break⟪Directive_break⟫
 
@@ -124,7 +124,7 @@ In this case, the loop control is transferred to the loop body.
 
 Not a very nice solution, is it?
 
-______________________________________________________
+___
 
 ## ![ico-30 icon] Examples⟪Examples⟫
 
@@ -158,7 +158,7 @@ The condition on the loop variable is omitted here, which would result in an inf
 
 ^^And so on...^^
 
-_________________________________________________________________
+___
 
 ◘◘![ico-25 cap]** 2**◘◘
 
@@ -173,7 +173,7 @@ However, I do not recommend doing this.
 It requires extra care and can lead to errors.
 Such ‘tricks’ work well for the **~_while_~** and **~do...while~** loop statements, but if you’re using the **~_for_~** statement, it’s best not to show off and to put all the settings for the loop variable inside round brackets. This is clearer and easier to debug.
 
-_________________________________________________________________
+___
 
 ◘◘![ico-25 cap]** 3**◘◘
 
@@ -186,7 +186,7 @@ for (var i = 100; i > 0; i--) {
 
 console.log(res)
 ~~~
-_________________________________________________________________
+___
 
 ◘◘![ico-25 cap]** 4**◘◘
 
@@ -197,7 +197,7 @@ for (var i = 2; i < 100; i *= 2) {
 ~~~
 
 Printing powers of two to the console.
-____________________________________________________________________
+___
 
 ◘◘![ico-25 cap] Array◘◘
 
@@ -233,7 +233,7 @@ for (var i = 1; i < 20; i += 2) {
 }
 ~~~
 
-______________________________________________________
+___
 
 ## ![ico-30 icon] Tests⟪Tests⟫
 
@@ -306,6 +306,6 @@ for (var index = -1; index < messages.length; index += 2) {
 ~~~
 
 →→→ What will the variable `message` contain after the loop has finished? | 'Hi! Welcome! Nice to see you. How are you?', 'Hi! How are you?', 'Hi! Welcome! ', 'Hi! Nice to see you.', 'Welcome! Nice to see you. How are you?', 'Welcome! How are you?', 'Nice to see you. How are you?', 'How are you?' | Welcome! How are you?→→→
-____________________________________________________________________
+___
 
 [![ico-20 link] MDN](external/mdn-for)

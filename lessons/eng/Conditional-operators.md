@@ -21,7 +21,7 @@ var z = x * y + 5    // will be executed third
 
 A conditional statement allows the script to branch depending on whether a certain condition is met.
 
-_______________________________________________________________________________
+___
 
 ## ![ico-25 icon] The if statement⟪The_if_statement⟫
 
@@ -77,7 +77,7 @@ if (i % 2 !== 0) continue
 
 ^^^
 
-_________________________________________________________________
+___
 
 ◘◘![ico-25 cap] Example 1◘◘
 
@@ -98,7 +98,7 @@ else {
 
 ^^Otherwise (when **~ x ~** is not a number), the variables **~ z ~** and **~ y ~** will be assigned the value **0**.^^
 
-_________________________________________________________________
+___
 
 ## ![ico-25 icon] The ternary operator⟪The_ternary_operator⟫
 
@@ -120,7 +120,7 @@ The value of the ~condition~ is calculated and coerced to a Boolean type.
 
 
 
-_____________________________________________________________
+___
 
 ◘◘![ico-25 cap] **1**◘◘
 
@@ -147,7 +147,7 @@ Otherwise, the variable **~meet~** will be assigned the value 'mushroom'.
 < 'mashroom'
 ~~~
 
-______________________________________________________________
+___
 
 ◘◘![ico-25 cap] **2**◘◘
 

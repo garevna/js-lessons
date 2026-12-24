@@ -11,7 +11,7 @@ As you can see, there are several tabs in the development panel:
 If you have studied layout, you are already familiar with the **Elements** tab. Here you can see the page layout and element styles.
 
 However, now we will gradually learn the rest of the tabs, and we will start with the **Console** tab.
-_______________________________________________________________
+___
 
 ## ![ico-30 icon] Browser Console⟪Browser_Console⟫
 

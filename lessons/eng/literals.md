@@ -96,7 +96,7 @@ padding&colon; 16px;
 
 But these are not the only advantages of literals.
 
-__________________________________________________________________
+___
 
 ## ![ico-25 icon] Variables in literals⟪Variables_in_literals⟫
 
@@ -120,7 +120,7 @@ console.log(`3: ${cities[2]}`)
 3&colon; Geneva
 ~~~
 
-____________________________________________________________________
+___
 
 You can use expressions whose values will be evaluated and inserted into the literal:
 
@@ -143,7 +143,7 @@ First&colon; Kyiv (4 letters)
 Last&colon; Dnipro (6 letters)
 ~~~
 
-______________________________________________________________________
+___
 
 ![ico-25 cap] **Example 4**
 
@@ -169,7 +169,7 @@ var color = `#${red}${green}${blue}`
 
 The variable **~color~** will now contain a string representing the colour value in hexadecimal format
 
-______________________________________________________________________________
+___
 
 ![ico-25 cap] **Example 5**
 

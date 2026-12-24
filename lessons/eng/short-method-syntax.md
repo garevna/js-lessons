@@ -2,7 +2,7 @@
 
 **ES6**
 
-______________________________________________________
+___
 
 ![ico-25 icon] Shorthand syntax for declaring methods when initialising an object:
 

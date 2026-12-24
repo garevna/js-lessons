@@ -25,7 +25,7 @@ var reader = new FileReader()
 
 ^^объект **DOMError** со свойствами **_name_** и **_message_**^^
 
-______________________________________
+___
 
 ![ico-20 green-ok] **readyState**
 
@@ -34,7 +34,7 @@ ______________________________________
 • ^^**LOADING** : 1 (_данные загружаются_)^^
 • ^^**DONE**    : 2 (_операция чтения завершена_)^^
 
-______________________________________
+___
 
 ![ico-20 green-ok] **result**
 
@@ -82,7 +82,7 @@ var fileReader = new FileReader()
 picture.src = URL.createObjectURL(selected)
 ~~~
 
-____________________________________________________________
+___
 
 Разберите работу кода в Chrome DevTools:
 
@@ -141,7 +141,7 @@ selector.onchange = function handleFiles (event) {
 const fileReader = new FileReader()
 ~~~
 
-_____________________________________________________
+___
 
 Разберите работу кода в Chrome DevTools:
 

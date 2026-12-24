@@ -1,6 +1,6 @@
 # ![ico-30 icon] Algorithm flowchart⟪Algorithm_flowchart⟫
 
-______________________________________________________________________
+___
 
 ## ![ico-25 icon] Algorithm⟪Algorithm⟫
 
@@ -28,7 +28,7 @@ But sometimes it's so complex that you want to have a visualisation it so you do
 One way to describe an algorithm is a **flowchart**.
 
 
-________________________________________________________________________________
+___
 
 ## ![ico-25 icon] Flowchart⟪Flowchart⟫
 
@@ -62,17 +62,17 @@ The block of operations (a rectangle) allows you to use different level of detai
 <div class="flowchart-arrow">↓</div>
 <div class="flowchart-endpoints">End</div>
 
-_______________________________________________________
+___
 
 Each of the ‘Clean trousers’ or ‘Sew on a button’ blocks can be expanded into a separate sequence of actions.
 
 You can rearrange the ‘Clean trousers’ and ‘Sew on a button’ blocks, but you should definitely not rearrange the ‘Put on trousers’ block, as this will make all other operations much more complicated.
 
-_______________________________________________________
+___
 
 ^^To draw a flowchart, you can use^^ [^^**free service**^^ ![ico-25 draw-io]](https://www.draw.io/)
 
-_______________________________________________________
+___
 
 ### ![ico-20 icon] Sequence⟪Sequence⟫
 
@@ -102,7 +102,7 @@ This sequence can be represented schematically in the form of a flowchart:
 As you can see, the direction from top to bottom is strictly observed.
 Only after the previous action is completed does the next one begin.
 
-_______________________________________________________
+___
 
 ### ![ico-20 icon] Branching⟪Branching⟫
 
@@ -121,7 +121,7 @@ Otherwise, he can't.
 ![](illustrations/flowchart-branching.svg)
 @@@@
 
-_______________________________________________________
+___
 
 ### ![ico-20 icon] Cycle⟪Cycle⟫
 
@@ -140,7 +140,7 @@ In a flowchart of the algorithm, the cycle would look something like this:
 As you can see, there is some condition whose fulfilment is checked at each **iteration** of the loop.
 I.e. if we didn't use the **branching** above, the loop would loop infinitely, which is absolutely inadmissible.
 
-_______________________________________________________
+___
 
 
 ![ico-20 hw] **Exercise 1**
@@ -151,7 +151,7 @@ _______________________________________________________
 
 ^^raw a flowchart of the algorithm for summing all odd integers from 1 to N.^^
 
-__________________________________________________________________
+___
 
 ### ![ico-25 cap] Fibonacci series⟪Fibonacci_series⟫
 
@@ -165,7 +165,7 @@ __________________________________________________________________
 ![](illustrations/flowchart-fibonachi.svg)
 @@@@
 
-_______________________________________________________
+___
 
 ![ico-20 hw] **Exercise 3**
 
@@ -183,7 +183,7 @@ _______________________________________________________
   ...
 ~~~
 
-_______________________________________________________
+___
 
 ![ico-20 hw] **Exercise 4**
 

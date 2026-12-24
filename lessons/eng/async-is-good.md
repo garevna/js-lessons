@@ -64,7 +64,7 @@ Why?
 
 Because the **~sayHello()~** function call returned a promise to say hello, but when it is convenient for the main thread to do so ![ico-20 smile]
 
-__________________________________
+___
 
 ## ![ico-25 icon] More than just a promise⟪More_than_just_a_promise⟫
 
@@ -153,7 +153,7 @@ What we see from this example:
 • the asynchronous function call returns an instance of **~Promise~**, so you can only get the result of the asynchronous function using the **~then~** method;
 • in order to resolve an asynchronous function call with the result, there must be a **~_return_~** operator in the body of the asynchronous function.
 
-_________________________
+___
 
 ### ![ico-20 icon] Queue Manager⟪Queue_Manager⟫
 
@@ -212,7 +212,7 @@ sigma().then(response => console.log(response))
 
 Now they're strictly following the queue ![ico-20 smile]
 
-__________________________________
+___
 
 ### ![ico-20 icon] Organiser of asynchronous processes⟪Organiser_of_asynchronous_processes⟫
 
@@ -257,7 +257,7 @@ fetch('https://js-lessons-sandbox.garevna-dev.workers.dev/rest-api/users/all')
   .then(console.log)
 ~~~
 
-_________________________________
+___
 
 Let's slightly rewrite the previous example.
 
@@ -358,5 +358,5 @@ getLogin().then(console.log, console.error)
 
 {{{async-is-good-5.js}}}
 
-_______________________
+___
 ※※※tests quiz/**~_async_~**※※※

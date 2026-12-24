@@ -21,7 +21,7 @@ API вывода уведомлений на рабочий стол юзера
   ► [[Prototype]]: ƒ EventTarget()
 ~~~
 
-___________________________________________
+___
 
 ## ![ico-25 icon] permission⟪permission⟫
 
@@ -61,7 +61,7 @@ Notification.requestPermission()
 ^^однако на момент написания этого материала браузеры поддерживают старую (непромисифицированную) версию^^
 
 ^^^
-____________________________
+___
 
 ## ![ico-25 icon] Экземпляр Notification⟪akzemplyar_Notification⟫
 
@@ -175,7 +175,7 @@ function showNotification (data) {
 ~~~
 
 [:::Live Demo:::](https://garevna.github.io/js-samples/#45)
-______________________________________________________________
+___
 
 ## ![ico-25 icon] Notification from Worker⟪Notification_from_Worker⟫
 

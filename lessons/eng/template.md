@@ -1,6 +1,6 @@
 # ![ico-30 study] &lt;template>⟪template_⟫
 
-_____________________________________________________________________________
+___
 
 The ~<template>~ element is intended to store a markup template
 
@@ -8,7 +8,7 @@ The ~<template>~ element is intended to store a markup template
 
 ![ico-20 warn] **It is parsed by the browser, so it must contain only valid markup code**
 
-____________________________________________________________________________
+___
 
 ## ![ico-25 icon] DocumentFragment⟪DocumentFragment⟫
 
@@ -20,7 +20,7 @@ However, as a document fragment is not part of the DOM structure, it is not disp
 
 This is a markup template which, if necessary, can be inserted at the right time and in the right place
 
-________________________________________________________________________________
+___
 
 ### ![ico-25 cap] Example 1⟪Example_1⟫
 
@@ -45,7 +45,7 @@ ________________________________________________________________________________
   </template>
 ~~~
 
-________________________________________________________________________________
+___
 
 ## ![ico-25 icon] content⟪content⟫
 
@@ -133,7 +133,7 @@ document.body.appendChild(circle.content.cloneNode(true))
 
 ![ico-20 warn] **~_true_~** indicates a deep copy, i.e. all subnodes of the tree
 
-_________________________________________________________________
+___
 
 ### ![ico-25 cap] Example 3⟪Example_3⟫
 
@@ -175,7 +175,7 @@ customElements.define('canvas-element', CanvasElement)
 <canvas-element></canvas-element>
 ~~~
 
-_______________________________________________________________________
+___
 
 ### ![ico-25 cap] Example 4⟪Example_4⟫
 

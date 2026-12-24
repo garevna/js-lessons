@@ -95,7 +95,7 @@ console.dir(CustomElementRegistry)
 
 Мы будем использовать **~CustomElementRegistry~** для регистрации собственных (кастомных) элементов, а так же для получения информации об уже зарегистрированных элементах
 
-______________________________________________
+___
 
 ## ![ico-25 icon] customElements.define()⟪customElements.define⟫
 
@@ -108,7 +108,7 @@ ______________________________________________
 customElements.define('sample-custom-element', SampleCustomElement)
 ~~~
 
-_______________________________________
+___
 
 ### ![ico-25 icon] Пример 1⟪Example_1⟫
 
@@ -186,7 +186,7 @@ const elem = document.body
   .appendChild(document.createElement('sample-element'))
 ~~~
 
-________________________________________________
+___
 
 ### ![ico-25 icon] Пример 2⟪Example_2⟫
 
@@ -294,7 +294,7 @@ class WordsCounter extends HTMLElement {
 }
 customElements.define('words-counter', WordsCounter)
 ~~~~
-__________________________________________________
+___
 
 ### ![ico-25 icon] Пример 4⟪Example_4⟫
 

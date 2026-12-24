@@ -3,7 +3,7 @@
 [%%%**export**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
 [%%%**import**%%%](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 
-_______________________________________
+___
 
 Модули - "строительные блоки" приложения
 
@@ -15,7 +15,7 @@ _______________________________________
 
 ## ![ico-25 icon] export⟪export⟫
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] Именованный экспорт⟪ymenovannii_aksport⟫
 
@@ -35,7 +35,7 @@ export function elemExist (elemSelector) {
 }
 ~~~
 
-________________________________________________________________
+___
 
 ### ![ico-20 icon] Дефолтный экспорт⟪defoltnii_aksport⟫
 
@@ -67,7 +67,7 @@ Object.assign(Sample.prototype, {
 export default Sample
 ~~~
 
-____________________________________________________________
+___
 
 ## ![ico-25 icon] import⟪import⟫
 
@@ -120,7 +120,7 @@ import Sample from 'Sample'
 const sample = new Sample()
 ~~~
 
-__________________________________________________________________________
+___
 
 
 ## ![ico-25 hw] Упражнение 2⟪Exercise_2⟫
@@ -152,7 +152,7 @@ promise.then(response => document.querySelector('.sampleClass').innerText += res
 
 Теперь откройте файл **_index.html_** в окне браузера
 
-_______________________________________________________
+___
 
 ## ![ico-25 icon] Dynamic import⟪Dynamic_import⟫
 
@@ -180,7 +180,7 @@ document.body.onclick = async () => {
 
 {{{webpack-es-modules-1.js}}}
 
-__________________
+___
 
 В следующем примере скрипты импортируются динамически, последовательно, с задержкой в несколько секунд
 
@@ -212,7 +212,7 @@ const scriptImports = async moduleFile => {
 scriptImports('https://garevna.github.io/js-samples/js/index')
 ~~~
 
-____________________________________________
+___
 
 Предположим, в разметке мы подключили скрипт **~index.js~**
 

@@ -10,7 +10,7 @@ To create a pattern, you need to formalise the problem, i.e. describe the essenc
 
 The next step is to describe the principle behind solving this problem
 
-________________________________________
+___
 
 @@@@
 
@@ -21,7 +21,7 @@ In the context of software development, this concept was ‘adapted’ by Erich 
 ![](https://i.pinimg.com/originals/0b/c7/f0/0bc7f0c5ab814da316948fd2c9dd39aa.jpg)
 Their book **Design Patterns: Elements of Reusable Object-Oriented Software** (1995) describes 23 patterns in OOP
 @@@@
-_____________________________________________________
+___
 
 ## ![ico-25 icon] Behavioural patterns⟪Behavioural_patterns⟫
 
@@ -35,7 +35,7 @@ Thirdly, the iterator mediates access to the data structure, specifying a strict
 
 Finally, the data structure need not be a data structure at all – it could be a sequence of operations, function calls, etc.
 
-_____________________________________________________
+___
 
 ## ![ico-25 icon] Delegation⟪Delegation⟫
 
@@ -116,4 +116,4 @@ const dispetcher = {
 
 ^^The advantages of delegation (prototype inheritance) compared to the classical inheritance model are clearly demonstrated^^ [^^Henry Lieberman^^](http://web.media.mit.edu/~lieber/Lieberary/OOP/Delegation/Delegation.html)
 
-_____________________________________________________
+___

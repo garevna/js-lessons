@@ -40,7 +40,7 @@ document
 &lt/body>
 ~~~
 
-_______________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -67,7 +67,7 @@ style
 &lt/head>
 ~~~
 
-_______________________________________
+___
 
 ◘◘![ico-25 cap] ** 3**◘◘
 
@@ -77,7 +77,7 @@ script.appendChild(document.createTextNode(`alert('Hello')`))
 document.body.appendChild(script)
 ~~~
 
-_________________________________________
+___
 
 ### ![ico-25 icon] removeChild()⟪removeChild⟫
 
@@ -87,7 +87,7 @@ _________________________________________
 
 ![ico-20 warn] ~Удалить элемент этим методом может только его непосредственный родитель~
 
-____________________________
+___
 
 ◘◘![ico-25 cap] ** 4**◘◘
 
@@ -121,7 +121,7 @@ figure.appendChild(removed)
 &lt/body>
 ~~~
 
-_______________________________
+___
 
 ### ![ico-25 icon] insertBefore()⟪insertBefore⟫
 
@@ -152,7 +152,7 @@ main.insertBefore(document.createElement('p'), section)
 &lt/body>
 ~~~
 
-_____________________________________________
+___
 
 ### ![ico-25 icon] insertAdjacentHTML()⟪insertAdjacentHTML⟫
 
@@ -195,7 +195,7 @@ section.insertAdjacentHTML('afterEnd', '<p>afterEnd</p>')
 &lt/body>
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-25 icon] insertAdjacentElement()⟪insertAdjacentElement⟫
 
@@ -241,11 +241,11 @@ document.getElementsByTagName('figure')[0]
 &lt/body>
 ~~~
 
-________________________________________
+___
 
 ## ![ico-30 icon] Свойства элементов DOM⟪svoistva_alementov_DOM⟫
 
-____________________________
+___
 
 ### ![ico-25 icon] childNodes⟪childNodes⟫
 
@@ -316,11 +316,11 @@ document.querySelector('[title]').childNodes
     length: 5
   ► [[Prototype]]: NodeList
 ~~~
-___________________
+___
 
 [![ico-20 link] **w3schools**](external/w3-child-nodes)
 
-_________________________________
+___
 
 ### ![ico-25 icon] children⟪children⟫
 
@@ -341,7 +341,7 @@ document.body.children
   ► [[Prototype]]: HTMLCollection
 ~~~
 
-___________________________________
+___
 
 ### ![ico-25 icon] parentNode⟪parentNode⟫
 
@@ -363,7 +363,7 @@ var section = document.querySelector('#section')
 console.dir(section.parentNode)  // ► div#demo
 ~~~
 
-_____________________________________________
+___
 
 ### ![ico-25 icon] on + тип события⟪on_+_typ_sobityya⟫
 
@@ -385,7 +385,7 @@ for (var prop in section) {
 }
 ~~~
 
-_____________________________________
+___
 
 ### ![ico-25 icon] Memory leaks⟪Memory_leaks⟫
 
@@ -396,7 +396,7 @@ _____________________________________
 сохранившаяся ссылка на ячейку таблицы приводит к тому, что вся таблица остается в памяти.
 Учитывайте это внимательно, сохраняя ссылки на элементы DOM.
 
-_______________________________________
+___
 
 ### ![ico-25 icon] Атрибуты тегов⟪atrybuti_tehov⟫
 
@@ -418,7 +418,7 @@ document.body.setAttribute('title', 'Hello')
 console.info(document.body.getAttribute('title'))
 ~~~
 
-______________________
+___
 
 ◘◘![ico-25 cap] **getBoundingClientRect**◘◘
 
@@ -447,7 +447,7 @@ console.info(div.getBoundingClientRect())
     y: 8
   ► [[Prototype]]: DOMRect
 ~~~
-___________________________
+___
 
 ◘◘![ico-25 cap] **backgroundImage**◘◘
 
@@ -464,7 +464,7 @@ btn.style = `
 document.body.appendChild(btn)
 ~~~
 
-_________________________________________
+___
 
 ## ![ico-30 hw] Tests⟪Tests⟫
 
@@ -528,6 +528,6 @@ elems.forEach(function (elem) {
 
 →→→ Что итерирует функция showProto? | 'массив html-элементов', 'свойства html-элемента', 'цепочку прототипов html-элемента' | цепочку прототипов html-элемента→→→
 
-_________________________________
+___
 
 [![ico-20 link] w3schools](external/w3-dom-elements)

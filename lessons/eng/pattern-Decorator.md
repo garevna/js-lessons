@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns⟪Design_Patterns⟫
 
-_____________________________________
+___
 
 ## ![ico-20 icon] Decorator⟪Decorator⟫
 
@@ -8,7 +8,7 @@ The ‘Decorator’ pattern allows specific ‘features’ to be added to a targ
 
 An example of the Decorator pattern in action is the **bind** method
 
-_____________________________________
+___
 
 Suppose we want to control calls to certain functions
 
@@ -53,7 +53,7 @@ const calcSumOnce = decoratorOnce(calcSum)
 calcSumOnce(0.1, 0.2)
 ~~~
 
-__________________________________________
+___
 
 ### ![ico-20 icon] Debounce⟪Debounce⟫
 

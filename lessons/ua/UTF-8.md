@@ -42,11 +42,11 @@
 '789'.charCodeAt(2)  // результат будет 57 - это код символа "9"
 ~~~
 
-________________________________________________________
+___
 
 ### [![ico-30 hw] Вправи](https://docs.google.com/forms/d/e/1FAIpQLSdsKuS6kG1r5O3H62G_m32NK8a88jmFmJ5e4N2uAiDLAb31xQ/viewform)⟪Exercises⟫
 
-_____________________________________________________________
+___
 
 [![ico-20 link] шістнадцяткові коди символів](https://www.fileformat.info/info/charset/UTF-8/list.htm)
 

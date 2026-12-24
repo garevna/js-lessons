@@ -42,7 +42,7 @@ const config = { childList: true }
 
 Now we need to specify the elements whose changes we will monitor
 
-_______________________________________________________________
+___
 
 ### ![ico-20 icon] resolve | reject⟪resolve___reject⟫
 
@@ -94,7 +94,7 @@ this.createContainer('response')
 this.createContainer('error')
 ~~~
 
-_____________________________________________________________________
+___
 
 ### ![ico-20 icon] Custom constructor⟪Custom_constructor⟫
 
@@ -146,7 +146,7 @@ CustomPromise.prototype.getObserver = function () {
 }
 ~~~
 
-_____________________________________________________________
+___
 
 ### ![ico-20 icon] Example of use⟪Example_of_use⟫
 
@@ -169,6 +169,6 @@ promise
 
 {{{promise.js}}}
 
-________________________________________________
+___
 
 [%%%Tests%%%](https://garevna.github.io/js-quiz/#promise)

@@ -83,7 +83,7 @@ async ƒ anonymous(
 
 ^^But that’s not all! [ico-20 smile]^^
 
-__________________________________
+___
 
 ## ![ico-25 icon] prototype⟪prototype⟫
 
@@ -113,7 +113,7 @@ sample('Hello', 3)
 console.log('End')
 ~~~
 
-__________________________________
+___
 
 ## ![ico-25 icon] Currying⟪Currying⟫
 
@@ -134,5 +134,5 @@ browser()   // Chrome
 service()   // Firebase
 ~~~
 
-_______________________
+___
 ※※※tests quiz/**~_async_~**※※※

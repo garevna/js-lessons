@@ -1,6 +1,6 @@
 # ![ico-30 study] Design Patterns⟪Design_Patterns⟫
 
-_____________________________________
+___
 
 ## ![ico-25 icon] Pattern Observer⟪Pattern_Observer⟫
 
@@ -18,7 +18,7 @@ At the same time, the modules must be independent.
 
 How do we notify the module responsible for presenting data to the user about changes to the model data?
 
-_______________________________
+___
 
 ## ![ico-30 cap] Example 1⟪Example_1⟫
 
@@ -53,7 +53,7 @@ const observed = inputs
 
 So, the user can change the model data at any time.
 
-_________________________________________________________
+___
 
 ### ![ico-25 cap] createSubscriber⟪createSubscriber⟫
 
@@ -70,7 +70,7 @@ function createSubscriber (prop, tagName, container = section) {
 }
 ~~~
 
-___________________________________________
+___
 
 ### ![ico-25 cap] Class Observer⟪Class_Observer⟫
 
@@ -137,7 +137,7 @@ observer.subscribe(createSubscriber('author', 'small'))
 
 Now, when the values in ~input~ fields change, the created subscribers will be reactively updated.
 
-_____________________________________
+___
 
 If you "subscribe" to model data updates, the **~console.log~** method:
 
@@ -157,12 +157,12 @@ we'll get a message from the observer:
 
 ••Invalide subscriber••
 
-_________________________________________
+___
 
 ### ![ico-25 slider-button] Demo 1⟪Demo_1⟫
 
 {{{pattern-observer.js}}}
-____________________________________________________
+___
 
 ### ![ico-25 icon] Full code snippet⟪Full_code_snippet⟫
 
@@ -236,7 +236,7 @@ observer.subscribe(createSubscriber('message', 'p')),
 observer.subscribe(createSubscriber('author', 'small'))
 ~~~~
 
-____________________________________________________
+___
 
 ## ![ico-30 cap] Example 2⟪Example_2⟫
 

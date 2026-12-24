@@ -2,11 +2,11 @@
 
 **ECMAScript 2017**
 
-________________________________________________________________________________________________
+___
 
 [►►►**Constructor AsyncFunction**►►►](page/async-constructor)
 
-________________________________________________________________________________________________
+___
 
 Two short words that have fantastically changed our reality.
 Two words that trigger a powerful mechanism for controlling the element of events.
@@ -59,7 +59,7 @@ createPromise('Promise is microtask')
 ![ico-20 warn] It will be resolved by what the asynchronous function returns using the **~_return_~** statement.
 ^^If there is no **_return_** statement in the asynchronous function, then the promise returned by it will be resolved with the value _undefined_.^^
 
-______________________________________________
+___
 
 In the following examples, we will plot functions asynchronously by points.
 Since we will be displaying function graphs on the page, we need to decide in which container these graphs will be.
@@ -166,7 +166,7 @@ that not only the asynchronous function, but also the **~then~** method returns 
 
 As a result, every point on every chart is plotted using a promis (micro-task), meaning the page remains interactive whilst the charts are being plotted.
 
-_________________________________________
+___
 
 Now let’s take a closer look at how microtasks take turns passing each other through the call stack, which gives the impression that the function graphs are being drawn simultaneously, although in reality one point on the sine graph is drawn first, followed by one point on the cosine graph, then another point on the sine graph, and so on.
 
@@ -199,7 +199,7 @@ recurseCos()
 
 {{{async-await-02.js}}}
 
-________________________
+___
 
 To make it even more convincing, let's add an animated figure:
 
@@ -246,7 +246,7 @@ figure.move()
 Your applause, gentlemen! The asynchronous function has certainly earned it.
 And this is just the beginning.
 
-________________________________________________________________________________________________
+___
 
 ## ![ico-25 icon] await⟪await⟫
 
@@ -271,7 +271,7 @@ We will consider cases where the keyword **~_await_~** is followed by:
 Why do we consider these cases separately?
 Because the engine's behavior will be different in each of these cases.
 
-_____________________________________
+___
 
 ### ![ico-20 icon] await &lt;promise>⟪await_promise_⟫
 
@@ -405,7 +405,7 @@ test()
 ~~~warn
     Failure.
 ~~~
-_____________________________________________
+___
 
 Let’s assume we have a function as follows:
 
@@ -446,12 +446,12 @@ Thus, if a promise follows the keyword **~_await_~**, the engine will call the *
 new Promise(func).then(console.log)
 ~~~
 
-________________________________________
+___
 
 But what if, after the keyword **~_await_~**, there will be any other object rather than a promise?
 Or even not an object, but some string, or a number, or a boolean value?
 
-_____________________________________
+___
 
 ### ![ico-20 icon] An object with a then method⟪An_object_with_a_then_method⟫
 
@@ -551,7 +551,7 @@ That is, the asynchronous function could only return from the event loop after r
 But the method **~then~** did not send anything to the event loop.
 Be careful!
 
-_____________________________________
+___
 
 ### ![ico-20 icon] Let's recall promises⟪Let-s_recall_promises⟫
 
@@ -609,7 +609,7 @@ That is, the magic box of the promise sends its own callbacks to 'fetch the ball
 
 ^^Moreover, you can insert both hands (**~resolve~** and **~reject~**) into one hole **~then()~**, although using the second hole **~catch()~** in some cases saves you from error messages in the console. Try not to make the console blush for you ![ico-20 smile].^^
 
-_________________________________________
+___
 
 ### ![ico-20 icon] await &lt;expression>⟪await_expression_⟫
 
@@ -702,7 +702,7 @@ which received a message with the value 'Hello!'.
 
 Thus, the appearance of the **~_await_~** keyword causes the unexecuted remainder of the asynchronous function's code to become a callback.
 
-_____________________________________________
+___
 
 ## ![ico-20 icon] Examples⟪Examples⟫
 
@@ -730,7 +730,7 @@ Let's create an object which has the method **~then()~**:
 
 ![](illustrations/async-await-7.gif)
 
-__________________________________________________________________________
+___
 
 ### ![ico-25 cap] 8⟪8⟫
 
@@ -755,7 +755,7 @@ console.log('Start value: ', num)
 ••Start value:  5••
 ••Finish value: 10••
 
-_________________________________
+___
 
 ### ![ico-25 cap] 9⟪9⟫
 
@@ -774,7 +774,7 @@ getUser(5)
 
 ••Yuriy Semchyshyn••
 
-_____________________________________
+___
 
 ### ![ico-25 cap] 10⟪10⟫
 
@@ -809,7 +809,7 @@ showBrowsers ()
 
 {{{async-await-6.js}}}
 
-____________________________________________________________
+___
 
 ### ![ico-25 cap] 11⟪11⟫
 
@@ -831,7 +831,7 @@ ____________________________________________________________
 
 {{{async-await-11.js}}}
 
-____________________________________________________________
+___
 
 ### ![ico-25 cap] 12⟪12⟫
 
@@ -928,7 +928,7 @@ That is, the appearance of the **~_await_~** keyword lengthens the chain of call
 
 As we have already mentioned earlier, the asynchronous function itself is interrupted at the point where **~_await_~** is encountered, and the remainder of the code of this function, which has not been executed up to that point, itself becomes a callback and 'goes' into the **Event Loop** to free up the call stack and allow the callback to return with the result. Therefore, the chain is lengthened by 1 microtask.
 
-______________________________________________
+___
 
 ### ![ico-25 cap] 13⟪13⟫
 
@@ -947,7 +947,7 @@ test().then(response => console.log(response))
 
 {{{async-await-13.js}}}
 
-______________________________________________
+___
 
 ### ![ico-25 cap] 14⟪14⟫
 
@@ -980,7 +980,7 @@ func().then(response => console.log(response))
 
 {{{async-await-9.js}}}
 
-______________________________________________
+___
 
 ### ![ico-25 cap] 15⟪15⟫
 
@@ -1007,7 +1007,7 @@ func().then(console.log)
 
 {{{async-await-10.js}}}
 
-______________________________________________
+___
 
 ### ![ico-25 cap] 16⟪16⟫
 
@@ -1074,7 +1074,7 @@ showResults()
 
 So, an **~_async_~** function can serve as a "wrapper" for multiple asynchronous operations, the execution of which can be ordered in time, i.e., make it so that their callbacks are executed in a specified sequence.
 
-________________________________
+___
 
 ### ![ico-25 cap] 17⟪17⟫
 
@@ -1130,7 +1130,7 @@ getUsers(['Stephan', 'Andry'])
   .then(console.log)
 ~~~
 
-___________________________________________
+___
 
 ### ![ico-25 cap] 18⟪18⟫
 
@@ -1159,7 +1159,7 @@ async function getUsersData (userName) {
 getUsersData('garevna').then(console.log)
 ~~~
 
-_________________________________________
+___
 
 ### ![ico-25 cap] 19⟪19⟫
 
@@ -1219,9 +1219,9 @@ typeWritter('Welcome')
 showNumber(11)
 ~~~
 
-_________________________________________
+___
 
 [:::**20**:::](https://plnkr.co/edit/3JMiqa1CFLK55hgx/)
 
-_______________________
+___
 [![ico-30 hw] Quiz](quiz/async)

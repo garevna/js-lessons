@@ -1,83 +1,82 @@
 # ![ico-30 study] JS objects⟪JS_objects⟫
 
-_____________________________________________
+___
 
 ## ![ico-25 icon] Native and host JS objects⟪Native_and_host_JS_objects⟫
 
-Native objects are defined by the language specification
+Remember the theatre from the lesson [The stack and the heap](page/stack-and-heap): functions are actors, the call stack is the stage. The company is on tour: it plays in one theatre, then in another. It carries its own props in a suitcase, but the building, the lights and the curtain are different in every theatre.
 
-Native objects are represented by **built-in objects**
+**Native** objects are the props from the suitcase. They are described in the language specification, and the engine brings them ready-made to any environment: to the browser, to Node.js. Such ready-made objects are called **built-in**. The objects our code creates are native too.
 
 ^^^[Built-in objects]
-
 **Objects**
      **~Math~**
-     ^^JSON^^
+     ~JSON~
 **Constructors**
-     **~Array~**
-     **~Boolean~**
-     **~Number~**
-     **~String~**
-     **~Function~**
      **~Object~**
+     **~Function~**
+     **~Array~**
+     **~String~**
+     **~Number~**
+     **~Boolean~**
      **~Date~**
+     ~RegExp~
      **~Error~**
      **~Map~**
      **~Set~**
-     ^^FormData^^
      **~Promise~**
      **~Proxy~**
-     ^^RegExp^^
      ...
 ^^^
 
-and objects created whilst the code is running
-
-~~~js
-var obj = {
-  name: 'Google',
-  show: false
-}
-~~~
-
-**Host objects** are objects of the environment in which the code operates
-
-Host objects include **BOM** and **DOM** objects
+**Host objects** are the theatre building. They are provided by the environment the code runs in: the host is the one who receives the company. In the browser these are the BOM and DOM objects:
 
 ^^^[Host objects]
 **Objects**
      **~window~**
      **~document~**
-     ^^history^^
-     ^^location^^
+     ~history~
+     ~location~
      **~console~**
      ...
 **Constructors**
-     ^^Event^^
-     ^^HTMLElement^^
-     ^^XMLHttpRequest^^
+     ~Event~
+     ~HTMLElement~
+     ~XMLHttpRequest~
+     ~FormData~
      ...
 ^^^
 
-![ico-20 warn] ^^As constructors are functions, you must use the **console.dir** method (rather than **console.log**) to retrieve their property tree^^
+![](illustrations/native-host-eng.svg)
+
+~~~demo
+> typeof Math
+< 'object'
+> typeof window
+< 'object'
+~~~
+
+Both lines gave **~'object'~**. But run them in Node.js and the second one gives **~'undefined'~**: there is no **~window~** in that theatre. **~Math~**, though, is everywhere: it came in the suitcase.
+
+![ico-20 warn] Constructors are functions, so **~console.log~** shows only **~ƒ Promise() { [native code] }~**. To unfold the tree of their properties, use **~console.dir~**:
 
 ~~~js
 console.dir(Promise)
 console.dir(XMLHttpRequest)
 ~~~
 
-There are two ways to create a native JS object:
+An object can be created in two ways:
 
-![ico-20 green-ok] Using an object literal
-![ico-20 green-ok] Using a constructor
+![ico-20 green-ok] with an object literal
+![ico-20 green-ok] with a constructor
 
-_________________________________
+___
 
 ## ![ico-25 icon] Object literal⟪Object_literal⟫
 
-In literal notation, an object is defined within a block of curly brackets:
+We already wrote objects in curly braces in the lesson [Data structures](page/data-structures#Objects): properties separated by commas, each one **~name: value~**, access with a dot or in square brackets. Such a notation is called an **object literal**: the object is written right in the code. When the engine meets a literal, it creates an object in the heap and returns a reference to it:
 
-![ico-25 cap]
+◘◘![ico-25 cap] **1**◘◘
 
 ~~~js
 var figure = {
@@ -87,388 +86,173 @@ var figure = {
 }
 ~~~
 
-All these properties are accessible from outside:
-
-~~~js
-console.log(figure.type)
-console.log(figure.radius)
-console.log(figure.color)
+~~~demo
+> figure.type
+< 'circle'
+> figure.color = 'blue'
+< 'blue'
+> figure.color
+< 'blue'
 ~~~
 
-or like this:
+What matters here is something else: any code that has a reference to **~figure~** can read and change the property.
 
-~~~js
-console.log(figure['type'])
-console.log(figure['radius'])
-console.log(figure['color'])
-~~~
+Such properties are called **public**: they are open to anyone who has a reference to the object. How to hide data from prying eyes is covered in the section [Public and private properties](page/native-and-host-objects#Public_and_private_properties).
 
-![ico-20 pin] The properties of objects defined using a literal are **public**, as they are accessible from outside
+___
 
-![ico-25 cap] Although there’s always a way round it ![ico-25 smile]
+### ![ico-20 icon] Own properties⟪Own_properties⟫
 
-^^^[Closure]
+Every object is like a capsule: its properties lie inside and belong to it alone. Let’s create a second capsule, with the same property names but different values:
 
-~~~js
-var sample = {
-  path: 'https://garevna.github.io/js-lessons/icons/',
-
-  testToken: (function (token) {
-    return function () {
-      return prompt('Input Your Token: ') === token
-    }
-  })(prompt('Set Your Token: ')),
-
-  page: function () {
-    const ico = this.testToken() ? 'green-ok.png' : 'no_entry.png'
-    document.write(`<img src="${this.path}${ico}">`)
-  }
-}
-
-sample.page()
-~~~
-
-^^In this example, when creating the object, you’re prompted to enter an access token, which will be stored in the body of the **testToken** method^^
-
-^^When attempting to access the page (the **page** property), the **testToken** method will be called, which will request an access token and verify it against the value stored in the closure^^
-
-^^If the values match, ![ico-25 green-ok] will be displayed on the page^^
-
-^^Otherwise, ![ico-25 err] will be displayed on the page^^
-
-^^^
-
-____________________________________________
-
-### ![ico-20 icon] Inherent properties⟪Inherent_properties⟫
-
-Instance properties are _encapsulated_ within the instance
-
-For example, the instance **~figure~** acts as a ‘capsule’ in which the properties **~type~**, **~size~** and **~color~**  are separated from the same properties of other instances
-
-It is possible to create an object **~figure2~** with the same set of properties, but with different values for those properties:
-
-◘◘![ico-25 cap] 1◘◘
+◘◘![ico-25 cap] **2**◘◘
 
 ~~~js
 var figure2 = {
-  type: 'triangle',
-  size: 150,
-  color: 'blue'
+  type: 'circle',
+  radius: 50,
+  color: 'green'
 }
 ~~~
 
-The instances **~figure~** and **~figure2~** have the same set of properties (the property names are the same)
-
-However, the values of these properties differ in each instance
-
-Therefore, **_an instance’s own properties are the properties encapsulated within that instance_**
-
-^^The properties  **_~type~_**,  **_~size~_**  and  **_~color~_**  are **own** properties of the instances  **~figure~**  and  ** ~figure2~** because their values are localised within the ‘capsule’ under the instance’s name )^^
-
-~~~js
-figure.type       // "circle"
-figure2.type      // "triangle"
+~~~demo
+> figure.radius
+< 100
+> figure2.radius
+< 50
 ~~~
 
-__________________________________________
+**~figure~** and **~figure2~** have the same names, but each capsule has its own values: change **~radius~** in **~figure2~** and nothing changes in **~figure~**. Properties that lie in the object itself are called **own** properties.
 
-### ![ico-20 icon] Iterable properties⟪Iterable_properties⟫
-
-**Iterable** properties of an instance are properties that can be iterated over using the loop operator  **~for...in~**
-
-![ico-20 warn] By default, the properties of native objects created during code execution are iterable
-![ico-20 warn] Properties of built-in native objects are non-iterable
-
-~~~js
-for (var prop in figure) console.log(prop)
-~~~
-
-The following will be printed to the console
-
-~~~console
-type
-size
-color
-~~~
-
-![ico-20 pin] So, using an object literal, you can create **public, own, enumerable** properties of an instance
-
-Clearly, each of these terms has an antonym; that is, there must be _private_, _non-ownership_ and _non-enumerable_ properties
-
-![ico-20 pin] **Private properties** can be created using a **~_constructor_~**
-![ico-20 pin] _Non-ownership properties_ are **inherited** properties
-^^As for creating **_non-enumerable_** properties – we’ll come back to this topic later^^
-
-________________________
+___
 
 ### ![ico-20 icon] Inherited properties⟪Inherited_properties⟫
 
-◘◘![ico-25 cap] 2◘◘
+And now a trick ![ico-25 smile] We didn’t write a single method in **~figure~**. But let’s call one:
 
-~~~js
-var figure = {
-  type: 'circle',
-  radius: 100,
-  color: 'red'
-}
+~~~demo
+> figure.toString()
+< '[object Object]'
 ~~~
 
-If you ‘unpack’ an instance of **figure** in the console, then in addition to its own enumerable properties ~color~, ~size~ and ~type~, we will see the property **~&#95;&#95;proto&#95;&#95;~**, which was not printed to the console when we iterated over the object using the ~for...in~ statement
+There is no **~toString~** method in **~figure~** itself, and yet the engine found it. Not finding a property among the own ones, the engine follows the hidden ~_[[Prototype]]_~ reference to another object, the **~_prototype_~**, and looks there. Properties found this way are called **inherited**. You can see the ~_[[Prototype]]_~ reference in the console if you unfold the object. It is the very line we saw back in the lesson [Data structures](page/data-structures#Objects) and promised to sort out later:
 
 ~~~console
-▼{ type: "Окружность", radius: 100, color: "red" }
-    color:"red"
-    radius:100
-    type:"Окружность"
-  ► [[Prototype]]:Object
+▼ {type: 'circle', radius: 100, color: 'blue'}
+    color: "blue"
+    radius: 100
+    type: "circle"
+  ► [[Prototype]]: Object
 ~~~
 
-The output is a **non-enumerable** property
+Even an empty object has the same:
 
-Let’s examine whether this is an intrinsic property
-
-The value of this property is a reference to a built-in native object (constructor) **~Object~**
-
-If we expand the property **~&#95;&#95;proto&#95;&#95;~**, we will see the following in the console:
-
-^^^[__proto__]
-
-~~~console
-▼ [[Prototype]]
-   ► constructor: ƒ Object()
-   ► hasOwnProperty: ƒ hasOwnProperty()
-   ► isPrototypeOf: ƒ isPrototypeOf()
-   ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-   ► toLocaleString: ƒ toLocaleString()
-   ► toString: ƒ toString()
-   ► valueOf: ƒ valueOf()
-   ► __defineGetter__ ƒ __defineGetter__)
-   ► __defineSetter__ ƒ __defineSetter__)
-   ► __lookupGetter__ ƒ __lookupGetter__)
-   ► __lookupSetter__: ƒ __lookupSetter__()
-   ► get __proto__: ƒ __proto__()
-   ► set __proto__: ƒ __proto__()
+~~~demo
+> var empty = {}
+< undefined
+> empty.toString()
+< '[object Object]'
 ~~~
 
-^^^
+Well, well, familiar faces! ![ico-25 smile] Where this inheritance comes from, who left it and where it is kept is the topic of the next lesson, [JS inheritance model](page/inheritance-model). In old code you’ll meet **~&#95;&#95;proto&#95;&#95;~**: it is a way to reach the same ~_[[Prototype]]_~ reference.
 
-The first thing that catches the eye is that our instance was created by the constructor **~Object~**:
+How do you find out whether a property lies in the object itself? Every object has the method **~hasOwnProperty~**: it answers true if the property with that name is an own one. And look closely at the last line ![ico-25 smile]
 
-~constructor: ƒ Object()~
-
-Let’s expand **~Object~** in the console
-
-^^To do this, we’ll use the method **console.dir**, as **~Object()~** is a constructor—i.e. a function—and the method **console.log()** will return ••_ ƒ_ Object() { [native code] }••^^
-
-Note the **~_prototype_~** property of the **~Object~** constructor
-
-This is an object
-
-Let’s unpack this object and look at its contents:
-
-~~~console
-▼ prototype:
-   ► constructor: ƒ Object()
-   ► hasOwnProperty: ƒ hasOwnProperty()
-   ► isPrototypeOf: ƒ isPrototypeOf()
-   ► propertyIsEnumerable: ƒ propertyIsEnumerable()
-   ► toLocaleString: ƒ toLocaleString()
-   ► toString: ƒ toString()
-   ► valueOf: ƒ valueOf()
-   ► __defineGetter__: ƒ __defineGetter__()
-   ► __defineSetter__: ƒ __defineSetter__()
-   ► __lookupGetter__: ƒ __lookupGetter__()
-   ► __lookupSetter__: ƒ __lookupSetter__()
-   ► get __proto__: ƒ __proto__()
-   ► set __proto__: ƒ __proto__()
+~~~demo
+> figure.hasOwnProperty('radius')
+< true
+> figure.hasOwnProperty('toString')
+< false
+> figure.hasOwnProperty('hasOwnProperty')
+< false
 ~~~
 
-![ico-20 warn] it is exactly the same as what we found earlier in the **~&#95;&#95;proto&#95;&#95;~** property of the **figure** instance
+**~hasOwnProperty~** is inherited itself: it is not in **~figure~**, the engine finds it through the ~_[[Prototype]]_~ reference, just like **~toString~**.
 
-Let’s move on and take a look at the **figure2** instance
+___
 
-There, we’ll also find the **~&#95;&#95;proto&#95;&#95;~** property
+### ![ico-20 icon] Enumerable properties⟪Enumerable_properties⟫
 
-and its contents will be exactly the same as those of the **figure** instance
+The **~for...in~** loop goes through the properties of an object by name. But it shows not all of them, only the **enumerable** ones:
 
-Let’s create an empty object
-
-~~~js
-var obj = {}
+~~~demo
+> for (var key in figure) console.log(key)
+< type
+< radius
+< color
 ~~~
 
-and log it to the console
+Properties we create ourselves are enumerable by default. Built-in methods like **~toString~** are non-enumerable, which is why the loop didn’t show them. ![ico-20 warn] **~for...in~** also looks into inherited properties, but only enumerable ones. **~figure~** has none.
 
-Lo and behold! Familiar faces all round! ![ico-25 smile]
+How to make a property non-enumerable is covered in the lesson [Static methods of the Object constructor](page/Object-static-props#Object.defineProperty).
 
-We see the very same **~&#95;&#95;proto&#95;&#95;~** property
+So every property has three traits: where it lies, whether **~for...in~** sees it, and who can reach it. A literal creates properties that are **own, enumerable and public**:
 
-All native JS objects have this property by default
+![](illustrations/property-traits-eng.svg)
 
-![ico-20 warn] The **~&#95;&#95;proto&#95;&#95;~** property of JS objects created using a _literal_ is a reference to the **~_prototype_~** property of the **~Object~** constructor
-
-But what about _built-in_ native objects?
-
-Log the **~Array~** object to the console
-
-~~~js
-console.dir(Array)
-~~~
-
-and you’ll see a chain of prototypes
-
-The final ‘link’ in the prototype chain will always be **~Object~**
-
-~~~js
-console.dir(Array.__proto__.__proto__)  // Object
-~~~
-
-The ‘full stop’ at the end of the prototype chain is ~_null_~
-
-The same pattern applies to any built-in constructor
-
-![ico-20 pin] For built-in objects that are not constructors (such as **~Math~**), the prototype chain will be shorter: the property **~&#95;&#95;proto&#95;&#95;~** will be a reference to **~Object~**
-
-____________________________
-
-![ico-25 hw] **Exercise**
-
-Print all native built-in objects to the console and trace the reference to **~Object~** in the prototype chain
-
-_________________________
+___
 
 ## ![ico-25 icon] Constructor⟪Constructor⟫
 
-It’s time to get to grips with what a constructor actually is
+The second way is a constructor. It is an ordinary function called with the keyword **~_new_~**. When the engine meets **~_new_~**, it creates a new empty object and calls the function so that ~_this_~ inside it refers to that object. When the function body has been executed, the engine returns the new object; there is no need to write **~_return_~**. In detail, step by step, in the section [What new does](page/inheritance-model#What_new_does) of the next lesson.
 
-![ico-25 warn] It is a function (_which means you can hide something inside it_)
-![ico-25 warn] For it to act as a **~_constructor_~**, you must prefix its name with the keyword **~_new_~** when calling it; in this case:
-![ico-20 green-ok] it does not require the **~_return_~** statement, but it will return an **instance** of the object
-![ico-20 green-ok] inside it, ~_this_~ will refer not to the _global object_, but to the returned **instance**
-![ico-20 green-ok] whatever it writes into ~_this_~ becomes the _own_ properties and methods of the **instance**. The variables and functions declared inside it, though, do not go to the instance — they stay inside the function (_that is where something can be hidden_)
-![ico-20 green-ok] it has a **~_prototype_~** property (_which only functions have_)
-![ico-20 green-ok] Whatever we place in the property **~_prototype_~** will be _inherited_ by all instances
+![ico-20 warn] Constructor names conventionally start with a capital letter: that way you see at once that the function is called with **~_new_~**.
 
-![ico-25 warn] It is customary for constructor names to begin with a capital letter
-
-___________________________________
-
-◘◘![ico-25 cap] 3◘◘
+◘◘![ico-25 cap] **3**◘◘
 
 ~~~js
-function Sample (params) {}
-
-var obj = new Sample()
-~~~
-
-Let’s print the instance **obj** to the console:
-
-~~~console
-▼ Sample {}
-    ▼ [[Prototype]]:
-        ► constructor: ƒ Sample( params )
-        ► [[Prototype]]: Object
-~~~
-
-• We have created an empty object of the **Sample** class ^^(more precisely, we have created an instance of the object)^^
-• it has no own properties ^^(because the constructor wrote nothing into _this_)^^
-• It has a _prototype chain_ – these are properties nested one within the other  **~&#95;&#95;proto&#95;&#95;~**
-• The first ‘link’ in the prototype chain is a reference to the property **~_prototype_~** of the **Sample** constructor function
-• The property **~_prototype_~** of the constructor function **Sample** is an object
-• This means that it also has a property **~&#95;&#95;proto&#95;&#95;~**
-• This is the nested property **~&#95;&#95;proto&#95;&#95;~** – the next ‘link’ in the prototype chain
-• It is a reference to **~Object~**
-
-~~~js
-Sample.prototype
-~~~
-
-~~~console
-▼ {constructor: ƒ}
-    ► constructor: ƒ Sample(params)
-    ► [[Prototype]]: Object
-~~~
-
-We can add properties to **~_prototype_~** of the **Sample** constructor
-
-~~~js
-Sample
-  .prototype
-  .setNewProperty = function (propName, propValue) {
-    this[propName] = propValue
-  }
-~~~
-
-If we now print the instance **obj** to the console, we will find a new enumerable property **_~setNewProperty~_** (_inherited method_) in its **~&#95;&#95;proto&#95;&#95;~** property
-
-Let’s call this method:
-
-~~~js
-obj.setNewProperty('name', 'Petro')
-~~~
-
-and we’ll find that the **obj** instance now has a new _own enumerable_ property **name**
-
-![ico-20 warn] When accessing a property, it is first searched for amongst the instance’s own properties; if not found, the search continues amongst the prototype’s properties, and so on, until the prototype chain ends
-
-![ico-25 pin] The constructor allows you to create instances of objects that have not only public but also private properties and methods
-
-___________________________________________
-
-**The Function Constructor**
-
-◘◘![ico-20 cap] 4◘◘
-
-~~~js
-var funcText = `
-  var x = 'Hello'
-  var y = 'baby'
-  console.log(x + ', ' + y)
-`
-
-var func = new Function(funcText)
-
-console.log(func)
-func()
-~~~
-
-~~~console
-ƒ anonymous(
-) {
-   var x = 'Hello'
-   var y = 'baby'
-   console.log(x + ', ' + y)
+function Figure (type, radius, color) {
+  this.type = type
+  this.radius = radius
+  this.color = color
 }
-Hello, baby
+
+var circle = new Figure('circle', 100, 'red')
+var dot = new Figure('circle', 2, 'black')
 ~~~
 
-___________________________________
+~~~demo
+> circle.radius
+< 100
+> dot.radius
+< 2
+> dot.hasOwnProperty('color')
+< true
+~~~
+
+Everything the constructor wrote into ~_this_~ became own properties of the new object, public and enumerable, as in a literal. Objects created by one constructor are called its **instances**: **~circle~** and **~dot~** are instances of **~Figure~**.
+
+§§**this in a constructor**: in a call with new, this refers to the new object, which the engine returns once the function body has been executed.§§
+
+^^^[The Function constructor]
+
+Even a function can be created with a constructor, the built-in **~Function~** constructor. The last argument is the function body as a string, the others are parameter names:
+
+◘◘![ico-25 cap] **4**◘◘
+
+~~~js
+var hello = new Function('name', "return 'Hello, ' + name")
+~~~
+
+~~~demo
+> hello('baby')
+< 'Hello, baby'
+~~~
+
+![ico-20 warn] This is hardly ever written: the engine parses the body in the string only when **~new Function~** is called, so a typo in it can’t be seen in advance. But it is a good reminder: a function is an object too, and it has its own constructor.
+
+^^^
+
+___
 
 ## ![ico-25 icon] Public and private properties⟪Public_and_private_properties⟫
 
-A constructor is a function; it follows, therefore, that a constructor can be used to ‘hide’ variables and functions
-Where can they be hidden? – Within an instance created using that constructor
+A constructor is a function. And a function, as we know from the lesson [Function as an object](page/function-object#The_effect_of_closure), can keep its variables so that they can’t be seen from outside. That is what is used to hide data:
 
-As we already know, a constructor creates **_its own_** properties and methods for instances by declaring variables and functions
-
-![ico-25 pin] All properties declared in the constructor with the keyword  ~_this_~ will be **_public_**
-
-![ico-25 pin] All properties declared in the constructor using the keyword  **~_var_~** or **~_function_~** will be **_private_**
-
-An instance’s public properties and methods are always accessible from the external environment
-
-Simply use _instance name_ + “.” + _property name_ (_method name_)
-^^When calling a method, you must also add round brackets after its name^^
-
-An instance’s private properties (and methods) are not accessible from outside
-
-They are not displayed in the console when the object is printed
-
-◘◘![ico-25 cap] 5◘◘
+◘◘![ico-25 cap] **5**◘◘
 
 ~~~js
-var  Girl = function (name = 'Jane', age = 25) {
+var Girl = function (name = 'Jane', age = 25) {
   this.name = name
   this.age = age
 
@@ -483,31 +267,35 @@ var  Girl = function (name = 'Jane', age = 25) {
 }
 
 var lena = new Girl('Helen', 18)
-lena.changeName('Mary')
 ~~~
 
-In this example, **_~defaultName~_** and **_~showName~_** are **_private_** properties of the instance **~lena~**
-
-**_~name~_**, **_~age~_** and **_~changeName~_** are **_public_** properties of the instance **~lena~**
-
-In the public methods of the instance (**_~changeName~_**),  ~_this_~  will be a reference to the instance (**~lena~**)
-
-![ico-20 warn] In the instance’s private methods (**_~showName~_**), the call context will be the *global object* **~window~**
-
-(i.e. within the method **_~showName~_** ** ~_this_~**  will be a reference to the object **~window~**)
-
-___________________________________
-
-◘◘![ico-25 cap] 6◘◘
-
-~~~js
-var girls = []
-
-girls[0] = new Girl('Helen', 18)
-girls[1] = new Girl('Mary', 20)
+~~~demo
+> lena.name
+< 'Helen'
+> lena.showName
+< undefined
+> lena.changeName('Mary')
+< My name is Mary
+< undefined
+> lena.name
+< 'Mary'
 ~~~
 
-◘◘![ico-25 cap] 7◘◘
+The constructor wrote **~name~**, **~age~** and **~changeName~** into ~_this_~: these are public properties of **~lena~**, visible from outside. But **~showName~** is just a function declared inside the constructor. It didn’t get into the object: **~lena.showName~** is ~_undefined_~.
+
+So how does **~changeName~** reach it? It is a closure. In the call **~new Girl('Helen', 18)~** the engine creates the **^^Lexical Environment^^** of that call, and **~showName~** lies in its **^^Environment Record^^**. The function **~changeName~** was created during the same call, so its ~_[[Environment]]_~ refers to that **^^Lexical Environment^^**. The call is over, but the **^^Lexical Environment^^** stays in memory: there is a reference to it. Through it the engine finds **~showName~** when it executes **~changeName~**.
+
+Such variables and functions are called **private** properties out of habit. Strictly speaking, they are not properties of the object: they are not in the object at all, they lie in the **^^Lexical Environment^^** of the constructor call.
+
+§§**Public and private**: what the constructor wrote into this are the public properties of the instance. Variables and functions declared inside the constructor are private: only the methods created during the same call can reach them.§§
+
+![ico-20 warn] One more detail. **~showName~** is called without a dot: **~showName(this.name)~**. So its call context is **~window~**, not **~lena~**, and ~_this_~ inside it doesn’t point to the instance. That is why the name is passed to it as an argument.
+
+___
+
+And now a lady’s handbag ![ico-25 smile] Money, documents and all sorts of little things are in the zipped inner pocket. From outside you see only what the owner has put out herself:
+
+◘◘![ico-25 cap] **6**◘◘
 
 ~~~js
 var Bag = function (keyword) {
@@ -531,79 +319,267 @@ var Bag = function (keyword) {
     money -= sum
   }
 
-  this.payment = function (sum) {
-    if (prompt('Who are you?') !== keyword) return '⛔️'
+  this.payment = function (sum, password) {
+    if (password !== keyword) return '⛔️'
     getMoney(sum)
-    console.info(`Money left in wallet: ${money} uah`)
-    return `Paid: ${sum} uah`
+    return `Paid: ${sum} uah. Left: ${money} uah`
   }
 
   this.rummage = function () {
-    this.content = [
-      documents,
-      accessories,
-      money
-    ]
-    console.log(`Search protocol. Bag contents: ${this.content}`)
+    this.content = [documents, accessories, money]
+    return this.content
   }
 }
 
-var myCase = new Bag('it\'s me, your mistress')
+var myCase = new Bag("it's me, your mistress")
 ~~~
 
-^^The constructor **~Bag~**  creates an object with private properties  **~money~**,  **~documents~** and **~accessories~**^^
+The handbag was created with the key phrase **~keyword~**. The constructor remembered it: **~keyword~** is a parameter, and parameters lie in the **^^Lexical Environment^^** of the call too. Let’s try to peek inside:
 
-^^We use it to create an instance of **myCase**^^
+~~~demo
+> myCase.money
+< undefined
+> myCase.content
+< null
+> myCase.payment(2000, 'open, please')
+< '⛔️'
+> myCase.payment(2000, "it's me, your mistress")
+< 'Paid: 2000 uah. Left: 1000 uah'
+> myCase.rummage()
+< (3) [Array(3), Array(3), 1000]
+~~~
 
-^^When creating the instance, we pass it the key phrase to access the contents of the handbag: ‘_it’s me, your mistress_’^^
+**~money~**, **~documents~**, **~accessories~** and **~getMoney~** are in the inner pocket: from outside **~myCase.money~** is ~_undefined_~. There are three public properties: **~content~**, ~_null_~ for now, and two methods. **~payment~** is the payment: it checks the password against **~keyword~** and only then calls **~getMoney~**, which reduces **~money~**. **~rummage~** is the customs check: it lays the contents out in the public **~content~** for everyone to see.
 
-^^As the properties **~money~**, **~documents~** and **~accessories~** are private, “the handbag is locked”^^
+![](illustrations/handbag-eng.svg)
 
-^^Outsiders have no access to its contents^^
+Only the handbag’s own methods have the key to the inner pocket: they were created during the call **~new Bag(...)~** and through the closure they see everything declared in it.
 
-^^The public property **~content~** initially has the value  _null_^^
+___
 
-^^That’s all you can see in the closed handbag^^
+This is how public and private properties and methods end up in one capsule, the object. That is **encapsulation**.
 
-^^If the owner of the bag agrees to show its contents, these will be placed in the public property **~content~** for viewing^^
+Under one name, the object’s name, everything that describes its state and changes it is gathered. And the names inside the capsule don’t clash with the same names outside: every capsule has its own namespace.
 
-^^The function **~getMoney()~** for accessing the money (the private property **~money~**) is also private, as no one other than the owner should be able to take money from the bag^^
+___
 
-^^And there are two public methods:^^
+## ![ico-25 icon] Glossary⟪Glossary⟫
 
-^^• **payment (_sum_, _key_)** – payment^^
-^^• **rummage ()** – customs inspection^^
+| Native objects | objects described in the language specification: the built-in ones and those our code creates. They exist in any environment, in the browser, in Node.js | [![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects) |
+| Built-in objects | native objects the engine brings ready-made: **~Math~**, **~JSON~**, **~Array~**, **~Date~**, **~Promise~**… | [![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects) |
+| Host objects | objects of the environment the code runs in. In the browser: **~window~**, **~document~**, **~console~**, **~XMLHttpRequest~**…; in another environment they are different | [![ico-20 link]](page/native-and-host-objects#Native_and_host_JS_objects) |
+| Object literal | an object written right in the code: **~{ name: value }~** | [![ico-20 link]](page/native-and-host-objects#Object_literal) |
+| Own property | a property that lies in the object itself. Check: **~object.hasOwnProperty('name')~** | [![ico-20 link]](page/native-and-host-objects#Own_properties) |
+| Inherited property | a property that is not in the object, but the engine finds it in the prototype through the ~_[[Prototype]]_~ reference | [![ico-20 link]](page/native-and-host-objects#Inherited_properties) |
+| ~_[[Prototype]]_~ | an object’s hidden reference to its prototype, the object it inherits properties from. Old code reaches it through **~&#95;&#95;proto&#95;&#95;~** | [![ico-20 link]](page/native-and-host-objects#Inherited_properties) |
+| Enumerable property | a property the **~for...in~** loop shows. Properties we create are enumerable; built-in methods are not | [![ico-20 link]](page/native-and-host-objects#Enumerable_properties) |
+| Constructor | a function called with **~_new_~**: the engine creates a new object, ~_this_~ inside the function refers to it, and after the body has run the engine returns that object | [![ico-20 link]](page/native-and-host-objects#Constructor) |
+| Instance | an object created by a constructor: **~circle~** is an instance of **~Figure~** | [![ico-20 link]](page/native-and-host-objects#Constructor) |
+| Public property | a property written into the object itself, in a literal or through ~_this_~. Any code that has a reference to the object can see it and change it | [![ico-20 link]](page/native-and-host-objects#Public_and_private_properties) |
+| Private property | a variable or function declared inside a constructor. Strictly speaking, not a property: it lies in the **^^Lexical Environment^^** of the constructor call, and only the methods created during the same call can reach it, through the closure | [![ico-20 link]](page/native-and-host-objects#Public_and_private_properties) |
+| Encapsulation | gathering in one capsule, the object, the data and the methods that work with it; what is private stays hidden from the code outside | [![ico-20 link]](page/native-and-host-objects#Public_and_private_properties) |
 
-^^When a payment is made using the public method **payment**^^
+___
+
+## ![ico-25 hw] Tests⟪Tests⟫
+
+♣♣♣♣
+? Which of these objects is a host object?
+
+- **~Math~**
+= Incorrect. **~Math~** is described in the language specification: it is a built-in object, present in any environment.
+
+- **~Array~**
+= Incorrect. **~Array~** is a built-in constructor: the engine brings it along.
+
++ **~document~**
+= That’s right! **~document~** is provided by the browser: it is a DOM object. There is none in Node.js.
+
+- **~Promise~**
+= Incorrect. **~Promise~** is described in the language specification: it is a built-in constructor.
+
+? What does the console print?
 
 ~~~js
-console.log(myCase.payment(2000))
+var a = { x: 1 }
+var b = { x: 1 }
+b.x = 2
+
+console.log(a.x)
 ~~~
 
-^^A key phrase is requested, checked against the one set when the instance was created, and if the values match, the private method **~getMoney~** is called, which decrements the private property ** ~money~** by the amount of the payment,  whereupon  the public method **~pay()~** returns the withdrawn amount with a clear conscience^^
++ **~1~**
+= That’s right! **~a~** and **~b~** are two different capsules. We changed **~x~** in **~b~**, and **~a~** still has 1.
 
-^^If an incorrect passphrase is entered, the request will be rejected and ![ico-20 err]^^ will be returned
+- **~2~**
+= Incorrect. That would be so if **~a~** and **~b~** referred to one object. But every literal creates a new object.
 
-^^In the event of a customs inspection, the public method **rummage()** is called^^
+- **~undefined~**
+= Incorrect. **~a~** does have the property **~x~**: it is an own property.
+
+- **~ReferenceError~**
+= Incorrect. The variable **~a~** is declared, there is no error.
+
+? What does the console print?
 
 ~~~js
-myCase.rummage ()
+var cat = { name: 'Tom' }
+
+console.log(typeof cat.toString, cat.hasOwnProperty('toString'))
 ~~~
 
-^^which ‘displays’ the contents of the handbag (placing them in the public property **~content~**)^^
+- **~undefined false~**
+= Incorrect. There is no **~toString~** in **~cat~**, but the engine finds it in the prototype through **~[[Prototype]]~**: **~typeof~** gives **~'function'~**.
 
-^^Now customs officers can view the contents:^^
++ **~function false~**
+= That’s right! The method is inherited: it exists, but it doesn’t lie in **~cat~** itself, so **~hasOwnProperty~** answers false.
+
+- **~function true~**
+= Incorrect. The method is found, but not in **~cat~** itself: **~hasOwnProperty~** checks own properties only.
+
+- **~undefined true~**
+= Incorrect. If there were no method at all, **~hasOwnProperty~** would answer false all the more.
+
+? What does the loop print?
 
 ~~~js
-console.log(myCase.content)
+var cat = { name: 'Tom', age: 3 }
+
+for (var key in cat) console.log(key)
 ~~~
 
-_________________________________________
+- **~name~**, **~age~**, **~toString~**
+= Incorrect. **~toString~** is inherited and non-enumerable: **~for...in~** doesn’t show it.
 
-Thus, private and public properties and methods are placed within a ‘capsule’ – an object (instance)
+- **~toString~**
+= Incorrect. **~toString~** is exactly what the loop won’t show, while it will show the properties of **~cat~** itself.
 
-This is what encapsulation (**_encapsulation_**) is
++ **~name~**, **~age~**
+= That’s right! **~name~** and **~age~** were created by a literal: they are own and enumerable.
 
-The names of properties and methods inside the ‘capsule’ belong to the object’s namespace
+- nothing
+= Incorrect. Properties created by a literal are enumerable: the loop shows them.
 
-We have aggregated under a single name (the object’s name) the entire set of variables and functions that define and modify its (the object’s) state
+? What does the console print?
+
+~~~js
+function Cup (color) {
+  this.color = color
+  var size = 'big'
+}
+
+var cup = new Cup('red')
+
+console.log(cup.color, cup.size)
+~~~
+
+- **~red big~**
+= Incorrect. **~size~** is a variable inside the constructor; it didn’t get into the object.
+
++ **~red undefined~**
+= That’s right! **~color~** was written into **~this~**: a public property. **~size~** lies in the Lexical Environment of the constructor call; **~cup~** has no such property.
+
+- **~undefined undefined~**
+= Incorrect. The constructor wrote **~color~** into **~this~**; **~cup~** has this property.
+
+- **~ReferenceError~**
+= Incorrect. Reading a property an object doesn’t have gives no error, just undefined.
+
+? What does the console print?
+
+~~~js
+function Counter () {
+  var count = 0
+  this.next = function () {
+    count = count + 1
+    return count
+  }
+}
+
+var counter = new Counter()
+counter.next()
+
+console.log(counter.next(), counter.count)
+~~~
+
+- **~1 0~**
+= Incorrect. **~next~** was called twice, and **~count~** is not a property of the object.
+
+- **~2 2~**
+= Incorrect. **~count~** lies not in the object but in the Lexical Environment of the constructor call: **~counter.count~** is undefined.
+
++ **~2 undefined~**
+= That’s right! The second call of **~next~** gives 2: **~count~** is kept in the closure and doesn’t vanish between calls. And the object itself has no **~count~** property.
+
+- **~1 undefined~**
+= Incorrect. The first call already raised **~count~** to 1; the second gives 2.
+
+? Where does a variable declared with var inside a constructor lie?
+
+- in the object, as a non-enumerable property
+= Incorrect. It is not in the object at all, neither enumerable nor non-enumerable.
+
+- in the object’s prototype
+= Incorrect. The prototype holds the inheritance, not the constructor’s variables.
+
++ in the Lexical Environment of the constructor call
+= That’s right! The methods created during the same call see it: their [[Environment]] refers to that Lexical Environment.
+
+- in the global object **~window~**
+= Incorrect. Global variables go into **~window~**, and this one is declared inside a function.
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] Quest⟪Quest⟫
+
+♠♠♠♠ The **~PiggyBank~** counts coins honestly, but anyone can overwrite **~coins~** directly: **~pig.coins = 1000~**, and the piggy bank believes it. Hide the coins so that they can be put in and counted only with the methods **~put~** and **~total~**.
+function PiggyBank () {
+  this.coins = 0
+
+  this.put = function (count) {
+    this.coins = this.coins + count
+  }
+
+  this.total = function () {
+    return this.coins
+  }
+}
+
+var pig = new PiggyBank()
+pig.put(5)
+pig.coins = 1000
+console.log(pig.total())
+???
+? 3 | the coins can’t be seen from outside
+new PiggyBank().coins === undefined
+
+? 3 | **~put~** and **~total~** work
+(function () { var p = new PiggyBank(); p.put(2); p.put(3); return p.total() === 5 })()
+
+? 2 | every piggy bank has its own coins
+(function () { var a = new PiggyBank(); var b = new PiggyBank(); a.put(4); return b.total() === 0 })()
+♠♠♠♠
+
+♠♠♠♠ A **~Pet~** should introduce itself: **~'Tom: meow'~**. Right now it says **~'Tom: undefined'~**, and if you rename it, it still says the old name. Fix it.
+function Pet (name, sound) {
+  this.name = name
+  sound = sound
+
+  this.speak = function () {
+    return name + ': ' + this.sound
+  }
+}
+
+var cat = new Pet('Tom', 'meow')
+console.log(cat.speak())
+???
+? 3 | Tom says meow
+new Pet('Tom', 'meow').speak() === 'Tom: meow'
+
+? 2 | the sound is a public property
+new Pet('Rex', 'woof').sound === 'woof'
+
+? 2 | after renaming, the new name is heard
+(function () { var p = new Pet('Tom', 'meow'); p.name = 'Kitty'; return p.speak() === 'Kitty: meow' })()
+♠♠♠♠

@@ -10,7 +10,7 @@ Since the prototype inheritance model is based on a function (constructor), the 
 
 ^^However, it should be borne in mind that this is merely a layer of 'cellophane' in which the same old constructor has been wrapped.^^
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Syntax⟪Syntax⟫
 
@@ -55,7 +55,7 @@ class User {
 < ► User {age: 35, name: 'Piter'}
 ~~~
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] The rules⟪The_rules⟫
 
@@ -93,7 +93,7 @@ Why? A class, like a function declared with **~_function_~**, has the internal m
 
 ![ico-20 pin] The body of a class always runs in strict mode - the ~'use strict'~ directive is not needed, it applies by itself. That is where the behaviour of ~_this_~ on a lost context comes from, which we will come back to.
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] Private class fields⟪Private_class_fields⟫
 
@@ -143,7 +143,7 @@ undefined
 
 ^^![ico-25 warn] Do not attempt to reproduce this code in the browser console or in a snippet, as DevTools executes it in a special extended debugging mode (REPL context). In this mode, the browser deliberately disables syntactic restrictions on private fields.<br/>![ico-25 bash] If you simply type the command **~node~** into the terminal and press Enter, you’ll enter interactive mode (similar to a browser console). There, you can enter any code line by line, and to exit, press Ctrl + C twice.^^
 
-___________________________________________________
+___
 
 ### ![ico-25 icon] Class properties and methods⟪Class_properties_and_methods⟫
 
@@ -228,7 +228,7 @@ Type '.help' for more information.
 ! Invalid status 'hacker'.
 ~~~
 
-___________________________________________________
+___
 
 ♦♦♦3♦♦♦
 
@@ -290,7 +290,7 @@ Type '.help' for more information.
 < 'I belong to the Demo class itself'
 ~~~
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Initialisation process⟪Initialisation_process⟫
 
@@ -370,7 +370,7 @@ Type '.help' for more information.
 
 This will allow us to track the order in which the variables are initialised.
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Class expression⟪Class_expression⟫
 
@@ -434,7 +434,7 @@ Type ".help" for more information.
 < 'Piter'
 ~~~
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] Named class expression⟪Named_class_expression⟫
 
@@ -483,7 +483,7 @@ Type ".help" for more information.
 < 'Human'
 ~~~
 
-___________________________________________________
+___
 
 At first glance, creating two different names (**~User~** externally and **~Human~** internally) seems confusing, but this approach serves two important practical purposes:
 
@@ -513,7 +513,7 @@ let User = class {
 ^^If you need to access a class’s own static methods or call its constructor recursively from within the class, using the internal name **~Human~** protects the code from external modifications.^^
 ^^^
 
-___________________________________________________
+___
 
 ♦♦♦8♦♦♦
 
@@ -568,7 +568,7 @@ And outside, the inner name simply does not exist - neither as a class nor as a 
 
 {{{Classes-5.js}}}
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] get & set⟪get_&_set⟫
 
@@ -682,7 +682,7 @@ Since **~history~** is a **reference data type**, and a reference is like a mast
 ! Uncaught TypeError: Cannot delete property '1' of [object Array]
 ~~~
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Loss of context⟪Loss_of_context⟫
 
@@ -751,7 +751,7 @@ Once the **~test~** function has been called, a line will be drawn on the canvas
 < undefined
 ~~~
 
-___________________________________________________
+___
 
 ♦♦♦11♦♦♦
 
@@ -834,7 +834,7 @@ The arrow function **~setProp()~** is declared within the **~addProperties~** me
 < ► User {name: 'Piter', country: 'UA'}
 ~~~
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Inheritance⟪Inheritance⟫
 
@@ -908,7 +908,7 @@ let provider = new Provider
 < 15
 ~~~
 
-___________________________________________________
+___
 
 ♦♦♦13♦♦♦
 
@@ -1006,7 +1006,7 @@ newCanvas.drawLine([{ x: 20, y: 20 }, { x: 300, y: 400 }], 5, '#f0f')
 (which corresponds to the prototype model of inheritance – we have obtained a chain of prototypes).
 ••••
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] instanceof⟪instanceof⟫
 
@@ -1031,7 +1031,7 @@ That is why **~dog instanceof Animal~** is **~_true_~** as well: **~Animal~** st
 
 ![ico-20 warn] The check looks at the chain, not at whoever called **~_new_~**. Replace an object's prototype after it was made and the answer changes. **~_instanceof_~** says what is in the chain now, not who made it.
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] super⟪super⟫
 
@@ -1125,7 +1125,7 @@ ExtendedCanvas.drawLine([{ x: 20, y: 20 }, { x: 220, y: 220 }], 5, '#f0f')
 
 ^^![ico-20 speach] Now the line will be drawn with the specified thickness.^^
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] super()⟪super_2⟫
 
@@ -1164,7 +1164,7 @@ Otherwise, an exception will be thrown:
 ! Uncaught ReferenceError: Must call super constructor in derived class before accessing 'this' or returning from derived constructor
 ~~~
 
-___________________________________________________
+___
 
 
 ^^![ico-25 pin] Ключевое слово **_super_** работает и без классов — в обычных
@@ -1269,7 +1269,7 @@ class Canvas {
 Please note that the ~resize~ event listener for the global **~window~** object, which is set using the **~setListener~** class’s static method, creates and dispatches the ~resize~ event for all registered instances of the **~Canvas~** class.
 In the instance constructor, we register the instance in the class’s static property **~instances~**, and call the class’s static method **~createCanvas~**, which creates a ~canvas~ and adds a ~resize~ event listener to it.
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] Where the leak is⟪Where_the_leak_is⟫
 
@@ -1381,7 +1381,7 @@ const second = new Canvas()
 
 ^^^
 
-___________________________________________________
+___
 
 ♦♦♦18♦♦♦
 
@@ -1412,7 +1412,7 @@ Now the method **_~resizeCanvas()~_** will be called in the global scope and the
 
 because ~_this_~ inside **_~resizeCanvas()~_** now points to the global object (**~window~**).
 
-___________________________________________________
+___
 
 ## ![ico-25 icon] Under the bonnet⟪Under_the_bonnet⟫
 
@@ -1431,7 +1431,7 @@ Not ‘almost a function’, not ‘a wrapper around one’. **~_typeof_~** answ
 
 Class syntax is a convenient way of writing what used to be written by hand: a constructor function with its methods on its **~_prototype_~**. The engine does the same thing, only more strictly and in fewer words.
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] Methods are not enumerable⟪Methods_are_not_enumerable⟫
 
@@ -1455,7 +1455,7 @@ Methods put on the **~_prototype_~** are given **~enumerable: false~**. A **~for
 
 ![ico-20 pin] This is deliberate: going over an object, one almost always wants its data and not its behaviour. The method has not gone anywhere - it is there and it is callable, it simply does not turn up in the loop.
 
-___________________________________________________
+___
 
 ### ![ico-20 icon] Statics inherit by a chain of their own⟪Statics_inherit_by_a_chain_of_their_own⟫
 
@@ -1478,7 +1478,7 @@ Static methods reach the heir as well - the same prototype machinery, but betwee
 
 ![ico-20 pin] **~_extends_~** ties two chains at once: ~Dog.prototype~ inherits from ~Animal.prototype~, which is about the instances, and ~Dog~ itself inherits from ~Animal~, which is about the statics. Two inheritances in one word.
 
-___________________________________________________
+___
 
 ## ![ico-25 cap] Example SVG⟪Example_SVG⟫
 
@@ -1521,7 +1521,7 @@ document.createElementNS('http://www.w3.org/2000/svg', 'svg')
 < 'http://www.w3.org/2000/svg'
 ~~~
 
-___________________________________________________
+___
 
 #### ![ico-20 icon] Base class⟪Base_class⟫
 
@@ -1605,7 +1605,7 @@ image.drawFigure('line', {
 
 {{{Classes-3.js}}}
 
-___________________________________________________
+___
 
 #### ![ico-20 icon] Subclass⟪Subclass⟫
 
@@ -1655,7 +1655,7 @@ picture.line(20, 30, 180, 270, '#f50', 4)
 
 {{{Classes-4.js}}}
 
-___________________________________________________
+___
 
 ## ![ico-25 hw] Tests⟪Tests⟫
 
@@ -1840,6 +1840,6 @@ console.log(OrderModel.getModelName())
 ~~~
 
 →→→ What will `OrderModel.getModelName()` return? | 'OrderModel', 'DBModel', TypeError, 'ORD_1024', undefined | DBModel →→→
-___________________________________________________
+___
 
 [![ico-30 hw] Quiz](quiz/classes)

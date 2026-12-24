@@ -11,13 +11,13 @@ If there is some kind of API that provides you with access to these services, th
 ![](illustrations/api-01.png)
 @@@@
 
-_________________________
+___
 
 Running on the client, your code constantly uses [**client-side web APIs**](https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Client-side_web_APIs/)<br>(e.g., **~DOM API~**, **~Audio API~**, **~Fetch API~**, **~File API~**, **~Notification API~**, **~IndexedDB API~**).
 
 You can connect to many web APIs remotely
 (for example, [![ico-70 firebase]](https://firebase.google.com/) or [![ico-35 google-maps]](https://developers.google.com/maps/documentation/javascript/)).
-_________________________
+___
 
 ## ![ico-25 icon] CRUD⟪CRUD⟫
 
@@ -44,7 +44,7 @@ To identify the type of request, an **access method**, or **verb**, is used to i
 ^^You don't care whether the data is stored on the server as separate files or as records in a database.^^
 
 ^^^
-____________________
+___
 
 ## ![ico-25 icon] Request & Response⟪Request_&_Response⟫
 
@@ -58,7 +58,7 @@ This can be a method such as, **~setTimeout~** or **~fetch~**.
 This can be an object whose properties and methods give you access to the capabilities of the browser API. All **~BOM~** and **~DOM~** objects are elements of the browser API.
 This can be a constructor that you use to create objects that give you access to the capabilities of the browser API. For example, the **~XMLHttpRequest~** constructor or the **~FileReader~**.
 
-__________________________________
+___
 
 ### ![ico-25 icon] Resource⟪Resource⟫
 
@@ -76,7 +76,7 @@ A resource can be a file stored on a server or a single record in a database.
 
 For example, an image file may be stored on the server, but the same image may be stored in the database as a text string in the format of [**Base64**](https://www.base64encode.org/).
 
-_____________________________________
+___
 
 ## ![ico-25 icon] API endpoints⟪API_endpoints⟫
 
@@ -157,7 +157,7 @@ Thus, **~endpoint~** is neither a **URL** (because it contains no information ab
 
 An endpoint in a REST API is the point that the client accesses to interact with the server.
 It is not just a URL, but a combination of an API address and a route, which includes a resource identifier and information about what action to perform. It's like a web address, but with extra parts that specify what exactly needs to be done with the data.
-______________________________________________
+___
 
 ## ![ico-25 icon] web service⟪web_service⟫
 
@@ -176,7 +176,7 @@ The most widely used protocols for implementing web services are:
 ![ico-20 green-ok] **REST**    (_Representational State Transfer_)
 ![ico-20 green-ok] **XML-RPC** (_XML Remote Procedure Call_)
 
-_________________________________________
+___
 
 ### ![ico-20 icon] REST API⟪REST_API⟫
 
@@ -190,7 +190,7 @@ Therefore, **CRUD** commands have been converted to **HTTP** methods **POST** �
 ![](illustrations/api-rest-postman.png)
 ^^^
 
-___________________________________________
+___
 
 ### ![ico-20 icon] SOAP vs REST⟪SOAP_vs_REST⟫
 
@@ -211,4 +211,4 @@ There are REST-based web services that output data in the following format:
 
 ^^You can get the result in a format that is easier to parse in the language of your application.^^
 
-_____________________________________
+___

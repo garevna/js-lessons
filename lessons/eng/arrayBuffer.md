@@ -13,7 +13,7 @@ var buffer  = new ArrayBuffer(16)
 console.log(buffer.byteLength)  // 16
 ~~~
 
-_________________________________
+___
 
 ## ![ico-25 icon] TypedArray⟪TypedArray⟫
 
@@ -81,7 +81,7 @@ Object.getOwnPropertyNames(typedArrayPrototype)
   ► [[Prototype]]: Array(0)
 ~~~~
 
-_____________________________________
+___
 
 ## ![ico-25 icon] Accessors⟪Accessors⟫
 
@@ -128,7 +128,7 @@ console.log(sample)
 
 However, this is a "one-way road" because it creates a new array **~sample~** where changes are not reflected in the original object **~buffer~**.
 
-______________________________________________
+___
 
 ### ![ico-20 icon] DataView⟪DataView⟫
 
@@ -173,7 +173,7 @@ console.log(dataView.__proto__)
   ► [[Prototype]]: Object
 ~~~
 
-_________________________________
+___
 
 ### ![ico-20 icon] Int16Array⟪Int16Array⟫
 
@@ -204,7 +204,7 @@ console.log(new Int16Array(buffer))
 ~~~error
   Uncaught RangeError: byte length of Int16Array should be a multiple of 2
 ~~~
-_________________________________________
+___
 
 ### ![ico-20 icon] setInt8⟪setInt8⟫
 
@@ -227,7 +227,7 @@ console.log(buffer)
   ► [[Prototype]]: ArrayBuffer
 ~~~
 
-________________________________________
+___
 
 ### ![ico-25 icon] setInt16⟪setInt16⟫
 
@@ -250,7 +250,7 @@ console.log(buffer)
   ► [[Prototype]]: ArrayBuffer
 ~~~
 
-________________________________________
+___
 
 ### ![ico-25 icon] setInt32⟪setInt32⟫
 
@@ -273,7 +273,7 @@ console.log(buffer)
   ► [[Prototype]]: ArrayBuffer
 ~~~
 
-________________________________________
+___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
@@ -290,7 +290,7 @@ fetch('https://avatars.githubusercontent.com/u/19735284?v=4')
   }))
 ~~~
 
-________________________________________
+___
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -338,7 +338,7 @@ console.log(new Int16Array(buffer))
   ► [[Prototype]]: TypedArray
 ~~~
 
-__________________________________
+___
 
 ◘◘![ico-25 cap] ** 3**◘◘
 

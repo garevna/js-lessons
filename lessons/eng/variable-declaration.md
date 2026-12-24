@@ -120,7 +120,7 @@ You can declare several variables in one line, separating them with a comma:
 var person = 'Piter',  hobby = 'football',  age = 30
 ~~~
 
-______________________________________________________________
+___
 
 ## ![ico-30 icon] Variable names⟪Variable_names⟫
 

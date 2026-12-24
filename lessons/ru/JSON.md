@@ -32,7 +32,7 @@
         ► set __proto__: ƒ __proto__()
 ~~~~
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.stringify()⟪JSON.stringify⟫
 
@@ -151,7 +151,7 @@ console.log(JSON.stringify(user, null, 2))
 
 Как видно из примера, ~_Infinity_~, ~_undefined_~ и **Symbol**, а так же методы объекта отбрасываются при сериализации.
 
-_____________________
+___
 
 ## ![ico-25 icon] JSON.parse()⟪JSON.parse⟫
 
@@ -189,7 +189,7 @@ JSON.parse(x)
   ► [[Prototype]]: Object
 ~~~
 
-___________________
+___
 
 ## ![ico-25 icon] Глубокое копирование⟪Deep_copy⟫
 

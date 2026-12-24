@@ -35,7 +35,7 @@ user.sayHello = () => console.log(this)
 
 Here, ~user.sayHello~ already has a global context 😉
 
-_______________________________________
+___
 
 When we declare a method using shorthand syntax, i.e. like this:
 
@@ -61,7 +61,7 @@ const boy = {
 
 then **Example 2** applies
 
-_______________________________________
+___
 
 If you’ve got the hang of the previous bit, let’s dive deeper 😂
 
@@ -87,7 +87,7 @@ const user = {
 user.create().showContext()  // { name: 'Henry', create: ƒ }
 ~~~
 
-_______________________________________
+___
 
 ♦♦♦4♦♦♦
 

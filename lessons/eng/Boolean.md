@@ -27,7 +27,7 @@ The values this variable can take are **_true_** or **_false_**.
 So, our variable can take on one of two possible logical values (**~_true_~** or **~_false_~**).
 This is a variable of **logical type** (**~boolean~**).
 
-______________________________________
+___
 
 ## ![ico-30 icon] Logical expressions⟪Logical_expressions⟫
 
@@ -66,7 +66,7 @@ The simplest case of a logical expression is a logical value.
 
 Let's see how we can construct more complex logical expressions.
 
-_________________________________________________________________________
+___
 
 ### ![ico-25 icon] Comparison operators⟪Comparison_operators⟫
 
@@ -111,7 +111,7 @@ If the first characters of the operand strings are the same, the next characters
 < true
 ~~~
 
-_________________________________________________________________________
+___
 
 ### ![ico-30 hw] Tests 1⟪Tests_1⟫
 
@@ -147,7 +147,7 @@ _________________________________________________________________________
 
 →→→ 'Welcome!'.length < 'How are you?'.length | true, false | true→→→
 
-__________________________________________________________________________
+___
 
 ## ![ico-30 icon] Logical operators⟪Logical_operators⟫
 
@@ -169,7 +169,7 @@ Since type coercion to **~boolean~** is fairly straightforward, we can ‘jump a
 3. ~_null_~ and **~undefib=ned~** are coerced to **~_false_~**.
 4. Any data structures (arrays, objects) are always coerced to **~_true_~**, regardless of the contents of these data structures or whether they are completely empty.
 
-_____________________________________________
+___
 
 ### ![ico-25 icon] Negation operator⟪Negation_operator⟫
 
@@ -241,7 +241,7 @@ In other words, whatever the data type of the operand, the operator **~ !~** wil
 < true
 ~~~
 
-____________________________________________________________
+___
 
 ### ![ico-25 icon] Logical multiplication⟪Logical_multiplication⟫
 
@@ -359,7 +359,7 @@ The data type of the value that the engine will obtain as a result of evaluating
 < true
 ~~~
 
-_________________________________________________
+___
 
 ### ![ico-25 icon] Logical addition⟪Logical_addition⟫
 
@@ -447,7 +447,7 @@ test
 ~~~console
 true
 ~~~
-_________________________________________________________________________
+___
 
 ![ico-25 exclamation] Regardless of the data type and value of the variable **~test~**:
 
@@ -457,7 +457,7 @@ _________________________________________________________________________
 !test && !!test    // false
 ~~~
 
-_________________________________________________________________________
+___
 
 ### ![ico-30 hw] Tests 2⟪Tests_2⟫
 

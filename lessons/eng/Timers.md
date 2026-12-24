@@ -55,7 +55,7 @@ undefined // основной поток завершил работу, стек
 3
 ~~~
 
-____________________________
+___
 
 ## ![ico-25 clock] setInterval⟪setInterval⟫
 
@@ -102,7 +102,7 @@ This, by the way, is the second reason why you should not use the **~setInterval
 
 {{{Timers-3.js}}}
 
-_________________________________________
+___
 
 And the third reason why you should not use the **~setInterval~** timer is that the frequency at which the browser redraws the page will never coincide with the frequency at which your timer callback is called.
 
@@ -120,7 +120,7 @@ const interval = setInterval(() => counter++, 1)
 
 {{{Timers-4.js}}}
 
-___________________________________________
+___
 
 Now let's see how (you shouldn't do this) to animate an object on a page using the **~setInterval~** timer.
 Since I recommend that you favour CSS animation wherever possible, this example will demonstrate a similar animation, but using **~@keyframes~**.
@@ -211,7 +211,7 @@ However, if you need to use a script to animate something, the browser provides 
 
 This **~requestAnimationFrame~** is a method of the **~window~** object.
 
-____________________________________________
+___
 
 ## ![ico-25 icon] requestAnimationFrame⟪requestAnimationFrame⟫
 
@@ -328,7 +328,7 @@ figure2.move()
 
 {{{Timers-7.js}}}
 
-______________________________________________
+___
 
 ◘◘![ico-25 cap] ** 8**◘◘
 
@@ -353,7 +353,7 @@ requestAnimationFrame(recurse.bind(null, message))
 
 {{{requestAnimationFrame-5.js}}}
 
-__________________________________________
+___
 
 In the following example, we will output to the page the next array of messages:
 
@@ -390,7 +390,7 @@ messages
 ~~~
 
 {{{requestAnimationFrame-6.js}}}
-___________________________________________________
+___
 
 ## ![ico-25 icon] Debounce⟪Debounce⟫
 
@@ -453,7 +453,7 @@ section.onclick = (function () {
 
 {{{Timers-10.js}}}
 
-_________________________________________________________
+___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
@@ -551,7 +551,7 @@ demo.dispatchEvent(new Event('click'))
 
 {{{Timers-requestAnimationFrame.js}}}
 
-___________________________________________________
+___
 
 ◘◘![ico-25 cap] **12**◘◘
 
@@ -583,7 +583,7 @@ recurse(200)
 ~~~
 
 {{{Timers-requestAnimationFrame-1.js}}}
-______________________________________________
+___
 
 ![ico-25 cap] **13**
 

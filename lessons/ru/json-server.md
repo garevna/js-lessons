@@ -127,7 +127,7 @@
 
 ^^^
 
-_______________________________________
+___
 
 ### ![ico-20 icon] endpoints⟪endpoints⟫
 
@@ -140,7 +140,7 @@ _______________________________________
 Теперь, пока сервер запущен ( т.е. пока вы не воспользуетесь ~Ctrl + C~ в консоли _Bush_ ), можно записывать и вытягивать данные из базы данных, пользуясь указанными **endpoints**
 (при этом в консоли  Bush  логируются все запросы)
 
-_____________________________________
+___
 
 ### ![ico-20 icon] fetch⟪fetch⟫
 
@@ -154,7 +154,7 @@ fetch('http://localhost:3000/comments')
   .then(json => console.log(json))
 ~~~
 
-___________________________________________
+___
 
 ##### ![ico-25 cap] GET (2)⟪GET_(2)⟫
 
@@ -178,7 +178,7 @@ Promise.all([
   })
 ~~~
 
-___________________________________________
+___
 
 ##### ![ico-25 cap] POST⟪POST⟫
 
@@ -211,7 +211,7 @@ fetch ( 'http://localhost:3000/comments?postId=1&id=4' )
         .then ( json => console.log ( json ) )
 ~~~
 
-_________________________________________
+___
 
 ##### ![ico-25 cap] PUT⟪PUT⟫
 
@@ -232,7 +232,7 @@ fetch ( 'http://localhost:3000/posts/1', {
    .then ( response => console.log ( 'response: ', response ) )
 ~~~
 
-_________________________________________
+___
 
 ##### ![ico-25 cap] PATCH⟪PATCH⟫
 
@@ -255,7 +255,7 @@ fetch ( 'http://localhost:3000/posts/1', {
 ^^содержимое поля ~title~ станет "_Welcome to the hell!_",^^
 ^^все остальные поля останутся прежними^^
 
-_______________________________________
+___
 
 ##### ![ico-25 cap] DELETE⟪DELETE⟫
 
@@ -273,7 +273,7 @@ fetch ( 'http://localhost:3000/comments/1', {
    .then ( response => console.log ( 'response: ', response ) )
 ~~~
 
-______________________________________________
+___
 
 ### ![ico-20 icon] XMLHttpRequest⟪XMLHttpRequest⟫
 

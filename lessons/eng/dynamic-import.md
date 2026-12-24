@@ -2,7 +2,7 @@
 
 **ES 2019**
 
-__________________________________________________
+___
 
 Now we have a choice between static (**~import~**) and dynamic (**~import()~**) imports.
 
@@ -10,7 +10,7 @@ Dynamic import is represented by a new **~import()~** function that returns a pr
 
 ![ico-25 warn] Strictly speaking, **~import()~** is not a function in the sense of inheriting from **~Function~**, it is not an object at all.
 
-_________________________________
+___
 
 ![ico-30 cap] ** 1**
 
@@ -27,7 +27,7 @@ document.body.onclick = async () => {
 
 {{{dynamic-import-1.js}}}
 
-____________________________________
+___
 
 ![ico-30 cap] ** 2**
 
@@ -61,7 +61,7 @@ const scriptImports = async moduleFile => {
 scriptImports('https://garevna.github.io/js-samples/js/index')
 ~~~
 
-_____________________________________________________
+___
 
 ![ico-30 cap] ** 3**
 
@@ -148,7 +148,7 @@ export function showMessage (message) {
 
 {{{dynamic-import-3.js}}}
 
-__________________________________________________________
+___
 
 ![ico-20 warn] When importing modules, you should specify either the full path:
 
@@ -164,9 +164,9 @@ import { showMessage } from './js/testESModules.js'
 
 Otherwise the import will fail.
 
-________________________________________________________________________
+___
 
 
 [![ico-25 cap] **Live demo**](samples/25)
 
-______________________________________________________________________
+___

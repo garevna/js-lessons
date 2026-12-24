@@ -32,7 +32,7 @@
 
 ![](https://lh4.googleusercontent.com/mzuMRK4yXEhLJ1AW0sBaSswsz35bNA9srOzeQQx0EjWI2xUK7zzeADS9SdFh7g2heeuuBAQLMQYNI4xvVuiVOak-GOMQ88SpmSYE4ERCcYvRtFxg8prqo1pOyl5vy-mDY__8weNvaQ-wXhw)
 
-______________________________________________________________________
+___
 
 ### ![ico-20 webpack] Сборка⟪Build⟫
 
@@ -47,7 +47,7 @@ ______________________________________________________________________
 (мы заменили _prod_ на **_build_** в  ~package.json~)
 
 и открывайте ~index.html~  в браузере
-_______________________________________________________________________
+___
 
 ••![ico-20 bash] npm run dev --watch••
 

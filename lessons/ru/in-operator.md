@@ -24,7 +24,7 @@ console.log('valueOf' in sample)  // true
 
 В данном примере метод **_~valueOf~_** является унаследованным, однако оператор **~in~** возвращает **~_true_~**
 
-___________________________________
+___
 
 ## ![ico-25 icon] Массивы⟪Arrays⟫
 
@@ -38,7 +38,7 @@ var arr = [1, 2, 3]
 5 in [1, 2, 3] // false
 ~~~
 
-_________________________________
+___
 
 ## ![ico-25 icon] Строки, числа и логические значения⟪stroky,_chysla_y_lohycheskye_znachenyya⟫
 
@@ -81,7 +81,7 @@ var bool = true
 'valueOf' in bool   // TypeError
 ~~~
 
-__________________________________
+___
 
 ## ![ico-25 icon] null | undefined⟪null___undefined⟫
 

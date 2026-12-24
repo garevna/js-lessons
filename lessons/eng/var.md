@@ -13,7 +13,7 @@ Primitive data types include:
 • ~_undefined_~
 • symbol
 • [%%%null%%%](page/typeof#null)
-______________________________________________________________
+___
 
 ## ![ico-30 icon] String⟪String⟫
 
@@ -50,7 +50,7 @@ The widest range of characters from various alphabets is represented in the UTF-
 
 [%%%**UTF-8**%%%](https://blog.hubspot.com/website/what-is-utf-8) encoding is now the dominant one on the web.
 
-_____________________________________
+___
 
 Since strings are an ordered set of characters, the number of characters in a string determines its **length**, is this logic?
 So strings have a property **~length~**, which is available to us as follows:
@@ -81,7 +81,7 @@ This creates some inconvenience, since we are more used to treating it as an **a
 ^^With **dynamic typing**, this duality of the **~ + ~** operator can lead to unpleasant side effects, which we will discuss in the "Type Conversion" section.^^
 ^^Later we will learn about **template literals**, which will allow us to avoid string concatenation.^^
 
-______________________________________________________________
+___
 
 ## ![ico-30 icon] Number⟪Number⟫
 
@@ -141,7 +141,7 @@ To get the number in a format we're used to, you need to multiply the significan
 
 {{{vars-number-exponential-2.js}}}
 
-_____________________________________
+___
 
 ### ![ico-25 icon] Infinity⟪Infinity⟫
 
@@ -158,7 +158,7 @@ var z = x / y
 
 {{{vars-number-infinity.js}}}
 
-_____________________________________
+___
 
 ### ![ico-25 icon] NaN⟪NaN⟫
 
@@ -198,7 +198,7 @@ _____________________________________
 < true
 ~~~
 
-__________________________________________________
+___
 
 ### ![ico-25 icon] Infinity⟪Infinity_2⟫
 
@@ -208,7 +208,7 @@ __________________________________________________
 
 Generally speaking, ~_Infinity_~ is a constant that has a specific value, which is related to the limitations of memory space for storing numbers.
 
-_____________________________________
+___
 
 ### ![ico-25 icon] NaN⟪NaN_2⟫
 
@@ -248,7 +248,7 @@ _____________________________________
 
 →→→ 5e+300 - Infinity | 5e+300, 0, -Infinity, NaN | -Infinity →→→
 
-______________________________________________________________
+___
 
 ## ![ico-30 icon] Boolean⟪Boolean⟫
 
@@ -309,7 +309,7 @@ var bool = 5 > 8
 < true
 ~~~
 
-______________________________________________________________
+___
 
 ## ![ico-30 icon] undefined⟪undefined⟫
 

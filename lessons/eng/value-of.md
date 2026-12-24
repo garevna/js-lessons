@@ -47,7 +47,7 @@ var human = {
 console.info(human + '!') // Ivan: 25!
 ~~~
 
-___________________
+___
 
 Of course, you shouldn’t do this, but it’s still interesting ![ico-20 smile]
 
@@ -73,7 +73,7 @@ console.info(Number + '')
 Это объект, блин, а не игрушка!
 ~~~
 
-__________
+___
 
 ◘◘![ico-25 cap] ** 3 **◘◘
 
@@ -92,6 +92,6 @@ const test = {
 test == 1 && test == 2 && test == 3
 ~~~
 
-____________________
+___
 
 ※※※tests https://garevna.github.io/js-quiz/#valueOf※※※
