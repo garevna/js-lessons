@@ -173,7 +173,7 @@ ___
 ![ico-20 pin] Block scope (as with **~_let_~**)
 ![ico-20 pin] Duplicate declarations are not permitted (as with **~_let_~**)
 ![ico-20 pin] Generally, everything is the same as with **~_let_~**, except:
-![ico-20 warn] The value cannot be changed
+§§The value cannot be changed§§
 
 ◘◘![ico-25 cap] **6**◘◘
 
@@ -188,7 +188,7 @@ an exception will be thrown
 ! Uncaught TypeError: Assignment to constant variable.
 ~~~
 
-![ico-20 warn] You must initialise the value when declaring it
+§§You must initialise the value when declaring it§§
 
 ◘◘![ico-25 cap] **7**◘◘
 

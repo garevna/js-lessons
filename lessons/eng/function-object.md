@@ -633,7 +633,7 @@ function changeSample () {
 
 The line **~sample = 10~**: the engine looks for **~sample~** in the scope of **~changeSample~** — it isn’t there. It goes out along the chain, finds **~sample~** in the global scope and puts **~10~** there.
 
-![ico-20 warn] And if the variable isn’t anywhere in the chain, the engine doesn’t complain. It quietly creates a new property of the global object **~window~**. One typo in a name — and **~window~** has a new property while your variable stays the same. So always declare your variables.
+![ico-20 warn] And if the variable isn’t anywhere in the chain, the engine doesn’t report an error. It quietly creates a new property of the global object **~window~**. One typo in a name — and **~window~** has a new property while your variable stays the same. So always declare your variables.
 
 [![ico-20 link] ^^w3schools^^](https://www.w3schools.com/js/js_scope.asp)
 
@@ -919,7 +919,7 @@ The call is over — the car returns to the station, gets unloaded and is empty 
 
 ^^If another function is declared inside a function, its _[[Environment]]_ references the **Lexical Environment** of this call. That is why the engine keeps such a **Lexical Environment** in the heap: it may be needed after the call is over too. That is the closure. Nobody outside can reach it: only the inner function has a reference to it.^^
 
-^^And the counter **~calls~** that **~execute~** sets up is like the crew’s log: how many calls it has handled this shift. It isn’t kept in the car but with the crew itself, in the function object, and it doesn’t vanish between calls. The dispatcher checks it: if two crews are free and one has had four calls already and the other two, the second one will most likely go.^^
+^^And the counter **~calls~**, a property of **~execute~**, is like the crew’s log: how many calls it has handled this shift. It isn’t kept in the car but with the crew itself, in the function object, and it doesn’t vanish between calls. The dispatcher checks it: if two crews are free and one has had four calls already and the other two, the second one will most likely go.^^
 
 In books and in the specification you’ll meet other words. The parameters with the arguments, ~_arguments_~, the variables and functions declared inside, and ~_this_~ make up the **^^Environment Record^^**. The **^^Environment Record^^** together with the reference to the outer **^^Lexical Environment^^** is the [Lexical Environment](page/function-object#Lexical_Environment). The execution context of a call contains the **^^Lexical Environment^^** of that call. In old articles — “activation object” and “variable object”: that’s what it was called in ◇◇ES3 (1999)◇◇. You can peek into the car in the debugger: the **~Scope~** › **~Local~** section, which we looked into in the [^^XSS practice^^](page/practice-with-XSS).
 
@@ -1020,7 +1020,7 @@ Now step through a program together with the engine. Watch the tower: which cont
 
 {{{call-stack.js}}}
 
-^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**, even though **~welcome~**’s context stands right under **~makeLine~** in the tower. Remember the rule of the glass? **~makeLine~** is written in the big room, so that’s where it looks. Where a context stands in the tower is about who is waiting for whom. Where the glass looks is about where the function is written.^^
+^^Look closely at step 6. Inside **~makeLine~** the engine looked for **~greeting~** in the big room, not in **~welcome~**, even though **~welcome~**’s context stands right under **~makeLine~** in the tower. Remember the rule of lexical scope? **~makeLine~** is written in the big room, so when the engine doesn’t find a name inside it, it looks there. Where a context stands in the tower is about who is waiting for whom. Where the engine looks for names is about where the function is written.^^
 
 ___
 
@@ -1182,10 +1182,10 @@ console.log(room())
 ~~~
 
 - blue
-= Incorrect. That would be so if **~paint~** looked into the room of whoever phoned it. But its glass looks where it is written.
+= Incorrect. That would be so if the engine looked for names in the room of whoever phoned **~paint~**. But it looks where **~paint~** is written.
 
 + red
-= That’s right! **~paint~** is written in the big room — that’s where its glass looks. And there it’s **~red~**.
+= That’s right! **~paint~** is written in the big room — that’s where the engine looks. And there it’s **~red~**.
 
 - undefined
 = Incorrect. **~color~** is found in the big room, and it has a value there.

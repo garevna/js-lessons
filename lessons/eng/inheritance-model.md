@@ -749,7 +749,7 @@ The result is the same. The only difference: the engine hands the object to the 
 
 ___
 
-Step 6 has a proviso. If the function returns an object of its own, that object becomes the value of the expression, and the one made in step 4 is lost. A primitive, on the other hand, the engine simply ignores:
+§§Step 6 has a proviso. If the function returns an object of its own, that object becomes the value of the expression, and the one made in step 4 is lost. A primitive, on the other hand, the engine simply ignores:§§
 
 ◘◘![ico-25 cap] **10**◘◘
 

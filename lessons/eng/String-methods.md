@@ -103,7 +103,7 @@ ___
 
 Strings are primitives. Yet they have the property ~length~ and a whole bunch of methods. How come? When you write **~'hello'.toUpperCase()~**, the engine wraps the string in a **~String~** wrapper object for a moment, calls the method on that object and throws the wrapper away straight after. So all string methods come from **~String~**.
 
-![ico-20 warn] And the main rule of this lesson: strings are **immutable**. No method changes the original string — each one returns a new string. If you want to keep the result, put it in a variable.
+§§And the main rule of this lesson: strings are **immutable**. No method changes the original string — each one returns a new string. If you want to keep the result, put it in a variable.§§
 
 ~~~demo
 > var hero = 'Batman'

@@ -222,9 +222,7 @@ ____________________________________________________________________
 
 ![ico-20 warn] In all other cases, the result will be **~_true_~**
 
-When casting a string to a Boolean type, a simple rule applies:
-
-if the length of the string is 0, **~_false_~** is returned; otherwise, **~_true_~** is returned
+§§When casting a string to a Boolean type, a simple rule applies: if the length of the string is 0, **~_false_~** is returned; otherwise, **~_true_~** is returned§§
 
 ____________________________________________________________________
 

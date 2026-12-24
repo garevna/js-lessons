@@ -273,8 +273,7 @@ Note that all three assignments take place in the global scope, i.e. within the 
 
 And here we can see how context passing works during the assignment process:
 
-![ico-20 pin] if the right-hand side of the assignment statement contains a **regular function**, it receives a reference to the call context defined on the **left-hand side** of the assignment statement (in our example, this is the object **~human~**);
-![ico-20 pin] if there is an **arrow function** on the right-hand side of the assignment statement, it receives the context of the “**right-hand side**”, i.e. the object in whose context the assignment takes place (in our example, this is the global object **~window~**).
+§§![ico-20 pin] if the right-hand side of the assignment statement contains a **regular function**, it receives a reference to the call context defined on the **left-hand side** of the assignment statement (in our example, this is the object **~human~**);<br>![ico-20 pin] if there is an **arrow function** on the right-hand side of the assignment statement, it receives the context of the “**right-hand side**”, i.e. the object in whose context the assignment takes place (in our example, this is the global object **~window~**).§§
 
 Just for fun, I call this the ‘drill rule’ ![ico-25 smile]
 
