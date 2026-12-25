@@ -115,14 +115,7 @@ And every time we assign a new value to **~commodity.priceUAH~**, the engine cal
 < 8.928571428571429
 ~~~
 
-And now the reason for all this. The dollar rate has changed, and the getter immediately counts at the new rate: we don’t have to recalculate anything by hand.
-
-~~~demo
-> course = 40
-< 40
-> commodity.priceUAH
-< 357.14285714285717
-~~~
+And now the reason for all this. Change the dollar rate in the demo below: the getter immediately counts the prices in hryvnias at the new rate, nothing has to be recalculated by hand. And if you change a price in hryvnias, the setter recalculates the price in dollars.
 
 {{{get-and-set-price.js}}}
 
@@ -132,8 +125,7 @@ For computed properties, ‘under the hood’ the engine replaces the assignment
 
 ![ico-20 warn] That is why you must never assign a value to the same property inside its setter:
 
-![ico-25 err]
-
+♦♦♦3♦♦♦
 ~~~js
 var commodity = {
   name: 'Iron',
@@ -162,7 +154,7 @@ ___
 
 You don’t have to declare a setter. If a property has only a getter, you can’t assign a new value to it:
 
-♦♦♦3♦♦♦
+♦♦♦4♦♦♦
 
 ~~~js
 var circle = {
@@ -188,7 +180,7 @@ ___
 
 Let’s create a simple calculator object:
 
-♦♦♦4♦♦♦
+♦♦♦5♦♦♦
 
 ~~~js
 var calculator = {
@@ -252,7 +244,7 @@ ___
 
 Let’s create a computed property **_~state~_** of the **~human~** object
 
-♦♦♦5♦♦♦
+♦♦♦6♦♦♦
 
 ~~~js
 var human = {
