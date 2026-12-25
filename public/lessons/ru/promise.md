@@ -394,7 +394,7 @@ function createPromise (startTime, title) {
 
 Теперь создадим с ее помощью три экземпляра **~Promise~**:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first')
 const second = createPromise(Date.now(), 'second')
@@ -412,7 +412,7 @@ third.then(console.log)
 Предположим, нам нужно строго соблюдать последовательность вывода: first → second → third.
 Воспользуемся для этого "магическими" свойствами нашей "коробки с двумя дырками":
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first').then(console.log)
 const second = createPromise(Date.now(), 'second')
@@ -477,7 +477,7 @@ promises
 Однако в этом варианте мы не знаем, когда массив **~results~** будет готов.
 Т.е. нужен еще один промис, который вернет нам **~results~** после того, как все промисы в массиве разрезолвятся.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -516,7 +516,7 @@ ___
 Этот метод принимает итерабельную коллекцию промисов, и возвращает один промис, который резолвится массивом результатов тогда, когда все промисы разрезолвятся.
 Замечательно то, что порадок следования ответов в массиве результатов строго соотвествует порядку следования промисов в исходном массиве промисов.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const create = (message, time) => new Promise(resolve => setTimeout(() => resolve(message), time))
@@ -547,7 +547,7 @@ Promise.all(promises)
 
 Давайте вернемся к нашему примеру 5 и посмотрим, насколько проще станет код с использованием метода **~Promise.all~**:
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -604,7 +604,7 @@ Promise.any(promises).then(console.log)
 Этот метод хорош тогда, когда мы посылаем несколько запросов, но удовлетворимся одним из результатов.
 Например, если мы хотим вывести картинку на страницу, но не помним точно, в какой папке она находится.
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const getURLs = fileName => ['icons', 'images', 'files', 'sounds']
@@ -653,6 +653,28 @@ Promise.any(promises)
 ~~~
 
 и тогда мы увидим на странице нужную картинку.
+
+А если не удался ни один промис? Тогда **~Promise.any()~** отвергает результат одной ошибкой [AggregateError](page/Error) со всеми отказами внутри: мы уже встречали её в уроке об исключениях, а здесь она прилетает сама, без нашего участия.
+
+~~~js
+const load = (name, ms, answers) => new Promise((resolve, reject) => {
+  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
+})
+
+Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
+  .then((name) => console.log('answered:', name))
+  .catch((err) => {
+    console.error(`${err.name}: ${err.message}`)
+    for (const one of err.errors) console.error(one.message)
+  })
+~~~
+
+~~~console
+! AggregateError: All promises were rejected
+! mirror A is down
+! mirror B is down
+~~~
+
 ___
 
 ### ![ico-20 icon] Promise.race⟪Promise.race⟫
@@ -665,7 +687,7 @@ ___
 
 Воспользуемся **Github Users API**:
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const addElem = tagName => document.body
@@ -711,7 +733,7 @@ ___
 ^^Метод  **_getBattery()_**  объекта  **navigator** возвращает промис.^^
 
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 navigator.getBattery()
@@ -724,7 +746,7 @@ navigator.getBattery()
 
 ___
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 const boy = [
@@ -815,7 +837,7 @@ Object.assign(console, {
 
 Теперь сделаем следующее:
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 const func = callback => callback(Object.assign(new Error(), { code: Math.round(Math.random() * 9) }))
@@ -833,6 +855,57 @@ for (let num = 0; num < 10; num++) {
 ___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
+
+___
+
+## ![ico-25 hw] Тесты⟪Tests⟫
+
+♣♣♣♣
+? Что окажется в консоли?
+
+~~~js
+try {
+  setTimeout(() => {
+    throw new Error('later')
+  })
+} catch (err) {
+  console.log('caught:', err.message)
+}
+~~~
+
++ Необработанная ошибка **~Uncaught Error: later~**
+= Да. **~try...catch~** ловит только то, что брошено, пока он выполняется. Колбек таймера — отдельная задача, и к тому времени, когда он попадёт в стек, блок **~try~** давно закончился.
+
+- **~caught: later~**
+= Нет: к моменту, когда сработает таймер, стека с этим **~catch~** уже нет.
+
+- **~caught: undefined~**
+= Нет, блок **~catch~** здесь вообще не выполнится.
+
+- Ничего: ошибка внутри таймера пропадёт молча
+= Нет, она всплывёт как необработанная — поймать её этим **~catch~** нельзя, но и молча она не пропадёт.
+
+? Что напечатает этот код?
+
+~~~js
+const fail = (text) => Promise.reject(new Error(text))
+
+Promise.any([fail('A'), fail('B')])
+  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
+~~~
+
++ **~AggregateError | All promises were rejected | 2~**
+= Да. **~Promise.any~** ждёт первый успешный промис, и, если не удался ни один, отвергает результат одной **~AggregateError~** — со своим сообщением и обоими отказами в **~errors~**.
+
+- **~Error | A | 2~**
+= Нет: в **~catch~** приходит не первая из ошибок, а одна общая, которая держит их все.
+
+- **~AggregateError | A | 2~**
+= Нет: сообщение у неё своё — **~All promises were rejected~**, а сообщения отказов лежат внутри, в **~errors~**.
+
+- Ничего: **~Promise.any~** не отвергает результат
+= Отвергает — ровно в одном случае: когда не удался ни один из промисов.
+♣♣♣♣
 
 ___
 

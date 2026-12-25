@@ -24,7 +24,7 @@ ___
 {{p14}}
 {{p15}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const  people = ['Ivan', 'Mary', 'Elena', 'Andrey']
@@ -50,7 +50,7 @@ currentName => console.log(currentName)
 {{p23}}
 {{p24}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const  people = ['Ivan', 'Mary', 'Elena', 'Andrey']
@@ -68,7 +68,7 @@ ___
 
 {{p25}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const users = [
@@ -146,7 +146,7 @@ ___
 
 {{p38}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const  numbers = [8, 4, 9, 7]
@@ -160,7 +160,7 @@ console.log(numbers) // [ 16, 8, 18, 14 ]
 
 {{p40}}
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const users = ['Mary', 'Piter', 'Robert', 'Stephan']
@@ -177,12 +177,9 @@ Robert
 
 {{p42}}
 
-~~~js
-console.log(users)
-~~~
-
-~~~console
-► (2) ['Mary', 'Piter']
+~~~demo
+> users
+< (2) ['Mary', 'Piter']
 ~~~
 
 {{p43}}
@@ -192,7 +189,7 @@ ___
 
 {{p45}}
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const users = [
@@ -220,7 +217,7 @@ ___
 
 {{p48}}
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const intervals = [[1, 8], [2, 3], [4, 7], [5, 6]]
@@ -247,7 +244,7 @@ ___
 
 {{p52}}
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const  numbers = [8, 4, 9, 7]
@@ -262,7 +259,7 @@ numbers.forEach(function (numb, ind) {
 
 ___
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const tags = ['figure', 'div', 'h3', 'img']
@@ -300,7 +297,7 @@ ___
 
 ### ![ico-20 icon] {{p54}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
@@ -319,7 +316,7 @@ ___
 
 {{{Array-iteration-methods-2.js}}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 ['plus', 'minus', 'divide', 'multiply']
@@ -365,7 +362,7 @@ ___
 {{p70}}
 {{p71}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const users = [
@@ -424,7 +421,7 @@ ___
 
 {{p77}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 location.search
@@ -448,7 +445,7 @@ ___
 
 {{p80}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function getSearchObject () {
@@ -473,7 +470,7 @@ function getSearchObject () {
 
 ___
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 ;['plus', 'minus', 'divide', 'multiply']
@@ -489,7 +486,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const funcs = [
@@ -537,7 +534,7 @@ ___
 {{p84}}
 {{p85}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var sourceArray = [
@@ -566,7 +563,7 @@ console.log(usa)
   ► [[Prototype]]: Array(0)
 ~~~
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const getTransactionMode = (() => {
@@ -593,7 +590,7 @@ ___
 
 {{p87}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var cards = [
@@ -615,7 +612,7 @@ cards.find(card => card.cash > 4000)
 
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const getTransactionMode = (() => {
@@ -643,7 +640,7 @@ ___
 
 {{p90}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const cards = [
@@ -659,7 +656,7 @@ cards.findIndex(card => card.cash > 1500)  // 1
 {{p91}}
 {{p92}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const functions = [
@@ -1223,29 +1220,23 @@ var cookie = 'name=user; token=Jd7-js15/84; interest=javascript'
 
 {{p180}}
 
-~~~js
-console.log(cookie.split('; ').map(item => item.split('='))
-~~~
-
-~~~console
-▼ (3) [Array(2), Array(2), Array(2)]
-  ► 0: (2) ["name", "user"]
-  ► 1: (2) ["token", "Jd7-js15/84"]
-  ► 2: (2) ["interest", "javascript"]
-    length: 3
-  ► [[Prototype]]: Array(0)
+~~~demo
+> cookie.split('; ').map(item => item.split('='))
+< ▼ (3) [Array(2), Array(2), Array(2)]
+<   ► 0: (2) ['name', 'user']
+<   ► 1: (2) ['token', 'Jd7-js15/84']
+<   ► 2: (2) ['interest', 'javascript']
+<     length: 3
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 {{p181}}
 
 {{p182}}
 
-~~~js
-console.log(cookie.split('; ').flatMap(item => item.split('='))
-~~~
-
-~~~console
-► (6) ["name", "user", "token", "Jd7-js15/84", "interest", "javascript"]
+~~~demo
+> cookie.split('; ').flatMap(item => item.split('='))
+< (6) ['name', 'user', 'token', 'Jd7-js15/84', 'interest', 'javascript']
 ~~~
 
 {{p183}}

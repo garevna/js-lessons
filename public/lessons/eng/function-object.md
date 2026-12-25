@@ -26,12 +26,9 @@ ___
 
 How can you be sure that a function in JavaScript isn’t just a passive chunk of code enclosed in curly brackets, but a proper object? All you need to do is take a look inside this ‘sleeping agent’ before it is called. To do this, you need to use the **~console.dir~** command, as **~console.log~** will simply output the code snippet itself, rather than the object.
 
-~~~js
-console.log(function sample () {})
-~~~
-
-~~~console
-ƒ sample () {}
+~~~demo
+> (function sample () {})
+< ƒ sample () {}
 ~~~
 
 ~~~js
@@ -57,7 +54,7 @@ As soon as the engine creates a function object, it automatically populates it w
 ![ico-20 green_ok] **~name~** — the agent’s name. If the function is declared with a name, that name is stored here. Even if you have created an anonymous expression and assigned it to a variable (~var agent = function() {}~), the engine will automatically populate the object’s properties with the variable name '**~_agent_~**'.
 ![ico-20 green_ok]• **~length~** — the number of parameters. This is the number of expected arguments specified in parentheses when the function is declared.
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function calc (num1, num2, num3) {
@@ -82,7 +79,7 @@ ___
 
 Just like any other object, a function can have properties added to it. Let’s say that function **~calc~** stores all the numbers passed to it when it is called in its own property **~_history_~**, and the sum of all the numbers ever passed to it in the property **~_sum_~**:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function calc (num) {
@@ -127,7 +124,7 @@ console.dir(calc)
 
 Why not count in a variable inside the function? Because such a variable lives only while the function is running. The next call starts from a clean sheet — the count is lost. A property, though, sits in the function object itself and doesn’t go anywhere. So a function can collect the results of its work in a property:
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function logging (message) {
@@ -198,7 +195,7 @@ Two facts follow naturally from the fact that a function is an object:
 
 In the following example, we will show that a function can be stored in a data structure (although the built-in **~Math~** object already proves this). Let’s create an array of functions called **~funcs~**:
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var funcs = [
@@ -233,17 +230,14 @@ var funcs = [
 < Error: Access denied.
 ~~~
 
-~~~js
-console.log(funcs)
-~~~
-
-~~~console
-▼ (3) [ƒ, ƒ, ƒ]
-  ► 0: ƒ (title, message)
-  ► 1: ƒ (dozens)
-  ► 2: ƒ (num)
-    length: 3
-  ► [[Prototype]]: Array(0)
+~~~demo
+> funcs
+< ▼ (3) [ƒ, ƒ, ƒ]
+<   ► 0: ƒ (title, message)
+<   ► 1: ƒ (dozens)
+<   ► 2: ƒ (num)
+<     length: 3
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 ~~~demo
@@ -264,7 +258,7 @@ ___
 
 Now let’s show that a function can return a function as the result of its operation. To do this, we’ll make some changes to the array of functions **~funcs~**, by giving each function a name, and declare a function **~select~**, which searches the array for a function by the specified name and returns it if found; otherwise, it returns an empty function (we do this deliberately so that the **~select~** function always returns a function):
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var funcs = [
@@ -306,7 +300,7 @@ ___
 
 In the following example, we will show that a function can be passed as an argument to another function:
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function execute (func, arg1, arg2, arg3) {
@@ -336,7 +330,7 @@ When a function is called, it receives arguments, i.e. the values for the formal
 
 For example, this code won’t throw an exception:
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function betta (arg) {
@@ -356,7 +350,7 @@ What’s more, the engine pays close attention to what a function receives at th
 
 The ~_arguments_~ object is not an array, but it is an array-like object in which the arguments have ordinal indexes, and their order matches the order in which they were passed:
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function sum () {
@@ -377,7 +371,7 @@ function sum () {
 
 Don’t mix up the two **~length~**s. **~pair.length~** is how many parameters are written in the function’s declaration. **~arguments.length~** is how many arguments were passed in this call.
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function pair (a, b) {
@@ -396,7 +390,7 @@ function pair (a, b) {
 
 ![ico-20 warn] ~_arguments_~ only looks like an array: it has indexes and **~length~**. But it isn’t an array, and it has no array methods. The engine looks for the method **~pop~** in it, doesn’t find it, gets ~_undefined_~ — and ~_undefined_~ can’t be called:
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 function last () {
@@ -411,7 +405,7 @@ function last () {
 
 The method **~Array.from~** ◇◇ES6 (2015)◇◇ makes a real array out of it: it takes an array-like object and returns a new array with the same elements.
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 function last () {
@@ -442,7 +436,7 @@ And everything the crew brings along — the medicine case, the tools, the skill
 
 That reference is the keyword ~_this_~. Inside a function, ~_this_~ is a reference to the object it was called on:
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var flat = {
@@ -465,7 +459,7 @@ How the engine reads **~flat.emergency()~**: it finds the variable **~flat~**, t
 
 One ambulance goes to different addresses, and one function can work on different objects. ~_this_~ is each time whoever stands before the dot. Even a function can stand before the dot: it’s an object too, after all.
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
 function whoIsThis () {
@@ -488,7 +482,7 @@ function whoIsThis () {
 
 ![ico-20 warn] No object and dot before the name — ~_this_~ is **~window~**. Even when the function is called inside a method:
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
 var human = {
@@ -521,7 +515,7 @@ The walls of the small rooms are tinted glass, like car windows: from inside you
 
 Now the same thing in code. The large ‘room’ is a global object. The small ‘rooms’ are the functions **~roomA~** and **~roomB~**. The observer’s telephone is the function **~getAlex~**, declared in the global object. It is passed the room number, **~“A”~** or **~“B”~**, and it calls the relevant room — invoking its function. The room responds via **~_return_~**: it returns the value of its **~alex~** variable.
 
-◘◘![ico-25 cap] **15**◘◘
+♦♦♦15♦♦♦
 
 ~~~js
 function roomA () {
@@ -573,7 +567,7 @@ All that is visible from the function’s ‘room’ is its _scope_: this compri
 
 Here are four rooms, one inside another. Each has its own colour, its own resident and its own fruit on the shelf. The bubble above a resident shows which fruits they can reach: their own and all the ones outside. Green, in the biggest room, gets only the apple. Pink, in the smallest one, gets all four fruits. Now the same thing in code:
 
-◘◘![ico-25 cap] **16**◘◘
+♦♦♦16♦♦♦
 
 ~~~js
 var apple = 'apple'
@@ -615,7 +609,7 @@ From the **~pinkRoom~** function, all the ‘fruits’ (the variables ~_apple_~,
 
 A function can not only read what is outside but also put a new value there:
 
-◘◘![ico-25 cap] **17**◘◘
+♦♦♦17♦♦♦
 
 ~~~js
 var sample = 1
@@ -649,7 +643,7 @@ ___
 
 The following simple example shows that the variables **~pin~** and **~sum~**, declared within the function **~_card_~**, are not accessible from outside; however, if you know the PIN, you can retrieve the value of the variable **~sum~**. This access is granted by the function itself, and it is read-only; in other words, you can find out the value of the variable **~sum~**, but you cannot change it.
 
-◘◘![ico-25 cap] **18**◘◘
+♦♦♦18♦♦♦
 
 ~~~js
 function card (pincode) {
@@ -672,7 +666,7 @@ ___
 
 In the following example, the two functions: **~_askAlex_~** and **~_roomA_~** can see each other, but neither can see what is inside the other. Encapsulation works: the variable **~alex~** is within the scope of the function **~_roomA_~** and is not accessible from the function **~_askAlex_~**. Consequently, attempting to access the value of the variable from the **~_askAlex_~** function raises a **^^_ReferenceError_^^**, as the engine cannot find such a variable within the scope of the **~_askAlex_~** function.
 
-◘◘![ico-25 cap] **19**◘◘
+♦♦♦19♦♦♦
 
 ~~~js
 function askAlex () {
@@ -753,7 +747,7 @@ The diagram shows the call **~pinkRoom()~** from the fruit example. The engine l
 
 What if the same name is declared in several **^^Environment Records^^** of the chain? Let’s declare ~_apple_~ in **~yellowRoom~** as well: the global ~_apple_~ is a red apple, and the one in **~yellowRoom~** is green.
 
-◘◘![ico-25 cap] **20**◘◘
+♦♦♦20♦♦♦
 
 ~~~js
 var apple = 'red apple'
@@ -814,7 +808,7 @@ This effect — keeping access to the **^^Lexical Environment^^** of the parent 
 
 The next example shows how a closure works in practice. The **~_initCard_~** function creates a bank card: it declares the variables **~pin~** and **~sum~** inside itself, and five functions to work with them. It returns an object holding references to only four of these functions:
 
-◘◘![ico-25 cap] **21**◘◘
+♦♦♦21♦♦♦
 
 ~~~js
 function initCard () {
@@ -934,7 +928,7 @@ ___
 
 Step 1 happens **before** the first line of the body. That’s why a variable can be used before the engine has reached its declaration: the box is already there, just empty.
 
-◘◘![ico-25 cap] **22**◘◘
+♦♦♦22♦♦♦
 
 ~~~js
 function snack () {
@@ -965,7 +959,7 @@ From the outside it looks as if the declaration had been “lifted” to the top
 
 The engine doesn’t care where the **~_var_~** stands — even at the very end, after **~_return_~**. A harder puzzle: try to guess what the console prints before you open the demo and look at the diagram below it.
 
-◘◘![ico-25 cap] **23**◘◘
+♦♦♦23♦♦♦
 
 ~~~js
 function delegate () {

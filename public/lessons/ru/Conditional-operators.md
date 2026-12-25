@@ -79,7 +79,7 @@ if (i % 2 !== 0) continue
 
 ___
 
-◘◘![ico-25 cap] Пример 1◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 if (typeof x === 'number') {
@@ -122,7 +122,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var meet = source === 'fruit' ? 'apple' : 'mashroom'
@@ -149,7 +149,7 @@ var meet = source === 'fruit' ? 'apple' : 'mashroom'
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var result = expresion ? 'Все правильно' : 'Ошибка'
@@ -190,7 +190,7 @@ var result = expresion ? 'Все правильно' : 'Ошибка'
 
 ___
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var angle = Math.PI / 2

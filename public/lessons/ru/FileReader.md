@@ -58,7 +58,7 @@ ___
 
 Разберите работу кода в Chrome DevTools:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const selector = document.body.appendChild(document.createElement('input'))
@@ -86,7 +86,7 @@ ___
 
 Разберите работу кода в Chrome DevTools:
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const selector = document.body
@@ -145,7 +145,7 @@ ___
 
 Разберите работу кода в Chrome DevTools:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const selector = document.body

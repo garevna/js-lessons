@@ -387,7 +387,7 @@ ___
 
 ## ![ico-20 icon] Приклади⟪Examples⟫
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 ~~~js
 function Sample (name, age) {
   const userName = name
@@ -401,7 +401,7 @@ Sample.prototype.createMethod = param => () => console.log(param)
 const user = new Sample('Piter', 28)
 ~~~
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const test = ((data = []) => arg => {
@@ -420,7 +420,7 @@ test(4)(5)(7)(8)
 console.log(test()) // [1, 2, 3, 4, 5, 7, 8]
 ~~~
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const getUser = (getName = prompt.bind(null, 'User name'), getAge = prompt.bind(null, 'User age')) => ({
@@ -429,7 +429,7 @@ const getUser = (getName = prompt.bind(null, 'User name'), getAge = prompt.bind(
 })
 ~~~
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 (func => Object.assign({

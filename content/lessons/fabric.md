@@ -26,7 +26,7 @@ const creator = (name, age) => ({ name, age })
 
 {{p10}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function creator (name, age) {
@@ -53,7 +53,7 @@ function creator (name, age) {
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function creator () {
@@ -79,7 +79,7 @@ function creator () {
 
 ___
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function simple () {
@@ -121,7 +121,7 @@ ___
 
 {{p24}}
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const google = (function (params, pin) {
@@ -153,7 +153,7 @@ ___
 {{p27}}
 {{p28}}
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 class User {
@@ -193,7 +193,7 @@ ___
 
 {{polyWhat}}
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const createShape = (kind, size) => {
@@ -223,7 +223,7 @@ ___
 
 {{p32}}
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function User () {
@@ -328,7 +328,7 @@ class User {
 
 {{newThis}}
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 class Admin extends User {
@@ -361,7 +361,7 @@ ___
 {{versusInstanceof}}
 {{versusMethods}}
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const proto = {

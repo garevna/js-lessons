@@ -68,7 +68,7 @@ ___
 ^^^
 ___
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 {{p16}}
 
@@ -215,7 +215,7 @@ ___
 
 {{p37}}
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 {{p38}}
 
@@ -249,7 +249,7 @@ but the URL's origin is not same as the request origin null
 
 ___
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 ~~~js
 const request = new Request('https://avatars2.githubusercontent.com/u/46?v=4', {
@@ -274,7 +274,7 @@ fetch(request)
 
 ___
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 {{p48}}
 
@@ -309,7 +309,7 @@ Uncaught (in promise) TypeError: Failed to fetch
 
 ^^^
 
-![ico-25 cap] ** 5**
+♦♦♦5♦♦♦
 
 ~~~js
 var request = new Request('https://httpbin.org/get', {
@@ -392,7 +392,7 @@ ___
 
 ___
 
-![ico-25 cap] ** 6**
+♦♦♦6♦♦♦
 
 {{p68}}
 
@@ -508,7 +508,7 @@ ___
 
 {{p98}}
 
-![ico-25 cap] ** 9**
+♦♦♦9♦♦♦
 
 {{p99}}
 
@@ -555,7 +555,7 @@ ___
 
 {{p110}}
 
-![ico-25 cap] **10**
+♦♦♦10♦♦♦
 
 ~~~js
 fetch('https://avatars2.githubusercontent.com/u/46?v=4')
@@ -573,7 +573,7 @@ ___
 
 {{p111}}
 
-![ico-25 cap] **11**
+♦♦♦11♦♦♦
 
 {{p112}}
 
@@ -588,7 +588,7 @@ console.log(new Blob([
 ]))
 ~~~~
 
-![ico-25 cap] **12**
+♦♦♦12♦♦♦
 
 {{p113}}
 
@@ -598,7 +598,7 @@ fetch('https://avatars2.githubusercontent.com/u/46?v=4')
   .then(buffer => console.log(new Blob([buffer])))
 ~~~~
 
-![ico-25 cap] **13**
+♦♦♦13♦♦♦
 
 {{p114}}
 
@@ -619,7 +619,7 @@ fetch('https://api.github.com/users?since=135')
 ___
 
 
-![ico-25 cap] **14**
+♦♦♦14♦♦♦
 
 ~~~js
 fetch('https://httpbin.org/get')
@@ -642,7 +642,7 @@ fetch('https://httpbin.org/get')
 
 ___
 
-![ico-25 cap] **15**
+♦♦♦15♦♦♦
 
 {{p116}}
 

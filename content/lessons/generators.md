@@ -66,12 +66,9 @@ for (const name of browsers) {
 
 {{p14}}
 
-~~~js
-console.log(...browsers)
-~~~
-
-~~~console
-Google Mozilla Safari
+~~~demo
+> console.log(...browsers)
+< Google Mozilla Safari
 ~~~
 
 {{p15}}

@@ -1,4 +1,4 @@
-const { spoilerClassStyles, rainbowStyles } = require('../styles').default
+const { spoilerClassStyles, codeStyles } = require('../styles').default
 const { createElem, getIconStyles } = require('../helpers').default
 
 export default class SpoilerClass extends HTMLElement {
@@ -6,7 +6,7 @@ export default class SpoilerClass extends HTMLElement {
     super()
 
     this.shadow = this.attachShadow({ mode: 'open' })
-    createElem('style', this.shadow).textContent = rainbowStyles
+    createElem('style', this.shadow).textContent = codeStyles
     spoilerClassStyles.then(textContent => Object.assign(createElem('style', this.shadow), { textContent }))
 
     this.shadow.innerHTML += `

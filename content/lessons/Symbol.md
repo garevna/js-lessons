@@ -77,14 +77,11 @@ obj[symb]()    // Hello
 
 ◘◘![ico-20 cap] ** 3**◘◘
 
-~~~js
-console.log(JSON.parse(JSON.stringify(obj)))
-~~~
-
-~~~console
-▼ {name: "Google"}
-    name: "Google"
-  ► [[Prototype]]: Object
+~~~demo
+> JSON.parse(JSON.stringify(obj))
+< ▼ {name: 'Google'}
+<     name: 'Google'
+<   ► [[Prototype]]: Object
 ~~~
 
 ___
@@ -168,21 +165,18 @@ console.log(usersInterface)
   ► [[Prototype]]: Object
 ~~~
 
-~~~js
-console.log(usersInterface.users)
-~~~
-
-~~~console
-▼ (7) [{…}, {…}, {…}, {…}, {…}, {…}, {…}]
-  ► 0: {name: "Stephan", age: 30, works: 7, children: 2}
-  ► 1: {name: "Georg", age: 25, works: 2, children: 1}
-  ► 2: {name: "Mary", age: 34, works: 10, children: 1}
-  ► 3: {name: "Piter", age: 50, works: 25, children: 3}
-  ► 4: {name: "Helen", age: 40, works: 20, children: 3}
-  ► 5: {name: "Michael", age: 38, works: 16, children: 2}
-  ► 6: {name: "Andry", age: 45, works: 20, children: 2}
-    length: 7
-  ► [[Prototype]]: Array(0)
+~~~demo
+> usersInterface.users
+< ▼ (7) [{…}, {…}, {…}, {…}, {…}, {…}, {…}]
+<   ► 0: {name: 'Stephan', age: 30, works: 7, children: 2}
+<   ► 1: {name: 'Georg', age: 25, works: 2, children: 1}
+<   ► 2: {name: 'Mary', age: 34, works: 10, children: 1}
+<   ► 3: {name: 'Piter', age: 50, works: 25, children: 3}
+<   ► 4: {name: 'Helen', age: 40, works: 20, children: 3}
+<   ► 5: {name: 'Michael', age: 38, works: 16, children: 2}
+<   ► 6: {name: 'Andry', age: 45, works: 20, children: 2}
+<     length: 7
+<   ► [[Prototype]]: Array(0)
 ~~~
 ___
 

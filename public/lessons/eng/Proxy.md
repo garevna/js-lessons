@@ -88,7 +88,7 @@ The **~construct~** trap fires when the proxy is called with **~_new_~**. It int
 
 Here is a proxy that reports every new instance and passes the work on:
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function User (name) {
@@ -127,7 +127,7 @@ Inside the trap the instance was made by **~Reflect.construct~**. The **~Reflect
 
 **~Reflect.construct(target, args, newTarget)~** is **~new target(...args)~**, except that the arguments come as an array, and the optional third parameter says whose **~_prototype_~** the new object gets:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function User (name) {
@@ -162,7 +162,7 @@ ___
 
 And here is the kind of thing **~construct~** is written for in practice — a singleton: a class that can have only one instance. However many times **~_new_~** is called, the same object comes back:
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const Config = new Proxy(class Config {}, {

@@ -98,7 +98,7 @@ Note that we haven't used the **~_async_~** function so far.
 
 And now it will appear:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 ~~~js
 const recurse = (times => {
   let counter = 0
@@ -172,7 +172,7 @@ Now let’s take a closer look at how microtasks take turns passing each other t
 
 To make the process more visual, we will use the **~requestAnimationFrame~** method of the global object.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const recurseSin = (times => {
@@ -232,7 +232,7 @@ function createFigure () {
 
 and let's make sure that in our example, drawing function graphs does not block the animation of the figure:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 recurseSin()
@@ -279,7 +279,7 @@ First of all, let’s see what happens if there is a link to our 'magic box with
 
 Let's create two helper functions:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const random = num => Math.round(Math.random() * num)
@@ -457,7 +457,7 @@ ___
 
 Let's create an object that has a **~then()~** method:
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const user = {
@@ -631,7 +631,7 @@ And we have already figured out what the engine will do if ~&lt;expression>~ is 
 
 Now let’s see what the engine will do if ~&lt;expression>~ is a string, a number or some other value.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 ~~~js
 console.log('Start')
 ;(async function () {
@@ -708,7 +708,7 @@ ___
 
 ### ![ico-25 cap] 7⟪7⟫
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 console.log('Start')
@@ -737,7 +737,7 @@ ___
 In this example, the main thread code will execute with the value **5** of the variable ~num~.
 However, calling the asynchronous function ~sample()~ will result in the value of the variable ~num~ being 10 after the main thread code has finished executing.
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 let num = 5
@@ -759,7 +759,7 @@ ___
 
 ### ![ico-25 cap] 9⟪9⟫
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 async function getUser (userNum) {
@@ -778,7 +778,7 @@ ___
 
 ### ![ico-25 cap] 10⟪10⟫
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 const browsers = ['Chrome', 'Mozilla', 'Safari', 'IE']
@@ -813,7 +813,7 @@ ___
 
 ### ![ico-25 cap] 11⟪11⟫
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 (function demo (maxValue) {
@@ -835,7 +835,7 @@ ___
 
 ### ![ico-25 cap] 12⟪12⟫
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 ;(async () => await 'async-await')().then(console.log)
@@ -932,7 +932,7 @@ ___
 
 ### ![ico-25 cap] 13⟪13⟫
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
 const promise = message => new Promise(resolve => {
@@ -957,7 +957,7 @@ Let's declare a helper function:
 const createElem = tag => document.body.appendChild(document.createElement(tag))
 ~~~
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
 const promise = message => new Promise(resolve => Object.assign(createElem('input'), {
@@ -984,7 +984,7 @@ ___
 
 ### ![ico-25 cap] 15⟪15⟫
 
-◘◘![ico-25 cap] **15**◘◘
+♦♦♦15♦♦♦
 
 ~~~JS
 const promise = message => new Promise(resolve => Object.assign(createElem('input'), {
@@ -1037,7 +1037,7 @@ function createPromise (name, time) {
 
 Now let's execute the code:
 
-◘◘![ico-25 cap] **16**◘◘
+♦♦♦16♦♦♦
 
 ~~~js
 ;['First', 'Second', 'Third']
@@ -1081,7 +1081,7 @@ ___
 Let’s consider a purely theoretical variant
 (in practice, you shouldn’t do this):
 
-◘◘![ico-25 cap] **17**◘◘
+♦♦♦17♦♦♦
 
 ~~~js
 const origin = 'https://js-lessons-sandbox.garevna-dev.workers.dev/json-server'
@@ -1141,7 +1141,7 @@ const addElem = tagName => document.body
   .appendChild(document.createElement(tagName))
 ~~~
 
-◘◘![ico-25 cap] **18**◘◘
+♦♦♦18♦♦♦
 
 ~~~js
 async function getUsersData (userName) {
@@ -1209,7 +1209,7 @@ Number.prototype.then = function () {
 
 We can now create the ‘simple’ functions **~typeWritter~** and **~showNumber~**:
 
-◘◘![ico-25 cap] **19**◘◘
+♦♦♦19♦♦♦
 
 ~~~js
 const typeWritter = async string => await Object(string)

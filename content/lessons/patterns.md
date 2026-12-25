@@ -47,7 +47,7 @@ ___
 
 {{p20}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const proto = {
@@ -82,7 +82,7 @@ media.showPicture()
 
 {{p25}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const media = {

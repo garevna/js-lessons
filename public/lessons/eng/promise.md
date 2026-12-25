@@ -394,7 +394,7 @@ function createPromise (startTime, title) {
 
 Now let’s use it to create three instances of **~Promise~**:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first')
 const second = createPromise(Date.now(), 'second')
@@ -412,7 +412,7 @@ As we can see, these three instances are resolved in arbitrary order, depending 
 Suppose we need to strictly adhere to the output sequence: first → second → third.
 To do this, we shall make use of the ‘magical’ properties of our ‘box with two holes’:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first').then(console.log)
 const second = createPromise(Date.now(), 'second')
@@ -477,7 +477,7 @@ We can launch several asynchronous operations and process the resulting data ‘
 However, in this scenario, we do not know when the array **~results~** will be ready.
 In other words, we need another promise that will return **~results~** to us once all the promises in the array have resolved.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -516,7 +516,7 @@ ___
 This method takes an iterable collection of promises and returns a single promise, which resolves to an array of results once all the promises have resolved.
 What’s remarkable is that the order of the results in the array strictly corresponds to the order of the promises in the original array of promises.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const create = (message, time) => new Promise(resolve => setTimeout(() => resolve(message), time))
@@ -547,7 +547,7 @@ Promise.all(promises)
 
 Let’s return to our Example 5 and see how much simpler the code becomes when using the **~Promise.all~** method:
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -604,7 +604,7 @@ Promise.any(promises).then(console.log)
 This method is useful when we send several requests but are satisfied with just one of the results.
 For example, if we want to display an image on a page but cannot remember exactly which folder it is in.
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const getURLs = fileName => ['icons', 'images', 'files', 'sounds']
@@ -653,6 +653,28 @@ Promise.any(promises)
 ~~~
 
 and then we’ll see the correct image on the page.
+
+And what if not one of the promises succeeds? Then **~Promise.any()~** rejects with a single [AggregateError](page/Error) holding every refusal: we met it in the lesson on exceptions, and here it arrives on its own, without our writing it.
+
+~~~js
+const load = (name, ms, answers) => new Promise((resolve, reject) => {
+  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
+})
+
+Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
+  .then((name) => console.log('answered:', name))
+  .catch((err) => {
+    console.error(`${err.name}: ${err.message}`)
+    for (const one of err.errors) console.error(one.message)
+  })
+~~~
+
+~~~console
+! AggregateError: All promises were rejected
+! mirror A is down
+! mirror B is down
+~~~
+
 ___
 
 ### ![ico-20 icon] Promise.race⟪Promise.race⟫
@@ -665,7 +687,7 @@ In other words, if one of the promises ‘fails’ first, we’ll see an error m
 
 Let’s use the **GitHub Users API**:
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const addElem = tagName => document.body
@@ -711,7 +733,7 @@ As we already realized, it's just impossible to peek into this box "here and now
 Access to its contents is possible only through [►►►**Event Loop**►►►](page/Event-Loop).
 
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 navigator.getBattery()
@@ -724,7 +746,7 @@ navigator.getBattery()
 
 ___
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 const boy = [
@@ -815,7 +837,7 @@ Object.assign(console, {
 
 Actually, the **~Promise~** instance acts as a "trap" for the result of the asynchronous process.
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 const func = callback => callback(Object.assign(new Error(), { code: Math.round(Math.random() * 9) }))
@@ -833,6 +855,57 @@ for (let num = 0; num < 10; num++) {
 ___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
+
+___
+
+## ![ico-25 hw] Tests⟪Tests⟫
+
+♣♣♣♣
+? What will the console show?
+
+~~~js
+try {
+  setTimeout(() => {
+    throw new Error('later')
+  })
+} catch (err) {
+  console.log('caught:', err.message)
+}
+~~~
+
++ An uncaught **~Error: later~**
+= Yes. **~try...catch~** catches only what is thrown while it is running. The timer callback is a task of its own, and by the time it reaches the stack the **~try~** block is long finished.
+
+- **~caught: later~**
+= No: by the time the timer fires, the stack holding that **~catch~** is gone.
+
+- **~caught: undefined~**
+= No, the **~catch~** block will not run at all here.
+
+- Nothing: an error inside a timer disappears quietly
+= No, it surfaces as an uncaught error — that **~catch~** cannot take it, but it does not vanish quietly either.
+
+? What will this code print?
+
+~~~js
+const fail = (text) => Promise.reject(new Error(text))
+
+Promise.any([fail('A'), fail('B')])
+  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
+~~~
+
++ **~AggregateError | All promises were rejected | 2~**
+= Yes. **~Promise.any~** waits for the first promise to succeed, and if none does it rejects with a single **~AggregateError~** — with a message of its own and both refusals in **~errors~**.
+
+- **~Error | A | 2~**
+= No: what reaches **~catch~** is not the first of the errors but one common error holding them all.
+
+- **~AggregateError | A | 2~**
+= No: its message is its own — **~All promises were rejected~** — while the refusals’ messages lie inside, in **~errors~**.
+
+- Nothing: **~Promise.any~** does not reject
+= It does reject, in exactly one case: when not one of the promises succeeded.
+♣♣♣♣
 
 ___
 

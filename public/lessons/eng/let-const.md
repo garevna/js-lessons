@@ -12,7 +12,7 @@ The scope of variables declared using the **~_var_~** directive can only be rest
 
 ![ico-25 pin] Block scope is the restriction of scope within curly brackets
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var x = 5
@@ -29,7 +29,7 @@ As a result, the garbage collector frees up memory by removing unnecessary varia
 
 ![ico-25 pin] The consequence of block scope for variables declared using the **~_let_~** directive is that the value of the loop variable is reset on each iteration of the **~_for_~** block:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 for (let i of [1, 2, 3, 4, 5]) {
@@ -100,7 +100,7 @@ This is how a **_temporary dead zone_** arises
 
 Therefore, as a result of executing the code:
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 {
@@ -120,7 +120,7 @@ ___
 
 ![ico-25 pin] It is not possible to re-declare a variable with the same identifier within the same scope:
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function sample () {
@@ -157,7 +157,7 @@ for (const prop in sample) {
 
 ![ico-25 pin] **~_let_~** does not create properties in the global object
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var x = 25
@@ -175,7 +175,7 @@ ___
 ![ico-20 pin] Generally, everything is the same as with **~_let_~**, except:
 §§The value cannot be changed§§
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const XXX = 11
@@ -190,7 +190,7 @@ an exception will be thrown
 
 §§You must initialise the value when declaring it§§
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const XXX
@@ -204,7 +204,7 @@ an exception will be thrown
 
 If a constant is an object, the values of its properties can be changed:
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const user = {
@@ -221,7 +221,7 @@ user.rights = ['read']
 
 The same applies to arrays:
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const rights = ['read', 'write', 'delete']

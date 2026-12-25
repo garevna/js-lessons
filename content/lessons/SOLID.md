@@ -92,7 +92,7 @@ ___
 
 {{p37}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 class User {
@@ -159,7 +159,7 @@ ___
 
 {{p47}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 class RegisteredUser extends User {
@@ -218,7 +218,7 @@ ___
 
 {{p62}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const card = (function (pin) {
@@ -252,7 +252,7 @@ const card = (function (pin) {
 
 {{p64}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const card = (function (pin) {

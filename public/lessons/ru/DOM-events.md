@@ -348,7 +348,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 document.getElementById('sample')
@@ -359,7 +359,7 @@ document.getElementById('sample')
 
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var circle = document.body
@@ -396,7 +396,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var btn = document.createElement('button')
@@ -433,7 +433,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var elem = document.body
@@ -461,7 +461,7 @@ ___
 
 Запустите код в консоли, кликните на самом маленьком кружке и посмотрите, что будет выведено в консоль
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 ~~~js
 var elemData = {
    name: 'div',
@@ -529,7 +529,7 @@ ___
 
 Если выполнить следующий код в консоли:
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var elem = document.body
@@ -585,7 +585,7 @@ ___
 
 Такой вариант удаления не сработает:
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 document.getElementById('sample')
@@ -603,7 +603,7 @@ ___
 
 А такой - да:
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function clickHandler (event) {
@@ -615,7 +615,7 @@ elem.removeEventListener('click', clickHandler)
 
 ___
 
-![ico-25 cap] ** 9**
+♦♦♦9♦♦♦
 
 ^^^[Разметка]
 
@@ -685,7 +685,7 @@ ___
 вместе со свойствами **onclick**, **onmouseover** и **onmouseout**,
 а при повторной вставке элемента в DOM все обработчики событий продолжают работать так же, как и до удаления
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 var elem = null

@@ -106,7 +106,7 @@ summation()
 
 ^^the values of the external variables **~numbers~** and **~sum~** change.^^
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const numbers = [10, 5, 7]
@@ -170,7 +170,7 @@ five(five(five(five())))
 
 So, the result of calling an idempotent function is predictable; it operates on immutable data. A function is a good candidate for being ‘pure’ if it produces no side effects, i.e. it does not alter the state of the system. However, this is not always the case. A function may be idempotent, yet still produce side effects; in other words, it may not be a 'pure' function. For example:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function initArray (array) {
@@ -201,7 +201,7 @@ In short, everything we can do with objects can be done with functions, since fu
 
 ### ![ico-20 icon] Function as an argument⟪Function_as_an_argument⟫
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function frog () {
@@ -304,7 +304,7 @@ ___
 
 Now let’s declare the **~createFunction()~** function, which will return a function:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function createFunction (param) {
@@ -341,7 +341,7 @@ ___
 
 The following example demonstrates how to create chained calculations using a higher-order function:
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function first (a, b, c) {

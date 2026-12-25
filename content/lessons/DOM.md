@@ -155,16 +155,13 @@ new HTMLElement()
 {{p47}}
 {{p48}}
 
-~~~js
-console.log(document)
-~~~
-
-~~~console
-▼ #document (about:blank#)
-  &lt;html>
-    &lt;head>&lt;/head>
-    &lt;body>&lt;/body>
-  &lt;/html>
+~~~demo
+> document
+< ▼ #document (about:blank#)
+<   <html>
+<     <head></head>
+<     <body></body>
+<   </html>
 ~~~
 
 {{p49}}

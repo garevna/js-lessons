@@ -1,48 +1,83 @@
 {
-  "p1": {
-    "ru": "Метод  **_~⟦f0⟧~_**  наследуется всеми объектами от ⟦f1⟧",
-    "eng": "The method  **_~⟦f0⟧~_**  is inherited by all objects from ~⟦f1⟧~",
-    "ua": "Метод  **_~⟦f0⟧~_**  успадковується всіма об’єктами від ⟦f1⟧"
+  "intro_1": {
+    "ru": "Многие испытывают шок, изучая приведение типов в JS. Однако в том, как думает движок, вычисляя выражения, есть своя логика. При этом у нас есть возможность изменять дефолтное поведение движка, когда он вычисляет выражения с данными различного типа, т.е. управлять неявным приведением типов. Правда, это относится только к данным ссылочного типа — объектам, массивам, функциям, — поскольку в этих случаях нужно вычислить примитивное значение для этих объектов, а для примитивов значение вычислять не нужно.",
+    "eng": "Many people are shocked when they study type coercion in JS. Yet there is a logic in how the engine thinks when it evaluates expressions. And we can change the engine’s default behaviour when it evaluates expressions with data of different types, that is, control implicit type coercion. True, this applies only to data of a reference type — objects, arrays, functions — because in these cases the engine has to compute a primitive value for the object, while a primitive needs no computing.",
+    "ua": "Багато хто відчуває шок, вивчаючи приведення типів у JS. Однак у тому, як думає рушій, обчислюючи вирази, є своя логіка. При цьому ми маємо можливість змінювати дефолтну поведінку рушія, коли він обчислює вирази з даними різного типу, тобто керувати неявним приведенням типів. Щоправда, це стосується лише даних посилального типу — об’єктів, масивів, функцій, — оскільки в цих випадках потрібно обчислити примітивне значення цих об’єктів, а для примітивів значення обчислювати не потрібно."
   },
-  "p2": {
-    "ru": "Этот метод вызывается автоматически, когда необходимо вернуть примитивное значение объекта",
-    "eng": "This method is called automatically when the primitive value of an object needs to be returned",
-    "ua": "Цей метод викликається автоматично, коли потрібно повернути примітивне значення об’єкта"
+  "intro_2": {
+    "ru": "Необходимость вычисления примитивного значения объекта возникает в операциях сравнения и при выполнении арифметических операций.",
+    "eng": "The need to compute the primitive value of an object arises in comparisons and in arithmetic operations.",
+    "ua": "Потреба обчислити примітивне значення об’єкта виникає в операціях порівняння та під час виконання арифметичних операцій."
+  },
+  "intro_3": {
+    "ru": "Мы помним, что дефолтное примитивное значение любого обычного объекта — строка **~'[object Object]'~**. Для массивов мы рассматривали приведение к примитивному значению [ранее](page/Implicit-type-conversion#An_array_as_an_operand_in_an_arithmetic_expression). Для функций это происходит следующим образом: функция приводится к строке:",
+    "eng": "We remember that the default primitive value of any ordinary object is the string **~'[object Object]'~**. For arrays, we looked at coercion to a primitive value [earlier](page/Implicit-type-conversion#An_array_as_an_operand_in_an_arithmetic_expression). For functions it goes like this: a function is coerced to a string:",
+    "ua": "Ми пам’ятаємо, що дефолтне примітивне значення будь-якого звичайного об’єкта — рядок **~'[object Object]'~**. Для масивів ми розглядали приведення до примітивного значення [раніше](page/Implicit-type-conversion#An_array_as_an_operand_in_an_arithmetic_expression). Для функцій це відбувається так: функція приводиться до рядка:"
+  },
+  "intro_4": {
+    "ru": "Таким образом, при сравнении функции со строкой функция приводится к строке, после чего сравниваются строки.",
+    "eng": "So when a function is compared with a string, the function is coerced to a string, and then the strings are compared.",
+    "ua": "Таким чином, під час порівняння функції з рядком функція приводиться до рядка, після чого порівнюються рядки."
+  },
+  "intro_4b": {
+    "ru": "А вот две функции движок к строкам не приводит: когда сравниваются два объекта, движок сравнивает ссылки. Даже если текст у функций одинаковый:",
+    "eng": "Two functions, however, the engine does not coerce to strings: when two objects are compared, the engine compares the references. Even if the functions have the same text:",
+    "ua": "А от дві функції рушій до рядків не приводить: коли порівнюються два об’єкти, рушій порівнює посилання. Навіть якщо текст у функцій однаковий:"
+  },
+  "intro_5": {
+    "ru": "Вот как это устроено. Сначала движок вызывает у объекта (функции) метод **~valueOf~**. Унаследованный **~valueOf~** возвращает сам объект, а это не примитив. Тогда движок вызывает метод **~toString()~** и получает строку. Отсюда и «строка по умолчанию».",
+    "eng": "Here is how it works. First the engine calls the object’s (the function’s) method **~valueOf~**. The inherited **~valueOf~** returns the object itself, and that is not a primitive. Then the engine calls the method **~toString()~** and gets a string. Hence the ‘string by default’.",
+    "ua": "Ось як це влаштовано. Спочатку рушій викликає в об’єкта (функції) метод **~valueOf~**. Успадкований **~valueOf~** повертає сам об’єкт, а це не примітив. Тоді рушій викликає метод **~toString()~** і отримує рядок. Звідси й «рядок за замовчуванням»."
+  },
+  "intro_6": {
+    "ru": "Но дефолтное приведение объектов к строке можно изменить, и такую возможность нам дает унаследованный метод всех объектов **~valueOf()~**. Именно этот метод из прототипа конструктора **~Object~** определяет дефолтное поведение при получении примитивного значения объектов.",
+    "eng": "But the default coercion of objects to a string can be changed, and the method **~valueOf()~**, inherited by all objects, gives us this opportunity. It is this method from the prototype of the **~Object~** constructor that defines the default behaviour when the primitive value of objects is obtained.",
+    "ua": "Але дефолтне приведення об’єктів до рядка можна змінити, і таку можливість нам дає успадкований метод усіх об’єктів **~valueOf()~**. Саме цей метод із прототипу конструктора **~Object~** визначає дефолтну поведінку під час отримання примітивного значення об’єктів."
+  },
+  "intro_7": {
+    "ru": "Т.е. когда любой объект участвует в качестве операнда в арифметических операциях или в операциях сравнения, движок ищет в цепочке наследования метод **~valueOf()~** и, когда находит, применяет его к этому объекту для получения примитивного значения.",
+    "eng": "That is, when any object takes part as an operand in arithmetic operations or comparisons, the engine looks for the method **~valueOf()~** along the inheritance chain and, when it finds it, applies it to this object to get the primitive value.",
+    "ua": "Тобто коли будь-який об’єкт бере участь як операнд в арифметичних операціях або в операціях порівняння, рушій шукає в ланцюжку успадкування метод **~valueOf()~** і, коли знаходить, застосовує його до цього об’єкта, щоб отримати примітивне значення."
+  },
+  "intro_8": {
+    "ru": "Это означает, что мы можем переписать метод **~valueOf()~** и тем самым изменить дефолтное поведение.",
+    "eng": "This means we can rewrite the method **~valueOf()~** and thereby change the default behaviour.",
+    "ua": "Це означає, що ми можемо переписати метод **~valueOf()~** і тим самим змінити дефолтну поведінку."
+  },
+  "intro_9": {
+    "ru": "Но с нашей стороны было бы крайне безответственно менять метод **~valueOf()~** в прототипе конструктора **~Object~**, поскольку это «праотец» всего нашего мироздания, и мы легко можем обрушить «основы нашего мира» подобным грубым вмешательством.",
+    "eng": "But it would be extremely irresponsible of us to change the method **~valueOf()~** in the prototype of the **~Object~** constructor, since it is the ‘forefather’ of our whole universe, and such a rough intervention could easily bring down the ‘foundations of our world’.",
+    "ua": "Але з нашого боку було б украй безвідповідально змінювати метод **~valueOf()~** у прототипі конструктора **~Object~**, оскільки це «праотець» усього нашого всесвіту, і ми легко можемо обрушити «основи нашого світу» подібним грубим втручанням."
+  },
+  "intro_10": {
+    "ru": "Однако вспомним [эффект затенения свойств](page/inheritance-model#OLOO): если в цепочке наследования появится метод **~valueOf()~** раньше, до прототипного метода конструктора **~Object~**, то он «затенит» последний, и именно его вызовет движок, когда возникнет необходимость получить примитивное значение объекта. Т.е. если мы добавим нашему объекту собственный метод **~valueOf()~**, то будет вызываться именно он.",
+    "eng": "However, let’s recall [the property shadowing effect](page/inheritance-model#OLOO): if a method **~valueOf()~** appears in the inheritance chain earlier, before the prototype method of the **~Object~** constructor, it ‘shadows’ the latter, and it is this method the engine calls when it needs the primitive value of the object. That is, if we add our own method **~valueOf()~** to our object, that is the one that will be called.",
+    "ua": "Однак згадаймо [ефект затінення властивостей](page/inheritance-model#OLOO): якщо в ланцюжку успадкування з’явиться метод **~valueOf()~** раніше, до прототипного методу конструктора **~Object~**, то він «затінить» останній, і саме його викличе рушій, коли виникне потреба отримати примітивне значення об’єкта. Тобто якщо ми додамо нашому об’єкту власний метод **~valueOf()~**, то викликатиметься саме він."
+  },
+  "intro_11": {
+    "ru": "![ico-25 warn] Собственный **~valueOf()~** должен вернуть примитив. Если он вернёт объект, движок, как и раньше, вызовет **~toString()~** и получит строку.",
+    "eng": "![ico-25 warn] The own **~valueOf()~** must return a primitive. If it returns an object, the engine, as before, calls **~toString()~** and gets a string.",
+    "ua": "![ico-25 warn] Власний **~valueOf()~** має повернути примітив. Якщо він поверне об’єкт, рушій, як і раніше, викличе **~toString()~** і отримає рядок."
   },
   "p3": {
-    "ru": "Например, если объект сравнивается с числом",
-    "eng": "For example, if an object is compared with a number",
-    "ua": "Наприклад, якщо об’єкт порівнюється з числом"
+    "ru": "Например, добавим объекту собственный метод **~valueOf~**:",
+    "eng": "For example, let’s add our own method **~valueOf~** to an object:",
+    "ua": "Наприклад, додамо об’єкту власний метод **~valueOf~**:"
   },
   "p4": {
     "ru": "Если теперь мы выполним сравнение:",
     "eng": "If we now perform the comparison:",
     "ua": "Якщо тепер ми виконаємо порівняння:"
   },
-  "p5": {
-    "ru": "то получим  ⟦f2⟧",
-    "eng": "we will obtain  ~⟦f2⟧~",
-    "ua": "то отримаємо  ⟦f2⟧"
-  },
   "p6": {
     "ru": "При выполнении сравнения будет вычисляться примитивное значение объекта, т.е. вызываться метод **~⟦f0⟧~**",
     "eng": "When the comparison is performed, the primitive value of the object will be computed, i.e. the method **~⟦f0⟧~** will be called",
     "ua": "Під час порівняння обчислюватиметься примітивне значення об’єкта, тобто викликатиметься метод **~⟦f0⟧~**"
   },
-  "p7": {
-    "ru": "Если примитивное значение объекта вычислить невозможно, то будет возвращен сам объект",
-    "eng": "If the primitive value of the object cannot be computed, the object itself will be returned",
-    "ua": "Якщо примітивне значення об’єкта обчислити неможливо, то буде повернено сам об’єкт"
-  },
-  "p8": {
-    "ru": "**~⟦f3⟧~** - **_унаследованный_** метод любого объекта",
-    "eng": "**~⟦f3⟧~** – the **_inherited_** method of any object",
-    "ua": "**~⟦f3⟧~** — **_успадкований_** метод будь-якого об’єкта"
-  },
-  "p9": {
-    "ru": "Но это не означает, что мы не можем его переопределить",
-    "eng": "But this does not mean that we cannot override it",
-    "ua": "Але це не означає, що ми не можемо його перевизначити"
+  "vo_pic": {
+    "ru": "![](illustrations/valueof-path-ru.svg)",
+    "eng": "![](illustrations/valueof-path-eng.svg)",
+    "ua": "![](illustrations/valueof-path-ua.svg)"
   },
   "p10": {
     "ru": "Конечно, так делать не стоит, но все-таки интересно ![ico-20 smile]",
@@ -55,13 +90,363 @@
     "ua": "У результаті виконання наступного коду:"
   },
   "p12": {
-    "ru": "все нативные объекты JS будут \"ругаться\" соответствующим образом при попытке получить их примитивное значение",
-    "eng": "all native JS objects will ‘throw an error’ accordingly when attempting to retrieve their primitive value",
-    "ua": "всі нативні об’єкти JS будуть «давати помилку» відповідним чином при спробі отримати їх примітивне значення"
+    "ru": "все нативные объекты JS при попытке получить их примитивное значение будут отвечать этой фразой. Движок не сообщит об ошибке: метод просто изменится для всех.",
+    "eng": "all native JS objects will answer with this phrase when you try to get their primitive value. The engine reports no error: the method simply changes for everyone.",
+    "ua": "усі нативні об’єкти JS у відповідь на спробу отримати їхнє примітивне значення відповідатимуть цією фразою. Рушій не повідомить про помилку: метод просто зміниться для всіх."
   },
-  "p13": {
-    "ru": "![ico-25 question] Что вернет выражение:",
-    "eng": "![ico-25 question] What will the expression return:",
-    "ua": "![ico-25 question] Що поверне вираз:"
+  "test01Question": {
+    "ru": "В каком выражении движку понадобится вычислять примитивное значение объекта? **~user~** — объект.",
+    "eng": "In which expression will the engine need to compute the primitive value of an object? **~user~** is an object.",
+    "ua": "У якому виразі рушію знадобиться обчислювати примітивне значення об’єкта? **~user~** — об’єкт."
+  },
+  "test01Variant1": {
+    "ru": "**~'5' + 3~**",
+    "eng": "**~'5' + 3~**",
+    "ua": "**~'5' + 3~**"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Оба операнда — примитивы: вычислять нечего.",
+    "eng": "Incorrect. Both operands are primitives: there is nothing to compute.",
+    "ua": "Неправильно. Обидва операнди — примітиви: обчислювати нічого."
+  },
+  "test01Variant2": {
+    "ru": "**~typeof user~**",
+    "eng": "**~typeof user~**",
+    "ua": "**~typeof user~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Неверно. **~typeof~** только сообщает тип: примитивное значение объекта ему не нужно.",
+    "eng": "Incorrect. **~typeof~** only reports the type: it does not need the primitive value of the object.",
+    "ua": "Неправильно. **~typeof~** лише повідомляє тип: примітивне значення об’єкта йому не потрібне."
+  },
+  "test01Variant3": {
+    "ru": "**~user + 1~**",
+    "eng": "**~user + 1~**",
+    "ua": "**~user + 1~**"
+  },
+  "test01Variant3Answer": {
+    "ru": "Верно! Объект участвует в арифметической операции: движку нужно его примитивное значение.",
+    "eng": "Correct! The object takes part in an arithmetic operation: the engine needs its primitive value.",
+    "ua": "Правильно! Об’єкт бере участь в арифметичній операції: рушію потрібне його примітивне значення."
+  },
+  "test01Variant4": {
+    "ru": "**~true + 1~**",
+    "eng": "**~true + 1~**",
+    "ua": "**~true + 1~**"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~true~** и **~1~** — примитивы.",
+    "eng": "Incorrect. **~true~** and **~1~** are primitives.",
+    "ua": "Неправильно. **~true~** і **~1~** — примітиви."
+  },
+  "test02Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test02Variant1": {
+    "ru": "**~1~**",
+    "eng": "**~1~**",
+    "ua": "**~1~**"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. Пустой объект не превращается в 0: унаследованный **~valueOf~** возвращает сам объект, и движок вызывает **~toString~**.",
+    "eng": "Incorrect. An empty object does not turn into 0: the inherited **~valueOf~** returns the object itself, and the engine calls **~toString~**.",
+    "ua": "Неправильно. Порожній об’єкт не перетворюється на 0: успадкований **~valueOf~** повертає сам об’єкт, і рушій викликає **~toString~**."
+  },
+  "test02Variant2": {
+    "ru": "**~NaN~**",
+    "eng": "**~NaN~**",
+    "ua": "**~NaN~**"
+  },
+  "test02Variant2Answer": {
+    "ru": "Неверно. До чисел дело не доходит: **~toString~** даёт строку, и **~+~** склеивает строки.",
+    "eng": "Incorrect. It never gets to numbers: **~toString~** gives a string, and **~+~** joins strings.",
+    "ua": "Неправильно. До чисел справа не доходить: **~toString~** дає рядок, і **~+~** склеює рядки."
+  },
+  "test02Variant3": {
+    "ru": "**~[object Object]1~**",
+    "eng": "**~[object Object]1~**",
+    "ua": "**~[object Object]1~**"
+  },
+  "test02Variant3Answer": {
+    "ru": "Верно! **~valueOf~** вернул сам объект, **~toString~** дал **~'[object Object]'~**, а **~+~** со строкой склеивает.",
+    "eng": "Correct! **~valueOf~** returned the object itself, **~toString~** gave **~'[object Object]'~**, and **~+~** with a string joins.",
+    "ua": "Правильно! **~valueOf~** повернув сам об’єкт, **~toString~** дав **~'[object Object]'~**, а **~+~** з рядком склеює."
+  },
+  "test02Variant4": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Движок не сообщает об ошибке: строку он всегда может получить через **~toString~**.",
+    "eng": "Incorrect. The engine does not report an error: it can always get a string through **~toString~**.",
+    "ua": "Неправильно. Рушій не повідомляє про помилку: рядок він завжди може отримати через **~toString~**."
+  },
+  "test03Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test03Variant1": {
+    "ru": "**~120~**",
+    "eng": "**~120~**",
+    "ua": "**~120~**"
+  },
+  "test03Variant1Answer": {
+    "ru": "Верно! Собственный **~valueOf~** затеняет унаследованный и возвращает число 100.",
+    "eng": "Correct! The own **~valueOf~** shadows the inherited one and returns the number 100.",
+    "ua": "Правильно! Власний **~valueOf~** затіняє успадкований і повертає число 100."
+  },
+  "test03Variant2": {
+    "ru": "**~[object Object]20~**",
+    "eng": "**~[object Object]20~**",
+    "ua": "**~[object Object]20~**"
+  },
+  "test03Variant2Answer": {
+    "ru": "Неверно. Так было бы без собственного **~valueOf~**. Здесь движок находит его в самом объекте.",
+    "eng": "Incorrect. That would happen without an own **~valueOf~**. Here the engine finds it in the object itself.",
+    "ua": "Неправильно. Так було б без власного **~valueOf~**. Тут рушій знаходить його в самому об’єкті."
+  },
+  "test03Variant3": {
+    "ru": "**~10020~**",
+    "eng": "**~10020~**",
+    "ua": "**~10020~**"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. **~valueOf~** возвращает число 100, а не строку: 100 + 20 — сложение чисел.",
+    "eng": "Incorrect. **~valueOf~** returns the number 100, not a string: 100 + 20 is addition of numbers.",
+    "ua": "Неправильно. **~valueOf~** повертає число 100, а не рядок: 100 + 20 — додавання чисел."
+  },
+  "test03Variant4": {
+    "ru": "**~NaN~**",
+    "eng": "**~NaN~**",
+    "ua": "**~NaN~**"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. **~valueOf~** возвращает 100 — обычное число.",
+    "eng": "Incorrect. **~valueOf~** returns 100, an ordinary number.",
+    "ua": "Неправильно. **~valueOf~** повертає 100 — звичайне число."
+  },
+  "test04Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test04Variant1": {
+    "ru": "**~function hello () {}!~**",
+    "eng": "**~function hello () {}!~**",
+    "ua": "**~function hello () {}!~**"
+  },
+  "test04Variant1Answer": {
+    "ru": "Верно! Функция приводится к строке — к своему тексту.",
+    "eng": "Correct! The function is coerced to a string, its own text.",
+    "ua": "Правильно! Функція приводиться до рядка — до свого тексту."
+  },
+  "test04Variant2": {
+    "ru": "**~hello!~**",
+    "eng": "**~hello!~**",
+    "ua": "**~hello!~**"
+  },
+  "test04Variant2Answer": {
+    "ru": "Неверно. Движок берёт не имя функции, а весь её текст.",
+    "eng": "Incorrect. The engine takes not the function’s name but its whole text.",
+    "ua": "Неправильно. Рушій бере не ім’я функції, а весь її текст."
+  },
+  "test04Variant3": {
+    "ru": "**~[object Function]!~**",
+    "eng": "**~[object Function]!~**",
+    "ua": "**~[object Function]!~**"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. У функций свой **~toString~**: он возвращает текст функции.",
+    "eng": "Incorrect. Functions have their own **~toString~**: it returns the text of the function.",
+    "ua": "Неправильно. У функцій свій **~toString~**: він повертає текст функції."
+  },
+  "test04Variant4": {
+    "ru": "**~NaN~**",
+    "eng": "**~NaN~**",
+    "ua": "**~NaN~**"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. **~+~** со строкой **~'!'~** склеивает строки.",
+    "eng": "Incorrect. **~+~** with the string **~'!'~** joins strings.",
+    "ua": "Неправильно. **~+~** з рядком **~'!'~** склеює рядки."
+  },
+  "test05Question": {
+    "ru": "Почему движок вызывает собственный **~valueOf~** объекта, а не **~valueOf~** из **~Object.prototype~**?",
+    "eng": "Why does the engine call the object’s own **~valueOf~** and not the **~valueOf~** from **~Object.prototype~**?",
+    "ua": "Чому рушій викликає власний **~valueOf~** об’єкта, а не **~valueOf~** з **~Object.prototype~**?"
+  },
+  "test05Variant1": {
+    "ru": "Собственный метод стоит в цепочке раньше и затеняет унаследованный",
+    "eng": "The own method comes earlier in the chain and shadows the inherited one",
+    "ua": "Власний метод стоїть у ланцюжку раніше й затіняє успадкований"
+  },
+  "test05Variant1Answer": {
+    "ru": "Верно! Движок ищет по цепочке и останавливается на первом найденном **~valueOf~**.",
+    "eng": "Correct! The engine searches along the chain and stops at the first **~valueOf~** it finds.",
+    "ua": "Правильно! Рушій шукає по ланцюжку й зупиняється на першому знайденому **~valueOf~**."
+  },
+  "test05Variant2": {
+    "ru": "Движок вызывает оба метода и берёт последний результат",
+    "eng": "The engine calls both methods and takes the last result",
+    "ua": "Рушій викликає обидва методи й бере останній результат"
+  },
+  "test05Variant2Answer": {
+    "ru": "Неверно. Движок останавливается на первом найденном методе.",
+    "eng": "Incorrect. The engine stops at the first method it finds.",
+    "ua": "Неправильно. Рушій зупиняється на першому знайденому методі."
+  },
+  "test05Variant3": {
+    "ru": "Собственный **~valueOf~** удаляет метод из **~Object.prototype~**",
+    "eng": "The own **~valueOf~** deletes the method from **~Object.prototype~**",
+    "ua": "Власний **~valueOf~** видаляє метод з **~Object.prototype~**"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Метод в **~Object.prototype~** остаётся на месте: им пользуются все остальные объекты.",
+    "eng": "Incorrect. The method in **~Object.prototype~** stays in place: all the other objects use it.",
+    "ua": "Неправильно. Метод в **~Object.prototype~** залишається на місці: ним користуються всі інші об’єкти."
+  },
+  "test05Variant4": {
+    "ru": "**~valueOf~** из **~Object.prototype~** нельзя вызвать у обычного объекта",
+    "eng": "The **~valueOf~** from **~Object.prototype~** cannot be called on an ordinary object",
+    "ua": "**~valueOf~** з **~Object.prototype~** не можна викликати у звичайного об’єкта"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Можно: без собственного **~valueOf~** движок вызывает именно его.",
+    "eng": "Incorrect. It can: without an own **~valueOf~** the engine calls exactly this one.",
+    "ua": "Неправильно. Можна: без власного **~valueOf~** рушій викликає саме його."
+  },
+  "test06Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test06Variant1": {
+    "ru": "**~1~**",
+    "eng": "**~1~**",
+    "ua": "**~1~**"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. **~{}~** — не примитив, его нельзя сложить с 1 как число.",
+    "eng": "Incorrect. **~{}~** is not a primitive, it cannot be added to 1 as a number.",
+    "ua": "Неправильно. **~{}~** — не примітив, його не можна додати до 1 як число."
+  },
+  "test06Variant2": {
+    "ru": "**~NaN~**",
+    "eng": "**~NaN~**",
+    "ua": "**~NaN~**"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Движок не превращает объект в число: он ищет примитив дальше.",
+    "eng": "Incorrect. The engine does not turn the object into a number: it keeps looking for a primitive.",
+    "ua": "Неправильно. Рушій не перетворює об’єкт на число: він шукає примітив далі."
+  },
+  "test06Variant3": {
+    "ru": "**~[object Object]1~**",
+    "eng": "**~[object Object]1~**",
+    "ua": "**~[object Object]1~**"
+  },
+  "test06Variant3Answer": {
+    "ru": "Верно! Собственный **~valueOf~** вернул объект — не примитив. Тогда движок вызвал **~toString~** и получил **~'[object Object]'~**.",
+    "eng": "Correct! The own **~valueOf~** returned an object, not a primitive. Then the engine called **~toString~** and got **~'[object Object]'~**.",
+    "ua": "Правильно! Власний **~valueOf~** повернув об’єкт — не примітив. Тоді рушій викликав **~toString~** і отримав **~'[object Object]'~**."
+  },
+  "test06Variant4": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Движок не сообщает об ошибке: если **~valueOf~** не дал примитив, он вызывает **~toString~**.",
+    "eng": "Incorrect. The engine does not report an error: if **~valueOf~** gave no primitive, it calls **~toString~**.",
+    "ua": "Неправильно. Рушій не повідомляє про помилку: якщо **~valueOf~** не дав примітив, він викликає **~toString~**."
+  },
+  "test07Question": {
+    "ru": "Почему не стоит переписывать **~valueOf~** в **~Object.prototype~**?",
+    "eng": "Why shouldn’t you rewrite **~valueOf~** in **~Object.prototype~**?",
+    "ua": "Чому не варто переписувати **~valueOf~** в **~Object.prototype~**?"
+  },
+  "test07Variant1": {
+    "ru": "Изменится поведение почти всех объектов программы",
+    "eng": "The behaviour of almost all objects in the program will change",
+    "ua": "Зміниться поведінка майже всіх об’єктів програми"
+  },
+  "test07Variant1Answer": {
+    "ru": "Верно! **~Object.prototype~** — «праотец» нашего мироздания: его **~valueOf~** наследуют почти все объекты.",
+    "eng": "Correct! **~Object.prototype~** is the ‘forefather’ of our universe: almost all objects inherit its **~valueOf~**.",
+    "ua": "Правильно! **~Object.prototype~** — «праотець» нашого всесвіту: його **~valueOf~** успадковують майже всі об’єкти."
+  },
+  "test07Variant2": {
+    "ru": "Движок не позволит и сообщит об ошибке",
+    "eng": "The engine won’t allow it and will report an error",
+    "ua": "Рушій не дозволить і повідомить про помилку"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. Движок не сообщит об ошибке — в этом и опасность: метод тихо изменится для всех.",
+    "eng": "Incorrect. The engine reports no error, and that is the danger: the method quietly changes for everyone.",
+    "ua": "Неправильно. Рушій не повідомить про помилку — у цьому й небезпека: метод тихо зміниться для всіх."
+  },
+  "test07Variant3": {
+    "ru": "Изменится только один объект",
+    "eng": "Only one object will change",
+    "ua": "Зміниться лише один об’єкт"
+  },
+  "test07Variant3Answer": {
+    "ru": "Неверно. Метод из **~Object.prototype~** наследуют почти все объекты.",
+    "eng": "Incorrect. Almost all objects inherit the method from **~Object.prototype~**.",
+    "ua": "Неправильно. Метод з **~Object.prototype~** успадковують майже всі об’єкти."
+  },
+  "test07Variant4": {
+    "ru": "Перестанет работать только сложение",
+    "eng": "Only addition will stop working",
+    "ua": "Перестане працювати лише додавання"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. Изменится получение примитивного значения во всех операциях: и в арифметике, и в сравнениях.",
+    "eng": "Incorrect. Getting the primitive value will change in all operations, both arithmetic and comparisons.",
+    "ua": "Неправильно. Зміниться отримання примітивного значення в усіх операціях: і в арифметиці, і в порівняннях."
+  },
+  "quest01Task": {
+    "ru": "Корзинка **~basket~** хранит яблоки, но в арифметике движок превращает её в строку: **~basket + 3~** даёт **~'[object Object]3'~**. Научи корзинку отдавать движку количество яблок.",
+    "eng": "The **~basket~** keeps apples, but in arithmetic the engine turns it into a string: **~basket + 3~** gives **~'[object Object]3'~**. Teach the basket to give the engine the number of apples.",
+    "ua": "Кошик **~basket~** зберігає яблука, але в арифметиці рушій перетворює його на рядок: **~basket + 3~** дає **~'[object Object]3'~**. Навчи кошик віддавати рушію кількість яблук."
+  },
+  "quest01Check1": {
+    "ru": "**~basket + 3~** даёт 13",
+    "eng": "**~basket + 3~** gives 13",
+    "ua": "**~basket + 3~** дає 13"
+  },
+  "quest01Check2": {
+    "ru": "корзинку можно сравнивать с числом",
+    "eng": "the basket can be compared with a number",
+    "ua": "кошик можна порівнювати з числом"
+  },
+  "quest01Check3": {
+    "ru": "корзинка считает яблоки, которые в ней сейчас",
+    "eng": "the basket counts the apples that are in it now",
+    "ua": "кошик рахує яблука, які в ньому зараз"
+  },
+  "quest02Task": {
+    "ru": "Очки **~Score~** должны складываться: **~a + b~** — это 15. А движок получает **~NaN~**. Найди ошибку в **~valueOf~**.",
+    "eng": "The **~Score~** points should add up: **~a + b~** is 15. But the engine gets **~NaN~**. Find the bug in **~valueOf~**.",
+    "ua": "Очки **~Score~** мають додаватися: **~a + b~** — це 15. А рушій отримує **~NaN~**. Знайди помилку у **~valueOf~**."
+  },
+  "quest02Check1": {
+    "ru": "**~a + b~** даёт 15",
+    "eng": "**~a + b~** gives 15",
+    "ua": "**~a + b~** дає 15"
+  },
+  "quest02Check2": {
+    "ru": "очки можно сравнивать",
+    "eng": "points can be compared",
+    "ua": "очки можна порівнювати"
+  },
+  "quest02Check3": {
+    "ru": "очки можно умножать",
+    "eng": "points can be multiplied",
+    "ua": "очки можна множити"
   }
 }

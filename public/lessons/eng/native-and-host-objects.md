@@ -76,7 +76,7 @@ ___
 
 We already wrote objects in curly braces in the lesson [Data structures](page/data-structures#Objects): properties separated by commas, each one **~name: value~**, access with a dot or in square brackets. Such a notation is called an **object literal**: the object is written right in the code. When the engine meets a literal, it creates an object in the heap and returns a reference to it:
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var figure = {
@@ -105,7 +105,7 @@ ___
 
 Every object is like a capsule: its properties lie inside and belong to it alone. Let’s create a second capsule, with the same property names but different values:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var figure2 = {
@@ -198,7 +198,7 @@ The second way is a constructor. It is an ordinary function called with the keyw
 
 ![ico-20 warn] Constructor names conventionally start with a capital letter: that way you see at once that the function is called with **~_new_~**.
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function Figure (type, radius, color) {
@@ -228,7 +228,7 @@ Everything the constructor wrote into ~_this_~ became own properties of the new 
 
 Even a function can be created with a constructor, the built-in **~Function~** constructor. The last argument is the function body as a string, the others are parameter names:
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var hello = new Function('name', "return 'Hello, ' + name")
@@ -249,7 +249,7 @@ ___
 
 A constructor is a function. And a function, as we know from the lesson [Function as an object](page/function-object#The_effect_of_closure), can keep its variables so that they can’t be seen from outside. That is what is used to hide data:
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var Girl = function (name = 'Jane', age = 25) {
@@ -295,7 +295,7 @@ ___
 
 And now a lady’s handbag ![ico-25 smile] Money, documents and all sorts of little things are in the zipped inner pocket. From outside you see only what the owner has put out herself:
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var Bag = function (keyword) {

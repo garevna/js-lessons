@@ -1,6 +1,6 @@
 # ![ico-30 study] {{p1}}
 
-![ico-25 cap] ** 1 **
+♦♦♦1♦♦♦
 
 ~~~html
 <body>

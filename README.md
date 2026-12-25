@@ -216,7 +216,6 @@ nothing until `--write`.
 | `black-fragments` | put the `⟦fN⟧` keys back into black blocks (`--write`) |
 | `bare-fragments` | take the formatting out of the fragment table (`--write`) |
 | `sort-messages` | put the keys of a message file back into page order (`--write`) |
-| `rainbow` | the rainbow patch for a lesson's headings (`--write`) |
 | `icon` | add an icon to the icon worker |
 | `areas` | a draft of which areas of the course a lesson belongs to (`--write`) |
 | `keywords` | a draft of a lesson's search keywords (`--all`, `-- <page>`) |
@@ -799,7 +798,7 @@ draws the whole thing. The lesson writes only what changes.
 
 | Syntax | Component | Draws |
 |---|---|---|
-| `♦♦♦4♦♦♦` | `createExampleHeader` | the heading of an example block: bordered panel, coffee cup, the word for the current language, the number |
+| `♦♦♦4♦♦♦` | `createExampleHeader` | the heading of an example block: bordered tab with the coffee cup and the number, in one row with the GitHub / VS Code tabs (the word for the current language shows only when there is no number) |
 | `※※※tests quiz/var※※※` | `createLinkButton` | a button to the tests or the exercises: briefcase icon, the word for the current language, the address you give it |
 | `☼☼☼ text ☼☼☼` | `funny-slogan` | a slogan |
 | `→→→ question \| variants \| answer →→→` | `test-component` | a quiz, short answers |
@@ -1585,8 +1584,8 @@ src/styles/codeOutputStyles.js the example blocks
 src/styles/errorAndWarning.js  console output in an example
 ```
 
-`src/css/main.css` and `src/css/for-rainbow.css` are ordinary stylesheets,
-imported by `src/start.js` and bundled the same way.
+`src/css/main.css` is an ordinary stylesheet, imported by `src/start.js` and
+bundled the same way.
 
 **So an edit here is invisible until webpack runs.** `npm run watch` watches
 `src/` as well as `content/` and rebuilds the bundles — about two seconds —
@@ -1596,9 +1595,8 @@ so with the watcher running there is nothing to do but save. Without it:
 npm run prod
 ```
 
-Two things that look like styles and are not. `public/for-rainbow.css` is a
-stray copy that nothing loads — the file that counts is `src/css/`. And
-`public/index.js` is build output: editing it works until the next build.
+One thing that looks like styles and is not: `public/index.js` is build
+output, and editing it works until the next build.
 
 **`prod` alone leaves the cache map behind.** What the service worker
 refetches is decided by `public/versions.json`, and that file is written by
@@ -1624,34 +1622,27 @@ npm run service-worker
 or use `npm run full`. And when a change still refuses to show: DevTools →
 Application → Service Workers → Unregister, then Clear site data.
 
-#### The highlighter and `#private`
+#### The highlighter
 
-Code blocks are coloured by Rainbow, vendored as `public/rainbow.js`, with the
-course's own patterns added in `src/configs/rainbowExtends.js`.
+Code blocks are coloured by highlight.js, vendored as `public/highlight.min.js`
+(11.9.0, the common build), in the colours of its GitHub theme. The theme and
+the code box are `src/styles/codeStyles.js`: `pageCodeStyles` goes into the
+document from `src/start.js`, `codeStyles` into the shadow trees of spoilers
+and test cards, which the document's styles cannot reach.
 
-Rainbow's generic language — the one every language falls back on — reads `#`
-as the start of a line comment. It is one in Python, in Ruby, in a shell;
-ES2022 gave JavaScript the same character for the opposite meaning. Every
-`#private` was greyed out from the hash to the end of the line, taking the rest
-of the line with it — eleven of them on the lesson about classes alone.
+`createCodeSnippet` reads a block as text, not markup. Sixty-eight blocks write
+tags straight into their code — `'<p>' + text + '</p>'`, an HTML listing — and
+innerHTML used to turn them into elements, so the tags were gone from what the
+reader saw. `&lt;` that a lesson wrote to be safe still comes out as `<`.
 
-Two things fix it, and both are needed:
+It replaced Rainbow, which needed patterns of our own and a patch to its
+comment rule to stop reading `#private` as a comment, and still lost strings: a
+keyword that took the space before a quote hid the string from it, and the
+words inside were coloured as code. highlight.js has a grammar for JavaScript.
 
-```
-src/configs/rainbowExtends.js   a pattern that names #field, so it has a class
-npm run rainbow                 takes the # branch out of the comment rule
-```
-
-The pattern alone is not enough: where two patterns start at the same place
-Rainbow keeps the longer match, so `#status` on its own went to the new rule
-while `this.#status = status` was still won by the comment. `extend()` only
-adds patterns — there is no way to replace one — so the rule itself is edited,
-by a script rather than by hand so that it is described and repeatable.
-`npm run rainbow -- --check` says whether it is still patched, which is worth
-running if the library is ever updated.
-
-A private name is drawn like any other property, which is what DevTools does.
-`#000` inside a string is left alone: the pattern wants a letter after the hash.
+A fence word it does not know — `console`, `demo`, `tests` are handled before
+it — leaves the block plain rather than guessed. The console sessions
+(`~~~demo`) have a tokenizer of their own, in the colours of DevTools.
 
 > There used to be an `npm run dev` here — webpack in watch mode. It is gone:
 > it wrote a development bundle, the same code 170 KB larger, and

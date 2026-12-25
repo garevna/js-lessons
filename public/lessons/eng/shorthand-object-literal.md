@@ -3,7 +3,7 @@
 **ES6**
 ___
 
-![ico-25 cap] **Example 1**
+♦♦♦1♦♦♦
 
 ~~~js
 let name = "Ivan", age = 25
@@ -17,7 +17,7 @@ console.log ( user )
 ► { name: "Ivan", age: 25 }
 ~~~
 
-![ico-25 cap] **Example 2**
+♦♦♦2♦♦♦
 
 Remember that arrays and objects are passed by reference
 

@@ -43,7 +43,7 @@ ___
 
 {{p15}}
 
-◘◘ ![ico-25 cap] **1** ◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var begemot = {
@@ -71,7 +71,7 @@ ___
 
 ### ![ico-25 cap] Array
 
-◘◘ ![ico-25 cap] **2** ◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var iteratedArray = [10, 20, 30]
@@ -94,7 +94,7 @@ ___
 
 ### ![ico-25 cap] String
 
-◘◘ ![ico-25 cap] **3** ◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var iteratedString = 'ABCDEF'
@@ -121,7 +121,7 @@ ___
 ^^{{p22}}^^
 {{p22_2}}
 
-◘◘ ![ico-25 cap] **4** ◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function testBrackets (string) {
@@ -171,7 +171,7 @@ ___
 
 ### ![ico-25 cap] arguments
 
-◘◘ ![ico-25 cap] **5** ◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function showArguments () {
@@ -197,7 +197,7 @@ ___
 {{break}}
 {{break_1}}
 
-◘◘ ![ico-25 cap] **6** ◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var numbers = [Math.random()]
@@ -215,7 +215,7 @@ ___
 
 {{continue}}
 
-◘◘ ![ico-25 cap] **7** ◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var cities = [
@@ -248,7 +248,7 @@ ___
 
 {{p27}}
 
-◘◘ ![ico-25 cap] **8** ◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 var ukrainian = []
@@ -282,7 +282,7 @@ ___
 
 ___
 
-◘◘ ![ico-25 cap] **9** ◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 var begemot = {
@@ -344,7 +344,7 @@ ___
 
 {{p41}}
 
-◘◘ ![ico-25 cap] **10** ◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 var iterated = [7, 8, 9]
@@ -378,7 +378,7 @@ ___
 
 ### ![ico-20 icon] {{p42}}
 
-◘◘ ![ico-25 cap] **11** ◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 var city = '{{letter_0}}{{letter_1}}{{letter_2}}{{letter_3}}'
@@ -407,7 +407,7 @@ ___
 | {{key_order_21}} | {{key_order_22}} |
 | {{key_order_31}} | {{key_order_32}} |
 
-◘◘ ![ico-25 cap] **12** ◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var codes = {
@@ -431,7 +431,7 @@ for (var code in codes) {
 380 {{country_01}}
 ~~~
 
-◘◘ ![ico-25 cap] **13** ◘◘
+♦♦♦13♦♦♦
 
 ~~~js
 var sample = {
@@ -465,7 +465,7 @@ ___
 
 {{p50}}
 
-◘◘ ![ico-25 cap] **14** ◘◘
+♦♦♦14♦♦♦
 
 ~~~js
 var article = {
@@ -497,7 +497,7 @@ ___
 
 {{p53}}
 
-◘◘ ![ico-25 cap] **15** ◘◘
+♦♦♦15♦♦♦
 
 ~~~js
 for (var prop in article) {
@@ -516,7 +516,7 @@ ___
 
 {{sparse_array_1}}
 
-◘◘ ![ico-25 cap] **16** ◘◘
+♦♦♦16♦♦♦
 
 ~~~js
 var arr = ['first']
@@ -558,7 +558,7 @@ ___
 
 {{p56}}
 
-◘◘ ![ico-25 cap] **17** ◘◘
+♦♦♦17♦♦♦
 
 ~~~js
 var cities = [

@@ -79,7 +79,7 @@ if (i % 2 !== 0) continue
 
 ___
 
-◘◘![ico-25 cap] Example 1◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 if (typeof x === 'number') {
@@ -122,7 +122,7 @@ The value of the ~condition~ is calculated and coerced to a Boolean type.
 
 ___
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var meet = source === 'fruit' ? 'apple' : 'mashroom'
@@ -149,7 +149,7 @@ Otherwise, the variable **~meet~** will be assigned the value 'mushroom'.
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var result = expresion ? 'Correct' : 'Error'
@@ -190,7 +190,7 @@ var result = expresion ? 'Correct' : 'Error'
 
 ___
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var angle = Math.PI / 2

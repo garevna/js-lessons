@@ -27,7 +27,7 @@ const promise = sayHello()
 
 {{common.after_example}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const sayHello = async () => 'Hello'

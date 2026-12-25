@@ -6,7 +6,7 @@ ___
 
 {{p2}}
 
-![ico-25 cap] **{{common.example}} 1**
+♦♦♦1♦♦♦
 
 ~~~js
 var bag = {
@@ -21,7 +21,7 @@ console.log(bag.prop3)  // 🎓
 
 ___
 
-![ico-25 cap] **{{common.example}} 2**
+♦♦♦2♦♦♦
 
 ~~~js
 var prop = 'prop'
@@ -39,7 +39,7 @@ console.log(bag.prop____3)  // 🎓
 
 ___
 
-![ico-25 cap] **{{common.example}} 3**
+♦♦♦3♦♦♦
 
 ~~~js
 var prop = ['smile', 'clock', 'book']
@@ -55,7 +55,7 @@ console.log(bag.____book)   // 📖
 
 ___
 
-![ico-25 cap] **{{common.example}} 4**
+♦♦♦4♦♦♦
 
 ~~~js
 var sample = {}
@@ -74,7 +74,7 @@ console.log(sample.chicken)
 
 ___
 
-![ico-25 cap] **{{common.example}} 5**
+♦♦♦5♦♦♦
 
 ~~~js
 var things = [

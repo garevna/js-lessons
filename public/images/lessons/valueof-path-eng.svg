@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" role="img" aria-labelledby="title">
+  <title id="title">How the engine gets the primitive value of an object when obj stands in obj + 1 or obj == 4. Left: obj has no valueOf of its own. The engine searches the chain obj, [[Prototype]], Object.prototype for valueOf; the inherited valueOf returns the object itself, which is not a primitive; then the engine calls toString() and gets the string '[object Object]'. Right: obj has its own valueOf. The engine finds it in obj itself, and it shadows the inherited one; valueOf returns 4, a primitive; the engine takes this value, and obj == 4 gives true.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="1" y="1" width="958" height="618" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <text x="480" y="44" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">How the engine gets the primitive value of an object</text>
+  <rect x="240" y="68" width="480" height="76" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="400" y="98" class="mono" text-anchor="middle" style="font-size:16px;fill:#0f172a;font-weight:700">obj + 1</text>
+  <text x="560" y="98" class="mono" text-anchor="middle" style="font-size:16px;fill:#0f172a;font-weight:700">obj == 4</text>
+  <text x="480" y="126" class="sans" text-anchor="middle" style="font-size:16px;fill:#92400e;font-weight:400">the engine needs the primitive value of obj</text>
+  <path d="M 400 144 L 260 180" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 560 144 L 700 180" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="250" y="208" class="sans" text-anchor="middle" style="font-size:16px;fill:#1e293b;font-weight:700">obj has no valueOf of its own</text>
+  <rect x="40" y="228" width="420" height="84" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <circle cx="64" cy="256" r="12" fill="#64748b" />
+  <text x="64" y="261" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">1</text>
+  <text x="88" y="261" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">the engine searches the chain for valueOf</text>
+  <text x="88" y="288" class="mono" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">obj → [[Prototype]] → Object.prototype</text>
+  <path d="M 250 312 L 250 352" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="40" y="356" width="420" height="84" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <circle cx="64" cy="384" r="12" fill="#64748b" />
+  <text x="64" y="389" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">2</text>
+  <text x="88" y="389" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">valueOf returns the object itself</text>
+  <text x="88" y="416" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">and that is not a primitive</text>
+  <path d="M 250 440 L 250 480" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="40" y="484" width="420" height="84" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+  <circle cx="64" cy="512" r="12" fill="#64748b" />
+  <text x="64" y="517" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">3</text>
+  <text x="88" y="517" class="sans" text-anchor="start" style="font-size:16px;fill:#1e293b;font-weight:600">the engine calls toString()</text>
+  <text x="88" y="544" class="mono" text-anchor="start" style="font-size:16px;fill:#b45309;font-weight:700">'[object Object]'</text>
+  <text x="710" y="208" class="sans" text-anchor="middle" style="font-size:16px;fill:#075985;font-weight:700">obj has its own valueOf</text>
+  <rect x="500" y="228" width="420" height="84" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <circle cx="524" cy="256" r="12" fill="#0284c7" />
+  <text x="524" y="261" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">1</text>
+  <text x="548" y="261" class="sans" text-anchor="start" style="font-size:16px;fill:#075985;font-weight:600">the engine finds valueOf in obj itself</text>
+  <text x="548" y="288" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">and it shadows the inherited one</text>
+  <path d="M 710 312 L 710 352" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="500" y="356" width="420" height="84" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <circle cx="524" cy="384" r="12" fill="#0284c7" />
+  <text x="524" y="389" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">2</text>
+  <text x="548" y="389" class="sans" text-anchor="start" style="font-size:16px;fill:#075985;font-weight:600">valueOf returns 4</text>
+  <text x="548" y="416" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">that is a primitive</text>
+  <path d="M 710 440 L 710 480" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="500" y="484" width="420" height="84" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <circle cx="524" cy="512" r="12" fill="#0284c7" />
+  <text x="524" y="517" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">3</text>
+  <text x="548" y="517" class="sans" text-anchor="start" style="font-size:16px;fill:#075985;font-weight:600">the engine takes this value</text>
+  <text x="548" y="544" class="mono" text-anchor="start" style="font-size:16px;fill:#047857;font-weight:700">obj == 4  →  true</text>
+</svg>

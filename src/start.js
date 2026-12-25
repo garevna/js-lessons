@@ -1,7 +1,7 @@
 import './css/main.css'
 
-import './css/for-rainbow.css'
-import './configs/rainbowExtends.js'
+import { pageCodeStyles } from './styles/codeStyles'
+import { currentCodeTheme } from './components/code-theme-tabs'
 
 import './components/glitch'
 import './components/plunker-logo'
@@ -28,6 +28,12 @@ import './components/feedback-widget'
 import './components/funny-slogan'
 
 const { createPath, createElem } = require('./helpers').default
+
+// Code is coloured by highlight.js in GitHub's colours; the theme is one
+// string for the document and for the shadow trees alike.
+createElem('style', document.head).textContent = pageCodeStyles
+// GitHub or VS Code, as the reader last chose with the tabs over a code box.
+document.documentElement.dataset.codeTheme = currentCodeTheme()
 
 const favicon = Object.assign(createElem('link', document.head), {
   rel: 'shortcut icon',

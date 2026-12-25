@@ -12,7 +12,7 @@ ___
 
 {{stage_2}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function greet (name) {
@@ -41,7 +41,7 @@ function welcome (name) {
 
 {{over_1}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function echo () {
@@ -74,7 +74,7 @@ ___
 
 {{ref_1}}
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var price = 100
@@ -90,7 +90,7 @@ var copy = price
 
 {{ref_2}}
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var group = ['Ann', 'Bob']
@@ -112,7 +112,7 @@ var sameGroup = group
 
 {{ref_4}}
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function addStudent (list) {
@@ -146,7 +146,7 @@ ___
 
 {{gc_1}}
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var group = ['Ann', 'Bob']

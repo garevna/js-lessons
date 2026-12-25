@@ -26,7 +26,7 @@ Let’s prove the first part.
 
 A necessary but insufficient (![ico-20 warn]) condition for a function to be a factory is the presence of the operator **~_return_~**.
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function creator (name, age) {
@@ -53,7 +53,7 @@ The function **~creator~** creates instances of the constructor **~Object~**.
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function creator () {
@@ -79,7 +79,7 @@ However, an array is an object, so the function **~creator~** is destined to be 
 
 ___
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function simple () {
@@ -121,7 +121,7 @@ A factory can return either. A constructor puts the data into ~_this_~, where ev
 
 ^^In this example, an IIFE and closure are used to create an object whose data is hidden from direct access and is only accessible via an interface provided by the _**getVar**_ method^^
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const google = (function (params, pin) {
@@ -153,7 +153,7 @@ ___
 ^^The class’s constructor creates a public property _name_^^
 ^^The class’s factory method _createUser_ makes an instance and fills it in at once: the hidden data stays in the closure, and the interface — the _**getVar**_ method — is the way to it^^
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 class User {
@@ -193,7 +193,7 @@ ___
 
 Polymorphism is one and the same call working on objects of different kinds, each of them answering it in its own way. The code that calls **~shape.area()~** does not know, and has no need to know, whether it holds a circle or a square. Which object is born is decided in one place — the factory.
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const createShape = (kind, size) => {
@@ -223,7 +223,7 @@ A factory method can also live on the constructor itself, as a static method. It
 
 In the following example, the **~User~** constructor has a factory method **~createNewUser~** which allows instances of the class to be created with different sets of properties and methods.
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function User () {
@@ -328,7 +328,7 @@ In this case, the class’s static method **~createNewUser~** will be non-enumer
 
 Notice the **~new this~** inside the method. ~_this_~ here is whichever constructor the method was called on. Call it on a subclass and you get an instance of the subclass, though the method itself is written once, in the parent. That is the polymorphism of a factory method:
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 class Admin extends User {
@@ -361,7 +361,7 @@ ___
 ![ico-20 warn] **~_instanceof_~** has nothing to say about a factory: the literal it returned is an instance of **~Object~**;
 ![ico-20 warn] methods declared in the returned literal belong to each object separately. To make them shared, as an instance’s methods are, the factory makes the object with **~Object.create(proto)~**:
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const proto = {

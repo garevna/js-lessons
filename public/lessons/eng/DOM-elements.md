@@ -14,7 +14,7 @@
 
 Добавляет элементу дочерний элемент.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~html
 &ltbody>
@@ -42,7 +42,7 @@ document
 
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var style = document.createElement('style')
@@ -69,7 +69,7 @@ style
 
 ___
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var script = document.createElement('script')
@@ -89,7 +89,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~html
 &ltbody>
@@ -125,7 +125,7 @@ ___
 
 ### ![ico-25 icon] insertBefore()⟪insertBefore⟫
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function addElement (tagName, container = document.body) {
@@ -158,7 +158,7 @@ ___
 
 Вставим в разметку элементы _~main~_, _~section~_ и _~figure~_ следующим образом:
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~html
 &ltbody>
@@ -199,7 +199,7 @@ ___
 
 ### ![ico-25 icon] insertAdjacentElement()⟪insertAdjacentElement⟫
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~html
 &ltbody>
@@ -251,7 +251,7 @@ ___
 
 Объект **~NodeList~**
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~html
 &lt;body>
@@ -347,7 +347,7 @@ ___
 
 ^^Ссылка на родительский элемент (контейнер, в котором находится элемент).^^
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~html
 &ltbody>
@@ -371,7 +371,7 @@ ___
 
 Изначально они имеют значение ~_null_~
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 var section = document.body

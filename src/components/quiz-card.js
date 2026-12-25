@@ -1,5 +1,6 @@
 const { createElem } = require('../helpers').default
-const { quizStyles, rainbowStyles } = require('../styles').default
+const { quizStyles, codeStyles } = require('../styles').default
+const { highlightCode, codeText } = require('../helpers/page/createCodeSnippet')
 const { pageLabels, lang } = require('../configs').default
 
 /**
@@ -40,7 +41,7 @@ class QuizCard extends HTMLElement {
     this.shadow = this.attachShadow({ mode: 'open' })
     // The page's own colours for code: a listing inside a shadow tree is out
     // of reach of the page stylesheet, so the rules come in with it.
-    createElem('style', this.shadow).textContent = rainbowStyles
+    createElem('style', this.shadow).textContent = codeStyles
     createElem('style', this.shadow).textContent = quizStyles
 
     // Above the question and outside the dark box, where a listing reads as
@@ -85,6 +86,16 @@ class QuizCard extends HTMLElement {
    */
   fill ({ question, code, options }) {
     this.question.innerHTML = question
+
+    // The question sits on a light grey ground, where the pale code box of the
+    // page is a patch of a different grey. Names in it are set as coloured
+    // italics instead, as in the task of a quest; the style is .question em.
+    for (const inline of this.question.querySelectorAll('code')) {
+      const em = document.createElement('em')
+      em.append(...inline.childNodes)
+      inline.replaceWith(em)
+    }
+
     this.plain = this.question.textContent.trim()
 
     if (code && code.text.trim()) this.showCode(code)
@@ -122,11 +133,10 @@ class QuizCard extends HTMLElement {
    */
   showCode ({ lang: language, text }) {
     this.listing.hidden = false
-    this.listing.innerHTML = `<pre><code data-language="${language}">${text.trim()}</code></pre>`
-
-    // Rainbow is the page's highlighter; it walks what it is given, so the
-    // shadow tree is handed over directly.
-    if (typeof Rainbow !== 'undefined') Rainbow.color(this.listing)
+    this.listing.innerHTML = '<code-theme-tabs></code-theme-tabs><pre><code></code></pre>'
+    const code = this.listing.querySelector('code')
+    code.textContent = codeText(text.trim())
+    highlightCode(code, language)
 
     // A card standing alone on the page has no turn to wait for.
     if (!this.inSeries) requestAnimationFrame(() => this.unfold())

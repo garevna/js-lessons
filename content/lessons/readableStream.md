@@ -75,7 +75,7 @@ const textStream = new ReadableStream({
 
 {{p14}}
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 {{p15}}
 
@@ -106,7 +106,7 @@ const textStream = new ReadableStream({
 
 ___
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 {{p18}}
 {{p19}}
@@ -239,7 +239,7 @@ async function readStream (stream, container) {
 
 ___
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 {{p42}}
 
@@ -291,7 +291,7 @@ ___
 
 {{p46}}
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 ~~~js
 fetch('http://ptsv2.com/t/garevna/d/980001/json')

@@ -106,7 +106,7 @@ summation()
 
 {{p23}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const numbers = [10, 5, 7]
@@ -170,7 +170,7 @@ five(five(five(five())))
 
 {{p30}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function initArray (array) {
@@ -201,7 +201,7 @@ ___
 
 ### ![ico-20 icon] {{p39}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function frog () {
@@ -304,7 +304,7 @@ ___
 
 {{p55}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function createFunction (param) {
@@ -341,7 +341,7 @@ ___
 
 {{p58}}
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function first (a, b, c) {

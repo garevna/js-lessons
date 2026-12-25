@@ -3,7 +3,7 @@ const { minifier } = require('../helpers').default
 /**
  * The editor is the point of the component, so it is given the room: full
  * width, monospace, and as many rows as the code has lines. A code box the
- * reader may only read is styled by Rainbow; this one is a textarea, which
+ * reader may only read is coloured by highlight.js; this one is a textarea, which
  * cannot be highlighted without replacing it with an editor, so it is plain —
  * and plain is honest about what it is.
  *
@@ -32,6 +32,11 @@ figure.fix {
   border-radius: 4px;
   padding: 10px 14px;
   margin-bottom: 14px;
+}
+
+.task em {
+  color: #808;
+  font-size: 14px;
 }
 
 .editor {

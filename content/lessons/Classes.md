@@ -648,16 +648,13 @@ sketch.history = [
 
 {{p44}}
 
-~~~js
-console.log(sketch.history)
-~~~
-
-~~~console
-▼ (2) [{…}, {…}]
-  ► 0: {path: Array(2), lineColor: 'red'}
-  ► 1: {path: Array(2), lineColor: 'green'}
-    length: 2
-  ► [[Prototype]]: Array(0)
+~~~demo
+> sketch.history
+< ▼ (2) [{…}, {…}]
+<   ► 0: {path: Array(2), lineColor: 'red'}
+<   ► 1: {path: Array(2), lineColor: 'green'}
+<     length: 2
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 {{p45}}

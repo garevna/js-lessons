@@ -98,7 +98,7 @@ const cos = num => createPoint(num * step * 30, Math.cos(num * step) * 100)
 
 А от тепер вона з'явиться:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 ~~~js
 const recurse = (times => {
   let counter = 0
@@ -172,7 +172,7 @@ ___
 
 Для того, щоб зробити процес наочнішим, скористаємося методом глобального об'єкта **~requestAnimationFrame~**.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const recurseSin = (times => {
@@ -232,7 +232,7 @@ function createFigure () {
 
 і переконаємося, що у нашому прикладі малювання графіків функцій не блокує анімацію фігури:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 recurseSin()
@@ -279,7 +279,7 @@ ___
 
 Створимо дві допоміжні функції:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const random = num => Math.round(Math.random() * num)
@@ -457,7 +457,7 @@ ___
 
 Давайте створимо об'єкт, який має метод **~then()~**:
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const user = {
@@ -631,7 +631,7 @@ response => response
 
 Тепер подивимося, що робитиме движок, якщо ~&lt;expression>~ буде рядком, числом або іншим значенням.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 ~~~js
 console.log('Start')
 ;(async function () {
@@ -708,7 +708,7 @@ ___
 
 ### ![ico-25 cap] 7⟪7⟫
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 console.log('Start')
@@ -737,7 +737,7 @@ ___
 У цьому прикладі код основного потоку відпрацює при значенні **5** змінної ~num~.
 Однак виклик асинхронної функції ~sample()~ призведе до того, що після завершення роботи коду основного потоку значення змінної ~num~ буде вже 10.
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 let num = 5
@@ -759,7 +759,7 @@ ___
 
 ### ![ico-25 cap] 9⟪9⟫
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 async function getUser (userNum) {
@@ -778,7 +778,7 @@ ___
 
 ### ![ico-25 cap] 10⟪10⟫
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 const browsers = ['Chrome', 'Mozilla', 'Safari', 'IE']
@@ -813,7 +813,7 @@ ___
 
 ### ![ico-25 cap] 11⟪11⟫
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 (function demo (maxValue) {
@@ -835,7 +835,7 @@ ___
 
 ### ![ico-25 cap] 12⟪12⟫
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 ;(async () => await 'async-await')().then(console.log)
@@ -932,7 +932,7 @@ ___
 
 ### ![ico-25 cap] 13⟪13⟫
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
 const promise = message => new Promise(resolve => {
@@ -957,7 +957,7 @@ ___
 const createElem = tag => document.body.appendChild(document.createElement(tag))
 ~~~
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
 const promise = message => new Promise(resolve => Object.assign(createElem('input'), {
@@ -984,7 +984,7 @@ ___
 
 ### ![ico-25 cap] 15⟪15⟫
 
-◘◘![ico-25 cap] **15**◘◘
+♦♦♦15♦♦♦
 
 ~~~JS
 const promise = message => new Promise(resolve => Object.assign(createElem('input'), {
@@ -1037,7 +1037,7 @@ function createPromise (name, time) {
 
 Тепер виконаємо код:
 
-◘◘![ico-25 cap] **16**◘◘
+♦♦♦16♦♦♦
 
 ~~~js
 ;['First', 'Second', 'Third']
@@ -1081,7 +1081,7 @@ ___
 Розглянемо суто гіпотетичний варіант
 (на практиці так робити не слід):
 
-◘◘![ico-25 cap] **17**◘◘
+♦♦♦17♦♦♦
 
 ~~~js
 const origin = 'https://js-lessons-sandbox.garevna-dev.workers.dev/json-server'
@@ -1141,7 +1141,7 @@ const addElem = tagName => document.body
   .appendChild(document.createElement(tagName))
 ~~~
 
-◘◘![ico-25 cap] **18**◘◘
+♦♦♦18♦♦♦
 
 ~~~js
 async function getUsersData (userName) {
@@ -1209,7 +1209,7 @@ Number.prototype.then = function () {
 
 Тепер можна створити «простенькі» функції **~typeWritter~** та **~showNumber~**:
 
-◘◘![ico-25 cap] **19**◘◘
+♦♦♦19♦♦♦
 
 ~~~js
 const typeWritter = async string => await Object(string)

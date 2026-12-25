@@ -40,7 +40,7 @@ ___
 {{p6}}
 {{p7}}
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 ~~~js
 var obj = {
@@ -58,7 +58,7 @@ JSON.stringify(obj)
 '{"name":"sample","type":"figure","color":"green","size":200,"position":[250,250]}'
 ~~~
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 {{p8}}
 
@@ -78,7 +78,7 @@ JSON.stringify(obj, ['name', 'type', 'color'])
 '{"name":"sample","type":"figure","color":"green"}'
 ~~~
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 {{p9}}
 
@@ -114,7 +114,7 @@ console.log(JSON.stringify(obj, null, 2))
 
 {{p13}}
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 ~~~js
 console.log(JSON.stringify(window, null, 2))
@@ -124,7 +124,7 @@ console.log(JSON.stringify(window, null, 2))
 
 {{p14}}
 
-![ico-25 cap] ** 5**
+♦♦♦5♦♦♦
 
 ~~~js
 var user = {
@@ -161,7 +161,7 @@ ___
 {{p18}}
 {{p19}}
 
-![ico-25 cap] ** 6**
+♦♦♦6♦♦♦
 
 ~~~js
 var x = `{
@@ -201,7 +201,7 @@ ___
 
 {{p24}}
 
-![ico-25 cap] ** 7**
+♦♦♦7♦♦♦
 
 ~~~js
 var obj = {
@@ -243,7 +243,7 @@ sample.position === obj.position
 
 {{p31}}
 
-![ico-25 cap] ** 8**
+♦♦♦8♦♦♦
 
 {{p32}}
 

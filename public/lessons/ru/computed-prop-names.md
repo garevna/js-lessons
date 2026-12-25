@@ -6,7 +6,7 @@ ___
 
 ![ico-25 warn] В качестве имени свойства можно использовать выражение:
 
-![ico-25 cap] **Пример 1**
+♦♦♦1♦♦♦
 
 ~~~js
 var bag = {
@@ -21,7 +21,7 @@ console.log(bag.prop3)  // 🎓
 
 ___
 
-![ico-25 cap] **Пример 2**
+♦♦♦2♦♦♦
 
 ~~~js
 var prop = 'prop'
@@ -39,7 +39,7 @@ console.log(bag.prop____3)  // 🎓
 
 ___
 
-![ico-25 cap] **Пример 3**
+♦♦♦3♦♦♦
 
 ~~~js
 var prop = ['smile', 'clock', 'book']
@@ -55,7 +55,7 @@ console.log(bag.____book)   // 📖
 
 ___
 
-![ico-25 cap] **Пример 4**
+♦♦♦4♦♦♦
 
 ~~~js
 var sample = {}
@@ -74,7 +74,7 @@ console.log(sample.chicken)
 
 ___
 
-![ico-25 cap] **Пример 5**
+♦♦♦5♦♦♦
 
 ~~~js
 var things = [

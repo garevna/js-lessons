@@ -44,6 +44,13 @@ fieldset.quiz {
   padding-right: 72px;
 }
 
+/* Inline code in the question arrives as <code> and is turned into <em> by
+   quiz-card: coloured italics rather than a pale box on a grey ground. */
+.question em {
+  color: #808;
+  font-size: 14px;
+}
+
 .options {
   display: flex;
   flex-direction: column;
@@ -129,7 +136,7 @@ label {
    rectangles with a gap down the middle. Colour alone wraps invisibly.
 
    !important because the colours arrive in a style attribute, which nothing
-   else beats. The question keeps the pale box: it has a light ground. */
+   else beats. The question has its own rule: .question em above. */
 .option code,
 .why code {
   background-color: transparent !important;
@@ -210,7 +217,7 @@ button.next:hover { background: #09b; }
   margin: 0 0 12px;
   padding: 12px 16px;
   border-radius: 8px;
-  background: #f6f8fa;
+  background: var(--code-bg, #fff);
   border: solid 1px #dde3ea;
   box-shadow: none;
   overflow-x: auto;

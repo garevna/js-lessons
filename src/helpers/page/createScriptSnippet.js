@@ -39,6 +39,33 @@ export function buildSnippet (fragment) {
 
 export function createScriptSnippet (fragment) {
   const elements = buildSnippet.call(this, fragment)
+  joinExampleNumber(this.main.lastElementChild, elements[0])
   for (const element of elements) this.main.appendChild(element)
   return elements[elements.length - 1]
+}
+
+/*
+ * The example number — ◘◘ ☕ 3 ◘◘, written right above the code — is a tab on
+ * the code box's left, tucked under its top edge. The GitHub / VS Code tabs
+ * are tabs on its right. Each on a row of its own, the theme tabs came between
+ * the number and its code and pushed the box away from it; so when a number
+ * stands right before the code, both go on one row: the number on the left,
+ * the theme tabs on the right, the box under both.
+ */
+function joinExampleNumber (previous, snippet) {
+  const tabs = snippet && snippet.firstElementChild
+  if (!previous || !tabs || tabs.tagName !== 'CODE-THEME-TABS') return
+
+  // ♦♦♦3♦♦♦ arrives as the figure itself; a hand-written ◘◘…◘◘ in a wrapper.
+  const label = previous.matches('figure.bordered')
+    ? previous
+    : previous.children.length === 1 ? previous.firstElementChild : null
+  if (!label || !label.matches('figure.bordered')) return
+  if (previous.textContent.trim() !== label.textContent.trim()) return
+
+  const head = document.createElement('div')
+  head.className = 'code-head'
+  head.append(label, tabs)
+  snippet.prepend(head)
+  if (previous !== label) previous.remove()
 }

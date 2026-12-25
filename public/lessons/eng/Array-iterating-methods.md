@@ -24,7 +24,7 @@ ___
 ![ico-20 warn] This method does not return any value.
 Let's compare the behaviour of this method with the functioning of the **~for...of~** loop.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const  people = ['Ivan', 'Mary', 'Elena', 'Andrey']
@@ -50,7 +50,7 @@ If you learn to think in the functional paradigm, the advantage of the method ov
 But even if we don’t talk about how much more convenient methods are than operators, there are a number of additional advantages of the **~forEach~** method over the **~for...of~** loop.
 For example, the **~forEach~** method passes the **function-argument** not only the value of the array element, but also its index.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const  people = ['Ivan', 'Mary', 'Elena', 'Andrey']
@@ -68,7 +68,7 @@ ___
 
 ![ico-25 warn] If you are not yet familiar with **~_async_~**-stuff (promises and asynchronous functions), then come back to the next example later.
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const users = [
@@ -146,7 +146,7 @@ And we know that
 
 Passing a reference creates the ability to mutate the original array:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const  numbers = [8, 4, 9, 7]
@@ -160,7 +160,7 @@ console.log(numbers) // [ 16, 8, 18, 14 ]
 
 By providing the **function-argument** of the method with access to the source array by reference, we create the possibility of **side effects** associated with possible mutations of the source array.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const users = ['Mary', 'Piter', 'Robert', 'Stephan']
@@ -177,12 +177,9 @@ Robert
 
 In this case, only the first two names remain in the **users** array:
 
-~~~js
-console.log(users)
-~~~
-
-~~~console
-► (2) ['Mary', 'Piter']
+~~~demo
+> users
+< (2) ['Mary', 'Piter']
 ~~~
 
 This is a side effect of mutating the **users** array.
@@ -192,7 +189,7 @@ ___
 
 Mutations of the source array can occur even without passing a reference to the source array. This is due to the fact that if the array elements have a **reference data type**, then the **function-argument** of the method will receive not a value, but a ~reference~, and this creates the possibility of mutations of array elements by ~reference~.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const users = [
@@ -220,7 +217,7 @@ The **~forEach~** method, like almost all other array iterating methods, can tak
 
 ![ico-20 warn] However, the function passed to the method as an argument must not be an arrow function.
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const intervals = [[1, 8], [2, 3], [4, 7], [5, 6]]
@@ -247,7 +244,7 @@ ___
 
 ^^Suppose we want to pass a reference to the array **~res~**, where the results of calculations should be placed:^^
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const  numbers = [8, 4, 9, 7]
@@ -262,7 +259,7 @@ numbers.forEach(function (numb, ind) {
 
 ___
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const tags = ['figure', 'div', 'h3', 'img']
@@ -300,7 +297,7 @@ ___
 
 ### ![ico-20 icon] Examples with the ~map~ method⟪Examples_with_the_~map~_method⟫
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
@@ -319,7 +316,7 @@ Otherwise, it returns a number - its own sequential number (0, 1, 2 ...).
 
 {{{Array-iteration-methods-2.js}}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 ['plus', 'minus', 'divide', 'multiply']
@@ -365,7 +362,7 @@ This method returns a new array.
 The elements of the new array will be the values returned by the **argument function** on each iteration.
 The argument function of the method must return a new value (the **~_return_~** operator must be present).
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const users = [
@@ -424,7 +421,7 @@ Click on [![ico-20 link] **_link_**](https://developer.mozilla.org/en-US/docs/We
 
 In the new tab’s console, run the following code:
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 location.search
@@ -448,7 +445,7 @@ Click on [![ico-20 link] **_link_**](https://developer.mozilla.org/en-US/docs/We
 
 Now in the console of the new tab, declare the function:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function getSearchObject () {
@@ -473,7 +470,7 @@ You should get the following result:
 
 ___
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 ;['plus', 'minus', 'divide', 'multiply']
@@ -489,7 +486,7 @@ ___
 
 ___
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const funcs = [
@@ -537,7 +534,7 @@ The **~filter()~** method iterates over the array, checking whether the specifie
 The method returns a new array.
 Only those elements that meet the filtering condition will be included in the resulting array.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var sourceArray = [
@@ -566,7 +563,7 @@ console.log(usa)
   ► [[Prototype]]: Array(0)
 ~~~
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const getTransactionMode = (() => {
@@ -593,7 +590,7 @@ The method searches the array and returns the first element that satisfies the g
 
 If there is no such element in the array, it returns ~_undefined_~.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var cards = [
@@ -615,7 +612,7 @@ cards.find(card => card.cash > 4000)
 
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const getTransactionMode = (() => {
@@ -643,7 +640,7 @@ However, it returns the index of the element instead of the element itself.
 
 If there is no such element in the array, it returns **-1**.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const cards = [
@@ -659,7 +656,7 @@ cards.findIndex(card => card.cash > 1500)  // 1
 The obvious advantage over the **~indexOf~** method is that you can work with arrays of elements that have a **reference data type**.
 In this example, the elements of the array are objects, and the **~indexOf~** method is not applicable to this array.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const functions = [
@@ -1223,29 +1220,23 @@ var cookie = 'name=user; token=Jd7-js15/84; interest=javascript'
 
 We split the **cookie** string and apply the **~map~** method to the resulting array.
 
-~~~js
-console.log(cookie.split('; ').map(item => item.split('='))
-~~~
-
-~~~console
-▼ (3) [Array(2), Array(2), Array(2)]
-  ► 0: (2) ["name", "user"]
-  ► 1: (2) ["token", "Jd7-js15/84"]
-  ► 2: (2) ["interest", "javascript"]
-    length: 3
-  ► [[Prototype]]: Array(0)
+~~~demo
+> cookie.split('; ').map(item => item.split('='))
+< ▼ (3) [Array(2), Array(2), Array(2)]
+<   ► 0: (2) ['name', 'user']
+<   ► 1: (2) ['token', 'Jd7-js15/84']
+<   ► 2: (2) ['interest', 'javascript']
+<     length: 3
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 We have received an array whose elements are arrays.
 
 Now we apply the **~flatMap~** method to the **cookie** array.
 
-~~~js
-console.log(cookie.split('; ').flatMap(item => item.split('='))
-~~~
-
-~~~console
-► (6) ["name", "user", "token", "Jd7-js15/84", "interest", "javascript"]
+~~~demo
+> cookie.split('; ').flatMap(item => item.split('='))
+< (6) ['name', 'user', 'token', 'Jd7-js15/84', 'interest', 'javascript']
 ~~~
 
 We got a "flat" array.

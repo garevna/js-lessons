@@ -76,7 +76,7 @@ ___
 
 {{lit_1}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var figure = {
@@ -105,7 +105,7 @@ ___
 
 {{own_1}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var figure2 = {
@@ -198,7 +198,7 @@ ___
 
 {{ctor_name}}
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function Figure (type, radius, color) {
@@ -228,7 +228,7 @@ var dot = new Figure('circle', 2, 'black')
 
 {{ctor_fn_1}}
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var hello = new Function('name', "return 'Hello, ' + name")
@@ -249,7 +249,7 @@ ___
 
 {{priv_1}}
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var Girl = function (name = 'Jane', age = 25) {
@@ -295,7 +295,7 @@ ___
 
 {{bag_1}}
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var Bag = function (keyword) {

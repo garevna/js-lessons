@@ -5,7 +5,7 @@
 
 Когда мы 'перехватываем' исключение, то мы получаем некий объект, который содержит описание того, что привело к генерации исключения.
 
-Прежде, чем перейти к перехвату исключений, разберемся с обектом ошибки (моделью исключения) и, соответственно, конструкторами, которые создают экземпляры ошибки.
+Прежде, чем перейти к перехвату исключений, разберемся с объектом ошибки (моделью исключения) и, соответственно, конструкторами, которые создают экземпляры ошибки.
 
 ___
 
@@ -17,21 +17,18 @@ ___
 
 Конструктор **~Error~** создаёт кастомный объект **~Error~**.
 
-~~~js
-console.dir(Error)
-~~~
-
-~~~console
-▼ ƒ Error()
-    stackTraceLimit: 10
-  ► captureStackTrace: ƒ captureStackTrace()
-  ► isError: ƒ isError()
-    length: 1
-    name: "Error"
-  ► prototype: {name: 'Error', message: '', toString: ƒ}
-  ► arguments: (...)
-  ► caller: (...)
-  ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(Error)
+< ▼ ƒ Error()
+<     stackTraceLimit: 10
+<   ► captureStackTrace: ƒ captureStackTrace()
+<   ► isError: ƒ isError()
+<     length: 1
+<     name: "Error"
+<   ► prototype: {name: 'Error', message: '', toString: ƒ}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ► [[Prototype]]: ƒ ()
 ~~~
 
 ![ico-20 warn] Конструктор **~Error~** может быть вызван без ключевого слова **~_new_~**.
@@ -39,109 +36,95 @@ console.dir(Error)
 Конструктор принимает необязательный параметр - текст сообщения об ошибке
 ^^(остальные опциональные параметры не были стандартизированы, и не поддерживаются браузерами).^^
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var err = new Error('Arguments are not valid')
-console.dir(err)
 ~~~
 
-~~~console
-▼ Error: Arguments are not valid
-    at <anonymous>:1:11
-    message: "Arguments are not valid"
-    stack: "Error: Arguments are not valid\n    at <anonymous>:1:11"
-  ▼ [[Prototype]]: Object
-      ► constructor: ƒ Error()
-        message: ""
-        name: "Error"
-      ► toString: ƒ toString()
-      ► [[Prototype]]: Object
+~~~demo
+> console.dir(err)
+< ▼ Error: Arguments are not valid
+<     at <anonymous>:1:11
+<     message: "Arguments are not valid"
+<     stack: "Error: Arguments are not valid\n    at <anonymous>:1:11"
+<   ▼ [[Prototype]]: Object
+<       ► constructor: ƒ Error()
+<         message: ""
+<         name: "Error"
+<       ► toString: ƒ toString()
+<       ► [[Prototype]]: Object
 ~~~
 
 Однако мы можем добавлять свойства экземпляру конструктора **~Error~**.
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
-var error = Object.assign(new Error('Hello'), {
-  fileName: 'figure',
-  lineNumber: 11,
-  stack: 'Welcome'
-})
+var error = new Error('Hello')
 
-console.dir(error)
+error.fileName = 'figure'
+error.lineNumber = 11
+error.stack = 'Welcome'
 ~~~
 
-~~~console
-▼ Error: Hello
-    fileName: "figure"
-    lineNumber: 11
-    message: "Hello"
-    stack: "Welcome"
-  ► [[Prototype]]: Object
-~~~
-
-~~~js
-console.error(error)
-~~~
-
-~~~console
+~~~demo
+> console.dir(error)
+< ▼ Error: Hello
+<     fileName: "figure"
+<     lineNumber: 11
+<     message: "Hello"
+<     stack: "Welcome"
+<   ► [[Prototype]]: Object
+> console.error(error)
 ! Error: Hello
 ~~~
 
 ___
 
-Мы уже знаем основные типы исключений, такие как **^^_SyntaxError_^^**, ~ReferenceError~ and ~TypeError~.
+Мы уже знаем основные типы исключений, такие как **^^_SyntaxError_^^**, **^^_ReferenceError_^^** и **^^_TypeError_^^**.
 Для каждого типа исключения есть свой конструктор.
 Однако каждый конструктор конкретного типа исключения наследует от конструктора **~Error~**.
 
 ### ![ico-20 icon] SyntaxError⟪SyntaxError⟫
 
-~~~console
-▼ ƒ SyntaxError()
-    length: 1
-    name: "SyntaxError"
-  ► prototype: Error {name: 'SyntaxError', message: ''}
-  ► arguments: (...)
-  ► caller: (...)
-  ▼ [[Prototype]]: ƒ Error()
-      stackTraceLimit: 10
-    ► captureStackTrace: ƒ captureStackTrace()
-    ► isError: ƒ isError()
-      length: 1
-      name: "Error"
-    ► prototype: {name: 'Error', message: '', toString: ƒ}
-    ► arguments: (...)
-    ► caller: (...)
-    ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(SyntaxError)
+< ▼ ƒ SyntaxError()
+<     length: 1
+<     name: "SyntaxError"
+<   ► prototype: Error {name: 'SyntaxError', message: ''}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ▼ [[Prototype]]: ƒ Error()
+<       stackTraceLimit: 10
+<     ► captureStackTrace: ƒ captureStackTrace()
+<     ► isError: ƒ isError()
+<       length: 1
+<       name: "Error"
+<     ► prototype: {name: 'Error', message: '', toString: ƒ}
+<     ► arguments: (...)
+<     ► caller: (...)
+<     ► [[Prototype]]: ƒ ()
 ~~~
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
-const syntaxError = Object.assign(new SyntaxError(), {
-  message: 'You should learn JS.',
-  name: 'Ignorant newbie Error.',
-  stack: 'Code execution failed.'
-})
+var syntaxError = new SyntaxError('You should learn JS.')
 
-console.dir(syntaxError)
+syntaxError.name = 'Ignorant newbie Error.'
+syntaxError.stack = 'Code execution failed.'
 ~~~
 
-~~~console
-▼ Ignorant newbie Error.: You should learn JS.
-    message: "You should learn JS."
-    name: "Ignorant newbie Error."
-    stack: "Code execution failed."
-  ► [[Prototype]]: Error
-~~~
-
-~~~js
-console.error(syntaxError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(syntaxError)
+< ▼ Ignorant newbie Error.: You should learn JS.
+<     message: "You should learn JS."
+<     name: "Ignorant newbie Error."
+<     stack: "Code execution failed."
+<   ► [[Prototype]]: Error
+> console.error(syntaxError)
 ! Ignorant newbie Error.: You should learn JS.
 ~~~
 
@@ -149,44 +132,38 @@ ___
 
 ### ![ico-20 icon] ReferenceError⟪ReferenceError⟫
 
-~~~console
-▼ ƒ ReferenceError()
-    length: 1
-    name: "ReferenceError"
-  ▼ prototype: Error
-      ► constructor: ƒ ReferenceError()
-        message: ""
-        name: "ReferenceError"
-      ► [[Prototype]]: Object
-      ► arguments: (...)
-      ► caller: (...)
-      ► [[Prototype]]: ƒ Error()
+~~~demo
+> console.dir(ReferenceError)
+< ▼ ƒ ReferenceError()
+<     length: 1
+<     name: "ReferenceError"
+<   ▼ prototype: Error
+<       ► constructor: ƒ ReferenceError()
+<         message: ""
+<         name: "ReferenceError"
+<       ► [[Prototype]]: Object
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ► [[Prototype]]: ƒ Error()
 ~~~
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
-const referenceError = Object.assign(new ReferenceError(), {
-  message: 'We do not know such a person.',
-  name: 'Identification Error.',
-  stack: 'Search for person failed.'
-})
-console.dir(referenceError)
+var referenceError = new ReferenceError('We do not know such a person.')
+
+referenceError.name = 'Identification Error.'
+referenceError.stack = 'Search for person failed.'
 ~~~
 
-~~~console
-▼ Identification Error.: We do not know such a person.
-    message: "We do not know such a person."
-    name: "Identification Error."
-    stack: "Search for person failed."
-  ► [[Prototype]]: Error
-~~~
-
-~~~js
-console.error(referenceError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(referenceError)
+< ▼ Identification Error.: We do not know such a person.
+<     message: "We do not know such a person."
+<     name: "Identification Error."
+<     stack: "Search for person failed."
+<   ► [[Prototype]]: Error
+> console.error(referenceError)
 ! Identification Error.: We do not know such a person.
 ~~~
 
@@ -194,54 +171,47 @@ ___
 
 ### ![ico-20 icon] TypeError⟪TypeError⟫
 
-~~~console
-▼ ƒ TypeError()
-    length: 1
-    name: "TypeError"
-  ► prototype: Error {name: 'TypeError', message: ''}
-  ► arguments: (...)
-  ► caller: (...)
-  ▼ [[Prototype]]: ƒ Error()
-        stackTraceLimit: 10
-      ► captureStackTrace: ƒ captureStackTrace()
-      ► isError: ƒ isError()
-        length: 1
-        name: "Error"
-      ► prototype: {name: 'Error', message: '', toString: ƒ}
-      ► arguments: (...)
-      ► caller: (...)
-      ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(TypeError)
+< ▼ ƒ TypeError()
+<     length: 1
+<     name: "TypeError"
+<   ► prototype: Error {name: 'TypeError', message: ''}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ▼ [[Prototype]]: ƒ Error()
+<       stackTraceLimit: 10
+<     ► captureStackTrace: ƒ captureStackTrace()
+<     ► isError: ƒ isError()
+<       length: 1
+<       name: "Error"
+<     ► prototype: {name: 'Error', message: '', toString: ƒ}
+<     ► arguments: (...)
+<     ► caller: (...)
+<     ► [[Prototype]]: ƒ ()
 ~~~
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
-const typeError = Object.assign(new TypeError(), {
-  message: 'Invalid pincode',
-  name: 'Custom Error',
-  stack: 'Look here...'
-})
+var typeError = new TypeError('Invalid pincode')
 
-console.dir(typeError)
+typeError.name = 'Custom Error'
+typeError.stack = 'Look here...'
 ~~~
 
-~~~console
-▼ Custom Error: Invalid pincode
-    message: "Invalid pincode"
-    name: "Custom Error"
-    stack: "Look here..."
-  ▼ [[Prototype]]: Error
-    ► constructor: ƒ TypeError()
-      message: ""
-      name: "TypeError"
-    ► [[Prototype]]: Object
-~~~
-
-~~~js
-console.error(typeError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(typeError)
+< ▼ Custom Error: Invalid pincode
+<     message: "Invalid pincode"
+<     name: "Custom Error"
+<     stack: "Look here..."
+<   ▼ [[Prototype]]: Error
+<     ► constructor: ƒ TypeError()
+<       message: ""
+<       name: "TypeError"
+<     ► [[Prototype]]: Object
+> console.error(typeError)
 ! Custom Error: Invalid pincode
 ~~~
 
@@ -257,20 +227,18 @@ ___
 
 Если блок **~_catch_~** отсутствует, выполнение программы завершится.
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
-const syntaxError = Object.assign(new SyntaxError(), {
-  message: 'You should learn JS.',
-  name: 'Ignorant newbie Error.',
-  stack: 'Code execution failed.'
-})
+var syntaxError = new SyntaxError('You should learn JS.')
 
-throw syntaxError
+syntaxError.name = 'Ignorant newbie Error.'
+syntaxError.stack = 'Code execution failed.'
 ~~~
 
-~~~console
-! Uncaught Ignorant newbie Error.: You should learn JS. (at VM5957:7:1)
+~~~demo
+> throw syntaxError
+! Uncaught Ignorant newbie Error.: You should learn JS.
 ~~~
 
 Как видно из примера, результат в консоли будет тот же самый, что и в случае, когда мы выводим объект ошибки в консоль с помощью **~console.log~**.
@@ -293,7 +261,7 @@ try {
 
 Если при выполнении кода в блоке **~try { ... }~** возникнет ошибка, управление перейдет в блок **~_catch_~** с передачей в качестве аргумента объекта ошибки.
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var obj = null
@@ -313,11 +281,11 @@ var x = obj.name
 
 должно быть сгенерировано исключение, которое приведет к прерыванию работы программы.
 
-Благодаря тому, что исключение 'перехватывается' в блоке **~_try_~**, управление переходит в блок **~_catch_~**, где переменной  **~x~** присваивается значение ~_undefined_~, и работа программы продолжается.
+Благодаря тому, что код выполняется в блоке **~_try_~**, исключение «перехватывается»: управление переходит в блок **~_catch_~**, где переменной **~x~** присваивается значение ~_null_~, и работа программы продолжается.
 
 ___
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function outerFunc () {
@@ -334,21 +302,19 @@ function innerFunc () {
     return err.name === 'ReferenceError' ? 1 : 2
   }
 }
-
-console.log('Result:', outerFunc())
 ~~~
 
-~~~console
-▼ ReferenceError
-
-  ? sample is not defined
-Result: 1
+~~~demo
+> console.log('Result:', outerFunc())
+< ▼ ReferenceError
+?     sample is not defined
+< Result: 1
 ~~~
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
-sample = 5
+var sample = 5
 
 function outerFunc () {
   return innerFunc()
@@ -364,15 +330,13 @@ function innerFunc () {
     return err.name === 'ReferenceError' ? 1 : 2
   }
 }
-
-console.log('Result:', outerFunc())
 ~~~
 
-~~~console
-▼ TypeError
-
-    ? sample is not a function
-Result: 2
+~~~demo
+> console.log('Result:', outerFunc())
+< ▼ TypeError
+?     sample is not a function
+< Result: 2
 ~~~
 
 ___
@@ -395,21 +359,21 @@ try {
 
 ### ![ico-20 icon] finally⟪finally⟫
 
-Этот блок кода отработает назависимо от того, чем завершился ~try...catch~.
+Этот блок кода отработает независимо от того, чем завершился ~try...catch~.
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 try {
-  throw({
+  throw {
     name: 'Hi',
     message: 'It\'s a joke',
-    stack: `Hello, sorry for the interruption, I really wanted to say hello 😉`
-  })
+    stack: 'Hello, sorry for the interruption, I really wanted to say hello 😉'
+  }
 } catch (err) {
-    console.error(err.stack)
+  console.error(err.stack)
 } finally {
-   console.info('try...catch completed')
+  console.info('try...catch completed')
 }
 ~~~
 
@@ -424,7 +388,7 @@ ___
 
 В результате выполнения кода:
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 try {
@@ -442,7 +406,7 @@ try {
 
 ___
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var num = {}
@@ -462,17 +426,14 @@ try {
 ! ValidationError: Arguments not valid
 ~~~
 
-~~~js
-console.dir(err)
-~~~
-
-~~~console
-▼ ValidationError: Arguments not valid
-    at <anonymous>:5:15
-    name: "ValidationError"
-    message: "Arguments not valid"
-    stack: "ValidationError: Arguments not valid\n    at <anonymous>:5:15"
-  ► [[Prototype]]: Object
+~~~demo
+> console.dir(err)
+< ▼ ValidationError: Arguments not valid
+<     at <anonymous>:5:15
+<     name: "ValidationError"
+<     message: "Arguments not valid"
+<     stack: "ValidationError: Arguments not valid\n    at <anonymous>:5:15"
+<   ► [[Prototype]]: Object
 ~~~
 
 ___
@@ -490,16 +451,20 @@ new AggregateError(errors, message)
 
 Появился в 2020 году: есть во всех нынешних браузерах и в Node.js начиная с пятнадцатой версии.
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
+var errors = []
 
-const errors = numbers
-  .filter((item) => !Number.isInteger(item))
-  .map((item) => new TypeError(`${JSON.stringify(item)} is not an integer`))
+for (var item of numbers) {
+  // parseInt leaves an integer as it is and changes anything else
+  if (parseInt(item) !== item) {
+    errors.push(new TypeError(`${item} is not an integer`))
+  }
+}
 
-const trouble = new AggregateError(errors, 'The list is not all integers')
+var trouble = new AggregateError(errors, 'The list is not all integers')
 ~~~
 
 ~~~demo
@@ -509,23 +474,29 @@ const trouble = new AggregateError(errors, 'The list is not all integers')
 < 'The list is not all integers'
 > trouble.errors.length
 < 2
-> trouble.errors.map((err) => err.message)
-< ► (2) ['"hero" is not an integer', '34.5 is not an integer']
+> trouble.errors[0].message
+< 'hero is not an integer'
+> trouble.errors[1].message
+< '34.5 is not an integer'
 ~~~
 
 ___
 
 Перехватывают его как любую другую ошибку, а разбирают обходом **~errors~**:
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
 
-const check = (list) => {
-  const errors = list
-    .filter((item) => !Number.isInteger(item))
-    .map((item) => new TypeError(`${JSON.stringify(item)} is not an integer`))
+function check (list) {
+  var errors = []
+
+  for (var item of list) {
+    if (parseInt(item) !== item) {
+      errors.push(new TypeError(`${item} is not an integer`))
+    }
+  }
 
   if (errors.length) throw new AggregateError(errors, 'The list is not all integers')
 
@@ -536,39 +507,14 @@ try {
   check(numbers)
 } catch (err) {
   console.error(err.message)
-  for (const one of err.errors) console.error(`${one.name}: ${one.message}`)
+  for (var one of err.errors) console.error(`${one.name}: ${one.message}`)
 }
 ~~~
 
 ~~~console
 ! The list is not all integers
-! TypeError: "hero" is not an integer
+! TypeError: hero is not an integer
 ! TypeError: 34.5 is not an integer
-~~~
-
-___
-
-Сам, без нашего участия, он прилетает из **~Promise.any()~**: этот метод ждёт первый успешный промис, и, если не удался ни один, отвергает результат одним **^^_AggregateError_^^** со всеми отказами внутри.
-
-◘◘![ico-25 cap] **15**◘◘
-
-~~~js
-const load = (name, ms, answers) => new Promise((resolve, reject) => {
-  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
-})
-
-Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
-  .then((name) => console.log('answered:', name))
-  .catch((err) => {
-    console.error(`${err.name}: ${err.message}`)
-    for (const one of err.errors) console.error(one.message)
-  })
-~~~
-
-~~~console
-! AggregateError: All promises were rejected
-! mirror A is down
-! mirror B is down
 ~~~
 
 ^^![ico-20 warn] Свойство ~stack~ не стандартизировано, и консоль печатает не его: в заголовке она показывает ~name~ и ~message~. Поэтому ошибка, созданная без сообщения, выглядит в консоли просто как **_AggregateError_** — сколько бы текста ни было записано в ~stack~.^^
@@ -581,14 +527,14 @@ ___
 ? Что увидит консоль?
 
 ~~~js
-const errors = {
+var errors = {
   notArray: new Error('Argument must be an array'),
   notNumber: new Error('Argument must be a number')
 }
 
 try {
-  const arr = null
-  for (const x of arr) console.log(x)
+  var arr = null
+  for (var x of arr) console.log(x)
 } catch (error) {
   throw errors.notArray
 }
@@ -609,20 +555,20 @@ try {
 ? Что окажется на странице?
 
 ~~~js
-const errors = {
+var errors = {
   noArguments: new Error('There must be some arguments'),
   notProperty: new Error('There is no such a property')
 }
 
-for (const key in errors) {
+for (var key in errors) {
   errors[key].name = key
   errors[key].callback = function () {
     document.body.append(this.toString())
   }
 }
 
-const testProp = (obj, prop) => {
-  if (!Object.hasOwn(obj, prop)) throw errors.notProperty
+function testProp (obj, prop) {
+  if (!obj.hasOwnProperty(prop)) throw errors.notProperty
 }
 
 try {
@@ -647,11 +593,11 @@ try {
 ? Что увидит консоль?
 
 ~~~js
-const errors = {
+var errors = {
   noArguments: new Error('There are no arguments')
 }
 
-const testArgs = (arg) => {
+function testArgs (arg) {
   if (!arg) throw errors.noArguments
 }
 
@@ -699,7 +645,7 @@ try {
 ? Что будет в заголовке красной строки?
 
 ~~~js
-const err = new Error('Arguments not valid')
+var err = new Error('Arguments not valid')
 
 err.name = 'ValidationError'
 
@@ -721,15 +667,15 @@ console.error(err)
 ? Что напечатает код?
 
 ~~~js
-const obj = {
+var obj = {
   name: 'sample',
   type: 'figure',
-  test () {
+  test: function () {
     throw new Error('Sample error')
   }
 }
 
-for (const prop in obj) {
+for (var prop in obj) {
   console.log(typeof obj[prop] === 'function' ? obj[prop]() : obj[prop])
 }
 ~~~
@@ -749,17 +695,17 @@ for (const prop in obj) {
 ? А здесь?
 
 ~~~js
-const obj = {
+var obj = {
   name: 'sample',
   type: 'figure',
-  test () {
-    const err = new Error('Ha-ha!')
+  test: function () {
+    var err = new Error('Ha-ha!')
     err.name = 'It is a joke: '
     throw err
   }
 }
 
-for (const prop in obj) {
+for (var prop in obj) {
   if (typeof obj[prop] !== 'function') {
     console.log(obj[prop])
     continue
@@ -788,7 +734,7 @@ for (const prop in obj) {
 ? В каком порядке выйдут строки?
 
 ~~~js
-const read = () => {
+function read () {
   try {
     return 'value'
   } finally {
@@ -811,55 +757,10 @@ console.log(read())
 - только **~cleanup~**
 = Нет: возвращённое значение никуда не делось, его печатает внешний **~console.log~**.
 
-? Что окажется в консоли?
-
-~~~js
-try {
-  setTimeout(() => {
-    throw new Error('later')
-  })
-} catch (err) {
-  console.log('caught:', err.message)
-}
-~~~
-
-+ Необработанная ошибка **~Uncaught Error: later~**
-= Да. **~try...catch~** ловит только то, что брошено, пока он выполняется. Колбек таймера — отдельная задача, и к тому времени, когда он попадёт в стек, блок **~try~** давно закончился.
-
-- **~caught: later~**
-= Нет: к моменту, когда сработает таймер, стека с этим **~catch~** уже нет.
-
-- **~caught: undefined~**
-= Нет, блок **~catch~** здесь вообще не выполнится.
-
-- Ничего: ошибка внутри таймера пропадёт молча
-= Нет, она всплывёт как необработанная — поймать её этим **~catch~** нельзя, но и молча она не пропадёт.
-
-? Что напечатает этот код?
-
-~~~js
-const fail = (text) => Promise.reject(new Error(text))
-
-Promise.any([fail('A'), fail('B')])
-  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
-~~~
-
-+ **~AggregateError | All promises were rejected | 2~**
-= Да. **~Promise.any~** ждёт первый успешный промис, и, если не удался ни один, отвергает результат одной **~AggregateError~** — со своим сообщением и обоими отказами в **~errors~**.
-
-- **~Error | A | 2~**
-= Нет: в **~catch~** приходит не первая из ошибок, а одна общая, которая держит их все.
-
-- **~AggregateError | A | 2~**
-= Нет: сообщение у неё своё — **~All promises were rejected~**, а сообщения отказов лежат внутри, в **~errors~**.
-
-- Ничего: **~Promise.any~** не отвергает результат
-= Отвергает — ровно в одном случае: когда не удался ни один из промисов.
-
 ? Что покажет консоль?
 
 ~~~js
-const trouble = new AggregateError([new TypeError('bad')])
+var trouble = new AggregateError([new TypeError('bad')])
 
 trouble.stack = 'Parse errors: element 1 is not an integer'
 
@@ -884,12 +785,12 @@ ___
 ## ![ico-25 hw] Квест⟪Quest⟫
 
 ♠♠♠♠ Проверка останавливается на первой же негодной записи, и о второй никто не узнает. Почини так, чтобы она прошла список до конца, собрала все негодные записи и бросила одну **~AggregateError~** с общим сообщением — своим, а не взятым у одной из вложенных ошибок (например, **~The list is not all integers~**), а каждая негодная запись осталась внутри отдельным **~TypeError~** со своим сообщением.
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
 
-const check = (list) => {
-  list.forEach((item) => {
-    if (!Number.isInteger(item)) throw new TypeError(`${JSON.stringify(item)} is not an integer`)
-  })
+function check (list) {
+  for (var item of list) {
+    if (parseInt(item) !== item) throw new TypeError(`${item} is not an integer`)
+  }
 
   return list
 }
@@ -900,7 +801,7 @@ try {
   console.log(err.name)
   console.log(err.message)
   console.log(err.errors ? err.errors.length : 0)
-  console.log(err.errors ? err.errors.map((one) => one.name).join(' ') : err.name)
+  console.log(err.errors ? err.errors.join(' | ') : err.name)
 }
 ???
 ? 3 | брошена одна ошибка, и это AggregateError
@@ -913,13 +814,13 @@ OUTPUT[2] === '2'
 Boolean(OUTPUT[1]) && !/is not an integer$/.test(OUTPUT[1])
 
 ? 2 | внутри остались настоящие TypeError, а не строки
-OUTPUT[3] === 'TypeError TypeError'
+/^TypeError: .+ \| TypeError: .+$/.test(OUTPUT[3])
 ♠♠♠♠
 
 ♠♠♠♠ Функция **~read~** проверяет значение и возвращает его, а блок **~finally~** после каждого вызова прибирает за собой — и заодно глотает всё подряд: вместо прочитанного возвращается **~closed~**, а ошибки не доходят до того, кто их ждёт. Почини так, чтобы правильное значение возвращалось, ошибки выходили наружу, а уборка по-прежнему делалась после каждого вызова.
-let closed = 0
+var closed = 0
 
-const read = (value) => {
+function read (value) {
   try {
     if (typeof value !== 'number') throw new Error('Not a number!')
     if (value < 1000) throw new Error('Not enough!')
@@ -970,23 +871,23 @@ from !== -1 && !/\b(return|throw)\b/.test(SOURCE.slice(open, to))
 ♠♠♠♠
 
 ♠♠♠♠ Метод **~changeParams~** верит аргументу на слово, и любой вызов не по форме роняет код: ~_null_~, вызов без аргумента, объект без **~center~**, пустой массив. Почини так, чтобы ни один из пяти вызовов не бросил исключение: правильный аргумент применяется целиком, а любой другой не меняет ничего — параметры остаются такими, какими были.
-const figure = {
+var figure = {
   type: 'circle',
   params: {
     center: [0, 0],
     radius: 10
   },
-  changeParams (newParams) {
+  changeParams: function (newParams) {
     this.params.center[0] = newParams.center[0] || 0
     this.params.center[1] = newParams.center[1] || 0
     this.params.radius = newParams.radius || 10
   }
 }
 
-const show = (what) => {
+function show (what) {
   try {
     figure.changeParams(what)
-    console.log(JSON.stringify(figure.params))
+    console.log(figure.params.center[0], figure.params.center[1], figure.params.radius)
   } catch (err) {
     console.log(`${err.name}: ${err.message}`)
   }
@@ -1002,7 +903,7 @@ show([])
 OUTPUT.length === 5 && !OUTPUT.some((line) => line.includes('TypeError'))
 
 ? 4 | правильный аргумент применён целиком
-OUTPUT[0] === '{"center":[3,4],"radius":7}'
+OUTPUT[0] === '3 4 7'
 
 ? 4 | негодные аргументы ничего не испортили: параметры остались прежними
 OUTPUT.slice(1).every((line) => line === OUTPUT[0])

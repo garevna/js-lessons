@@ -214,7 +214,7 @@ Each property of an object has a **name** and a **value**.
 
 This is how an **~human~** object with three properties is defined: **~name~**, **~age~**, and **~employed~**:
 
-◘◘![ico-25 cap] 5◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var human = {

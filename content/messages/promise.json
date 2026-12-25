@@ -703,5 +703,100 @@
     "ru": "Теперь сделаем следующее:",
     "eng": "Actually, the ~⟦f0⟧~ instance acts as a \"trap\" for the result of the asynchronous process.",
     "ua": "Насправді екземпляр ⟦f0⟧ працює як \"уловлювач\" для результату асинхронного процесу."
+  },
+  "anyAggregate": {
+    "ru": "А если не удался ни один промис? Тогда **~Promise.any()~** отвергает результат одной ошибкой [AggregateError](page/Error) со всеми отказами внутри: мы уже встречали её в уроке об исключениях, а здесь она прилетает сама, без нашего участия.",
+    "eng": "And what if not one of the promises succeeds? Then **~Promise.any()~** rejects with a single [AggregateError](page/Error) holding every refusal: we met it in the lesson on exceptions, and here it arrives on its own, without our writing it.",
+    "ua": "А якщо не вдався жоден проміс? Тоді **~Promise.any()~** відхиляє результат однією помилкою [AggregateError](page/Error) з усіма відмовами всередині: ми вже зустрічали її в уроці про винятки, а тут вона прилітає сама, без нашої участі."
+  },
+  "test01Question": {
+    "ru": "Что окажется в консоли?",
+    "eng": "What will the console show?",
+    "ua": "Що опиниться в консолі?"
+  },
+  "test01Variant1": {
+    "ru": "Необработанная ошибка **~Uncaught Error: later~**",
+    "eng": "An uncaught **~Error: later~**",
+    "ua": "Неперехоплена помилка **~Uncaught Error: later~**"
+  },
+  "test01Variant1Answer": {
+    "ru": "Да. **~try...catch~** ловит только то, что брошено, пока он выполняется. Колбек таймера — отдельная задача, и к тому времени, когда он попадёт в стек, блок **~try~** давно закончился.",
+    "eng": "Yes. **~try...catch~** catches only what is thrown while it is running. The timer callback is a task of its own, and by the time it reaches the stack the **~try~** block is long finished.",
+    "ua": "Так. **~try...catch~** ловить лише те, що кинуто, поки він виконується. Колбек таймера — окреме завдання, і на той час, коли він потрапить у стек, блок **~try~** давно скінчився."
+  },
+  "test01Variant2": {
+    "ru": "**~caught: later~**",
+    "eng": "**~caught: later~**",
+    "ua": "**~caught: later~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Нет: к моменту, когда сработает таймер, стека с этим **~catch~** уже нет.",
+    "eng": "No: by the time the timer fires, the stack holding that **~catch~** is gone.",
+    "ua": "Ні: на момент, коли спрацює таймер, стека з цим **~catch~** уже немає."
+  },
+  "test01Variant3": {
+    "ru": "**~caught: undefined~**",
+    "eng": "**~caught: undefined~**",
+    "ua": "**~caught: undefined~**"
+  },
+  "test01Variant3Answer": {
+    "ru": "Нет, блок **~catch~** здесь вообще не выполнится.",
+    "eng": "No, the **~catch~** block will not run at all here.",
+    "ua": "Ні, блок **~catch~** тут узагалі не виконається."
+  },
+  "test01Variant4": {
+    "ru": "Ничего: ошибка внутри таймера пропадёт молча",
+    "eng": "Nothing: an error inside a timer disappears quietly",
+    "ua": "Нічого: помилка всередині таймера зникне мовчки"
+  },
+  "test01Variant4Answer": {
+    "ru": "Нет, она всплывёт как необработанная — поймать её этим **~catch~** нельзя, но и молча она не пропадёт.",
+    "eng": "No, it surfaces as an uncaught error — that **~catch~** cannot take it, but it does not vanish quietly either.",
+    "ua": "Ні, вона спливе як неперехоплена — упіймати її цим **~catch~** не можна, але й мовчки вона не зникне."
+  },
+  "test02Question": {
+    "ru": "Что напечатает этот код?",
+    "eng": "What will this code print?",
+    "ua": "Що надрукує цей код?"
+  },
+  "test02Variant1": {
+    "ru": "**~AggregateError | All promises were rejected | 2~**",
+    "eng": "**~AggregateError | All promises were rejected | 2~**",
+    "ua": "**~AggregateError | All promises were rejected | 2~**"
+  },
+  "test02Variant1Answer": {
+    "ru": "Да. **~Promise.any~** ждёт первый успешный промис, и, если не удался ни один, отвергает результат одной **~AggregateError~** — со своим сообщением и обоими отказами в **~errors~**.",
+    "eng": "Yes. **~Promise.any~** waits for the first promise to succeed, and if none does it rejects with a single **~AggregateError~** — with a message of its own and both refusals in **~errors~**.",
+    "ua": "Так. **~Promise.any~** чекає на перший успішний проміс, і якщо не вдався жоден, відхиляє результат однією **~AggregateError~** — зі своїм повідомленням і обома відмовами в **~errors~**."
+  },
+  "test02Variant2": {
+    "ru": "**~Error | A | 2~**",
+    "eng": "**~Error | A | 2~**",
+    "ua": "**~Error | A | 2~**"
+  },
+  "test02Variant2Answer": {
+    "ru": "Нет: в **~catch~** приходит не первая из ошибок, а одна общая, которая держит их все.",
+    "eng": "No: what reaches **~catch~** is not the first of the errors but one common error holding them all.",
+    "ua": "Ні: у **~catch~** приходить не перша з помилок, а одна спільна, яка тримає їх усі."
+  },
+  "test02Variant3": {
+    "ru": "**~AggregateError | A | 2~**",
+    "eng": "**~AggregateError | A | 2~**",
+    "ua": "**~AggregateError | A | 2~**"
+  },
+  "test02Variant3Answer": {
+    "ru": "Нет: сообщение у неё своё — **~All promises were rejected~**, а сообщения отказов лежат внутри, в **~errors~**.",
+    "eng": "No: its message is its own — **~All promises were rejected~** — while the refusals’ messages lie inside, in **~errors~**.",
+    "ua": "Ні: повідомлення в неї власне — **~All promises were rejected~**, а повідомлення відмов лежать усередині, в **~errors~**."
+  },
+  "test02Variant4": {
+    "ru": "Ничего: **~Promise.any~** не отвергает результат",
+    "eng": "Nothing: **~Promise.any~** does not reject",
+    "ua": "Нічого: **~Promise.any~** не відхиляє результат"
+  },
+  "test02Variant4Answer": {
+    "ru": "Отвергает — ровно в одном случае: когда не удался ни один из промисов.",
+    "eng": "It does reject, in exactly one case: when not one of the promises succeeded.",
+    "ua": "Відхиляє — рівно в одному випадку: коли не вдався жоден із промісів."
   }
 }

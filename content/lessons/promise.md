@@ -394,7 +394,7 @@ function createPromise (startTime, title) {
 
 {{p94}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first')
 const second = createPromise(Date.now(), 'second')
@@ -412,7 +412,7 @@ third.then(console.log)
 {{p96}}
 {{p97}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first').then(console.log)
 const second = createPromise(Date.now(), 'second')
@@ -477,7 +477,7 @@ promises
 {{p110}}
 {{p111}}
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -516,7 +516,7 @@ ___
 {{p114}}
 {{p115}}
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const create = (message, time) => new Promise(resolve => setTimeout(() => resolve(message), time))
@@ -547,7 +547,7 @@ Promise.all(promises)
 
 {{p117}}
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -604,7 +604,7 @@ Promise.any(promises).then(console.log)
 {{p125}}
 {{p126}}
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const getURLs = fileName => ['icons', 'images', 'files', 'sounds']
@@ -653,6 +653,28 @@ Promise.any(promises)
 ~~~
 
 {{p130}}
+
+{{anyAggregate}}
+
+~~~js
+const load = (name, ms, answers) => new Promise((resolve, reject) => {
+  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
+})
+
+Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
+  .then((name) => console.log('answered:', name))
+  .catch((err) => {
+    console.error(`${err.name}: ${err.message}`)
+    for (const one of err.errors) console.error(one.message)
+  })
+~~~
+
+~~~console
+! AggregateError: All promises were rejected
+! mirror A is down
+! mirror B is down
+~~~
+
 ___
 
 ### ![ico-20 icon] Promise.race
@@ -665,7 +687,7 @@ ___
 
 {{p135}}
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const addElem = tagName => document.body
@@ -711,7 +733,7 @@ ___
 {{p138}}
 
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 navigator.getBattery()
@@ -724,7 +746,7 @@ navigator.getBattery()
 
 ___
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 const boy = [
@@ -815,7 +837,7 @@ Object.assign(console, {
 
 {{p141}}
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 const func = callback => callback(Object.assign(new Error(), { code: Math.round(Math.random() * 9) }))
@@ -833,6 +855,57 @@ for (let num = 0; num < 10; num++) {
 ___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
+
+___
+
+## ![ico-25 hw] {{common.tests}}
+
+♣♣♣♣
+? {{test01Question}}
+
+~~~js
+try {
+  setTimeout(() => {
+    throw new Error('later')
+  })
+} catch (err) {
+  console.log('caught:', err.message)
+}
+~~~
+
++ {{test01Variant1}}
+= {{test01Variant1Answer}}
+
+- {{test01Variant2}}
+= {{test01Variant2Answer}}
+
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
+
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
+
+? {{test02Question}}
+
+~~~js
+const fail = (text) => Promise.reject(new Error(text))
+
+Promise.any([fail('A'), fail('B')])
+  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
+~~~
+
++ {{test02Variant1}}
+= {{test02Variant1Answer}}
+
+- {{test02Variant2}}
+= {{test02Variant2Answer}}
+
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+♣♣♣♣
 
 ___
 

@@ -104,7 +104,7 @@ The engine evaluates the expression sequentially, from left to right; that is, i
 < '10'
 ~~~
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var height = 72

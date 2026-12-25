@@ -81,7 +81,7 @@ worker.postMessage('message from script to worker')
 
 ___
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const worker = new Worker('src/web-worker.js')
@@ -125,7 +125,7 @@ onmessage = async function( event ) {
 {{{web-worker-sample-1.js}}}
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const p = document.body.appendChild(document.createElement('p'))
@@ -167,7 +167,7 @@ ___
 В следующем примере оставим основной скрипт без изменений,
 изменим только код worker-а:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 self.importScripts('https://cdn.jsdelivr.net/gh/chrisveness/crypto@4e93a4d/sha256.js')
 
@@ -184,7 +184,7 @@ ___
 
 ## ![ico-25 icon] MessageChannel⟪MessageChannel⟫
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 const section = document.body

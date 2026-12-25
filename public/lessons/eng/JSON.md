@@ -40,7 +40,7 @@ The only required argument of the method is a reference to an object or array, a
 ^^Two additional formal parameters are optional.^^
 Return value is JSON string.
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 ~~~js
 var obj = {
@@ -58,7 +58,7 @@ JSON.stringify(obj)
 '{"name":"sample","type":"figure","color":"green","size":200,"position":[250,250]}'
 ~~~
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 ◘◘![ico-25 cap] ** 2**◘◘
 
@@ -78,7 +78,7 @@ JSON.stringify(obj, ['name', 'type', 'color'])
 '{"name":"sample","type":"figure","color":"green"}'
 ~~~
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 ◘◘![ico-25 cap] ** 3**◘◘
 
@@ -114,7 +114,7 @@ There are so-called **non-serializable** objects that contain **cyclic reference
 
 For example, when we try to serialize the **~window~** object, we will receive a **^^_TypeError_^^**:
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 ~~~js
 console.log(JSON.stringify(window, null, 2))
@@ -124,7 +124,7 @@ console.log(JSON.stringify(window, null, 2))
 
 Let's try to serialize an object containing the following properties:
 
-![ico-25 cap] ** 5**
+♦♦♦5♦♦♦
 
 ~~~js
 var user = {
@@ -161,7 +161,7 @@ The return value is a JS data structure (array or object).
 ![ico-20 warn] In a JSON string, all string values ​​(including property names) are enclosed in **double quotes**.
 ![ico-20 warn] Numeric and logical values, arrays and objects are not quoted.
 
-![ico-25 cap] ** 6**
+♦♦♦6♦♦♦
 
 ~~~js
 var x = `{
@@ -201,7 +201,7 @@ However, if the object's properties are objects or arrays, then **~Object.assign
 
 If we first execute **~JSON.stringify()~**, and then **~JSON.parse()~**, the result will be the clone of the object, not a reference.
 
-![ico-25 cap] ** 7**
+♦♦♦7♦♦♦
 
 ~~~js
 var obj = {
@@ -243,7 +243,7 @@ will return **~_false_~** because **sample.position** is a different object whos
 
 Let's set the task of serializing an object, including its methods.
 
-![ico-25 cap] ** 8**
+♦♦♦8♦♦♦
 
 To do this, first of all, add the **~toJSON~** method to the prototype of constructor **~Function~**:
 

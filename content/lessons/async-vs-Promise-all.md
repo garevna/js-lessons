@@ -2,7 +2,7 @@
 
 {{p1}}
 
-![ico-25 cap] **{{common.example}} 1**
+♦♦♦1♦♦♦
 
 {{p2}}
 
@@ -63,7 +63,7 @@ time: 1001.474365234375ms
 
 ___
 
-![ico-25 cap] **{{common.example}} 2**
+♦♦♦2♦♦♦
 
 ~~~~js
 function getData (typ) {

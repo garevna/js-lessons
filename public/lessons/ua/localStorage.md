@@ -111,7 +111,7 @@ localStorage.removeItem('circle')
 
 ___
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 Отримаємо всі імена ключів:
 
@@ -124,7 +124,7 @@ while (k < localStorage.length) {
 
 ___
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 ~~~js
 localStorage.setItem('url', location.href)
@@ -160,7 +160,7 @@ clear
 
 ___
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 Ми можемо додати нові методи до об’єкта ~localStorage~, використовуючи властивість **~_prototype_~** конструктора ~Storage~
 

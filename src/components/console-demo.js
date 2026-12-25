@@ -113,6 +113,15 @@ const glued = (tokens, at) =>
   at > 0 && at < tokens.length - 1 &&
   !SPACE.test(tokens[at - 1]) && !SPACE.test(tokens[at + 1])
 
+/*
+ * The brackets of a tag the console printed — <html>, </head> — touch the
+ * tag's name. Read as operators they got the operator margins, and the DOM
+ * tree in a lesson came out as "< html >" and "</ html >".
+ */
+const tag = (tokens, at) =>
+  /^[<>/]+$/.test(tokens[at]) &&
+  ((at > 0 && /[\w$]$/.test(tokens[at - 1])) || /^[A-Za-z]/.test(tokens[at + 1] || ''))
+
 const tokenize = (text, output) => {
   const tokens = signed(text.match(TOKEN) || [])
 
@@ -120,7 +129,7 @@ const tokenize = (text, output) => {
     text: token,
     className: SPACE.test(token)
       ? 'space'
-      : output && glued(tokens, at) ? 'default' : classOf(token, output)
+      : output && (glued(tokens, at) || tag(tokens, at)) ? 'default' : classOf(token, output)
   }))
 }
 

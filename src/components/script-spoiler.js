@@ -1,12 +1,12 @@
 import SpoilerClass from './spoiler-class'
 
-const { rainbowStyles } = require('../styles').default
+const { codeStyles } = require('../styles').default
 const { createElem } = require('../helpers').default
 
 class ScriptSpoiler extends SpoilerClass {
   constructor() {
     super()
-    createElem('style', this.shadow).textContent = rainbowStyles
+    createElem('style', this.shadow).textContent = codeStyles
   }
 
   connectedCallback () {

@@ -53,7 +53,7 @@ ___
 
 {{p19}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var sample = {
@@ -151,7 +151,7 @@ ___
 
 {{constructor_1}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function User () {}
@@ -240,7 +240,7 @@ const clone = new user.__proto__.constructor()
 {{constructor_19}}
 ••••
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function User (name = 'Unknown', speciality = 'developer') {
@@ -350,7 +350,7 @@ ___
 
 ^^{{oloo_1}}^^
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const proto = {
@@ -366,7 +366,7 @@ dev.name = 'Piter'
 ^^{{oloo_2}}^^
 ^^{{oloo_3}}^^
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var Employee = {
@@ -494,7 +494,7 @@ ___
 
 {{anti_pattern_0}}
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function Sigma () {}
@@ -536,7 +536,7 @@ ___
 
 {{call_context_6}}
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function Post (author) {
@@ -705,7 +705,7 @@ ___
 
 {{new_by_hand}}
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function User (name) {
@@ -750,7 +750,7 @@ ___
 
 §§{{constructReturn}}§§
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 function Strange () {
@@ -777,7 +777,7 @@ ___
 
 {{constructNotPrototype}}
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 function Delta () {
@@ -1033,7 +1033,7 @@ console['error']('Hi!')
 
 {{console_4}}
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var services = {

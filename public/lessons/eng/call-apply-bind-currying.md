@@ -8,7 +8,7 @@ ___
 
 ••Currying has the same fundamental mathematical essence in both pure functional languages (such as Haskell) and JavaScript: it is the transformation of a function that takes several arguments into a sequence of functions, each of which takes exactly one argument. In Haskell, currying is built into the very nature of the language. Functions with multiple arguments do not technically exist at all. In JavaScript, functions take a list of arguments by default. To make a function currying-capable, it must be specifically designed using closures.••
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function reminder (arg) {
@@ -81,7 +81,7 @@ and so on...
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function currying (first, second) {
@@ -128,7 +128,7 @@ ___
 
 Let’s use the **_^^Currying^^_** technique to create functions with a specified context and a fixed value for the first argument
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var test = function (args) {
@@ -157,7 +157,7 @@ var lineFunc = func.bind(figure, 'line')
 
 ___
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function sample (first, second, third) {
@@ -185,7 +185,7 @@ var test = sample('Google', 'Mozilla', 'Safari')
 
 ___
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function sample (first, second, third) {
@@ -211,7 +211,7 @@ for (var num of [0, 1, 2]) console.log(test[num]('IE'))
 
 ___
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function func () {
@@ -239,7 +239,7 @@ function func () {
 
 ___
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function func () {
@@ -269,7 +269,7 @@ function func () {
 
 ___
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function test () {

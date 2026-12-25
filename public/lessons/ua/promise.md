@@ -394,7 +394,7 @@ function createPromise (startTime, title) {
 
 Тепер створимо за її допомогою три екземпляри **~Promise~**:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first')
 const second = createPromise(Date.now(), 'second')
@@ -412,7 +412,7 @@ third.then(console.log)
 Припустимо, нам потрібно суворо дотримуватися послідовності виведення: first → second → third.
 Скористаємося для цього «магічними» властивостями нашої «коробки з двома отворами»:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 ~~~js
 const first = createPromise(Date.now(), 'first').then(console.log)
 const second = createPromise(Date.now(), 'second')
@@ -477,7 +477,7 @@ promises
 Однак у цьому варіанті ми не знаємо, коли масив **~results~** буде готовий.
 Тобто потрібен ще один проміс, який поверне нам **~results~** після того, як усі проміси в масиві вирішаться.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -516,7 +516,7 @@ ___
 Цей метод приймає ітерабельну колекцію промісів і повертає один проміс, який вирішується масивом результатів тоді, коли всі проміси вирішаться.
 Чудово те, що порядок послідовності відповідей у масиві результатів суворо відповідає порядку послідовності промісів у вихідному масиві промісів.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 const create = (message, time) => new Promise(resolve => setTimeout(() => resolve(message), time))
@@ -547,7 +547,7 @@ Promise.all(promises)
 
 Повернімося до нашого прикладу 5 і подивимося, наскільки простішим стане код із використанням методу **~Promise.all~**:
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 const data = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth']
@@ -604,7 +604,7 @@ Promise.any(promises).then(console.log)
 Цей метод є доцільним тоді, коли ми надсилаємо кілька запитів, але задовольнимося одним із результатів.
 Наприклад, якщо ми хочемо вивести зображення на сторінку, але не пам’ятаємо точно, у якій папці воно знаходиться.
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const getURLs = fileName => ['icons', 'images', 'files', 'sounds']
@@ -653,6 +653,28 @@ Promise.any(promises)
 ~~~
 
 і тоді ми побачимо на сторінці потрібне зображення.
+
+А якщо не вдався жоден проміс? Тоді **~Promise.any()~** відхиляє результат однією помилкою [AggregateError](page/Error) з усіма відмовами всередині: ми вже зустрічали її в уроці про винятки, а тут вона прилітає сама, без нашої участі.
+
+~~~js
+const load = (name, ms, answers) => new Promise((resolve, reject) => {
+  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
+})
+
+Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
+  .then((name) => console.log('answered:', name))
+  .catch((err) => {
+    console.error(`${err.name}: ${err.message}`)
+    for (const one of err.errors) console.error(one.message)
+  })
+~~~
+
+~~~console
+! AggregateError: All promises were rejected
+! mirror A is down
+! mirror B is down
+~~~
+
 ___
 
 ### ![ico-20 icon] Promise.race⟪Promise.race⟫
@@ -665,7 +687,7 @@ ___
 
 Скористаємося **Github Users API**:
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 const addElem = tagName => document.body
@@ -711,7 +733,7 @@ ___
 Доступ до її вмісту можливий лише через [►►►**Event Loop**►►►](page/Event-Loop).
 
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 navigator.getBattery()
@@ -724,7 +746,7 @@ navigator.getBattery()
 
 ___
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 const boy = [
@@ -815,7 +837,7 @@ Object.assign(console, {
 
 Насправді екземпляр **~Promise~** працює як "уловлювач" для результату асинхронного процесу.
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 const func = callback => callback(Object.assign(new Error(), { code: Math.round(Math.random() * 9) }))
@@ -833,6 +855,57 @@ for (let num = 0; num < 10; num++) {
 ___
 
 | [![ico-25 plunker] **13**](https://plnkr.co/edit/99ajm1Z3jcpKQQoE) | [![ico-25 plunker] **14**](https://plnkr.co/edit/DIStxeDAPpXmhSTw) | [![ico-70 replit] **15**](https://repl.it/@garevna/promise-sample-1) |
+
+___
+
+## ![ico-25 hw] Тести⟪Tests⟫
+
+♣♣♣♣
+? Що опиниться в консолі?
+
+~~~js
+try {
+  setTimeout(() => {
+    throw new Error('later')
+  })
+} catch (err) {
+  console.log('caught:', err.message)
+}
+~~~
+
++ Неперехоплена помилка **~Uncaught Error: later~**
+= Так. **~try...catch~** ловить лише те, що кинуто, поки він виконується. Колбек таймера — окреме завдання, і на той час, коли він потрапить у стек, блок **~try~** давно скінчився.
+
+- **~caught: later~**
+= Ні: на момент, коли спрацює таймер, стека з цим **~catch~** уже немає.
+
+- **~caught: undefined~**
+= Ні, блок **~catch~** тут узагалі не виконається.
+
+- Нічого: помилка всередині таймера зникне мовчки
+= Ні, вона спливе як неперехоплена — упіймати її цим **~catch~** не можна, але й мовчки вона не зникне.
+
+? Що надрукує цей код?
+
+~~~js
+const fail = (text) => Promise.reject(new Error(text))
+
+Promise.any([fail('A'), fail('B')])
+  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
+~~~
+
++ **~AggregateError | All promises were rejected | 2~**
+= Так. **~Promise.any~** чекає на перший успішний проміс, і якщо не вдався жоден, відхиляє результат однією **~AggregateError~** — зі своїм повідомленням і обома відмовами в **~errors~**.
+
+- **~Error | A | 2~**
+= Ні: у **~catch~** приходить не перша з помилок, а одна спільна, яка тримає їх усі.
+
+- **~AggregateError | A | 2~**
+= Ні: повідомлення в неї власне — **~All promises were rejected~**, а повідомлення відмов лежать усередині, в **~errors~**.
+
+- Нічого: **~Promise.any~** не відхиляє результат
+= Відхиляє — рівно в одному випадку: коли не вдався жоден із промісів.
+♣♣♣♣
 
 ___
 

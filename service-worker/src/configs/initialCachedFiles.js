@@ -31,7 +31,7 @@ export const initialCachedFiles = [
   'images/offline.svg',
   'images/remote-off.svg',
   'images/network-off.svg',
-  'rainbow.js',
+  'highlight.min.js',
   'load-fonts.js',
   'lessons/offline.md'
 ]

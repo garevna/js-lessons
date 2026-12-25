@@ -15,7 +15,7 @@
     "ua": "Коли ми «перехоплюємо» виняток, то отримуємо певний об’єкт, який містить опис того, що призвело до виникнення винятку."
   },
   "p4": {
-    "ru": "Прежде, чем перейти к перехвату исключений, разберемся с обектом ошибки (моделью исключения) и, соответственно, конструкторами, которые создают экземпляры ошибки.",
+    "ru": "Прежде, чем перейти к перехвату исключений, разберемся с объектом ошибки (моделью исключения) и, соответственно, конструкторами, которые создают экземпляры ошибки.",
     "eng": "Before moving on to exception handling, let’s look at the error object (the exception model) and, accordingly, the constructors that create instances of the error.",
     "ua": "Перш ніж перейти до перехоплення винятків, розберемося з об’єктом помилки (моделлю винятку) і, відповідно, з конструкторами, які створюють екземпляри помилки."
   },
@@ -55,7 +55,7 @@
     "ua": "Однак ми можемо додавати властивості до екземпляра конструктора Error."
   },
   "p12": {
-    "ru": "Мы уже знаем основные типы исключений, такие как ⟦f2⟧, ~⟦f3⟧~ and ~⟦f4⟧~.",
+    "ru": "Мы уже знаем основные типы исключений, такие как ⟦f2⟧, ⟦f3⟧ и ⟦f4⟧.",
     "eng": "We are already familiar with the main exception types, such as ⟦f2⟧, ⟦f3⟧ and ⟦f4⟧.",
     "ua": "Ми вже знаємо основні типи винятків, такі як ⟦f2⟧, ⟦f3⟧ та ⟦f4⟧."
   },
@@ -125,9 +125,9 @@
     "ua": "має бути згенеровано виняток, який призведе до переривання роботи програми."
   },
   "p26": {
-    "ru": "Благодаря тому, что исключение 'перехватывается' в блоке try, управление переходит в блок catch, где переменной  **~x~** присваивается значение ⟦f10⟧, и работа программы продолжается.",
-    "eng": "Because the exception is ‘caught’ in the ~try~ block, control passes to the ~catch~ block, where the variable **~x~** is assigned the value ⟦f10⟧, and the programme continues to run.",
-    "ua": "Завдяки тому, що виняток 'перехоплюється' в блоке try, управління переходить в блок catch, де змінній  **~x~** присвоюється значення ⟦f10⟧, і робота програми продовжується."
+    "ru": "Благодаря тому, что код выполняется в блоке **~try~**, исключение «перехватывается»: управление переходит в блок **~catch~**, где переменной **~x~** присваивается значение **~null~**, и работа программы продолжается.",
+    "eng": "Because the code runs in the **~try~** block, the exception is ‘caught’: control passes to the **~catch~** block, where the variable **~x~** is assigned the value **~null~**, and the program keeps running.",
+    "ua": "Завдяки тому, що код виконується в блоці **~try~**, виняток «перехоплюється»: управління переходить у блок **~catch~**, де змінній **~x~** присвоюється значення **~null~**, і робота програми продовжується."
   },
   "p27": {
     "ru": "С 2019 года в блок catch не обязательно передавать аргумент:",
@@ -135,7 +135,7 @@
     "ua": "З 2019 року в блок catch не обов'язково передавати аргумент:"
   },
   "p28": {
-    "ru": "Этот блок кода отработает назависимо от того, чем завершился ~try...catch~.",
+    "ru": "Этот блок кода отработает независимо от того, чем завершился ~try...catch~.",
     "eng": "This block of code will execute regardless of how the ~try...catch~ block ends.",
     "ua": "Цей блок коду виконається незалежно від того, як завершився блок ~try...catch~."
   },
@@ -178,11 +178,6 @@
     "ru": "Перехватывают его как любую другую ошибку, а разбирают обходом **~errors~**:",
     "eng": "It is caught like any other error, and taken apart by walking **~errors~**:",
     "ua": "Перехоплюють його як будь-яку іншу помилку, а розбирають обходом **~errors~**:"
-  },
-  "aggAny": {
-    "ru": "Сам, без нашего участия, он прилетает из Promise.any(): этот метод ждёт первый успешный промис, и, если не удался ни один, отвергает результат одним AggregateError со всеми отказами внутри.",
-    "eng": "On its own, without our writing it, it arrives from Promise.any(): that method waits for the first promise to succeed, and if not one of them does, it rejects with a single AggregateError holding every refusal.",
-    "ua": "Сам, без нашої участі, він прилітає з Promise.any(): цей метод чекає на перший успішний проміс, і якщо не вдався жоден, відхиляє результат одним AggregateError з усіма відмовами всередині."
   },
   "stackNote": {
     "ru": "![ico-20 warn] Свойство ~stack~ не стандартизировано, и консоль печатает не его: в заголовке она показывает ~name~ и ~message~. Поэтому ошибка, созданная без сообщения, выглядит в консоли просто как AggregateError — сколько бы текста ни было записано в ~stack~.",
@@ -595,136 +590,46 @@
     "ua": "Ні: повернене значення нікуди не зникло, його друкує зовнішній **~console.log~**."
   },
   "test09Question": {
-    "ru": "Что окажется в консоли?",
-    "eng": "What will the console show?",
-    "ua": "Що опиниться в консолі?"
-  },
-  "test09Variant1": {
-    "ru": "Необработанная ошибка **~Uncaught Error: later~**",
-    "eng": "An uncaught **~Error: later~**",
-    "ua": "Неперехоплена помилка **~Uncaught Error: later~**"
-  },
-  "test09Variant1Answer": {
-    "ru": "Да. **~try...catch~** ловит только то, что брошено, пока он выполняется. Колбек таймера — отдельная задача, и к тому времени, когда он попадёт в стек, блок **~try~** давно закончился.",
-    "eng": "Yes. **~try...catch~** catches only what is thrown while it is running. The timer callback is a task of its own, and by the time it reaches the stack the **~try~** block is long finished.",
-    "ua": "Так. **~try...catch~** ловить лише те, що кинуто, поки він виконується. Колбек таймера — окреме завдання, і на той час, коли він потрапить у стек, блок **~try~** давно скінчився."
-  },
-  "test09Variant2": {
-    "ru": "**~caught: later~**",
-    "eng": "**~caught: later~**",
-    "ua": "**~caught: later~**"
-  },
-  "test09Variant2Answer": {
-    "ru": "Нет: к моменту, когда сработает таймер, стека с этим **~catch~** уже нет.",
-    "eng": "No: by the time the timer fires, the stack holding that **~catch~** is gone.",
-    "ua": "Ні: на момент, коли спрацює таймер, стека з цим **~catch~** уже немає."
-  },
-  "test09Variant3": {
-    "ru": "**~caught: undefined~**",
-    "eng": "**~caught: undefined~**",
-    "ua": "**~caught: undefined~**"
-  },
-  "test09Variant3Answer": {
-    "ru": "Нет, блок **~catch~** здесь вообще не выполнится.",
-    "eng": "No, the **~catch~** block will not run at all here.",
-    "ua": "Ні, блок **~catch~** тут узагалі не виконається."
-  },
-  "test09Variant4": {
-    "ru": "Ничего: ошибка внутри таймера пропадёт молча",
-    "eng": "Nothing: an error inside a timer disappears quietly",
-    "ua": "Нічого: помилка всередині таймера зникне мовчки"
-  },
-  "test09Variant4Answer": {
-    "ru": "Нет, она всплывёт как необработанная — поймать её этим **~catch~** нельзя, но и молча она не пропадёт.",
-    "eng": "No, it surfaces as an uncaught error — that **~catch~** cannot take it, but it does not vanish quietly either.",
-    "ua": "Ні, вона спливе як неперехоплена — упіймати її цим **~catch~** не можна, але й мовчки вона не зникне."
-  },
-  "test10Question": {
-    "ru": "Что напечатает этот код?",
-    "eng": "What will this code print?",
-    "ua": "Що надрукує цей код?"
-  },
-  "test10Variant1": {
-    "ru": "**~AggregateError | All promises were rejected | 2~**",
-    "eng": "**~AggregateError | All promises were rejected | 2~**",
-    "ua": "**~AggregateError | All promises were rejected | 2~**"
-  },
-  "test10Variant1Answer": {
-    "ru": "Да. **~Promise.any~** ждёт первый успешный промис, и, если не удался ни один, отвергает результат одной **~AggregateError~** — со своим сообщением и обоими отказами в **~errors~**.",
-    "eng": "Yes. **~Promise.any~** waits for the first promise to succeed, and if none does it rejects with a single **~AggregateError~** — with a message of its own and both refusals in **~errors~**.",
-    "ua": "Так. **~Promise.any~** чекає на перший успішний проміс, і якщо не вдався жоден, відхиляє результат однією **~AggregateError~** — зі своїм повідомленням і обома відмовами в **~errors~**."
-  },
-  "test10Variant2": {
-    "ru": "**~Error | A | 2~**",
-    "eng": "**~Error | A | 2~**",
-    "ua": "**~Error | A | 2~**"
-  },
-  "test10Variant2Answer": {
-    "ru": "Нет: в **~catch~** приходит не первая из ошибок, а одна общая, которая держит их все.",
-    "eng": "No: what reaches **~catch~** is not the first of the errors but one common error holding them all.",
-    "ua": "Ні: у **~catch~** приходить не перша з помилок, а одна спільна, яка тримає їх усі."
-  },
-  "test10Variant3": {
-    "ru": "**~AggregateError | A | 2~**",
-    "eng": "**~AggregateError | A | 2~**",
-    "ua": "**~AggregateError | A | 2~**"
-  },
-  "test10Variant3Answer": {
-    "ru": "Нет: сообщение у неё своё — **~All promises were rejected~**, а сообщения отказов лежат внутри, в **~errors~**.",
-    "eng": "No: its message is its own — **~All promises were rejected~** — while the refusals’ messages lie inside, in **~errors~**.",
-    "ua": "Ні: повідомлення в неї власне — **~All promises were rejected~**, а повідомлення відмов лежать усередині, в **~errors~**."
-  },
-  "test10Variant4": {
-    "ru": "Ничего: **~Promise.any~** не отвергает результат",
-    "eng": "Nothing: **~Promise.any~** does not reject",
-    "ua": "Нічого: **~Promise.any~** не відхиляє результат"
-  },
-  "test10Variant4Answer": {
-    "ru": "Отвергает — ровно в одном случае: когда не удался ни один из промисов.",
-    "eng": "It does reject, in exactly one case: when not one of the promises succeeded.",
-    "ua": "Відхиляє — рівно в одному випадку: коли не вдався жоден із промісів."
-  },
-  "test11Question": {
     "ru": "Что покажет консоль?",
     "eng": "What will the console show?",
     "ua": "Що покаже консоль?"
   },
-  "test11Variant1": {
+  "test09Variant1": {
     "ru": "**~Uncaught AggregateError~** — и больше ничего",
     "eng": "**~Uncaught AggregateError~** — and nothing else",
     "ua": "**~Uncaught AggregateError~** — і більше нічого"
   },
-  "test11Variant1Answer": {
+  "test09Variant1Answer": {
     "ru": "Да. В заголовке консоль показывает **~name~** и **~message~**; сообщения у этой ошибки нет, потому что конструктору его не передали, а **~stack~** — не стандарт, и записанное в него консоль не печатает.",
     "eng": "Yes. In the heading the console shows **~name~** and **~message~**; this error has no message, because none was given to the constructor, and **~stack~** is not standard — what is written into it is not what the console prints.",
     "ua": "Так. У заголовку консоль показує **~name~** і **~message~**; повідомлення в цієї помилки немає, бо конструктору його не передали, а **~stack~** — не стандарт, і записане в нього консоль не друкує."
   },
-  "test11Variant2": {
+  "test09Variant2": {
     "ru": "текст из **~stack~**: **~Parse errors: element 1 is not an integer~**",
     "eng": "the text from **~stack~**: **~Parse errors: element 1 is not an integer~**",
     "ua": "текст зі **~stack~**: **~Parse errors: element 1 is not an integer~**"
   },
-  "test11Variant2Answer": {
+  "test09Variant2Answer": {
     "ru": "Так было в старых версиях Chrome, и на этом построена не одна картинка в интернете — в том числе та, что до недавнего времени стояла в этом уроке. Сегодня консоль печатает не **~stack~**.",
     "eng": "That is how older versions of Chrome behaved, and more than one screenshot on the internet rests on it — including the one that stood in this lesson until recently. Today the console does not print **~stack~**.",
     "ua": "Так було в старих версіях Chrome, і на цьому побудована не одна картинка в інтернеті — зокрема й та, що донедавна стояла в цьому уроці. Сьогодні консоль друкує не **~stack~**."
   },
-  "test11Variant3": {
+  "test09Variant3": {
     "ru": "**~Uncaught AggregateError: bad~**",
     "eng": "**~Uncaught AggregateError: bad~**",
     "ua": "**~Uncaught AggregateError: bad~**"
   },
-  "test11Variant3Answer": {
+  "test09Variant3Answer": {
     "ru": "Нет: **~bad~** — сообщение вложенной ошибки, а у самой **~AggregateError~** сообщения нет.",
     "eng": "No: **~bad~** is the message of the error inside, while the **~AggregateError~** itself has none.",
     "ua": "Ні: **~bad~** — повідомлення вкладеної помилки, а в самої **~AggregateError~** повідомлення немає."
   },
-  "test11Variant4": {
+  "test09Variant4": {
     "ru": "**~Uncaught TypeError: bad~**",
     "eng": "**~Uncaught TypeError: bad~**",
     "ua": "**~Uncaught TypeError: bad~**"
   },
-  "test11Variant4Answer": {
+  "test09Variant4Answer": {
     "ru": "Нет: брошена **~AggregateError~**, а вложенные ошибки лежат в **~errors~** и сами по себе не всплывают.",
     "eng": "No: what was thrown is the **~AggregateError~**; the errors inside lie in **~errors~** and do not surface on their own.",
     "ua": "Ні: кинуто **~AggregateError~**, а вкладені помилки лежать у **~errors~** і самі по собі не спливають."

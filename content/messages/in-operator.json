@@ -1,62 +1,537 @@
 {
   "p1": {
     "ru": "Оператор in",
-    "eng": "",
-    "ua": ""
+    "eng": "The in operator",
+    "ua": "Оператор in"
+  },
+  "intro_1": {
+    "ru": "Помните «родословную» объектов? У каждого объекта есть свои, личные свойства, а есть наследство: то, что досталось ему от предков, вплоть до первопредка **_Object.prototype_**. Иногда нам не нужно значение свойства — нужно только узнать, есть ли оно вообще. Для этого и существует оператор **_in_**. Он задаёт движку один вопрос: «Есть ли у объекта свойство с таким именем — у него самого или у кого-нибудь из его предков?» И движок отвечает коротко: **_true_** или **_false_**.",
+    "eng": "Remember the ‘family tree’ of objects? Every object has its own personal properties, and it has an inheritance: what it got from its ancestors, all the way up to the first ancestor **_Object.prototype_**. Sometimes we don’t need the value of a property, we only need to know whether it is there at all. That is what the **_in_** operator is for. It asks the engine one question: ‘Does the object have a property with this name, either its own or one of its ancestors’?’ And the engine answers briefly: **_true_** or **_false_**.",
+    "ua": "Пам’ятаєте «родовід» об’єктів? У кожного об’єкта є свої, особисті властивості, а є спадок: те, що дісталося йому від предків, аж до першопредка **_Object.prototype_**. Іноді нам не потрібне значення властивості — потрібно лише дізнатися, чи вона взагалі є. Саме для цього існує оператор **_in_**. Він ставить рушію одне запитання: «Чи є в об’єкта властивість з таким ім’ям — у нього самого або в когось із його предків?» І рушій відповідає коротко: **_true_** або **_false_**."
+  },
+  "intro_2": {
+    "ru": "Вы уже знаете, как спросить только про личные свойства: **~hasOwnProperty~** заглядывает в сам объект и дальше не идёт. А оператор **~in~** идёт дальше: вверх по всей цепочке прототипов, звено за звеном, пока не найдёт свойство или пока цепочка не кончится.",
+    "eng": "You already know how to ask about own properties only: **~hasOwnProperty~** looks into the object itself and goes no further. The **~in~** operator goes further: up the whole prototype chain, link by link, until it finds the property or the chain ends.",
+    "ua": "Ви вже знаєте, як запитати лише про особисті властивості: **~hasOwnProperty~** зазирає в сам об’єкт і далі не йде. А оператор **~in~** іде далі: вгору по всьому ланцюжку прототипів, ланка за ланкою, поки не знайде властивість або поки ланцюжок не скінчиться."
+  },
+  "intro_3": {
+    "ru": "Где это пригодится? Например, когда нужно отличить «свойства нет» от «свойство есть, но в нём лежит **~undefined~**». Простое чтение свойства этого не умеет, а **~in~** — умеет. Об этом ниже.",
+    "eng": "Where is this useful? For example, when you need to tell ‘there is no such property’ from ‘the property is there, but it holds **~undefined~**’. Simply reading the property can’t do that, but **~in~** can. More on this below.",
+    "ua": "Де це знадобиться? Наприклад, коли треба відрізнити «властивості немає» від «властивість є, але в ній лежить **~undefined~**». Просте читання властивості цього не вміє, а **~in~** — вміє. Про це нижче."
   },
   "p2": {
     "ru": "Первым операндом оператора **~⟦f0⟧~** является _имя свойства_ (строка)",
-    "eng": "",
-    "ua": ""
+    "eng": "The first operand of the **~⟦f0⟧~** operator is the _property name_ (a string)",
+    "ua": "Першим операндом оператора **~⟦f0⟧~** є _ім’я властивості_ (рядок)"
   },
   "p3": {
-    "ru": "Второй операнд - _объект_, проверяемый на наличие такого свойства",
-    "eng": "",
-    "ua": ""
+    "ru": "Второй операнд — _объект_, проверяемый на наличие такого свойства",
+    "eng": "The second operand is the _object_ checked for such a property",
+    "ua": "Другий операнд — _об’єкт_, який перевіряють на наявність такої властивості"
   },
   "p4": {
     "ru": "Оператор **~⟦f0⟧~** возвращает логическое значение",
-    "eng": "",
-    "ua": ""
+    "eng": "The **~⟦f0⟧~** operator returns a boolean value",
+    "ua": "Оператор **~⟦f0⟧~** повертає логічне значення"
   },
   "p5": {
-    "ru": "• ~⟦f1⟧~ если такое свойство есть у объекта",
-    "eng": "",
-    "ua": ""
+    "ru": "• ~⟦f1⟧~, если такое свойство у объекта есть",
+    "eng": "• ~⟦f1⟧~ if the object has such a property",
+    "ua": "• ~⟦f1⟧~, якщо така властивість в об’єкта є"
   },
   "p6": {
-    "ru": "• ~⟦f2⟧~ если такого свойства нет",
-    "eng": "",
-    "ua": ""
+    "ru": "• ~⟦f2⟧~, если такого свойства нет",
+    "eng": "• ~⟦f2⟧~ if there is no such property",
+    "ua": "• ~⟦f2⟧~, якщо такої властивості немає"
   },
   "p7": {
     "ru": "Наличие указанного первым операндом свойства проверяется по всей цепочке прототипов",
-    "eng": "",
-    "ua": ""
+    "eng": "The property named by the first operand is looked for along the whole prototype chain",
+    "ua": "Наявність властивості, вказаної першим операндом, перевіряється по всьому ланцюжку прототипів"
   },
   "p8": {
     "ru": "В данном примере метод **_~⟦f3⟧~_** является унаследованным, однако оператор **~⟦f0⟧~** возвращает ~⟦f1⟧~",
-    "eng": "",
-    "ua": ""
+    "eng": "In this example the **_~⟦f3⟧~_** method is inherited, yet the **~⟦f0⟧~** operator returns ~⟦f1⟧~",
+    "ua": "У цьому прикладі метод **_~⟦f3⟧~_** успадкований, проте оператор **~⟦f0⟧~** повертає ~⟦f1⟧~"
+  },
+  "own_1": {
+    "ru": "А **~hasOwnProperty~** про унаследованный **~valueOf~** скажет **~false~**: в самом объекте его нет.",
+    "eng": "But **~hasOwnProperty~** says **~false~** about the inherited **~valueOf~**: it is not in the object itself.",
+    "ua": "А **~hasOwnProperty~** про успадкований **~valueOf~** скаже **~false~**: у самому об’єкті його немає."
+  },
+  "pic_1": {
+    "ru": "Вот как движок ищет ответ в каждом случае:",
+    "eng": "Here is how the engine looks for the answer in each case:",
+    "ua": "Ось як рушій шукає відповідь у кожному випадку:"
+  },
+  "in_pic": {
+    "ru": "![](illustrations/in-path-ru.svg)",
+    "eng": "![](illustrations/in-path-eng.svg)",
+    "ua": "![](illustrations/in-path-ua.svg)"
+  },
+  "orphan_1": {
+    "ru": "А что ответит «сирота» без предков? Мы уже создавали таких в уроке [Модель наследования JS](page/inheritance-model):",
+    "eng": "And what does an ‘orphan’ with no ancestors answer? We already created such objects in the lesson [The JS inheritance model](page/inheritance-model):",
+    "ua": "А що відповість «сирота» без предків? Ми вже створювали таких в уроці [Модель успадкування в JS](page/inheritance-model):"
+  },
+  "orphan_2": {
+    "ru": "У «сироты» нет родословной: цепочка заканчивается на нём самом. Унаследованному **~valueOf~** просто неоткуда взяться.",
+    "eng": "The ‘orphan’ has no family tree: the chain ends with the object itself. An inherited **~valueOf~** simply has nowhere to come from.",
+    "ua": "У «сироти» немає родоводу: ланцюжок закінчується на ньому самому. Успадкованому **~valueOf~** просто нізвідки взятися."
+  },
+  "und_title": {
+    "ru": "Свойство есть, а значения нет",
+    "eng": "The property is there, the value is not",
+    "ua": "Властивість є, а значення немає"
+  },
+  "und_1": {
+    "ru": "Обратиться к свойству, которого нет, — не ошибка: движок просто вернёт **~undefined~**. Но **~undefined~** можно и записать в свойство самому. Как тогда отличить одно от другого?",
+    "eng": "Reading a property that doesn’t exist is not an error: the engine simply returns **~undefined~**. But you can also write **~undefined~** into a property yourself. How do you tell one from the other then?",
+    "ua": "Звернутися до властивості, якої немає, — не помилка: рушій просто поверне **~undefined~**. Але **~undefined~** можна й записати у властивість самому. Як тоді відрізнити одне від іншого?"
+  },
+  "und_2": {
+    "ru": "Чтение свойства в обоих случаях отвечает одинаково: **~undefined~**. А **~in~** различает: свойство **~phone~** у гостя есть, просто номер телефона ещё не записан. А свойства **~email~** нет вовсе.",
+    "eng": "Reading the property answers the same in both cases: **~undefined~**. But **~in~** tells them apart: the guest does have a **~phone~** property, the number just hasn’t been written yet. And there is no **~email~** property at all.",
+    "ua": "Читання властивості в обох випадках відповідає однаково: **~undefined~**. А **~in~** розрізняє: властивість **~phone~** у гостя є, просто номер телефону ще не записаний. А властивості **~email~** немає зовсім."
+  },
+  "und_3": {
+    "ru": "![ico-25 warn] Чтобы спросить «свойства нет?», возьмите выражение с **~in~** в скобки:",
+    "eng": "![ico-25 warn] To ask ‘is the property missing?’, put the expression with **~in~** in parentheses:",
+    "ua": "![ico-25 warn] Щоб запитати «властивості немає?», візьміть вираз з **~in~** у дужки:"
+  },
+  "und_4": {
+    "ru": "Без скобок движок сначала вычисляет **~!'email'~**: непустая строка превращается в **~true~**, а **~!~** даёт **~false~**. Потом движок спрашивает, есть ли у гостя свойство с именем **~'false'~**. Такого нет — отсюда и **~false~**.",
+    "eng": "Without parentheses the engine first computes **~!'email'~**: a non-empty string turns into **~true~**, and **~!~** gives **~false~**. Then the engine asks whether the guest has a property named **~'false'~**. There is none, hence **~false~**.",
+    "ua": "Без дужок рушій спершу обчислює **~!'email'~**: непорожній рядок перетворюється на **~true~**, а **~!~** дає **~false~**. Потім рушій запитує, чи є в гостя властивість з ім’ям **~'false'~**. Такої немає — звідси й **~false~**."
+  },
+  "arr_1": {
+    "ru": "Массив — тоже объект, а значит, и с ним работает оператор **~in~**:",
+    "eng": "An array is an object too, so the **~in~** operator works with it as well:",
+    "ua": "Масив — теж об’єкт, а отже, з ним теж працює оператор **~in~**:"
+  },
+  "arr_2": {
+    "ru": "У массива имена свойств — это индексы. Поэтому **~in~** проверяет _индексы_, а не значения: **~0 in arr~** спрашивает «есть ли элемент с индексом 0?». Число движок превращает в строку: **~0 in arr~** — то же самое, что **~'0' in arr~**.",
+    "eng": "In an array the property names are the indexes. So **~in~** checks _indexes_, not values: **~0 in arr~** asks ‘is there an element with index 0?’. The engine turns the number into a string: **~0 in arr~** is the same as **~'0' in arr~**.",
+    "ua": "У масиву імена властивостей — це індекси. Тому **~in~** перевіряє _індекси_, а не значення: **~0 in arr~** запитує «чи є елемент з індексом 0?». Число рушій перетворює на рядок: **~0 in arr~** — те саме, що **~'0' in arr~**."
+  },
+  "arr_3": {
+    "ru": "Значение 3 в массиве **~[1, 2, 3]~** есть, а индекса 3 нет: индексы — 0, 1 и 2. А **~length~** — тоже свойство массива.",
+    "eng": "The array **~[1, 2, 3]~** has the value 3 but no index 3: the indexes are 0, 1 and 2. And **~length~** is a property of the array too.",
+    "ua": "Значення 3 в масиві **~[1, 2, 3]~** є, а індексу 3 немає: індекси — 0, 1 і 2. А **~length~** — теж властивість масиву."
+  },
+  "arr_4": {
+    "ru": "Помните [«дырявый» массив](page/for-of-for-in)? Здесь **~in~** тоже отвечает честно:",
+    "eng": "Remember the [‘sparse’ array](page/for-of-for-in)? Here too **~in~** answers honestly:",
+    "ua": "Пам’ятаєте [«розріджений» масив](page/for-of-for-in)? Тут **~in~** теж відповідає чесно:"
+  },
+  "arr_5": {
+    "ru": "Длина массива — 3, но на месте индекса 1 — «дырка»: элемента там нет вовсе. Чтение **~holes[1]~** даёт **~undefined~**, а **~in~** отвечает: такого элемента нет.",
+    "eng": "The array’s length is 3, but at index 1 there is a ‘hole’: there is no element there at all. Reading **~holes[1]~** gives **~undefined~**, while **~in~** answers: there is no such element.",
+    "ua": "Довжина масиву — 3, але на місці індексу 1 — «дірка»: елемента там немає зовсім. Читання **~holes[1]~** дає **~undefined~**, а **~in~** відповідає: такого елемента немає."
   },
   "p9": {
     "ru": "Строки, числа и логические значения",
-    "eng": "",
-    "ua": ""
+    "eng": "Strings, numbers and booleans",
+    "ua": "Рядки, числа та логічні значення"
+  },
+  "prim_1": {
+    "ru": "Строка, число и логическое значение — примитивы, а не объекты. А оператору **~in~** нужен объект.",
+    "eng": "A string, a number and a boolean are primitives, not objects. And the **~in~** operator needs an object.",
+    "ua": "Рядок, число та логічне значення — примітиви, а не об’єкти. А оператору **~in~** потрібен об’єкт."
   },
   "p10": {
-    "ru": "Их нужно \"завернуть\" в объект так:",
-    "eng": "",
-    "ua": ""
+    "ru": "Их нужно «завернуть» в объект так:",
+    "eng": "So they have to be ‘wrapped’ in an object like this:",
+    "ua": "Тож їх треба «загорнути» в об’єкт так:"
   },
   "p11": {
-    "ru": "![ico-20 warn] Если не \"завернуть\" строку, число или логическое значение в объект, то при попытке использовать оператор **~⟦f0⟧~** будет сгенерировано исключение ![ico-20 err] ⟦f4⟧",
-    "eng": "",
-    "ua": ""
+    "ru": "![ico-20 warn] Если не «завернуть» строку, число или логическое значение в объект, то при попытке использовать оператор **~⟦f0⟧~** движок сообщит об ошибке ![ico-20 err] ⟦f4⟧",
+    "eng": "![ico-20 warn] If you don’t ‘wrap’ a string, a number or a boolean in an object, the engine reports an error when you try to use the **~⟦f0⟧~** operator ![ico-20 err] ⟦f4⟧",
+    "ua": "![ico-20 warn] Якщо не «загорнути» рядок, число чи логічне значення в об’єкт, то при спробі використати оператор **~⟦f0⟧~** рушій повідомить про помилку ![ico-20 err] ⟦f4⟧"
   },
   "p12": {
-    "ru": "\"Завернуть\" в объект можно также ⟦f5⟧ и ⟦f6⟧",
-    "eng": "",
-    "ua": ""
+    "ru": "«Завернуть» в объект можно также ⟦f5⟧ и ⟦f6⟧",
+    "eng": "You can also ‘wrap’ ⟦f5⟧ and ⟦f6⟧ in an object",
+    "ua": "«Загорнути» в об’єкт можна також ⟦f5⟧ і ⟦f6⟧"
+  },
+  "p12_2": {
+    "ru": "Получились обычные пустые объекты: **~valueOf~** достался им от **~Object.prototype~**. А без «обёртки» движок сообщит об ошибке:",
+    "eng": "What we get are ordinary empty objects: they inherited **~valueOf~** from **~Object.prototype~**. Without the ‘wrapping’ the engine reports an error:",
+    "ua": "Вийшли звичайні порожні об’єкти: **~valueOf~** дістався їм від **~Object.prototype~**. А без «обгортки» рушій повідомить про помилку:"
+  },
+  "forin_title": {
+    "ru": "in и for...in",
+    "eng": "in and for...in",
+    "ua": "in і for...in"
+  },
+  "forin_1": {
+    "ru": "Слово **~in~** вы уже встречали в цикле **~for...in~**. Цикл перебирает только [перечислимые](page/native-and-host-objects) свойства, а оператор **~in~** видит все: и перечислимые, и неперечислимые.",
+    "eng": "You have already met the word **~in~** in the **~for...in~** loop. The loop goes over [enumerable](page/native-and-host-objects) properties only, while the **~in~** operator sees them all, enumerable and non-enumerable.",
+    "ua": "Слово **~in~** ви вже зустрічали в циклі **~for...in~**. Цикл перебирає лише [перелічувані](page/native-and-host-objects) властивості, а оператор **~in~** бачить усі: і перелічувані, і неперелічувані."
+  },
+  "forin_2": {
+    "ru": "Цикл показал только **~name~**: встроенный **~toString~** неперечислимый, и цикл его пропустил. А **~in~** нашёл его в **~Object.prototype~**.",
+    "eng": "The loop showed only **~name~**: the built-in **~toString~** is non-enumerable, and the loop skipped it. But **~in~** found it in **~Object.prototype~**.",
+    "ua": "Цикл показав лише **~name~**: вбудований **~toString~** неперелічуваний, і цикл його пропустив. А **~in~** знайшов його в **~Object.prototype~**."
+  },
+  "test01Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test01Variant1": {
+    "ru": "**~true~**",
+    "eng": "**~true~**",
+    "ua": "**~true~**"
+  },
+  "test01Variant1Answer": {
+    "ru": "Верно! В пустом объекте **~toString~** нет, но движок находит его у предка — в **~Object.prototype~**.",
+    "eng": "Correct! The empty object has no **~toString~**, but the engine finds it in its ancestor, **~Object.prototype~**.",
+    "ua": "Правильно! У порожньому об’єкті **~toString~** немає, але рушій знаходить його в предка — в **~Object.prototype~**."
+  },
+  "test01Variant2": {
+    "ru": "**~false~**",
+    "eng": "**~false~**",
+    "ua": "**~false~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Неверно. Объект пустой, но **~in~** смотрит и на предков: **~toString~** лежит в **~Object.prototype~**.",
+    "eng": "Incorrect. The object is empty, but **~in~** also looks at the ancestors: **~toString~** is in **~Object.prototype~**.",
+    "ua": "Неправильно. Об’єкт порожній, але **~in~** дивиться й на предків: **~toString~** лежить в **~Object.prototype~**."
+  },
+  "test01Variant3": {
+    "ru": "**~undefined~**",
+    "eng": "**~undefined~**",
+    "ua": "**~undefined~**"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. **~in~** всегда отвечает **~true~** или **~false~**.",
+    "eng": "Incorrect. **~in~** always answers **~true~** or **~false~**.",
+    "ua": "Неправильно. **~in~** завжди відповідає **~true~** або **~false~**."
+  },
+  "test01Variant4": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~{}~** — объект, а с объектами **~in~** работает без ошибок.",
+    "eng": "Incorrect. **~{}~** is an object, and **~in~** works with objects without errors.",
+    "ua": "Неправильно. **~{}~** — об’єкт, а з об’єктами **~in~** працює без помилок."
+  },
+  "test02Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test02Variant1": {
+    "ru": "**~true~**",
+    "eng": "**~true~**",
+    "ua": "**~true~**"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. **~'red'~** — значение, а **~in~** проверяет имена свойств, то есть индексы: 0, 1, 2.",
+    "eng": "Incorrect. **~'red'~** is a value, while **~in~** checks property names, that is, the indexes 0, 1, 2.",
+    "ua": "Неправильно. **~'red'~** — значення, а **~in~** перевіряє імена властивостей, тобто індекси: 0, 1, 2."
+  },
+  "test02Variant2": {
+    "ru": "**~false~**",
+    "eng": "**~false~**",
+    "ua": "**~false~**"
+  },
+  "test02Variant2Answer": {
+    "ru": "Верно! У массива нет свойства с именем **~'red'~**: его свойства — индексы 0, 1, 2 и **~length~**.",
+    "eng": "Correct! The array has no property named **~'red'~**: its properties are the indexes 0, 1, 2 and **~length~**.",
+    "ua": "Правильно! У масиву немає властивості з ім’ям **~'red'~**: його властивості — індекси 0, 1, 2 і **~length~**."
+  },
+  "test02Variant3": {
+    "ru": "**~0~**",
+    "eng": "**~0~**",
+    "ua": "**~0~**"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. **~in~** не ищет позицию значения, он отвечает только **~true~** или **~false~**.",
+    "eng": "Incorrect. **~in~** doesn’t look for the position of a value, it only answers **~true~** or **~false~**.",
+    "ua": "Неправильно. **~in~** не шукає позицію значення, він відповідає лише **~true~** або **~false~**."
+  },
+  "test02Variant4": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Массив — объект, ошибки не будет.",
+    "eng": "Incorrect. An array is an object, there will be no error.",
+    "ua": "Неправильно. Масив — об’єкт, помилки не буде."
+  },
+  "test03Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test03Variant1": {
+    "ru": "**~false undefined~**",
+    "eng": "**~false undefined~**",
+    "ua": "**~false undefined~**"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. Свойство **~age~** есть, просто в нём лежит **~undefined~**. **~in~** это видит.",
+    "eng": "Incorrect. The **~age~** property exists, it just holds **~undefined~**. **~in~** sees that.",
+    "ua": "Неправильно. Властивість **~age~** є, просто в ній лежить **~undefined~**. **~in~** це бачить."
+  },
+  "test03Variant2": {
+    "ru": "**~true undefined~**",
+    "eng": "**~true undefined~**",
+    "ua": "**~true undefined~**"
+  },
+  "test03Variant2Answer": {
+    "ru": "Верно! Свойство есть, а значения нет: **~in~** даёт **~true~**, чтение даёт **~undefined~**.",
+    "eng": "Correct! The property is there, the value is not: **~in~** gives **~true~**, reading gives **~undefined~**.",
+    "ua": "Правильно! Властивість є, а значення немає: **~in~** дає **~true~**, читання дає **~undefined~**."
+  },
+  "test03Variant3": {
+    "ru": "**~true true~**",
+    "eng": "**~true true~**",
+    "ua": "**~true true~**"
+  },
+  "test03Variant3Answer": {
+    "ru": "Неверно. **~user.age~** читает значение свойства, а это **~undefined~**.",
+    "eng": "Incorrect. **~user.age~** reads the value of the property, and it is **~undefined~**.",
+    "ua": "Неправильно. **~user.age~** читає значення властивості, а це **~undefined~**."
+  },
+  "test03Variant4": {
+    "ru": "**~false false~**",
+    "eng": "**~false false~**",
+    "ua": "**~false false~**"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Свойство **~age~** записано в объект, значит, **~in~** даст **~true~**. А чтение вернёт **~undefined~**, а не **~false~**.",
+    "eng": "Incorrect. The **~age~** property is written in the object, so **~in~** gives **~true~**. And reading returns **~undefined~**, not **~false~**.",
+    "ua": "Неправильно. Властивість **~age~** записана в об’єкт, тож **~in~** дасть **~true~**. А читання поверне **~undefined~**, а не **~false~**."
+  },
+  "test04Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test04Variant1": {
+    "ru": "**~true~**",
+    "eng": "**~true~**",
+    "ua": "**~true~**"
+  },
+  "test04Variant1Answer": {
+    "ru": "Неверно. У строк действительно есть **~length~**, но **~'hello'~** — примитив, а оператору **~in~** нужен объект.",
+    "eng": "Incorrect. Strings do have **~length~**, but **~'hello'~** is a primitive, and the **~in~** operator needs an object.",
+    "ua": "Неправильно. У рядків справді є **~length~**, але **~'hello'~** — примітив, а оператору **~in~** потрібен об’єкт."
+  },
+  "test04Variant2": {
+    "ru": "**~5~**",
+    "eng": "**~5~**",
+    "ua": "**~5~**"
+  },
+  "test04Variant2Answer": {
+    "ru": "Неверно. **~in~** не читает свойство, а отвечает, есть ли оно. Но тут он не ответит вовсе: **~'hello'~** — примитив.",
+    "eng": "Incorrect. **~in~** doesn’t read the property, it answers whether it exists. But here it won’t answer at all: **~'hello'~** is a primitive.",
+    "ua": "Неправильно. **~in~** не читає властивість, а відповідає, чи вона є. Але тут він не відповість зовсім: **~'hello'~** — примітив."
+  },
+  "test04Variant3": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test04Variant3Answer": {
+    "ru": "Верно! **~'hello'~** — примитив. Чтобы спросить про его свойства, его нужно «завернуть»: **~'length' in new String('hello')~**.",
+    "eng": "Correct! **~'hello'~** is a primitive. To ask about its properties, you have to ‘wrap’ it: **~'length' in new String('hello')~**.",
+    "ua": "Правильно! **~'hello'~** — примітив. Щоб запитати про його властивості, його треба «загорнути»: **~'length' in new String('hello')~**."
+  },
+  "test04Variant4": {
+    "ru": "**~false~**",
+    "eng": "**~false~**",
+    "ua": "**~false~**"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Движок не ответит **~false~**: для примитива он сообщит об ошибке.",
+    "eng": "Incorrect. The engine won’t answer **~false~**: for a primitive it reports an error.",
+    "ua": "Неправильно. Рушій не відповість **~false~**: для примітива він повідомить про помилку."
+  },
+  "test05Question": {
+    "ru": "Какое выражение даст **~true~** только для собственного свойства **~name~** объекта **~obj~**?",
+    "eng": "Which expression gives **~true~** only for the own property **~name~** of **~obj~**?",
+    "ua": "Який вираз дасть **~true~** лише для власної властивості **~name~** об’єкта **~obj~**?"
+  },
+  "test05Variant1": {
+    "ru": "**~'name' in obj~**",
+    "eng": "**~'name' in obj~**",
+    "ua": "**~'name' in obj~**"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. **~in~** смотрит и на предков: унаследованное свойство тоже даст **~true~**.",
+    "eng": "Incorrect. **~in~** also looks at the ancestors: an inherited property gives **~true~** as well.",
+    "ua": "Неправильно. **~in~** дивиться й на предків: успадкована властивість теж дасть **~true~**."
+  },
+  "test05Variant2": {
+    "ru": "**~obj.hasOwnProperty('name')~**",
+    "eng": "**~obj.hasOwnProperty('name')~**",
+    "ua": "**~obj.hasOwnProperty('name')~**"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! **~hasOwnProperty~** заглядывает только в сам объект.",
+    "eng": "Correct! **~hasOwnProperty~** looks only into the object itself.",
+    "ua": "Правильно! **~hasOwnProperty~** зазирає лише в сам об’єкт."
+  },
+  "test05Variant3": {
+    "ru": "**~obj.name !== undefined~**",
+    "eng": "**~obj.name !== undefined~**",
+    "ua": "**~obj.name !== undefined~**"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Чтение тоже идёт по цепочке прототипов. А если в собственном свойстве лежит **~undefined~**, выражение даст **~false~**.",
+    "eng": "Incorrect. Reading also goes along the prototype chain. And if an own property holds **~undefined~**, the expression gives **~false~**.",
+    "ua": "Неправильно. Читання теж іде по ланцюжку прототипів. А якщо у власній властивості лежить **~undefined~**, вираз дасть **~false~**."
+  },
+  "test05Variant4": {
+    "ru": "**~'name' in Object.prototype~**",
+    "eng": "**~'name' in Object.prototype~**",
+    "ua": "**~'name' in Object.prototype~**"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. Это вопрос к **~Object.prototype~**, а не к **~obj~**.",
+    "eng": "Incorrect. That is a question to **~Object.prototype~**, not to **~obj~**.",
+    "ua": "Неправильно. Це запитання до **~Object.prototype~**, а не до **~obj~**."
+  },
+  "test06Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test06Variant1": {
+    "ru": "**~true~**",
+    "eng": "**~true~**",
+    "ua": "**~true~**"
+  },
+  "test06Variant1Answer": {
+    "ru": "Неверно. У «сироты» нет предков, а значит, нет и унаследованного **~toString~**.",
+    "eng": "Incorrect. The ‘orphan’ has no ancestors, so it has no inherited **~toString~** either.",
+    "ua": "Неправильно. У «сироти» немає предків, а отже, немає й успадкованого **~toString~**."
+  },
+  "test06Variant2": {
+    "ru": "**~false~**",
+    "eng": "**~false~**",
+    "ua": "**~false~**"
+  },
+  "test06Variant2Answer": {
+    "ru": "Верно! **~Object.create(null)~** создаёт объект без прототипа: цепочка заканчивается на нём самом.",
+    "eng": "Correct! **~Object.create(null)~** creates an object with no prototype: the chain ends with the object itself.",
+    "ua": "Правильно! **~Object.create(null)~** створює об’єкт без прототипу: ланцюжок закінчується на ньому самому."
+  },
+  "test06Variant3": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. «Сирота» — всё равно объект, и **~in~** с ним работает.",
+    "eng": "Incorrect. The ‘orphan’ is still an object, and **~in~** works with it.",
+    "ua": "Неправильно. «Сирота» — все одно об’єкт, і **~in~** з ним працює."
+  },
+  "test06Variant4": {
+    "ru": "**~undefined~**",
+    "eng": "**~undefined~**",
+    "ua": "**~undefined~**"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. **~in~** всегда отвечает **~true~** или **~false~**.",
+    "eng": "Incorrect. **~in~** always answers **~true~** or **~false~**.",
+    "ua": "Неправильно. **~in~** завжди відповідає **~true~** або **~false~**."
+  },
+  "test07Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test07Variant1": {
+    "ru": "**~true~**",
+    "eng": "**~true~**",
+    "ua": "**~true~**"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. Так было бы со скобками: **~!('email' in guest)~**. Без скобок движок сначала вычисляет **~!'email'~**.",
+    "eng": "Incorrect. That would be the result with parentheses: **~!('email' in guest)~**. Without them the engine first computes **~!'email'~**.",
+    "ua": "Неправильно. Так було б із дужками: **~!('email' in guest)~**. Без дужок рушій спершу обчислює **~!'email'~**."
+  },
+  "test07Variant2": {
+    "ru": "**~false~**",
+    "eng": "**~false~**",
+    "ua": "**~false~**"
+  },
+  "test07Variant2Answer": {
+    "ru": "Верно! **~!'email'~** даёт **~false~**, и движок спрашивает, есть ли у гостя свойство **~'false'~**. Его нет.",
+    "eng": "Correct! **~!'email'~** gives **~false~**, and the engine asks whether the guest has a property **~'false'~**. It doesn’t.",
+    "ua": "Правильно! **~!'email'~** дає **~false~**, і рушій запитує, чи є в гостя властивість **~'false'~**. Її немає."
+  },
+  "test07Variant3": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test07Variant3Answer": {
+    "ru": "Неверно. Ошибки нет: **~guest~** — объект.",
+    "eng": "Incorrect. There is no error: **~guest~** is an object.",
+    "ua": "Неправильно. Помилки немає: **~guest~** — об’єкт."
+  },
+  "test07Variant4": {
+    "ru": "**~'email'~**",
+    "eng": "**~'email'~**",
+    "ua": "**~'email'~**"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. И **~!~**, и **~in~** дают логическое значение.",
+    "eng": "Incorrect. Both **~!~** and **~in~** give a boolean value.",
+    "ua": "Неправильно. І **~!~**, і **~in~** дають логічне значення."
+  },
+  "quest01Task": {
+    "ru": "Функция **~getVolume~** берёт громкость из настроек, а если её там нет, ставит 50. Но настройка **~{ volume: 0 }~** — «тишина» — тоже превращается в 50: число 0 в условии превращается в **~false~**. Пусть функция спрашивает, _есть ли_ свойство **~volume~**, а не какое в нём значение.",
+    "eng": "The **~getVolume~** function takes the volume from the settings and uses 50 when it is not there. But the setting **~{ volume: 0 }~**, ‘silence’, also turns into 50: the number 0 in a condition turns into **~false~**. Make the function ask _whether_ the **~volume~** property is there, not what value it holds.",
+    "ua": "Функція **~getVolume~** бере гучність із налаштувань, а якщо її там немає, ставить 50. Але налаштування **~{ volume: 0 }~** — «тиша» — теж перетворюється на 50: число 0 в умові перетворюється на **~false~**. Нехай функція запитує, _чи є_ властивість **~volume~**, а не яке в ній значення."
+  },
+  "quest01Check1": {
+    "ru": "тишина остаётся тишиной: **~{ volume: 0 }~** даёт 0",
+    "eng": "silence stays silence: **~{ volume: 0 }~** gives 0",
+    "ua": "тиша залишається тишею: **~{ volume: 0 }~** дає 0"
+  },
+  "quest01Check2": {
+    "ru": "без настройки громкость — 50",
+    "eng": "with no setting the volume is 50",
+    "ua": "без налаштування гучність — 50"
+  },
+  "quest01Check3": {
+    "ru": "громкость 80 остаётся 80",
+    "eng": "volume 80 stays 80",
+    "ua": "гучність 80 залишається 80"
+  },
+  "quest01Check4": {
+    "ru": "функция спрашивает через **~in~**",
+    "eng": "the function asks with **~in~**",
+    "ua": "функція запитує через **~in~**"
+  },
+  "quest02Task": {
+    "ru": "Функция **~hasItem~** должна отвечать, есть ли товар на полке. Но **~hasItem(shelf, 'bread')~** даёт **~false~**, хотя хлеб на полке лежит. Найди ошибку.",
+    "eng": "The **~hasItem~** function should answer whether an item is on the shelf. But **~hasItem(shelf, 'bread')~** gives **~false~**, although the bread is on the shelf. Find the bug.",
+    "ua": "Функція **~hasItem~** має відповідати, чи є товар на полиці. Але **~hasItem(shelf, 'bread')~** дає **~false~**, хоча хліб на полиці лежить. Знайди помилку."
+  },
+  "quest02Check1": {
+    "ru": "хлеб на полке находится",
+    "eng": "the bread is found on the shelf",
+    "ua": "хліб на полиці знаходиться"
+  },
+  "quest02Check2": {
+    "ru": "яиц на полке нет",
+    "eng": "there are no eggs on the shelf",
+    "ua": "яєць на полиці немає"
+  },
+  "quest02Check3": {
+    "ru": "индексы и **~length~** — не товары",
+    "eng": "indexes and **~length~** are not items",
+    "ua": "індекси й **~length~** — не товари"
   }
 }

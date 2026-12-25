@@ -14,7 +14,7 @@ ___
 
 {{p6}}
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 ~~~js
 console.info(location.href)
@@ -78,7 +78,7 @@ SIDCC=AKEyXzU3YGRF1qmDi2w50N930i66W0XgsD5El6v-2fWjVqS2NaZoO65pijuA_pz80Hjq6IpLzI
 
 ___
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 {{p22}}
 
@@ -112,7 +112,7 @@ document.cookie = "userName=Irina"
 
 ___
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 {{p28}}
 
@@ -149,7 +149,7 @@ Object.assign({}, (arr => ({ [arr[0]] : arr[1] }))(x.split('=')))
 
 ___
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 {{p37}}
 
@@ -185,7 +185,7 @@ ___
 {{p46}}
 
 
-![ico-25 cap] ** 5**
+♦♦♦5♦♦♦
 
 {{p47}}
 

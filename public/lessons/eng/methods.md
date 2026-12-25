@@ -59,7 +59,7 @@ This method returns the numeric code of the character at the specified position 
 
 The position number of the character in the string is passed to the method as a parameter
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var userName = 'Василий Алибабаевич',
@@ -86,7 +86,7 @@ This method adds a new element to the end of the array
 
 The new element is passed to the method as a parameter
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var users = ['John', 'Helen', 'Mary']

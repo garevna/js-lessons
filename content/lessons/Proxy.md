@@ -88,7 +88,7 @@ ___
 
 {{constructLogLead}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function User (name) {
@@ -127,7 +127,7 @@ ___
 
 {{reflectConstruct}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function User (name) {
@@ -162,7 +162,7 @@ ___
 
 {{singletonLead}}
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const Config = new Proxy(class Config {}, {

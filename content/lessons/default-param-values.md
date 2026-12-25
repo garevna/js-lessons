@@ -4,7 +4,7 @@
 
 {{p2}}
 
-![ico-25 cap] ** 1 **
+♦♦♦1♦♦♦
 
 ~~~js
 var display = function (name = 'user', text = 'welcome') {
@@ -47,7 +47,7 @@ display(null, 'Добро пожаловать')
 
 {{p12}}
 
-![ico-25 cap] ** 2 **
+♦♦♦2♦♦♦
 
 ~~~js
 var calcs = function (x = 1, y = x + 1, z = x + y) {

@@ -1,5 +1,9 @@
 export function parseLine (line) {
-  if (line.match(/[-_]{3,5000}/)) return document.createElement('hr')
+  // A divider is a line of its own: ___ and nothing else. Matched anywhere in
+  // the line, it swallowed every heading with a pipe in it — the build turns
+  // "null | undefined" into the anchor ⟪null___undefined⟫ — and "Опция --mode"
+  // too, whose anchor ends in _--mode.
+  if (line.match(/^\s*[-_]{3,}\s*$/)) return document.createElement('hr')
 
   // ♦♦♦4♦♦♦ — the heading of an example block. Only the number is written;
   // the icon, the border and the word come from the renderer, so the word is

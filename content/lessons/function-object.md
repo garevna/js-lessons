@@ -26,12 +26,9 @@ ___
 
 {{intro}}
 
-~~~js
-console.log(function sample () {})
-~~~
-
-~~~console
-ƒ sample () {}
+~~~demo
+> (function sample () {})
+< ƒ sample () {}
 ~~~
 
 ~~~js
@@ -57,7 +54,7 @@ console.dir(function sample () {})
 {{obj_1}}
 {{obj_2}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function calc (num1, num2, num3) {
@@ -82,7 +79,7 @@ ___
 
 {{own_1}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function calc (num) {
@@ -127,7 +124,7 @@ console.dir(calc)
 
 {{own_3}}
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function logging (message) {
@@ -198,7 +195,7 @@ ___
 
 {{first_class_object_8}}
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var funcs = [
@@ -233,17 +230,14 @@ var funcs = [
 < Error: Access denied.
 ~~~
 
-~~~js
-console.log(funcs)
-~~~
-
-~~~console
-▼ (3) [ƒ, ƒ, ƒ]
-  ► 0: ƒ (title, message)
-  ► 1: ƒ (dozens)
-  ► 2: ƒ (num)
-    length: 3
-  ► [[Prototype]]: Array(0)
+~~~demo
+> funcs
+< ▼ (3) [ƒ, ƒ, ƒ]
+<   ► 0: ƒ (title, message)
+<   ► 1: ƒ (dozens)
+<   ► 2: ƒ (num)
+<     length: 3
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 ~~~demo
@@ -264,7 +258,7 @@ ___
 
 {{first_class_object_9}}
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 var funcs = [
@@ -306,7 +300,7 @@ ___
 
 {{first_class_object_10}}
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function execute (func, arg1, arg2, arg3) {
@@ -336,7 +330,7 @@ ___
 
 {{args_1b}}
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function betta (arg) {
@@ -356,7 +350,7 @@ function betta (arg) {
 
 {{args_1e}}
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function sum () {
@@ -377,7 +371,7 @@ function sum () {
 
 {{args_2}}
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function pair (a, b) {
@@ -396,7 +390,7 @@ function pair (a, b) {
 
 {{args_3}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 function last () {
@@ -411,7 +405,7 @@ function last () {
 
 {{args_4}}
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 function last () {
@@ -442,7 +436,7 @@ ___
 
 {{call_4}}
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var flat = {
@@ -465,7 +459,7 @@ var flat = {
 
 {{call_7}}
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
 function whoIsThis () {
@@ -488,7 +482,7 @@ function whoIsThis () {
 
 {{call_8}}
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
 var human = {
@@ -521,7 +515,7 @@ ___
 
 {{scope_3}}
 
-◘◘![ico-25 cap] **15**◘◘
+♦♦♦15♦♦♦
 
 ~~~js
 function roomA () {
@@ -573,7 +567,7 @@ ___
 
 {{scope_9}}
 
-◘◘![ico-25 cap] **16**◘◘
+♦♦♦16♦♦♦
 
 ~~~js
 var apple = 'apple'
@@ -615,7 +609,7 @@ function blueRoom (arg) {
 
 {{assign_1}}
 
-◘◘![ico-25 cap] **17**◘◘
+♦♦♦17♦♦♦
 
 ~~~js
 var sample = 1
@@ -649,7 +643,7 @@ ___
 
 {{encapsulation_2}}
 
-◘◘![ico-25 cap] **18**◘◘
+♦♦♦18♦♦♦
 
 ~~~js
 function card (pincode) {
@@ -672,7 +666,7 @@ ___
 
 {{encapsulation_4}}
 
-◘◘![ico-25 cap] **19**◘◘
+♦♦♦19♦♦♦
 
 ~~~js
 function askAlex () {
@@ -753,7 +747,7 @@ ___
 
 {{le_shadow_1}}
 
-◘◘![ico-25 cap] **20**◘◘
+♦♦♦20♦♦♦
 
 ~~~js
 var apple = 'red apple'
@@ -814,7 +808,7 @@ ___
 
 {{closure_8}}
 
-◘◘![ico-25 cap] **21**◘◘
+♦♦♦21♦♦♦
 
 ~~~js
 function initCard () {
@@ -934,7 +928,7 @@ ___
 
 {{hoist_1}}
 
-◘◘![ico-25 cap] **22**◘◘
+♦♦♦22♦♦♦
 
 ~~~js
 function snack () {
@@ -965,7 +959,7 @@ function snack () {
 
 {{hoist_4}}
 
-◘◘![ico-25 cap] **23**◘◘
+♦♦♦23♦♦♦
 
 ~~~js
 function delegate () {

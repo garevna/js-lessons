@@ -92,6 +92,16 @@ class CodeFix extends HTMLElement {
   /** Called by createCodeFix with the block already taken apart. */
   fill ({ task, code, checks }) {
     this.caption.innerHTML = task
+
+    // The task sits on a light grey ground, where the pale code box of the
+    // page is a patch of a different grey. Names in the task are set as
+    // coloured italics instead; the style is in codeFixStyles (.task em).
+    for (const inline of this.caption.querySelectorAll('code')) {
+      const em = document.createElement('em')
+      em.append(...inline.childNodes)
+      inline.replaceWith(em)
+    }
+
     this.source = code
     this.checks = checks
 

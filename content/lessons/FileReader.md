@@ -58,7 +58,7 @@ ___
 
 {{p12}}
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const selector = document.body.appendChild(document.createElement('input'))
@@ -86,7 +86,7 @@ ___
 
 {{p14}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const selector = document.body
@@ -145,7 +145,7 @@ ___
 
 {{p15}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const selector = document.body

@@ -277,7 +277,7 @@ ___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const picture = document.body
@@ -292,7 +292,7 @@ fetch('https://avatars.githubusercontent.com/u/19735284?v=4')
 
 ___
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const buffer = new ArrayBuffer(8)
@@ -340,7 +340,7 @@ console.log(new Int16Array(buffer))
 
 ___
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 const buffer = new ArrayBuffer(2000)

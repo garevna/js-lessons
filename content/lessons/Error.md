@@ -17,21 +17,18 @@ ___
 
 {{p7}}
 
-~~~js
-console.dir(Error)
-~~~
-
-~~~console
-▼ ƒ Error()
-    stackTraceLimit: 10
-  ► captureStackTrace: ƒ captureStackTrace()
-  ► isError: ƒ isError()
-    length: 1
-    name: "Error"
-  ► prototype: {name: 'Error', message: '', toString: ƒ}
-  ► arguments: (...)
-  ► caller: (...)
-  ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(Error)
+< ▼ ƒ Error()
+<     stackTraceLimit: 10
+<   ► captureStackTrace: ƒ captureStackTrace()
+<   ► isError: ƒ isError()
+<     length: 1
+<     name: "Error"
+<   ► prototype: {name: 'Error', message: '', toString: ƒ}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ► [[Prototype]]: ƒ ()
 ~~~
 
 {{p8}}
@@ -39,54 +36,47 @@ console.dir(Error)
 {{p9}}
 {{p10}}
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var err = new Error('Arguments are not valid')
-console.dir(err)
 ~~~
 
-~~~console
-▼ Error: Arguments are not valid
-    at <anonymous>:1:11
-    message: "Arguments are not valid"
-    stack: "Error: Arguments are not valid\n    at <anonymous>:1:11"
-  ▼ [[Prototype]]: Object
-      ► constructor: ƒ Error()
-        message: ""
-        name: "Error"
-      ► toString: ƒ toString()
-      ► [[Prototype]]: Object
+~~~demo
+> console.dir(err)
+< ▼ Error: Arguments are not valid
+<     at <anonymous>:1:11
+<     message: "Arguments are not valid"
+<     stack: "Error: Arguments are not valid\n    at <anonymous>:1:11"
+<   ▼ [[Prototype]]: Object
+<       ► constructor: ƒ Error()
+<         message: ""
+<         name: "Error"
+<       ► toString: ƒ toString()
+<       ► [[Prototype]]: Object
 ~~~
 
 {{p11}}
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
-var error = Object.assign(new Error('Hello'), {
-  fileName: 'figure',
-  lineNumber: 11,
-  stack: 'Welcome'
-})
+var error = new Error('Hello')
 
-console.dir(error)
+error.fileName = 'figure'
+error.lineNumber = 11
+error.stack = 'Welcome'
 ~~~
 
-~~~console
-▼ Error: Hello
-    fileName: "figure"
-    lineNumber: 11
-    message: "Hello"
-    stack: "Welcome"
-  ► [[Prototype]]: Object
-~~~
-
-~~~js
-console.error(error)
-~~~
-
-~~~console
+~~~demo
+> console.dir(error)
+< ▼ Error: Hello
+<     fileName: "figure"
+<     lineNumber: 11
+<     message: "Hello"
+<     stack: "Welcome"
+<   ► [[Prototype]]: Object
+> console.error(error)
 ! Error: Hello
 ~~~
 
@@ -98,50 +88,43 @@ ___
 
 ### ![ico-20 icon] SyntaxError
 
-~~~console
-▼ ƒ SyntaxError()
-    length: 1
-    name: "SyntaxError"
-  ► prototype: Error {name: 'SyntaxError', message: ''}
-  ► arguments: (...)
-  ► caller: (...)
-  ▼ [[Prototype]]: ƒ Error()
-      stackTraceLimit: 10
-    ► captureStackTrace: ƒ captureStackTrace()
-    ► isError: ƒ isError()
-      length: 1
-      name: "Error"
-    ► prototype: {name: 'Error', message: '', toString: ƒ}
-    ► arguments: (...)
-    ► caller: (...)
-    ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(SyntaxError)
+< ▼ ƒ SyntaxError()
+<     length: 1
+<     name: "SyntaxError"
+<   ► prototype: Error {name: 'SyntaxError', message: ''}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ▼ [[Prototype]]: ƒ Error()
+<       stackTraceLimit: 10
+<     ► captureStackTrace: ƒ captureStackTrace()
+<     ► isError: ƒ isError()
+<       length: 1
+<       name: "Error"
+<     ► prototype: {name: 'Error', message: '', toString: ƒ}
+<     ► arguments: (...)
+<     ► caller: (...)
+<     ► [[Prototype]]: ƒ ()
 ~~~
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
-const syntaxError = Object.assign(new SyntaxError(), {
-  message: 'You should learn JS.',
-  name: 'Ignorant newbie Error.',
-  stack: 'Code execution failed.'
-})
+var syntaxError = new SyntaxError('You should learn JS.')
 
-console.dir(syntaxError)
+syntaxError.name = 'Ignorant newbie Error.'
+syntaxError.stack = 'Code execution failed.'
 ~~~
 
-~~~console
-▼ Ignorant newbie Error.: You should learn JS.
-    message: "You should learn JS."
-    name: "Ignorant newbie Error."
-    stack: "Code execution failed."
-  ► [[Prototype]]: Error
-~~~
-
-~~~js
-console.error(syntaxError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(syntaxError)
+< ▼ Ignorant newbie Error.: You should learn JS.
+<     message: "You should learn JS."
+<     name: "Ignorant newbie Error."
+<     stack: "Code execution failed."
+<   ► [[Prototype]]: Error
+> console.error(syntaxError)
 ! Ignorant newbie Error.: You should learn JS.
 ~~~
 
@@ -149,44 +132,38 @@ ___
 
 ### ![ico-20 icon] ReferenceError
 
-~~~console
-▼ ƒ ReferenceError()
-    length: 1
-    name: "ReferenceError"
-  ▼ prototype: Error
-      ► constructor: ƒ ReferenceError()
-        message: ""
-        name: "ReferenceError"
-      ► [[Prototype]]: Object
-      ► arguments: (...)
-      ► caller: (...)
-      ► [[Prototype]]: ƒ Error()
+~~~demo
+> console.dir(ReferenceError)
+< ▼ ƒ ReferenceError()
+<     length: 1
+<     name: "ReferenceError"
+<   ▼ prototype: Error
+<       ► constructor: ƒ ReferenceError()
+<         message: ""
+<         name: "ReferenceError"
+<       ► [[Prototype]]: Object
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ► [[Prototype]]: ƒ Error()
 ~~~
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
-const referenceError = Object.assign(new ReferenceError(), {
-  message: 'We do not know such a person.',
-  name: 'Identification Error.',
-  stack: 'Search for person failed.'
-})
-console.dir(referenceError)
+var referenceError = new ReferenceError('We do not know such a person.')
+
+referenceError.name = 'Identification Error.'
+referenceError.stack = 'Search for person failed.'
 ~~~
 
-~~~console
-▼ Identification Error.: We do not know such a person.
-    message: "We do not know such a person."
-    name: "Identification Error."
-    stack: "Search for person failed."
-  ► [[Prototype]]: Error
-~~~
-
-~~~js
-console.error(referenceError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(referenceError)
+< ▼ Identification Error.: We do not know such a person.
+<     message: "We do not know such a person."
+<     name: "Identification Error."
+<     stack: "Search for person failed."
+<   ► [[Prototype]]: Error
+> console.error(referenceError)
 ! Identification Error.: We do not know such a person.
 ~~~
 
@@ -194,54 +171,47 @@ ___
 
 ### ![ico-20 icon] TypeError
 
-~~~console
-▼ ƒ TypeError()
-    length: 1
-    name: "TypeError"
-  ► prototype: Error {name: 'TypeError', message: ''}
-  ► arguments: (...)
-  ► caller: (...)
-  ▼ [[Prototype]]: ƒ Error()
-        stackTraceLimit: 10
-      ► captureStackTrace: ƒ captureStackTrace()
-      ► isError: ƒ isError()
-        length: 1
-        name: "Error"
-      ► prototype: {name: 'Error', message: '', toString: ƒ}
-      ► arguments: (...)
-      ► caller: (...)
-      ► [[Prototype]]: ƒ ()
+~~~demo
+> console.dir(TypeError)
+< ▼ ƒ TypeError()
+<     length: 1
+<     name: "TypeError"
+<   ► prototype: Error {name: 'TypeError', message: ''}
+<   ► arguments: (...)
+<   ► caller: (...)
+<   ▼ [[Prototype]]: ƒ Error()
+<       stackTraceLimit: 10
+<     ► captureStackTrace: ƒ captureStackTrace()
+<     ► isError: ƒ isError()
+<       length: 1
+<       name: "Error"
+<     ► prototype: {name: 'Error', message: '', toString: ƒ}
+<     ► arguments: (...)
+<     ► caller: (...)
+<     ► [[Prototype]]: ƒ ()
 ~~~
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
-const typeError = Object.assign(new TypeError(), {
-  message: 'Invalid pincode',
-  name: 'Custom Error',
-  stack: 'Look here...'
-})
+var typeError = new TypeError('Invalid pincode')
 
-console.dir(typeError)
+typeError.name = 'Custom Error'
+typeError.stack = 'Look here...'
 ~~~
 
-~~~console
-▼ Custom Error: Invalid pincode
-    message: "Invalid pincode"
-    name: "Custom Error"
-    stack: "Look here..."
-  ▼ [[Prototype]]: Error
-    ► constructor: ƒ TypeError()
-      message: ""
-      name: "TypeError"
-    ► [[Prototype]]: Object
-~~~
-
-~~~js
-console.error(typeError)
-~~~
-
-~~~console
+~~~demo
+> console.dir(typeError)
+< ▼ Custom Error: Invalid pincode
+<     message: "Invalid pincode"
+<     name: "Custom Error"
+<     stack: "Look here..."
+<   ▼ [[Prototype]]: Error
+<     ► constructor: ƒ TypeError()
+<       message: ""
+<       name: "TypeError"
+<     ► [[Prototype]]: Object
+> console.error(typeError)
 ! Custom Error: Invalid pincode
 ~~~
 
@@ -257,20 +227,18 @@ ___
 
 {{p19}}
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
-const syntaxError = Object.assign(new SyntaxError(), {
-  message: 'You should learn JS.',
-  name: 'Ignorant newbie Error.',
-  stack: 'Code execution failed.'
-})
+var syntaxError = new SyntaxError('You should learn JS.')
 
-throw syntaxError
+syntaxError.name = 'Ignorant newbie Error.'
+syntaxError.stack = 'Code execution failed.'
 ~~~
 
-~~~console
-! Uncaught Ignorant newbie Error.: You should learn JS. (at VM5957:7:1)
+~~~demo
+> throw syntaxError
+! Uncaught Ignorant newbie Error.: You should learn JS.
 ~~~
 
 {{p20}}
@@ -293,7 +261,7 @@ try {
 
 {{p23}}
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var obj = null
@@ -317,7 +285,7 @@ var x = obj.name
 
 ___
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function outerFunc () {
@@ -334,21 +302,19 @@ function innerFunc () {
     return err.name === 'ReferenceError' ? 1 : 2
   }
 }
-
-console.log('Result:', outerFunc())
 ~~~
 
-~~~console
-▼ ReferenceError
-
-  ? sample is not defined
-Result: 1
+~~~demo
+> console.log('Result:', outerFunc())
+< ▼ ReferenceError
+?     sample is not defined
+< Result: 1
 ~~~
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
-sample = 5
+var sample = 5
 
 function outerFunc () {
   return innerFunc()
@@ -364,15 +330,13 @@ function innerFunc () {
     return err.name === 'ReferenceError' ? 1 : 2
   }
 }
-
-console.log('Result:', outerFunc())
 ~~~
 
-~~~console
-▼ TypeError
-
-    ? sample is not a function
-Result: 2
+~~~demo
+> console.log('Result:', outerFunc())
+< ▼ TypeError
+?     sample is not a function
+< Result: 2
 ~~~
 
 ___
@@ -397,19 +361,19 @@ try {
 
 {{p28}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 try {
-  throw({
+  throw {
     name: 'Hi',
     message: 'It\'s a joke',
-    stack: `Hello, sorry for the interruption, I really wanted to say hello 😉`
-  })
+    stack: 'Hello, sorry for the interruption, I really wanted to say hello 😉'
+  }
 } catch (err) {
-    console.error(err.stack)
+  console.error(err.stack)
 } finally {
-   console.info('try...catch completed')
+  console.info('try...catch completed')
 }
 ~~~
 
@@ -424,7 +388,7 @@ ___
 
 {{p29}}
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 try {
@@ -442,7 +406,7 @@ try {
 
 ___
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var num = {}
@@ -462,17 +426,14 @@ try {
 ! ValidationError: Arguments not valid
 ~~~
 
-~~~js
-console.dir(err)
-~~~
-
-~~~console
-▼ ValidationError: Arguments not valid
-    at <anonymous>:5:15
-    name: "ValidationError"
-    message: "Arguments not valid"
-    stack: "ValidationError: Arguments not valid\n    at <anonymous>:5:15"
-  ► [[Prototype]]: Object
+~~~demo
+> console.dir(err)
+< ▼ ValidationError: Arguments not valid
+<     at <anonymous>:5:15
+<     name: "ValidationError"
+<     message: "Arguments not valid"
+<     stack: "ValidationError: Arguments not valid\n    at <anonymous>:5:15"
+<   ► [[Prototype]]: Object
 ~~~
 
 ___
@@ -490,16 +451,20 @@ new AggregateError(errors, message)
 
 {{aggWhere}}
 
-◘◘![ico-25 cap] **13**◘◘
+♦♦♦13♦♦♦
 
 ~~~js
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
+var errors = []
 
-const errors = numbers
-  .filter((item) => !Number.isInteger(item))
-  .map((item) => new TypeError(`${JSON.stringify(item)} is not an integer`))
+for (var item of numbers) {
+  // parseInt leaves an integer as it is and changes anything else
+  if (parseInt(item) !== item) {
+    errors.push(new TypeError(`${item} is not an integer`))
+  }
+}
 
-const trouble = new AggregateError(errors, 'The list is not all integers')
+var trouble = new AggregateError(errors, 'The list is not all integers')
 ~~~
 
 ~~~demo
@@ -509,23 +474,29 @@ const trouble = new AggregateError(errors, 'The list is not all integers')
 < 'The list is not all integers'
 > trouble.errors.length
 < 2
-> trouble.errors.map((err) => err.message)
-< ► (2) ['"hero" is not an integer', '34.5 is not an integer']
+> trouble.errors[0].message
+< 'hero is not an integer'
+> trouble.errors[1].message
+< '34.5 is not an integer'
 ~~~
 
 ___
 
 {{aggCatch}}
 
-◘◘![ico-25 cap] **14**◘◘
+♦♦♦14♦♦♦
 
 ~~~js
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
 
-const check = (list) => {
-  const errors = list
-    .filter((item) => !Number.isInteger(item))
-    .map((item) => new TypeError(`${JSON.stringify(item)} is not an integer`))
+function check (list) {
+  var errors = []
+
+  for (var item of list) {
+    if (parseInt(item) !== item) {
+      errors.push(new TypeError(`${item} is not an integer`))
+    }
+  }
 
   if (errors.length) throw new AggregateError(errors, 'The list is not all integers')
 
@@ -536,39 +507,14 @@ try {
   check(numbers)
 } catch (err) {
   console.error(err.message)
-  for (const one of err.errors) console.error(`${one.name}: ${one.message}`)
+  for (var one of err.errors) console.error(`${one.name}: ${one.message}`)
 }
 ~~~
 
 ~~~console
 ! The list is not all integers
-! TypeError: "hero" is not an integer
+! TypeError: hero is not an integer
 ! TypeError: 34.5 is not an integer
-~~~
-
-___
-
-{{aggAny}}
-
-◘◘![ico-25 cap] **15**◘◘
-
-~~~js
-const load = (name, ms, answers) => new Promise((resolve, reject) => {
-  setTimeout(() => answers ? resolve(name) : reject(new Error(`${name} is down`)), ms)
-})
-
-Promise.any([load('mirror A', 10, false), load('mirror B', 20, false)])
-  .then((name) => console.log('answered:', name))
-  .catch((err) => {
-    console.error(`${err.name}: ${err.message}`)
-    for (const one of err.errors) console.error(one.message)
-  })
-~~~
-
-~~~console
-! AggregateError: All promises were rejected
-! mirror A is down
-! mirror B is down
 ~~~
 
 ^^{{stackNote}}^^
@@ -581,14 +527,14 @@ ___
 ? {{test01Question}}
 
 ~~~js
-const errors = {
+var errors = {
   notArray: new Error('Argument must be an array'),
   notNumber: new Error('Argument must be a number')
 }
 
 try {
-  const arr = null
-  for (const x of arr) console.log(x)
+  var arr = null
+  for (var x of arr) console.log(x)
 } catch (error) {
   throw errors.notArray
 }
@@ -609,20 +555,20 @@ try {
 ? {{test02Question}}
 
 ~~~js
-const errors = {
+var errors = {
   noArguments: new Error('There must be some arguments'),
   notProperty: new Error('There is no such a property')
 }
 
-for (const key in errors) {
+for (var key in errors) {
   errors[key].name = key
   errors[key].callback = function () {
     document.body.append(this.toString())
   }
 }
 
-const testProp = (obj, prop) => {
-  if (!Object.hasOwn(obj, prop)) throw errors.notProperty
+function testProp (obj, prop) {
+  if (!obj.hasOwnProperty(prop)) throw errors.notProperty
 }
 
 try {
@@ -647,11 +593,11 @@ try {
 ? {{test03Question}}
 
 ~~~js
-const errors = {
+var errors = {
   noArguments: new Error('There are no arguments')
 }
 
-const testArgs = (arg) => {
+function testArgs (arg) {
   if (!arg) throw errors.noArguments
 }
 
@@ -699,7 +645,7 @@ try {
 ? {{test05Question}}
 
 ~~~js
-const err = new Error('Arguments not valid')
+var err = new Error('Arguments not valid')
 
 err.name = 'ValidationError'
 
@@ -721,15 +667,15 @@ console.error(err)
 ? {{test06Question}}
 
 ~~~js
-const obj = {
+var obj = {
   name: 'sample',
   type: 'figure',
-  test () {
+  test: function () {
     throw new Error('Sample error')
   }
 }
 
-for (const prop in obj) {
+for (var prop in obj) {
   console.log(typeof obj[prop] === 'function' ? obj[prop]() : obj[prop])
 }
 ~~~
@@ -749,17 +695,17 @@ for (const prop in obj) {
 ? {{test07Question}}
 
 ~~~js
-const obj = {
+var obj = {
   name: 'sample',
   type: 'figure',
-  test () {
-    const err = new Error('Ha-ha!')
+  test: function () {
+    var err = new Error('Ha-ha!')
     err.name = 'It is a joke: '
     throw err
   }
 }
 
-for (const prop in obj) {
+for (var prop in obj) {
   if (typeof obj[prop] !== 'function') {
     console.log(obj[prop])
     continue
@@ -788,7 +734,7 @@ for (const prop in obj) {
 ? {{test08Question}}
 
 ~~~js
-const read = () => {
+function read () {
   try {
     return 'value'
   } finally {
@@ -814,13 +760,11 @@ console.log(read())
 ? {{test09Question}}
 
 ~~~js
-try {
-  setTimeout(() => {
-    throw new Error('later')
-  })
-} catch (err) {
-  console.log('caught:', err.message)
-}
+var trouble = new AggregateError([new TypeError('bad')])
+
+trouble.stack = 'Parse errors: element 1 is not an integer'
+
+throw trouble
 ~~~
 
 + {{test09Variant1}}
@@ -834,49 +778,6 @@ try {
 
 - {{test09Variant4}}
 = {{test09Variant4Answer}}
-
-? {{test10Question}}
-
-~~~js
-const fail = (text) => Promise.reject(new Error(text))
-
-Promise.any([fail('A'), fail('B')])
-  .catch((err) => console.log(err.name, '|', err.message, '|', err.errors.length))
-~~~
-
-+ {{test10Variant1}}
-= {{test10Variant1Answer}}
-
-- {{test10Variant2}}
-= {{test10Variant2Answer}}
-
-- {{test10Variant3}}
-= {{test10Variant3Answer}}
-
-- {{test10Variant4}}
-= {{test10Variant4Answer}}
-
-? {{test11Question}}
-
-~~~js
-const trouble = new AggregateError([new TypeError('bad')])
-
-trouble.stack = 'Parse errors: element 1 is not an integer'
-
-throw trouble
-~~~
-
-+ {{test11Variant1}}
-= {{test11Variant1Answer}}
-
-- {{test11Variant2}}
-= {{test11Variant2Answer}}
-
-- {{test11Variant3}}
-= {{test11Variant3Answer}}
-
-- {{test11Variant4}}
-= {{test11Variant4Answer}}
 ♣♣♣♣
 
 ___
@@ -884,12 +785,12 @@ ___
 ## ![ico-25 hw] {{common.quest}}
 
 ♠♠♠♠ {{quest01Task}}
-const numbers = [5, 'hero', 9, 34.5, 11]
+var numbers = [5, 'hero', 9, 34.5, 11]
 
-const check = (list) => {
-  list.forEach((item) => {
-    if (!Number.isInteger(item)) throw new TypeError(`${JSON.stringify(item)} is not an integer`)
-  })
+function check (list) {
+  for (var item of list) {
+    if (parseInt(item) !== item) throw new TypeError(`${item} is not an integer`)
+  }
 
   return list
 }
@@ -900,7 +801,7 @@ try {
   console.log(err.name)
   console.log(err.message)
   console.log(err.errors ? err.errors.length : 0)
-  console.log(err.errors ? err.errors.map((one) => one.name).join(' ') : err.name)
+  console.log(err.errors ? err.errors.join(' | ') : err.name)
 }
 ???
 ? 3 | {{quest01Check1}}
@@ -913,13 +814,13 @@ OUTPUT[2] === '2'
 Boolean(OUTPUT[1]) && !/is not an integer$/.test(OUTPUT[1])
 
 ? 2 | {{quest01Check4}}
-OUTPUT[3] === 'TypeError TypeError'
+/^TypeError: .+ \| TypeError: .+$/.test(OUTPUT[3])
 ♠♠♠♠
 
 ♠♠♠♠ {{quest02Task}}
-let closed = 0
+var closed = 0
 
-const read = (value) => {
+function read (value) {
   try {
     if (typeof value !== 'number') throw new Error('Not a number!')
     if (value < 1000) throw new Error('Not enough!')
@@ -970,23 +871,23 @@ from !== -1 && !/\b(return|throw)\b/.test(SOURCE.slice(open, to))
 ♠♠♠♠
 
 ♠♠♠♠ {{quest03Task}}
-const figure = {
+var figure = {
   type: 'circle',
   params: {
     center: [0, 0],
     radius: 10
   },
-  changeParams (newParams) {
+  changeParams: function (newParams) {
     this.params.center[0] = newParams.center[0] || 0
     this.params.center[1] = newParams.center[1] || 0
     this.params.radius = newParams.radius || 10
   }
 }
 
-const show = (what) => {
+function show (what) {
   try {
     figure.changeParams(what)
-    console.log(JSON.stringify(figure.params))
+    console.log(figure.params.center[0], figure.params.center[1], figure.params.radius)
   } catch (err) {
     console.log(`${err.name}: ${err.message}`)
   }
@@ -1002,7 +903,7 @@ show([])
 OUTPUT.length === 5 && !OUTPUT.some((line) => line.includes('TypeError'))
 
 ? 4 | {{quest03Check2}}
-OUTPUT[0] === '{"center":[3,4],"radius":7}'
+OUTPUT[0] === '3 4 7'
 
 ? 4 | {{quest03Check3}}
 OUTPUT.slice(1).every((line) => line === OUTPUT[0])

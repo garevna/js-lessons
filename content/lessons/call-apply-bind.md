@@ -9,7 +9,7 @@ ___
 {{p4}}
 ( "_anonymous_" )
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var func = new Function('x', 'y', `
@@ -132,7 +132,7 @@ ___
 
 {{p18}}
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function sample () {
@@ -169,7 +169,7 @@ ___
 
 {{p21}}
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var obj = {
@@ -204,7 +204,7 @@ ___
 
 {{p24}}
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function getName () {
@@ -240,7 +240,7 @@ ___
 
 {{p33}}
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 window.name = 'window'
@@ -287,7 +287,7 @@ ___
 
 {{p35}}
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function func () {
@@ -311,7 +311,7 @@ ___
 {{p36}}
 {{p37}}
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var args = [0]
@@ -365,7 +365,7 @@ ___
 
 {{p42}}
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function bindContext (func, context, args) {
@@ -410,7 +410,7 @@ userSay('Bye')  // Figaro: Bye
 
 ___
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 var test = (function () {
@@ -452,7 +452,7 @@ ___
 
 {{p52}}
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 var bloom = { name: 'bloom' }

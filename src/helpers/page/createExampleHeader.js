@@ -17,9 +17,11 @@ export function createExampleHeader (number) {
   const icon = document.createElement('span')
   icon.classList.add('ico-25', 'cap')
 
+  // The cup already says "example"; the tab carries only the number, as the
+  // hand-written labels did. The word is kept for a header with no number.
   const caption = document.createElement('b')
   const word = pageLabels.example[lang()] || pageLabels.example.ru
-  caption.textContent = number ? `${word} ${number}` : word
+  caption.textContent = number || word
 
   figure.append(icon, document.createTextNode(' '), caption)
 

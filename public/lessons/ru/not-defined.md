@@ -1,6 +1,6 @@
 # ![ico-30 study] Селектор :not(:defined)⟪selektor_:not(:defined)⟫
 
-![ico-25 cap] ** 1 **
+♦♦♦1♦♦♦
 
 ~~~html
 <body>
