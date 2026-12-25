@@ -164,6 +164,11 @@
     "eng": "And if we assign a new value to **~⟦f10⟧~**, the engine calls the property’s setter, and it changes the values of the **_~⟦f11⟧~_**, **_~⟦f12⟧~_** and **_~⟦f13⟧~_** properties of **~⟦f14⟧~**:",
     "ua": "А якщо присвоїти властивості **~⟦f10⟧~** нове значення, рушій викличе сеттер властивості, і той змінить значення властивостей **_~⟦f11⟧~_**, **_~⟦f12⟧~_** і **_~⟦f13⟧~_** об’єкта **~⟦f14⟧~**:"
   },
+  "calc_live": {
+    "ru": "А теперь попробуйте калькулятор в демо ниже. Введите выражение, например 4/2, и нажмите Enter: сеттер разложит его на два числа и знак операции. А если поменять число или знак, выражение соберётся заново.",
+    "eng": "Now try the calculator in the demo below. Type an expression, for example 4/2, and press Enter: the setter splits it into two numbers and an operation sign. And if you change a number or the sign, the expression is put together again.",
+    "ua": "А тепер спробуйте калькулятор у демо нижче. Введіть вираз, наприклад 4/2, і натисніть Enter: сеттер розкладе його на два числа і знак операції. А якщо змінити число чи знак, вираз збереться знову."
+  },
   "p27": {
     "ru": "Создадим вычисляемое свойство **_~⟦f15⟧~_** объекта **~⟦f16⟧~**",
     "eng": "Let’s create a computed property **_~⟦f15⟧~_** of the **~⟦f16⟧~** object",

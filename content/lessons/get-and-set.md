@@ -236,6 +236,8 @@ var calculator = {
 < -3
 ~~~
 
+{{calc_live}}
+
 {{{get-and-set-calculator.js}}}
 
 ___
