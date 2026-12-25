@@ -1,8 +1,18 @@
-# ![ico-30 study] Вычисляемые свойства⟪vichyslyaemie_svoistva⟫
+# ![ico-30 study] Вычисляемые свойства⟪Computed_properties⟫
+
+•••• none
+Представьте обменник валют. Вы спрашиваете: «Сколько это стоит в гривнах?» — и кассир не ищет ответ в старой записи, а каждый раз считает заново по сегодняшнему курсу. Бывают и такие свойства объекта: их значение нигде не лежит готовым, движок вычисляет его в тот момент, когда мы к свойству обращаемся. За это отвечает функция-**_геттер_** (от англ. get — «получить»). А когда мы такому свойству что-то присваиваем, движок вызывает функцию-**_сеттер_** (от англ. set — «установить»): она решает, что сделать с новым значением.
+••••
+
+Снаружи такое свойство ничем не отличается от обычного: мы читаем его через точку и присваиваем ему значение через **~=~**. Но за каждой такой операцией стоит вызов функции.
+
+___
 
 У объекта могут быть свойства, значения которых вычисляются на основании значений других свойств
 
 Такие свойства объявляются с помощью функций **~get~** (геттера) и **~set~** (сеттера)
+
+♦♦♦1♦♦♦
 
 ~~~js
 var sample = {
@@ -10,33 +20,49 @@ var sample = {
   get years () {
     return new Date().getFullYear() - this.birth
   },
-  set years ( newVal ) {
+  set years (newVal) {
     this.birth = new Date().getFullYear() - newVal
   }
 }
 ~~~
 
-Когда мы запрашиваем значение вычисляемого свойства, вызывается геттер свойства:
+Вот как такой объект выглядит в консоли. У свойства **~years~** нет готового значения: вместо него стоит **~(...)~**. Значение вычислит геттер, когда к свойству обратятся, а в консоли — когда мы щёлкнем по троеточию. Ниже видны и сами функции: **~get years~** и **~set years~**:
 
-~~~js
-console.log(sample.years)
+~~~demo
+> sample
+< ▼ {birth: 2004}
+<     birth: 2004
+<     years: (...)
+<   ► get years: ƒ years()
+<   ► set years: ƒ years(newVal)
+<   ► [[Prototype]]: Object
 ~~~
 
-а когда мы присваиваем новое значение вычисляемому свойству:
+Когда мы запрашиваем значение вычисляемого свойства, движок вызывает геттер свойства:
 
-~~~js
-sample.years = 20
+~~~demo
+> sample.years
+< 22
 ~~~
 
-вызывается сеттер свойства, который меняет значение свойства ~birth~
+^^Ответ зависит от того, какой сейчас год: здесь показан 2026-й.^^
 
-~~~js
-console.log(sample.birth)
+А когда мы присваиваем вычисляемому свойству новое значение, движок вызывает сеттер свойства, и тот меняет значение свойства ~birth~:
+
+~~~demo
+> sample.years = 20
+< 20
+> sample.birth
+< 2006
 ~~~
+
+Вот что делает движок в каждом из этих случаев:
+
+![](illustrations/get-set-path-ru.svg)
+
+§§**Геттер и сеттер**: чтение свойства движок заменяет вызовом геттера, а присваивание — вызовом сеттера, которому передаёт присваиваемое значение.§§
 
 ___
-
-## ![ico-25 cap] PriceUAH⟪PriceUAH⟫
 
 Предположим, есть объект **~commodity~**, описывающий товар.
 
@@ -51,6 +77,8 @@ ___
 Создадим вычисляемое свойство **_~priceUAH~_**.
 
 Для этого объявим геттер и сеттер свойства.
+
+♦♦♦2♦♦♦
 
 ~~~js
 var course = 28
@@ -69,155 +97,44 @@ var commodity = {
 }
 ~~~
 
-**Геттер** - это функция, которая будет вычислять актуальное значение цены товара в гривне и возвращать результат как значение свойства **~commodity.priceUAH~**.
+**Геттер** — это функция, которая вычисляет актуальное значение цены товара в гривне и возвращает результат как значение свойства **~commodity.priceUAH~**.
 
-![ico-20 warn] У геттера не может быть аргументов
+![ico-20 warn] У геттера не может быть параметров
 
-**Сеттер** - это функция, которая будет получать новое значение цены товара в гривне (**_~newPriceUAH~_**) и пересчитывать цену товара в долларах (**~commodity.priceUSD~**) по текущему курсу (**_~course~_**).
+**Сеттер** — это функция, которая получает новое значение цены товара в гривне (**_~newPriceUAH~_**) и пересчитывает цену товара в долларах (**~commodity.priceUSD~**) по текущему курсу (**_~course~_**).
 
-Каждый раз, когда мы будем обращаться к свойству **~commodity.priceUAH~**, будет срабатывать геттер.
+![ico-20 warn] А у сеттера параметр ровно один: в него движок передаёт присваиваемое значение
 
-~~~js
-console.log(commodity.priceUAH) // 560
+Каждый раз, когда мы обращаемся к свойству **~commodity.priceUAH~**, движок вызывает геттер:
+
+~~~demo
+> commodity.priceUAH
+< 560
 ~~~
 
-Каждый раз, когда мы будем присваивать новое значение свойству **~commodity.priceUAH~**, на самом деле будет вызываться функция-сеттер, которая будет изменять значение свойства **~commodity.priceUSD~**.
+А каждый раз, когда мы присваиваем свойству **~commodity.priceUAH~** новое значение, движок вызывает функцию-сеттер, и она меняет значение свойства **~commodity.priceUSD~**:
 
-~~~js
-commodity.priceUAH = 250
+~~~demo
+> commodity.priceUAH = 250
+< 250
+> commodity.priceUSD
+< 8.928571428571429
+~~~
 
-console.log(commodity.priceUSD) // 8.928571428571429
+А теперь — то, ради чего всё затевалось. Курс доллара изменился, и геттер сразу считает по новому курсу: нам ничего не нужно пересчитывать вручную.
+
+~~~demo
+> course = 40
+< 40
+> commodity.priceUAH
+< 357.14285714285717
 ~~~
 
 {{{get-and-set-price.js}}}
 
-^^^[Full code of example]
-
-Let's create elements to edit dollar exchange rate
-
-~~~js
-const section = document.body
-
-const [container, label, course] = ['div', 'span', 'input']
-  .map(tag => document.createElement(tag))
-
-Object.assign(section.appendChild(container), { style: 'padding: 24px;' })
-Object.assign(container.appendChild(label), { innerText: 'Dollar exchange rate: ' })
-Object.assign(container.appendChild(course), {
-  type: 'number',
-  value: 28.5,
-  onchange (event) {
-    Commodity.prototype.course = event.target.value
-    commodities.forEach(item => item.setPriceUAH())
-  }
-})
-~~~
-
-and now constructor of commodity
-
-~~~js
-function Commodity (name, priceUSD, picture) {
-  Object.assign(this, {
-    name,
-    priceUSD,
-    setPriceUAH () { priceUAH.value = this.priceUAH },
-    setPriceUSD () { priceUSDElement.innerText = this.priceUSD }
-  })
-
-  Object.defineProperty(this, 'priceUAH', {
-    get () {
-      return this.priceUSD * this.course
-    },
-    set (newPriceUAH) {
-      this.priceUSD = Math.round(newPriceUAH * 100 / this.course) / 100
-      this.setPriceUSD()
-    }
-  })
-
-  const card = Object.assign(this.addElem('figure'), {
-    style: `
-      font-family: Arial;
-      width: 160px;
-      border: solid 1px white;
-      padding: 24px;
-      float: left;
-      margin: 8px;
-      box-sizing: boreder-box;
-    `
-  })
-
-  const commodityName = Object.assign(this.addElem('h4', card), {
-    innerText: name,
-    style: 'margin-top: 0;'
-  })
-
-  const img = Object.assign(this.addElem('img', card), {
-    src: picture,
-    height: 100,
-    style: 'margin: 0 0 16px 24px'
-  })
-
-  const prices = this.addElem('div', card)
-
-  this.addElem('small', prices).innerText = 'Price (UAH): '
-
-  const priceUAH = Object.assign(this.addElem('input', prices), {
-    style: `
-      background: transparent;
-      width: 80px;
-      border: 0;
-      color: #09b;
-    `,
-    value: this.priceUAH,
-    onchange: function (event) {
-      this.priceUAH = event.target.value
-      this.setPriceUSD()
-    }.bind(this)
-  })
-
-  const usd = Object.assign(this.addElem('div', card ), {
-    style: `
-      padding: 16px 0 0 0;
-      font-size: 0.8rem;
-      color: #888;
-    `
-  })
-
-  this.addElem('small', usd).innerText = 'Price (USD): '
-
-  const priceUSDElement = Object.assign(this.addElem('small', usd), {
-    style: 'color: #f50'
-  })
-
-  this.setPriceUSD()
-}
-
-Object.assign(Commodity.prototype, {
-  course: course.value,
-  addElem (tagName, container) {
-    return (container ? container : section)
-      .appendChild(document.createElement(tagName))
-  }
-})
-~~~
-
-Now we are ready to create commodities
-
-~~~js
-const [iron, fryingPan, saucepan] = ['iron', 'frying-pan', 'saucepan']
-  .map(name => `${location.origin + location.pathname}images/lessons/${name}.svg`)
-
-const commodities = [
-  new Commodity('Iron', 43, iron),
-  new Commodity('Frying pan', 22, fryingPan),
-  new Commodity('Saucepan', 25, saucepan)
-]
-~~~
-
-^^^
 ___
 
-Для вычисляемых свойств "под капотом" операция присваивания заменяется вызовом функции-сеттера.
+Для вычисляемых свойств «под капотом» движок заменяет операцию присваивания вызовом функции-сеттера.
 
 ![ico-20 warn] Поэтому категорически нельзя внутри функции-сеттера использовать присваивание значения этому же свойству:
 
@@ -238,15 +155,46 @@ var commodity = {
 }
 ~~~
 
-Это приведет к бесконечной рекурсии и генерации исключения:
+Сеттер присваивает значение тому же свойству — и движок снова вызывает тот же сеттер, а он снова присваивает… Каждый вызов кладёт в [стек вызовов](page/stack-and-heap) новую запись, стек переполняется, и движок сообщает об ошибке:
 
-~► Uncaught RangeError: Maximum call stack size exceeded~
+~~~demo
+> commodity.priceUAH = 250
+! Uncaught RangeError: Maximum call stack size exceeded
+~~~
 
 ___
 
-## ![ico-25 cap] Calculator (sample)⟪Calculator_(sample)⟫
+## ![ico-25 icon] Свойство только для чтения⟪A_read-only_property⟫
+
+Сеттер объявлять не обязательно. Если у свойства есть только геттер, присвоить ему новое значение не получится:
+
+♦♦♦3♦♦♦
+
+~~~js
+var circle = {
+  radius: 2,
+  get diameter () {
+    return this.radius * 2
+  }
+}
+~~~
+
+~~~demo
+> circle.diameter = 10
+< 10
+> circle.diameter
+< 4
+~~~
+
+Движок не сообщил об ошибке, но и ничего не изменил: сеттера нет, и присвоенное значение некуда передать. Диаметр по-прежнему вычисляется из радиуса.
+
+___
+
+## ![ico-25 cap] Calculator⟪Calculator⟫
 
 Создадим простенький объект-калькулятор:
+
+♦♦♦4♦♦♦
 
 ~~~js
 var calculator = {
@@ -254,9 +202,17 @@ var calculator = {
   secondValue: 0,
   operations: ['+', '-', '*', '/', '%'],
   operation: '+',
+
   get result () {
-    return eval(`${this.firstValue}${this.operation}${this.secondValue}`)
+    switch (this.operation) {
+      case '+': return this.firstValue + this.secondValue
+      case '-': return this.firstValue - this.secondValue
+      case '*': return this.firstValue * this.secondValue
+      case '/': return this.firstValue / this.secondValue
+      case '%': return this.firstValue % this.secondValue
+    }
   },
+
   set result (newValue) {
     for (var x of this.operations) {
       var operands = newValue.split(x)
@@ -272,30 +228,26 @@ var calculator = {
 
 Вычисляемое свойство **~result~** этого объекта имеет геттер и сеттер
 
-Когда мы обращамся к свойству **~result~** для получения его значения, срабатывает геттер
+Когда мы обращаемся к свойству **~result~**, чтобы получить его значение, движок вызывает геттер:
 
-~~~js
-console.log(calculator.result)
+~~~demo
+> calculator.result
+< 0
 ~~~
 
-Если же мы выполним присваивание нового значения свойству **~result~**
+А если присвоить свойству **~result~** новое значение, движок вызовет сеттер свойства, и тот изменит значения свойств **_~firstValue~_**, **_~secondValue~_** и **_~operation~_** объекта **~calculator~**:
 
-~~~js
-calculator.result = '5 - 8 '
-~~~
-
-сработает сеттер свойства, и в результате будут изменены значения свойств **_~firstValue~_**, **_~secondValue~_** и **_~operation~_** объекта **~calculator~**
-
-~~~console
-▼ {firstValue: 5, secondValue: 8, operations: Array(5), operation: "-"}
-    firstValue: 5
-    operation: "-"
-  ► operations: (5) ["+", "-", "*", "/", "%"]
-    result: (...)
-    secondValue: 8
-  ► get result: ƒ result()
-  ► set result: ƒ result( newValue )
-  ► [[Prototype]]: Object
+~~~demo
+> calculator.result = '5 - 8'
+< '5 - 8'
+> calculator.operation
+< '-'
+> calculator.firstValue
+< 5
+> calculator.secondValue
+< 8
+> calculator.result
+< -3
 ~~~
 
 {{{get-and-set-calculator.js}}}
@@ -306,13 +258,15 @@ ___
 
 Создадим вычисляемое свойство **_~state~_** объекта **~human~**
 
+♦♦♦5♦♦♦
+
 ~~~js
 var human = {
   name: 'Piter',
   states: ['work', 'relax', 'enjoy'],
   currentState: 0,
 
-  addState (state) {
+  addState: function (state) {
     this.states.push(state)
   },
 
@@ -321,7 +275,7 @@ var human = {
   },
 
   set state (newState) {
-    !this.states.includes(newState) && this.addState(newState)
+    if (!this.states.includes(newState)) this.addState(newState)
     this.currentState = this.states.indexOf(newState)
   },
 
@@ -329,26 +283,253 @@ var human = {
     console.log(`Current state: ${this.currentState} (${this.state})`)
   }
 }
-
-human.showState()
 ~~~
 
-~~~console
-Current state: 0 (work)
+~~~demo
+> human.showState()
+< Current state: 0 (work)
 ~~~
 
-Если вычисляемое свойство **_~state~_** фигурирует в левой части оператора присваивания, то вызывается сеттер свойства.
+Если вычисляемое свойство **_~state~_** стоит в левой части оператора присваивания, движок вызывает сеттер свойства.
 
 Сеттер проверяет наличие такого значения в массиве **~human~**.**_~states~_**, и если такого значения там нет, то добавляет его.
 
 Затем сеттер свойства **_~state~_** устанавливает значение свойства **~human~**.**_~currentState~_** равным индексу элемента массива **~human~**.**_~states~_**, значение которого будет отображать геттер свойства **_~state~_**.
 
+~~~demo
+> human.state = 'swim'
+< 'swim'
+> human.showState()
+< Current state: 3 (swim)
+~~~
+
+___
+
+## ![ico-25 hw] Тесты⟪Tests⟫
+
+♣♣♣♣
+? Что выведет в консоль этот код?
+
 ~~~js
-human.state = 'swim'
+var obj = {
+  a: 2,
+  get double () {
+    return this.a * 2
+  }
+}
 
-human.showState()
+obj.a = 5
+console.log(obj.double)
 ~~~
 
-~~~console
-Current state: 3 (swim)
+- **~4~**
+= Неверно. Геттер не запоминает старый результат: он вычисляет значение заново при каждом обращении, а **~a~** уже равно 5.
+
++ **~10~**
+= Верно! Геттер вычисляет значение в момент обращения — по текущему значению **~a~**.
+
+- **~undefined~**
+= Неверно. **~double~** — вычисляемое свойство: движок вызывает геттер и получает число.
+
+- **~NaN~**
+= Неверно. **~this.a~** — число 5, а 5 * 2 — обычное умножение.
+
+? Сколько раз в консоли появится **~get~**?
+
+~~~js
+var box = {
+  get x () {
+    console.log('get')
+    return 1
+  }
+}
+
+box.x
+box.x
 ~~~
+
+- ни разу
+= Неверно. **~box.x~** — это обращение к свойству: движок вызывает геттер, даже если результат никуда не записан.
+
++ дважды
+= Верно! Каждое обращение к **~box.x~** — новый вызов геттера.
+
+- один раз
+= Неверно. Движок не запоминает результат геттера: каждое обращение вызывает его заново.
+
+- **~TypeError~**
+= Неверно. Обращение к свойству с геттером — обычное чтение, ошибки нет.
+
+? Что выведет в консоль этот код?
+
+~~~js
+var user = {
+  first: 'Ann',
+  set name (value) {
+    this.first = value
+  }
+}
+
+user.name = 'Kate'
+console.log(user.first, user.name)
+~~~
+
+- **~Ann Kate~**
+= Неверно. Сеттер записал новое имя в **~first~**, а прочитать **~name~** нельзя: у него нет геттера.
+
+- **~Kate Kate~**
+= Неверно. Сеттер сработал, но у свойства **~name~** нет геттера, и при чтении движку нечего вызвать.
+
++ **~Kate undefined~**
+= Верно! Присваивание вызвало сеттер, и он изменил **~first~**. А геттера у **~name~** нет, поэтому чтение даёт **~undefined~**.
+
+- **~Ann undefined~**
+= Неверно. Присваивание **~user.name = 'Kate'~** вызвало сеттер, а он изменил **~first~**.
+
+? Что выведет в консоль этот код?
+
+~~~js
+var square = {
+  side: 1,
+  get perimeter () {
+    return this.side * 4
+  }
+}
+
+square.perimeter = 100
+console.log(square.perimeter)
+~~~
+
++ **~4~**
+= Верно! Сеттера нет, и присвоенное значение движку некуда передать. Периметр по-прежнему вычисляется из стороны.
+
+- **~100~**
+= Неверно. Присвоенное значение некуда передать: у **~perimeter~** нет сеттера.
+
+- **~TypeError~**
+= Неверно. Движок не сообщает об ошибке: присваивание просто ничего не меняет.
+
+- **~undefined~**
+= Неверно. Геттер на месте и вычисляет периметр: 1 * 4.
+
+? Что случится при выполнении этого кода?
+
+~~~js
+var product = {
+  set price (value) {
+    this.price = value
+  }
+}
+
+product.price = 10
+~~~
+
+- в **~price~** запишется 10
+= Неверно. Присваивание **~this.price~** внутри сеттера снова вызывает тот же сеттер.
+
++ движок сообщит об ошибке **~RangeError~**
+= Верно! Сеттер присваивает значение своему же свойству и этим снова вызывает себя. Вызовы копятся в стеке, пока он не переполнится.
+
+- ничего не произойдёт
+= Неверно. Присваивание вызвало сеттер, и тот вызывает себя снова и снова.
+
+- **~price~** станет **~undefined~**
+= Неверно. До записи значения дело не доходит: стек вызовов переполнится раньше.
+
+? Сколько параметров у сеттера?
+
++ ровно один
+= Верно! В него движок передаёт присваиваемое значение.
+
+- ни одного
+= Неверно. Без параметров обходится геттер, а сеттеру нужно куда-то получить новое значение.
+
+- сколько угодно
+= Неверно. Присваивание передаёт одно значение, и параметр у сеттера ровно один.
+
+- два: старое и новое значение
+= Неверно. Движок передаёт сеттеру только новое значение. Старое сеттер может прочитать сам, если оно где-то хранится.
+
+? Что выведет в консоль этот код?
+
+~~~js
+var rate = 2
+
+var item = {
+  usd: 10,
+  get uah () {
+    return this.usd * rate
+  }
+}
+
+var before = item.uah
+rate = 3
+console.log(before, item.uah)
+~~~
+
+- **~20 20~**
+= Неверно. Второй раз геттер вызван уже после смены курса и считает по новому: 10 * 3.
+
+- **~30 30~**
+= Неверно. В **~before~** записано число, которое геттер вернул тогда, при курсе 2. Оно не пересчитывается.
+
++ **~20 30~**
+= Верно! **~before~** хранит готовое число 20. А **~item.uah~** — новый вызов геттера, уже по курсу 3.
+
+- **~NaN NaN~**
+= Неверно. **~this.usd~** и **~rate~** — числа, и умножение даёт числа.
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] Квест⟪Quest⟫
+
+♠♠♠♠ Добавь объекту **~weather~** вычисляемое свойство **~fahrenheit~**. Геттер переводит градусы Цельсия в градусы Фаренгейта: C × 9 / 5 + 32. Сеттер получает градусы Фаренгейта и записывает в **~celsius~** градусы Цельсия: (F − 32) × 5 / 9.
+var weather = {
+  celsius: 20
+}
+
+console.log(weather.fahrenheit)
+???
+? 3 | 20 °C — это 68 °F
+weather.celsius = 20
+weather.fahrenheit === 68
+
+? 3 | сеттер: 212 °F превращаются в 100 °C
+weather.fahrenheit = 212
+weather.celsius === 100
+
+? 2 | геттер считает по текущему значению **~celsius~**: 0 °C — это 32 °F
+weather.celsius = 0
+weather.fahrenheit === 32
+
+? 2 | у свойства есть и геттер, и сеттер
+/get\s+fahrenheit/.test(SOURCE) && /set\s+fahrenheit/.test(SOURCE)
+♠♠♠♠
+
+♠♠♠♠ Сеттер **~money~** должен менять баланс счёта, а программа падает с ошибкой **~RangeError~**. Найди ошибку.
+var account = {
+  balance: 100,
+
+  get money () {
+    return this.balance + ' UAH'
+  },
+
+  set money (value) {
+    this.money = value
+  }
+}
+
+account.money = 250
+console.log(account.money)
+???
+? 4 | после присваивания 250 на счёте **~250 UAH~**
+OUTPUT[0] === '250 UAH'
+
+? 2 | сеттер записывает число в **~balance~**
+account.money = 70
+account.balance === 70 && account.money === '70 UAH'
+
+? 2 | геттер и сеттер остались на месте
+/get\s+money/.test(SOURCE) && /set\s+money/.test(SOURCE)
+♠♠♠♠

@@ -1,8 +1,18 @@
 # ![ico-30 study] {{p1}}
 
+•••• none
+{{intro_1}}
+••••
+
+{{intro_2}}
+
+___
+
 {{p2}}
 
 {{p3}}
+
+♦♦♦1♦♦♦
 
 ~~~js
 var sample = {
@@ -10,33 +20,49 @@ var sample = {
   get years () {
     return new Date().getFullYear() - this.birth
   },
-  set years ( newVal ) {
+  set years (newVal) {
     this.birth = new Date().getFullYear() - newVal
   }
 }
 ~~~
 
+{{in_console}}
+
+~~~demo
+> sample
+< ▼ {birth: 2004}
+<     birth: 2004
+<     years: (...)
+<   ► get years: ƒ years()
+<   ► set years: ƒ years(newVal)
+<   ► [[Prototype]]: Object
+~~~
+
 {{p4}}
 
-~~~js
-console.log(sample.years)
+~~~demo
+> sample.years
+< 22
 ~~~
+
+^^{{year_note}}^^
 
 {{p5}}
 
-~~~js
-sample.years = 20
+~~~demo
+> sample.years = 20
+< 20
+> sample.birth
+< 2006
 ~~~
 
-{{p6}}
+{{pic_1}}
 
-~~~js
-console.log(sample.birth)
-~~~
+{{gs_pic}}
+
+§§{{rule}}§§
 
 ___
-
-## ![ico-25 cap] PriceUAH
 
 {{p7}}
 
@@ -51,6 +77,8 @@ ___
 {{p12}}
 
 {{p13}}
+
+♦♦♦2♦♦♦
 
 ~~~js
 var course = 28
@@ -75,146 +103,35 @@ var commodity = {
 
 {{p16}}
 
+{{p15b}}
+
 {{p17}}
 
-~~~js
-console.log(commodity.priceUAH) // 560
+~~~demo
+> commodity.priceUAH
+< 560
 ~~~
 
 {{p18}}
 
-~~~js
-commodity.priceUAH = 250
+~~~demo
+> commodity.priceUAH = 250
+< 250
+> commodity.priceUSD
+< 8.928571428571429
+~~~
 
-console.log(commodity.priceUSD) // 8.928571428571429
+{{course_1}}
+
+~~~demo
+> course = 40
+< 40
+> commodity.priceUAH
+< 357.14285714285717
 ~~~
 
 {{{get-and-set-price.js}}}
 
-^^^[Full code of example]
-
-Let's create elements to edit dollar exchange rate
-
-~~~js
-const section = document.body
-
-const [container, label, course] = ['div', 'span', 'input']
-  .map(tag => document.createElement(tag))
-
-Object.assign(section.appendChild(container), { style: 'padding: 24px;' })
-Object.assign(container.appendChild(label), { innerText: 'Dollar exchange rate: ' })
-Object.assign(container.appendChild(course), {
-  type: 'number',
-  value: 28.5,
-  onchange (event) {
-    Commodity.prototype.course = event.target.value
-    commodities.forEach(item => item.setPriceUAH())
-  }
-})
-~~~
-
-and now constructor of commodity
-
-~~~js
-function Commodity (name, priceUSD, picture) {
-  Object.assign(this, {
-    name,
-    priceUSD,
-    setPriceUAH () { priceUAH.value = this.priceUAH },
-    setPriceUSD () { priceUSDElement.innerText = this.priceUSD }
-  })
-
-  Object.defineProperty(this, 'priceUAH', {
-    get () {
-      return this.priceUSD * this.course
-    },
-    set (newPriceUAH) {
-      this.priceUSD = Math.round(newPriceUAH * 100 / this.course) / 100
-      this.setPriceUSD()
-    }
-  })
-
-  const card = Object.assign(this.addElem('figure'), {
-    style: `
-      font-family: Arial;
-      width: 160px;
-      border: solid 1px white;
-      padding: 24px;
-      float: left;
-      margin: 8px;
-      box-sizing: boreder-box;
-    `
-  })
-
-  const commodityName = Object.assign(this.addElem('h4', card), {
-    innerText: name,
-    style: 'margin-top: 0;'
-  })
-
-  const img = Object.assign(this.addElem('img', card), {
-    src: picture,
-    height: 100,
-    style: 'margin: 0 0 16px 24px'
-  })
-
-  const prices = this.addElem('div', card)
-
-  this.addElem('small', prices).innerText = 'Price (UAH): '
-
-  const priceUAH = Object.assign(this.addElem('input', prices), {
-    style: `
-      background: transparent;
-      width: 80px;
-      border: 0;
-      color: #09b;
-    `,
-    value: this.priceUAH,
-    onchange: function (event) {
-      this.priceUAH = event.target.value
-      this.setPriceUSD()
-    }.bind(this)
-  })
-
-  const usd = Object.assign(this.addElem('div', card ), {
-    style: `
-      padding: 16px 0 0 0;
-      font-size: 0.8rem;
-      color: #888;
-    `
-  })
-
-  this.addElem('small', usd).innerText = 'Price (USD): '
-
-  const priceUSDElement = Object.assign(this.addElem('small', usd), {
-    style: 'color: #f50'
-  })
-
-  this.setPriceUSD()
-}
-
-Object.assign(Commodity.prototype, {
-  course: course.value,
-  addElem (tagName, container) {
-    return (container ? container : section)
-      .appendChild(document.createElement(tagName))
-  }
-})
-~~~
-
-Now we are ready to create commodities
-
-~~~js
-const [iron, fryingPan, saucepan] = ['iron', 'frying-pan', 'saucepan']
-  .map(name => `${location.origin + location.pathname}images/lessons/${name}.svg`)
-
-const commodities = [
-  new Commodity('Iron', 43, iron),
-  new Commodity('Frying pan', 22, fryingPan),
-  new Commodity('Saucepan', 25, saucepan)
-]
-~~~
-
-^^^
 ___
 
 {{p19}}
@@ -240,13 +157,44 @@ var commodity = {
 
 {{p21}}
 
-~► Uncaught RangeError: Maximum call stack size exceeded~
+~~~demo
+> commodity.priceUAH = 250
+! Uncaught RangeError: Maximum call stack size exceeded
+~~~
 
 ___
 
-## ![ico-25 cap] Calculator (sample)
+## ![ico-25 icon] {{ro_title}}
+
+{{ro_1}}
+
+♦♦♦3♦♦♦
+
+~~~js
+var circle = {
+  radius: 2,
+  get diameter () {
+    return this.radius * 2
+  }
+}
+~~~
+
+~~~demo
+> circle.diameter = 10
+< 10
+> circle.diameter
+< 4
+~~~
+
+{{ro_2}}
+
+___
+
+## ![ico-25 cap] Calculator
 
 {{p22}}
+
+♦♦♦4♦♦♦
 
 ~~~js
 var calculator = {
@@ -254,9 +202,17 @@ var calculator = {
   secondValue: 0,
   operations: ['+', '-', '*', '/', '%'],
   operation: '+',
+
   get result () {
-    return eval(`${this.firstValue}${this.operation}${this.secondValue}`)
+    switch (this.operation) {
+      case '+': return this.firstValue + this.secondValue
+      case '-': return this.firstValue - this.secondValue
+      case '*': return this.firstValue * this.secondValue
+      case '/': return this.firstValue / this.secondValue
+      case '%': return this.firstValue % this.secondValue
+    }
   },
+
   set result (newValue) {
     for (var x of this.operations) {
       var operands = newValue.split(x)
@@ -274,28 +230,24 @@ var calculator = {
 
 {{p24}}
 
-~~~js
-console.log(calculator.result)
+~~~demo
+> calculator.result
+< 0
 ~~~
 
 {{p25}}
 
-~~~js
-calculator.result = '5 - 8 '
-~~~
-
-{{p26}}
-
-~~~console
-▼ {firstValue: 5, secondValue: 8, operations: Array(5), operation: "-"}
-    firstValue: 5
-    operation: "-"
-  ► operations: (5) ["+", "-", "*", "/", "%"]
-    result: (...)
-    secondValue: 8
-  ► get result: ƒ result()
-  ► set result: ƒ result( newValue )
-  ► [[Prototype]]: Object
+~~~demo
+> calculator.result = '5 - 8'
+< '5 - 8'
+> calculator.operation
+< '-'
+> calculator.firstValue
+< 5
+> calculator.secondValue
+< 8
+> calculator.result
+< -3
 ~~~
 
 {{{get-and-set-calculator.js}}}
@@ -306,13 +258,15 @@ ___
 
 {{p27}}
 
+♦♦♦5♦♦♦
+
 ~~~js
 var human = {
   name: 'Piter',
   states: ['work', 'relax', 'enjoy'],
   currentState: 0,
 
-  addState (state) {
+  addState: function (state) {
     this.states.push(state)
   },
 
@@ -321,7 +275,7 @@ var human = {
   },
 
   set state (newState) {
-    !this.states.includes(newState) && this.addState(newState)
+    if (!this.states.includes(newState)) this.addState(newState)
     this.currentState = this.states.indexOf(newState)
   },
 
@@ -329,12 +283,11 @@ var human = {
     console.log(`Current state: ${this.currentState} (${this.state})`)
   }
 }
-
-human.showState()
 ~~~
 
-~~~console
-Current state: 0 (work)
+~~~demo
+> human.showState()
+< Current state: 0 (work)
 ~~~
 
 {{p28}}
@@ -343,12 +296,240 @@ Current state: 0 (work)
 
 {{p30}}
 
+~~~demo
+> human.state = 'swim'
+< 'swim'
+> human.showState()
+< Current state: 3 (swim)
+~~~
+
+___
+
+## ![ico-25 hw] {{common.tests}}
+
+♣♣♣♣
+? {{test01Question}}
+
 ~~~js
-human.state = 'swim'
+var obj = {
+  a: 2,
+  get double () {
+    return this.a * 2
+  }
+}
 
-human.showState()
+obj.a = 5
+console.log(obj.double)
 ~~~
 
-~~~console
-Current state: 3 (swim)
+- {{test01Variant1}}
+= {{test01Variant1Answer}}
+
++ {{test01Variant2}}
+= {{test01Variant2Answer}}
+
+- {{test01Variant3}}
+= {{test01Variant3Answer}}
+
+- {{test01Variant4}}
+= {{test01Variant4Answer}}
+
+? {{test02Question}}
+
+~~~js
+var box = {
+  get x () {
+    console.log('get')
+    return 1
+  }
+}
+
+box.x
+box.x
 ~~~
+
+- {{test02Variant1}}
+= {{test02Variant1Answer}}
+
++ {{test02Variant2}}
+= {{test02Variant2Answer}}
+
+- {{test02Variant3}}
+= {{test02Variant3Answer}}
+
+- {{test02Variant4}}
+= {{test02Variant4Answer}}
+
+? {{test03Question}}
+
+~~~js
+var user = {
+  first: 'Ann',
+  set name (value) {
+    this.first = value
+  }
+}
+
+user.name = 'Kate'
+console.log(user.first, user.name)
+~~~
+
+- {{test03Variant1}}
+= {{test03Variant1Answer}}
+
+- {{test03Variant2}}
+= {{test03Variant2Answer}}
+
++ {{test03Variant3}}
+= {{test03Variant3Answer}}
+
+- {{test03Variant4}}
+= {{test03Variant4Answer}}
+
+? {{test04Question}}
+
+~~~js
+var square = {
+  side: 1,
+  get perimeter () {
+    return this.side * 4
+  }
+}
+
+square.perimeter = 100
+console.log(square.perimeter)
+~~~
+
++ {{test04Variant1}}
+= {{test04Variant1Answer}}
+
+- {{test04Variant2}}
+= {{test04Variant2Answer}}
+
+- {{test04Variant3}}
+= {{test04Variant3Answer}}
+
+- {{test04Variant4}}
+= {{test04Variant4Answer}}
+
+? {{test05Question}}
+
+~~~js
+var product = {
+  set price (value) {
+    this.price = value
+  }
+}
+
+product.price = 10
+~~~
+
+- {{test05Variant1}}
+= {{test05Variant1Answer}}
+
++ {{test05Variant2}}
+= {{test05Variant2Answer}}
+
+- {{test05Variant3}}
+= {{test05Variant3Answer}}
+
+- {{test05Variant4}}
+= {{test05Variant4Answer}}
+
+? {{test06Question}}
+
++ {{test06Variant1}}
+= {{test06Variant1Answer}}
+
+- {{test06Variant2}}
+= {{test06Variant2Answer}}
+
+- {{test06Variant3}}
+= {{test06Variant3Answer}}
+
+- {{test06Variant4}}
+= {{test06Variant4Answer}}
+
+? {{test07Question}}
+
+~~~js
+var rate = 2
+
+var item = {
+  usd: 10,
+  get uah () {
+    return this.usd * rate
+  }
+}
+
+var before = item.uah
+rate = 3
+console.log(before, item.uah)
+~~~
+
+- {{test07Variant1}}
+= {{test07Variant1Answer}}
+
+- {{test07Variant2}}
+= {{test07Variant2Answer}}
+
++ {{test07Variant3}}
+= {{test07Variant3Answer}}
+
+- {{test07Variant4}}
+= {{test07Variant4Answer}}
+♣♣♣♣
+
+___
+
+## ![ico-25 hw] {{common.quest}}
+
+♠♠♠♠ {{quest01Task}}
+var weather = {
+  celsius: 20
+}
+
+console.log(weather.fahrenheit)
+???
+? 3 | {{quest01Check1}}
+weather.celsius = 20
+weather.fahrenheit === 68
+
+? 3 | {{quest01Check2}}
+weather.fahrenheit = 212
+weather.celsius === 100
+
+? 2 | {{quest01Check3}}
+weather.celsius = 0
+weather.fahrenheit === 32
+
+? 2 | {{quest01Check4}}
+/get\s+fahrenheit/.test(SOURCE) && /set\s+fahrenheit/.test(SOURCE)
+♠♠♠♠
+
+♠♠♠♠ {{quest02Task}}
+var account = {
+  balance: 100,
+
+  get money () {
+    return this.balance + ' UAH'
+  },
+
+  set money (value) {
+    this.money = value
+  }
+}
+
+account.money = 250
+console.log(account.money)
+???
+? 4 | {{quest02Check1}}
+OUTPUT[0] === '250 UAH'
+
+? 2 | {{quest02Check2}}
+account.money = 70
+account.balance === 70 && account.money === '70 UAH'
+
+? 2 | {{quest02Check3}}
+/get\s+money/.test(SOURCE) && /set\s+money/.test(SOURCE)
+♠♠♠♠

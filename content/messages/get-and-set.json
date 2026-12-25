@@ -1,152 +1,562 @@
 {
   "p1": {
     "ru": "Вычисляемые свойства",
-    "eng": "",
-    "ua": ""
+    "eng": "Computed properties",
+    "ua": "Обчислювані властивості"
+  },
+  "intro_1": {
+    "ru": "Представьте обменник валют. Вы спрашиваете: «Сколько это стоит в гривнах?» — и кассир не ищет ответ в старой записи, а каждый раз считает заново по сегодняшнему курсу. Бывают и такие свойства объекта: их значение нигде не лежит готовым, движок вычисляет его в тот момент, когда мы к свойству обращаемся. За это отвечает функция-**_геттер_** (от англ. get — «получить»). А когда мы такому свойству что-то присваиваем, движок вызывает функцию-**_сеттер_** (от англ. set — «установить»): она решает, что сделать с новым значением.",
+    "eng": "Picture a currency exchange. You ask: ‘How much is this in hryvnias?’, and the cashier doesn’t look up an old note but works it out again every time at today’s rate. Some object properties are like that: their value is not stored anywhere ready-made, the engine computes it the moment we access the property. A **_getter_** function does that. And when we assign something to such a property, the engine calls a **_setter_** function, which decides what to do with the new value.",
+    "ua": "Уявіть обмінник валют. Ви питаєте: «Скільки це коштує в гривнях?» — і касир не шукає відповідь у старому записі, а щоразу рахує заново за сьогоднішнім курсом. Бувають і такі властивості об’єкта: їхнє значення ніде не лежить готовим, рушій обчислює його в ту мить, коли ми звертаємося до властивості. За це відповідає функція-**_геттер_** (від англ. get — «отримати»). А коли ми такій властивості щось присвоюємо, рушій викликає функцію-**_сеттер_** (від англ. set — «встановити»): вона вирішує, що зробити з новим значенням."
+  },
+  "intro_2": {
+    "ru": "Снаружи такое свойство ничем не отличается от обычного: мы читаем его через точку и присваиваем ему значение через **~=~**. Но за каждой такой операцией стоит вызов функции.",
+    "eng": "From the outside such a property looks just like an ordinary one: we read it with a dot and assign to it with **~=~**. But behind each of these operations there is a function call.",
+    "ua": "Ззовні така властивість нічим не відрізняється від звичайної: ми читаємо її через крапку і присвоюємо їй значення через **~=~**. Але за кожною такою операцією стоїть виклик функції."
   },
   "p2": {
     "ru": "У объекта могут быть свойства, значения которых вычисляются на основании значений других свойств",
-    "eng": "",
-    "ua": ""
+    "eng": "An object can have properties whose values are computed from the values of other properties",
+    "ua": "У об’єкта можуть бути властивості, значення яких обчислюються на основі значень інших властивостей"
   },
   "p3": {
     "ru": "Такие свойства объявляются с помощью функций **~⟦f0⟧~** (геттера) и **~⟦f1⟧~** (сеттера)",
-    "eng": "",
-    "ua": ""
+    "eng": "Such properties are declared with the **~⟦f0⟧~** (getter) and **~⟦f1⟧~** (setter) functions",
+    "ua": "Такі властивості оголошуються за допомогою функцій **~⟦f0⟧~** (геттера) і **~⟦f1⟧~** (сеттера)"
+  },
+  "in_console": {
+    "ru": "Вот как такой объект выглядит в консоли. У свойства **~years~** нет готового значения: вместо него стоит **~(...)~**. Значение вычислит геттер, когда к свойству обратятся, а в консоли — когда мы щёлкнем по троеточию. Ниже видны и сами функции: **~get years~** и **~set years~**:",
+    "eng": "This is how such an object looks in the console. The **~years~** property has no ready value: **~(...)~** stands in its place. The getter computes the value when the property is accessed, and in the console, when we click the dots. Below them you can see the functions themselves: **~get years~** and **~set years~**:",
+    "ua": "Ось як такий об’єкт виглядає в консолі. У властивості **~years~** немає готового значення: замість нього стоїть **~(...)~**. Значення обчислить геттер, коли до властивості звернуться, а в консолі — коли ми клацнемо по трикрапці. Нижче видно й самі функції: **~get years~** і **~set years~**:"
   },
   "p4": {
-    "ru": "Когда мы запрашиваем значение вычисляемого свойства, вызывается геттер свойства:",
-    "eng": "",
-    "ua": ""
+    "ru": "Когда мы запрашиваем значение вычисляемого свойства, движок вызывает геттер свойства:",
+    "eng": "When we ask for the value of a computed property, the engine calls the property’s getter:",
+    "ua": "Коли ми запитуємо значення обчислюваної властивості, рушій викликає геттер властивості:"
+  },
+  "year_note": {
+    "ru": "Ответ зависит от того, какой сейчас год: здесь показан 2026-й.",
+    "eng": "The answer depends on the current year: the one shown here is 2026.",
+    "ua": "Відповідь залежить від того, який зараз рік: тут показано 2026-й."
   },
   "p5": {
-    "ru": "а когда мы присваиваем новое значение вычисляемому свойству:",
-    "eng": "",
-    "ua": ""
+    "ru": "А когда мы присваиваем вычисляемому свойству новое значение, движок вызывает сеттер свойства, и тот меняет значение свойства ~⟦f2⟧~:",
+    "eng": "And when we assign a new value to the computed property, the engine calls the property’s setter, and it changes the value of the ~⟦f2⟧~ property:",
+    "ua": "А коли ми присвоюємо обчислюваній властивості нове значення, рушій викликає сеттер властивості, і той змінює значення властивості ~⟦f2⟧~:"
   },
-  "p6": {
-    "ru": "вызывается сеттер свойства, который меняет значение свойства ~⟦f2⟧~",
-    "eng": "",
-    "ua": ""
+  "pic_1": {
+    "ru": "Вот что делает движок в каждом из этих случаев:",
+    "eng": "Here is what the engine does in each of these cases:",
+    "ua": "Ось що робить рушій у кожному з цих випадків:"
+  },
+  "gs_pic": {
+    "ru": "![](illustrations/get-set-path-ru.svg)",
+    "eng": "![](illustrations/get-set-path-eng.svg)",
+    "ua": "![](illustrations/get-set-path-ua.svg)"
+  },
+  "rule": {
+    "ru": "**Геттер и сеттер**: чтение свойства движок заменяет вызовом геттера, а присваивание — вызовом сеттера, которому передаёт присваиваемое значение.",
+    "eng": "**Getter and setter**: the engine replaces reading the property with a call to the getter, and assigning to it with a call to the setter, passing it the assigned value.",
+    "ua": "**Геттер і сеттер**: читання властивості рушій замінює викликом геттера, а присвоювання — викликом сеттера, якому передає значення, що присвоюється."
   },
   "p7": {
     "ru": "Предположим, есть объект **~⟦f3⟧~**, описывающий товар.",
-    "eng": "",
-    "ua": ""
+    "eng": "Suppose there is an object **~⟦f3⟧~** describing a product.",
+    "ua": "Припустимо, є об’єкт **~⟦f3⟧~**, що описує товар."
   },
   "p8": {
     "ru": "Цена товара **_~⟦f4⟧~_** установлена в долларах.",
-    "eng": "",
-    "ua": ""
+    "eng": "The price of the product **_~⟦f4⟧~_** is set in dollars.",
+    "ua": "Ціну товару **_~⟦f4⟧~_** встановлено в доларах."
   },
   "p9": {
     "ru": "Предположим, курс доллара устанавливается значением переменной **~⟦f5⟧~**.",
-    "eng": "",
-    "ua": ""
+    "eng": "Suppose the dollar rate is set by the value of the variable **~⟦f5⟧~**.",
+    "ua": "Припустимо, курс долара задається значенням змінної **~⟦f5⟧~**."
   },
   "p10": {
     "ru": "Для получения цены товара в гривне нужно умножить цену товара в долларах на курс доллара.",
-    "eng": "",
-    "ua": ""
+    "eng": "To get the price in hryvnias, multiply the price in dollars by the dollar rate.",
+    "ua": "Щоб отримати ціну товару в гривнях, треба помножити ціну в доларах на курс долара."
   },
   "p11": {
     "ru": "Однако крайне неудобно производить подобные операции каждый раз, когда нужна цена товара в гривне.",
-    "eng": "",
-    "ua": ""
+    "eng": "But doing this every time we need the price in hryvnias is very inconvenient.",
+    "ua": "Однак украй незручно робити такі обчислення щоразу, коли потрібна ціна товару в гривнях."
   },
   "p12": {
     "ru": "Создадим вычисляемое свойство **_~⟦f6⟧~_**.",
-    "eng": "",
-    "ua": ""
+    "eng": "Let’s create a computed property **_~⟦f6⟧~_**.",
+    "ua": "Створимо обчислювану властивість **_~⟦f6⟧~_**."
   },
   "p13": {
     "ru": "Для этого объявим геттер и сеттер свойства.",
-    "eng": "",
-    "ua": ""
+    "eng": "To do this, we declare a getter and a setter for the property.",
+    "ua": "Для цього оголосимо геттер і сеттер властивості."
   },
   "p14": {
-    "ru": "**Геттер** - это функция, которая будет вычислять актуальное значение цены товара в гривне и возвращать результат как значение свойства **~⟦f7⟧~**.",
-    "eng": "",
-    "ua": ""
+    "ru": "**Геттер** — это функция, которая вычисляет актуальное значение цены товара в гривне и возвращает результат как значение свойства **~⟦f7⟧~**.",
+    "eng": "The **getter** is a function that computes the current price of the product in hryvnias and returns the result as the value of the **~⟦f7⟧~** property.",
+    "ua": "**Геттер** — це функція, яка обчислює актуальну ціну товару в гривнях і повертає результат як значення властивості **~⟦f7⟧~**."
   },
   "p15": {
-    "ru": "![ico-20 warn] У геттера не может быть аргументов",
-    "eng": "",
-    "ua": ""
+    "ru": "![ico-20 warn] У геттера не может быть параметров",
+    "eng": "![ico-20 warn] A getter cannot have parameters",
+    "ua": "![ico-20 warn] У геттера не може бути параметрів"
   },
   "p16": {
-    "ru": "**Сеттер** - это функция, которая будет получать новое значение цены товара в гривне (**_~⟦f8⟧~_**) и пересчитывать цену товара в долларах (**~⟦f9⟧~**) по текущему курсу (**_~⟦f5⟧~_**).",
-    "eng": "",
-    "ua": ""
+    "ru": "**Сеттер** — это функция, которая получает новое значение цены товара в гривне (**_~⟦f8⟧~_**) и пересчитывает цену товара в долларах (**~⟦f9⟧~**) по текущему курсу (**_~⟦f5⟧~_**).",
+    "eng": "The **setter** is a function that receives the new price in hryvnias (**_~⟦f8⟧~_**) and recalculates the price in dollars (**~⟦f9⟧~**) at the current rate (**_~⟦f5⟧~_**).",
+    "ua": "**Сеттер** — це функція, яка отримує нову ціну товару в гривнях (**_~⟦f8⟧~_**) і перераховує ціну в доларах (**~⟦f9⟧~**) за поточним курсом (**_~⟦f5⟧~_**)."
+  },
+  "p15b": {
+    "ru": "![ico-20 warn] А у сеттера параметр ровно один: в него движок передаёт присваиваемое значение",
+    "eng": "![ico-20 warn] A setter has exactly one parameter: the engine passes the assigned value into it",
+    "ua": "![ico-20 warn] А в сеттера параметр рівно один: у нього рушій передає значення, що присвоюється"
   },
   "p17": {
-    "ru": "Каждый раз, когда мы будем обращаться к свойству **~⟦f7⟧~**, будет срабатывать геттер.",
-    "eng": "",
-    "ua": ""
+    "ru": "Каждый раз, когда мы обращаемся к свойству **~⟦f7⟧~**, движок вызывает геттер:",
+    "eng": "Every time we access the **~⟦f7⟧~** property, the engine calls the getter:",
+    "ua": "Щоразу, коли ми звертаємося до властивості **~⟦f7⟧~**, рушій викликає геттер:"
   },
   "p18": {
-    "ru": "Каждый раз, когда мы будем присваивать новое значение свойству **~⟦f7⟧~**, на самом деле будет вызываться функция-сеттер, которая будет изменять значение свойства **~⟦f9⟧~**.",
-    "eng": "",
-    "ua": ""
+    "ru": "А каждый раз, когда мы присваиваем свойству **~⟦f7⟧~** новое значение, движок вызывает функцию-сеттер, и она меняет значение свойства **~⟦f9⟧~**:",
+    "eng": "And every time we assign a new value to **~⟦f7⟧~**, the engine calls the setter function, and it changes the value of **~⟦f9⟧~**:",
+    "ua": "А щоразу, коли ми присвоюємо властивості **~⟦f7⟧~** нове значення, рушій викликає функцію-сеттер, і вона змінює значення властивості **~⟦f9⟧~**:"
+  },
+  "course_1": {
+    "ru": "А теперь — то, ради чего всё затевалось. Курс доллара изменился, и геттер сразу считает по новому курсу: нам ничего не нужно пересчитывать вручную.",
+    "eng": "And now the reason for all this. The dollar rate has changed, and the getter immediately counts at the new rate: we don’t have to recalculate anything by hand.",
+    "ua": "А тепер — те, заради чого все й затівалося. Курс долара змінився, і геттер одразу рахує за новим курсом: нам нічого не треба перераховувати вручну."
   },
   "p19": {
-    "ru": "Для вычисляемых свойств \"под капотом\" операция присваивания заменяется вызовом функции-сеттера.",
-    "eng": "",
-    "ua": ""
+    "ru": "Для вычисляемых свойств «под капотом» движок заменяет операцию присваивания вызовом функции-сеттера.",
+    "eng": "For computed properties, ‘under the hood’ the engine replaces the assignment with a call to the setter function.",
+    "ua": "Для обчислюваних властивостей «під капотом» рушій замінює операцію присвоювання викликом функції-сеттера."
   },
   "p20": {
     "ru": "![ico-20 warn] Поэтому категорически нельзя внутри функции-сеттера использовать присваивание значения этому же свойству:",
-    "eng": "",
-    "ua": ""
+    "eng": "![ico-20 warn] That is why you must never assign a value to the same property inside its setter:",
+    "ua": "![ico-20 warn] Тому категорично не можна всередині функції-сеттера присвоювати значення цій самій властивості:"
   },
   "p21": {
-    "ru": "Это приведет к бесконечной рекурсии и генерации исключения:",
-    "eng": "",
-    "ua": ""
+    "ru": "Сеттер присваивает значение тому же свойству — и движок снова вызывает тот же сеттер, а он снова присваивает… Каждый вызов кладёт в [стек вызовов](page/stack-and-heap) новую запись, стек переполняется, и движок сообщает об ошибке:",
+    "eng": "The setter assigns a value to the same property, so the engine calls the same setter again, and it assigns again… Every call puts a new record on the [call stack](page/stack-and-heap), the stack overflows, and the engine reports an error:",
+    "ua": "Сеттер присвоює значення тій самій властивості — і рушій знову викликає той самий сеттер, а він знову присвоює… Кожен виклик кладе в [стек викликів](page/stack-and-heap) новий запис, стек переповнюється, і рушій повідомляє про помилку:"
+  },
+  "ro_title": {
+    "ru": "Свойство только для чтения",
+    "eng": "A read-only property",
+    "ua": "Властивість лише для читання"
+  },
+  "ro_1": {
+    "ru": "Сеттер объявлять не обязательно. Если у свойства есть только геттер, присвоить ему новое значение не получится:",
+    "eng": "You don’t have to declare a setter. If a property has only a getter, you can’t assign a new value to it:",
+    "ua": "Сеттер оголошувати не обов’язково. Якщо у властивості є лише геттер, присвоїти їй нове значення не вийде:"
+  },
+  "ro_2": {
+    "ru": "Движок не сообщил об ошибке, но и ничего не изменил: сеттера нет, и присвоенное значение некуда передать. Диаметр по-прежнему вычисляется из радиуса.",
+    "eng": "The engine reported no error, but it changed nothing either: there is no setter, so the assigned value has nowhere to go. The diameter is still computed from the radius.",
+    "ua": "Рушій не повідомив про помилку, але й нічого не змінив: сеттера немає, і присвоєне значення нікуди передати. Діаметр, як і раніше, обчислюється з радіуса."
   },
   "p22": {
     "ru": "Создадим простенький объект-калькулятор:",
-    "eng": "",
-    "ua": ""
+    "eng": "Let’s create a simple calculator object:",
+    "ua": "Створимо простенький об’єкт-калькулятор:"
   },
   "p23": {
     "ru": "Вычисляемое свойство **~⟦f10⟧~** этого объекта имеет геттер и сеттер",
-    "eng": "",
-    "ua": ""
+    "eng": "The computed property **~⟦f10⟧~** of this object has a getter and a setter",
+    "ua": "Обчислювана властивість **~⟦f10⟧~** цього об’єкта має геттер і сеттер"
   },
   "p24": {
-    "ru": "Когда мы обращамся к свойству **~⟦f10⟧~** для получения его значения, срабатывает геттер",
-    "eng": "",
-    "ua": ""
+    "ru": "Когда мы обращаемся к свойству **~⟦f10⟧~**, чтобы получить его значение, движок вызывает геттер:",
+    "eng": "When we access **~⟦f10⟧~** to get its value, the engine calls the getter:",
+    "ua": "Коли ми звертаємося до властивості **~⟦f10⟧~**, щоб отримати її значення, рушій викликає геттер:"
   },
   "p25": {
-    "ru": "Если же мы выполним присваивание нового значения свойству **~⟦f10⟧~**",
-    "eng": "",
-    "ua": ""
-  },
-  "p26": {
-    "ru": "сработает сеттер свойства, и в результате будут изменены значения свойств **_~⟦f11⟧~_**, **_~⟦f12⟧~_** и **_~⟦f13⟧~_** объекта **~⟦f14⟧~**",
-    "eng": "",
-    "ua": ""
+    "ru": "А если присвоить свойству **~⟦f10⟧~** новое значение, движок вызовет сеттер свойства, и тот изменит значения свойств **_~⟦f11⟧~_**, **_~⟦f12⟧~_** и **_~⟦f13⟧~_** объекта **~⟦f14⟧~**:",
+    "eng": "And if we assign a new value to **~⟦f10⟧~**, the engine calls the property’s setter, and it changes the values of the **_~⟦f11⟧~_**, **_~⟦f12⟧~_** and **_~⟦f13⟧~_** properties of **~⟦f14⟧~**:",
+    "ua": "А якщо присвоїти властивості **~⟦f10⟧~** нове значення, рушій викличе сеттер властивості, і той змінить значення властивостей **_~⟦f11⟧~_**, **_~⟦f12⟧~_** і **_~⟦f13⟧~_** об’єкта **~⟦f14⟧~**:"
   },
   "p27": {
     "ru": "Создадим вычисляемое свойство **_~⟦f15⟧~_** объекта **~⟦f16⟧~**",
-    "eng": "",
-    "ua": ""
+    "eng": "Let’s create a computed property **_~⟦f15⟧~_** of the **~⟦f16⟧~** object",
+    "ua": "Створимо обчислювану властивість **_~⟦f15⟧~_** об’єкта **~⟦f16⟧~**"
   },
   "p28": {
-    "ru": "Если вычисляемое свойство **_~⟦f15⟧~_** фигурирует в левой части оператора присваивания, то вызывается сеттер свойства.",
-    "eng": "",
-    "ua": ""
+    "ru": "Если вычисляемое свойство **_~⟦f15⟧~_** стоит в левой части оператора присваивания, движок вызывает сеттер свойства.",
+    "eng": "If the computed property **_~⟦f15⟧~_** stands on the left of the assignment operator, the engine calls the property’s setter.",
+    "ua": "Якщо обчислювана властивість **_~⟦f15⟧~_** стоїть у лівій частині оператора присвоювання, рушій викликає сеттер властивості."
   },
   "p29": {
     "ru": "Сеттер проверяет наличие такого значения в массиве **~⟦f16⟧~**.**_~⟦f17⟧~_**, и если такого значения там нет, то добавляет его.",
-    "eng": "",
-    "ua": ""
+    "eng": "The setter checks whether the array **~⟦f16⟧~**.**_~⟦f17⟧~_** has such a value, and if not, adds it.",
+    "ua": "Сеттер перевіряє, чи є таке значення в масиві **~⟦f16⟧~**.**_~⟦f17⟧~_**, і якщо його там немає, додає його."
   },
   "p30": {
     "ru": "Затем сеттер свойства **_~⟦f15⟧~_** устанавливает значение свойства **~⟦f16⟧~**.**_~⟦f18⟧~_** равным индексу элемента массива **~⟦f16⟧~**.**_~⟦f17⟧~_**, значение которого будет отображать геттер свойства **_~⟦f15⟧~_**.",
-    "eng": "",
-    "ua": ""
+    "eng": "Then the setter of **_~⟦f15⟧~_** sets **~⟦f16⟧~**.**_~⟦f18⟧~_** to the index of that element of **~⟦f16⟧~**.**_~⟦f17⟧~_**, and it is this element the getter of **_~⟦f15⟧~_** will show.",
+    "ua": "Потім сеттер властивості **_~⟦f15⟧~_** встановлює значення **~⟦f16⟧~**.**_~⟦f18⟧~_** рівним індексу елемента масиву **~⟦f16⟧~**.**_~⟦f17⟧~_**, значення якого показуватиме геттер властивості **_~⟦f15⟧~_**."
+  },
+  "test01Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test01Variant1": {
+    "ru": "**~4~**",
+    "eng": "**~4~**",
+    "ua": "**~4~**"
+  },
+  "test01Variant1Answer": {
+    "ru": "Неверно. Геттер не запоминает старый результат: он вычисляет значение заново при каждом обращении, а **~a~** уже равно 5.",
+    "eng": "Incorrect. The getter doesn’t remember an old result: it computes the value again on every access, and **~a~** is already 5.",
+    "ua": "Неправильно. Геттер не запам’ятовує старий результат: він обчислює значення заново при кожному зверненні, а **~a~** вже дорівнює 5."
+  },
+  "test01Variant2": {
+    "ru": "**~10~**",
+    "eng": "**~10~**",
+    "ua": "**~10~**"
+  },
+  "test01Variant2Answer": {
+    "ru": "Верно! Геттер вычисляет значение в момент обращения — по текущему значению **~a~**.",
+    "eng": "Correct! The getter computes the value at the moment of access, from the current value of **~a~**.",
+    "ua": "Правильно! Геттер обчислює значення в момент звернення — за поточним значенням **~a~**."
+  },
+  "test01Variant3": {
+    "ru": "**~undefined~**",
+    "eng": "**~undefined~**",
+    "ua": "**~undefined~**"
+  },
+  "test01Variant3Answer": {
+    "ru": "Неверно. **~double~** — вычисляемое свойство: движок вызывает геттер и получает число.",
+    "eng": "Incorrect. **~double~** is a computed property: the engine calls the getter and gets a number.",
+    "ua": "Неправильно. **~double~** — обчислювана властивість: рушій викликає геттер і отримує число."
+  },
+  "test01Variant4": {
+    "ru": "**~NaN~**",
+    "eng": "**~NaN~**",
+    "ua": "**~NaN~**"
+  },
+  "test01Variant4Answer": {
+    "ru": "Неверно. **~this.a~** — число 5, а 5 * 2 — обычное умножение.",
+    "eng": "Incorrect. **~this.a~** is the number 5, and 5 * 2 is ordinary multiplication.",
+    "ua": "Неправильно. **~this.a~** — число 5, а 5 * 2 — звичайне множення."
+  },
+  "test02Question": {
+    "ru": "Сколько раз в консоли появится **~get~**?",
+    "eng": "How many times will **~get~** appear in the console?",
+    "ua": "Скільки разів у консолі з’явиться **~get~**?"
+  },
+  "test02Variant1": {
+    "ru": "ни разу",
+    "eng": "not once",
+    "ua": "жодного разу"
+  },
+  "test02Variant1Answer": {
+    "ru": "Неверно. **~box.x~** — это обращение к свойству: движок вызывает геттер, даже если результат никуда не записан.",
+    "eng": "Incorrect. **~box.x~** is an access to the property: the engine calls the getter even if the result is not stored anywhere.",
+    "ua": "Неправильно. **~box.x~** — це звернення до властивості: рушій викликає геттер, навіть якщо результат нікуди не записаний."
+  },
+  "test02Variant2": {
+    "ru": "дважды",
+    "eng": "twice",
+    "ua": "двічі"
+  },
+  "test02Variant2Answer": {
+    "ru": "Верно! Каждое обращение к **~box.x~** — новый вызов геттера.",
+    "eng": "Correct! Every access to **~box.x~** is a new call to the getter.",
+    "ua": "Правильно! Кожне звернення до **~box.x~** — новий виклик геттера."
+  },
+  "test02Variant3": {
+    "ru": "один раз",
+    "eng": "once",
+    "ua": "один раз"
+  },
+  "test02Variant3Answer": {
+    "ru": "Неверно. Движок не запоминает результат геттера: каждое обращение вызывает его заново.",
+    "eng": "Incorrect. The engine doesn’t remember the getter’s result: every access calls it again.",
+    "ua": "Неправильно. Рушій не запам’ятовує результат геттера: кожне звернення викликає його заново."
+  },
+  "test02Variant4": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test02Variant4Answer": {
+    "ru": "Неверно. Обращение к свойству с геттером — обычное чтение, ошибки нет.",
+    "eng": "Incorrect. Accessing a property with a getter is ordinary reading, there is no error.",
+    "ua": "Неправильно. Звернення до властивості з геттером — звичайне читання, помилки немає."
+  },
+  "test03Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test03Variant1": {
+    "ru": "**~Ann Kate~**",
+    "eng": "**~Ann Kate~**",
+    "ua": "**~Ann Kate~**"
+  },
+  "test03Variant1Answer": {
+    "ru": "Неверно. Сеттер записал новое имя в **~first~**, а прочитать **~name~** нельзя: у него нет геттера.",
+    "eng": "Incorrect. The setter wrote the new name into **~first~**, and **~name~** can’t be read: it has no getter.",
+    "ua": "Неправильно. Сеттер записав нове ім’я в **~first~**, а прочитати **~name~** не можна: у неї немає геттера."
+  },
+  "test03Variant2": {
+    "ru": "**~Kate Kate~**",
+    "eng": "**~Kate Kate~**",
+    "ua": "**~Kate Kate~**"
+  },
+  "test03Variant2Answer": {
+    "ru": "Неверно. Сеттер сработал, но у свойства **~name~** нет геттера, и при чтении движку нечего вызвать.",
+    "eng": "Incorrect. The setter worked, but **~name~** has no getter, so when reading it the engine has nothing to call.",
+    "ua": "Неправильно. Сеттер спрацював, але у властивості **~name~** немає геттера, і під час читання рушію нічого викликати."
+  },
+  "test03Variant3": {
+    "ru": "**~Kate undefined~**",
+    "eng": "**~Kate undefined~**",
+    "ua": "**~Kate undefined~**"
+  },
+  "test03Variant3Answer": {
+    "ru": "Верно! Присваивание вызвало сеттер, и он изменил **~first~**. А геттера у **~name~** нет, поэтому чтение даёт **~undefined~**.",
+    "eng": "Correct! The assignment called the setter, and it changed **~first~**. But **~name~** has no getter, so reading it gives **~undefined~**.",
+    "ua": "Правильно! Присвоювання викликало сеттер, і він змінив **~first~**. А геттера у **~name~** немає, тому читання дає **~undefined~**."
+  },
+  "test03Variant4": {
+    "ru": "**~Ann undefined~**",
+    "eng": "**~Ann undefined~**",
+    "ua": "**~Ann undefined~**"
+  },
+  "test03Variant4Answer": {
+    "ru": "Неверно. Присваивание **~user.name = 'Kate'~** вызвало сеттер, а он изменил **~first~**.",
+    "eng": "Incorrect. The assignment **~user.name = 'Kate'~** called the setter, and it changed **~first~**.",
+    "ua": "Неправильно. Присвоювання **~user.name = 'Kate'~** викликало сеттер, а він змінив **~first~**."
+  },
+  "test04Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test04Variant1": {
+    "ru": "**~4~**",
+    "eng": "**~4~**",
+    "ua": "**~4~**"
+  },
+  "test04Variant1Answer": {
+    "ru": "Верно! Сеттера нет, и присвоенное значение движку некуда передать. Периметр по-прежнему вычисляется из стороны.",
+    "eng": "Correct! There is no setter, so the engine has nowhere to pass the assigned value. The perimeter is still computed from the side.",
+    "ua": "Правильно! Сеттера немає, і присвоєне значення рушію нікуди передати. Периметр, як і раніше, обчислюється зі сторони."
+  },
+  "test04Variant2": {
+    "ru": "**~100~**",
+    "eng": "**~100~**",
+    "ua": "**~100~**"
+  },
+  "test04Variant2Answer": {
+    "ru": "Неверно. Присвоенное значение некуда передать: у **~perimeter~** нет сеттера.",
+    "eng": "Incorrect. The assigned value has nowhere to go: **~perimeter~** has no setter.",
+    "ua": "Неправильно. Присвоєне значення нікуди передати: у **~perimeter~** немає сеттера."
+  },
+  "test04Variant3": {
+    "ru": "**~TypeError~**",
+    "eng": "**~TypeError~**",
+    "ua": "**~TypeError~**"
+  },
+  "test04Variant3Answer": {
+    "ru": "Неверно. Движок не сообщает об ошибке: присваивание просто ничего не меняет.",
+    "eng": "Incorrect. The engine reports no error: the assignment simply changes nothing.",
+    "ua": "Неправильно. Рушій не повідомляє про помилку: присвоювання просто нічого не змінює."
+  },
+  "test04Variant4": {
+    "ru": "**~undefined~**",
+    "eng": "**~undefined~**",
+    "ua": "**~undefined~**"
+  },
+  "test04Variant4Answer": {
+    "ru": "Неверно. Геттер на месте и вычисляет периметр: 1 * 4.",
+    "eng": "Incorrect. The getter is in place and computes the perimeter: 1 * 4.",
+    "ua": "Неправильно. Геттер на місці й обчислює периметр: 1 * 4."
+  },
+  "test05Question": {
+    "ru": "Что случится при выполнении этого кода?",
+    "eng": "What happens when this code runs?",
+    "ua": "Що станеться під час виконання цього коду?"
+  },
+  "test05Variant1": {
+    "ru": "в **~price~** запишется 10",
+    "eng": "10 is written into **~price~**",
+    "ua": "у **~price~** запишеться 10"
+  },
+  "test05Variant1Answer": {
+    "ru": "Неверно. Присваивание **~this.price~** внутри сеттера снова вызывает тот же сеттер.",
+    "eng": "Incorrect. Assigning **~this.price~** inside the setter calls the same setter again.",
+    "ua": "Неправильно. Присвоювання **~this.price~** усередині сеттера знову викликає той самий сеттер."
+  },
+  "test05Variant2": {
+    "ru": "движок сообщит об ошибке **~RangeError~**",
+    "eng": "the engine reports a **~RangeError~**",
+    "ua": "рушій повідомить про помилку **~RangeError~**"
+  },
+  "test05Variant2Answer": {
+    "ru": "Верно! Сеттер присваивает значение своему же свойству и этим снова вызывает себя. Вызовы копятся в стеке, пока он не переполнится.",
+    "eng": "Correct! The setter assigns a value to its own property and so calls itself again. The calls pile up on the stack until it overflows.",
+    "ua": "Правильно! Сеттер присвоює значення своїй же властивості й цим знову викликає себе. Виклики накопичуються в стеку, поки він не переповниться."
+  },
+  "test05Variant3": {
+    "ru": "ничего не произойдёт",
+    "eng": "nothing happens",
+    "ua": "нічого не станеться"
+  },
+  "test05Variant3Answer": {
+    "ru": "Неверно. Присваивание вызвало сеттер, и тот вызывает себя снова и снова.",
+    "eng": "Incorrect. The assignment called the setter, and it calls itself again and again.",
+    "ua": "Неправильно. Присвоювання викликало сеттер, і той викликає себе знову і знову."
+  },
+  "test05Variant4": {
+    "ru": "**~price~** станет **~undefined~**",
+    "eng": "**~price~** becomes **~undefined~**",
+    "ua": "**~price~** стане **~undefined~**"
+  },
+  "test05Variant4Answer": {
+    "ru": "Неверно. До записи значения дело не доходит: стек вызовов переполнится раньше.",
+    "eng": "Incorrect. It never gets to writing the value: the call stack overflows first.",
+    "ua": "Неправильно. До запису значення справа не доходить: стек викликів переповниться раніше."
+  },
+  "test06Question": {
+    "ru": "Сколько параметров у сеттера?",
+    "eng": "How many parameters does a setter have?",
+    "ua": "Скільки параметрів у сеттера?"
+  },
+  "test06Variant1": {
+    "ru": "ровно один",
+    "eng": "exactly one",
+    "ua": "рівно один"
+  },
+  "test06Variant1Answer": {
+    "ru": "Верно! В него движок передаёт присваиваемое значение.",
+    "eng": "Correct! The engine passes the assigned value into it.",
+    "ua": "Правильно! У нього рушій передає значення, що присвоюється."
+  },
+  "test06Variant2": {
+    "ru": "ни одного",
+    "eng": "none",
+    "ua": "жодного"
+  },
+  "test06Variant2Answer": {
+    "ru": "Неверно. Без параметров обходится геттер, а сеттеру нужно куда-то получить новое значение.",
+    "eng": "Incorrect. It is the getter that has no parameters; the setter needs somewhere to receive the new value.",
+    "ua": "Неправильно. Без параметрів обходиться геттер, а сеттеру треба кудись отримати нове значення."
+  },
+  "test06Variant3": {
+    "ru": "сколько угодно",
+    "eng": "any number",
+    "ua": "скільки завгодно"
+  },
+  "test06Variant3Answer": {
+    "ru": "Неверно. Присваивание передаёт одно значение, и параметр у сеттера ровно один.",
+    "eng": "Incorrect. An assignment passes one value, and a setter has exactly one parameter.",
+    "ua": "Неправильно. Присвоювання передає одне значення, і параметр у сеттера рівно один."
+  },
+  "test06Variant4": {
+    "ru": "два: старое и новое значение",
+    "eng": "two: the old value and the new one",
+    "ua": "два: старе і нове значення"
+  },
+  "test06Variant4Answer": {
+    "ru": "Неверно. Движок передаёт сеттеру только новое значение. Старое сеттер может прочитать сам, если оно где-то хранится.",
+    "eng": "Incorrect. The engine passes the setter only the new value. The setter can read the old one itself if it is stored somewhere.",
+    "ua": "Неправильно. Рушій передає сеттеру лише нове значення. Старе сеттер може прочитати сам, якщо воно десь зберігається."
+  },
+  "test07Question": {
+    "ru": "Что выведет в консоль этот код?",
+    "eng": "What will this code print to the console?",
+    "ua": "Що виведе в консоль цей код?"
+  },
+  "test07Variant1": {
+    "ru": "**~20 20~**",
+    "eng": "**~20 20~**",
+    "ua": "**~20 20~**"
+  },
+  "test07Variant1Answer": {
+    "ru": "Неверно. Второй раз геттер вызван уже после смены курса и считает по новому: 10 * 3.",
+    "eng": "Incorrect. The second time the getter is called after the rate has changed, and it counts at the new one: 10 * 3.",
+    "ua": "Неправильно. Вдруге геттер викликано вже після зміни курсу, і він рахує за новим: 10 * 3."
+  },
+  "test07Variant2": {
+    "ru": "**~30 30~**",
+    "eng": "**~30 30~**",
+    "ua": "**~30 30~**"
+  },
+  "test07Variant2Answer": {
+    "ru": "Неверно. В **~before~** записано число, которое геттер вернул тогда, при курсе 2. Оно не пересчитывается.",
+    "eng": "Incorrect. **~before~** holds the number the getter returned back then, at rate 2. It is not recalculated.",
+    "ua": "Неправильно. У **~before~** записане число, яке геттер повернув тоді, за курсу 2. Воно не перераховується."
+  },
+  "test07Variant3": {
+    "ru": "**~20 30~**",
+    "eng": "**~20 30~**",
+    "ua": "**~20 30~**"
+  },
+  "test07Variant3Answer": {
+    "ru": "Верно! **~before~** хранит готовое число 20. А **~item.uah~** — новый вызов геттера, уже по курсу 3.",
+    "eng": "Correct! **~before~** keeps the ready number 20. And **~item.uah~** is a new call to the getter, now at rate 3.",
+    "ua": "Правильно! **~before~** зберігає готове число 20. А **~item.uah~** — новий виклик геттера, уже за курсом 3."
+  },
+  "test07Variant4": {
+    "ru": "**~NaN NaN~**",
+    "eng": "**~NaN NaN~**",
+    "ua": "**~NaN NaN~**"
+  },
+  "test07Variant4Answer": {
+    "ru": "Неверно. **~this.usd~** и **~rate~** — числа, и умножение даёт числа.",
+    "eng": "Incorrect. **~this.usd~** and **~rate~** are numbers, and multiplying them gives numbers.",
+    "ua": "Неправильно. **~this.usd~** і **~rate~** — числа, і множення дає числа."
+  },
+  "quest01Task": {
+    "ru": "Добавь объекту **~weather~** вычисляемое свойство **~fahrenheit~**. Геттер переводит градусы Цельсия в градусы Фаренгейта: C × 9 / 5 + 32. Сеттер получает градусы Фаренгейта и записывает в **~celsius~** градусы Цельсия: (F − 32) × 5 / 9.",
+    "eng": "Add a computed property **~fahrenheit~** to the **~weather~** object. The getter converts degrees Celsius into degrees Fahrenheit: C × 9 / 5 + 32. The setter receives degrees Fahrenheit and writes degrees Celsius into **~celsius~**: (F − 32) × 5 / 9.",
+    "ua": "Додай об’єкту **~weather~** обчислювану властивість **~fahrenheit~**. Геттер переводить градуси Цельсія в градуси Фаренгейта: C × 9 / 5 + 32. Сеттер отримує градуси Фаренгейта і записує в **~celsius~** градуси Цельсія: (F − 32) × 5 / 9."
+  },
+  "quest01Check1": {
+    "ru": "20 °C — это 68 °F",
+    "eng": "20 °C is 68 °F",
+    "ua": "20 °C — це 68 °F"
+  },
+  "quest01Check2": {
+    "ru": "сеттер: 212 °F превращаются в 100 °C",
+    "eng": "the setter: 212 °F turn into 100 °C",
+    "ua": "сеттер: 212 °F перетворюються на 100 °C"
+  },
+  "quest01Check3": {
+    "ru": "геттер считает по текущему значению **~celsius~**: 0 °C — это 32 °F",
+    "eng": "the getter counts from the current value of **~celsius~**: 0 °C is 32 °F",
+    "ua": "геттер рахує за поточним значенням **~celsius~**: 0 °C — це 32 °F"
+  },
+  "quest01Check4": {
+    "ru": "у свойства есть и геттер, и сеттер",
+    "eng": "the property has both a getter and a setter",
+    "ua": "у властивості є і геттер, і сеттер"
+  },
+  "quest02Task": {
+    "ru": "Сеттер **~money~** должен менять баланс счёта, а программа падает с ошибкой **~RangeError~**. Найди ошибку.",
+    "eng": "The **~money~** setter should change the account balance, but the program crashes with a **~RangeError~**. Find the bug.",
+    "ua": "Сеттер **~money~** має змінювати баланс рахунку, а програма падає з помилкою **~RangeError~**. Знайди помилку."
+  },
+  "quest02Check1": {
+    "ru": "после присваивания 250 на счёте **~250 UAH~**",
+    "eng": "after assigning 250 the account shows **~250 UAH~**",
+    "ua": "після присвоювання 250 на рахунку **~250 UAH~**"
+  },
+  "quest02Check2": {
+    "ru": "сеттер записывает число в **~balance~**",
+    "eng": "the setter writes the number into **~balance~**",
+    "ua": "сеттер записує число в **~balance~**"
+  },
+  "quest02Check3": {
+    "ru": "геттер и сеттер остались на месте",
+    "eng": "the getter and the setter are still in place",
+    "ua": "геттер і сеттер залишилися на місці"
   }
 }
