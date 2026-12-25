@@ -236,6 +236,8 @@ And if we assign a new value to **~result~**, the engine calls the property’s 
 < -3
 ~~~
 
+Now try the calculator in the demo below. Type an expression, for example 4/2, and press Enter: the setter splits it into two numbers and an operation sign. And if you change a number or the sign, the expression is put together again.
+
 {{{get-and-set-calculator.js}}}
 
 ___
