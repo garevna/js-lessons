@@ -64,19 +64,13 @@ Here is what the engine does in each of these cases:
 
 ___
 
-Suppose there is an object **~commodity~** describing a product.
-
-The price of the product **_~priceUSD~_** is set in dollars.
+Suppose there is an object **~commodity~** describing a product. The price of the product **_~priceUSD~_** is set in dollars.
 
 Suppose the dollar rate is set by the value of the variable **~course~**.
 
-To get the price in hryvnias, multiply the price in dollars by the dollar rate.
+To get the price in hryvnias, multiply the price in dollars by the dollar rate. But doing this every time we need the price in hryvnias is very inconvenient.
 
-But doing this every time we need the price in hryvnias is very inconvenient.
-
-Let’s create a computed property **_~priceUAH~_**.
-
-To do this, we declare a getter and a setter for the property.
+Let’s create a computed property **_~priceUAH~_**. To do this, we declare a getter and a setter for the property.
 
 ♦♦♦2♦♦♦
 
