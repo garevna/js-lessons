@@ -117,13 +117,6 @@ var commodity = {
 
 {{course_1}}
 
-~~~demo
-> course = 40
-< 40
-> commodity.priceUAH
-< 357.14285714285717
-~~~
-
 {{{get-and-set-price.js}}}
 
 ___
@@ -132,8 +125,7 @@ ___
 
 {{p20}}
 
-![ico-25 err]
-
+♦♦♦3♦♦♦
 ~~~js
 var commodity = {
   name: 'Iron',
@@ -162,7 +154,7 @@ ___
 
 {{ro_1}}
 
-♦♦♦3♦♦♦
+♦♦♦4♦♦♦
 
 ~~~js
 var circle = {
@@ -188,7 +180,7 @@ ___
 
 {{p22}}
 
-♦♦♦4♦♦♦
+♦♦♦5♦♦♦
 
 ~~~js
 var calculator = {
@@ -252,7 +244,7 @@ ___
 
 {{p27}}
 
-♦♦♦5♦♦♦
+♦♦♦6♦♦♦
 
 ~~~js
 var human = {
