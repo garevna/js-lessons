@@ -12,7 +12,7 @@
 
 Отже, ефект замикання виникає лише в тому випадку, якщо функція повертає функцію.
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function parent (arg) {
@@ -31,7 +31,7 @@ var child = parent('Hello!')
 child()  // Hello!  I'm frog
 ~~~
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var parent = message => () => console.log(message)
@@ -45,7 +45,7 @@ welcome()  // Welcome!
 
 Альтернативою замиканню є інший механізм — каррінг:
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var parent = message => console.log(message)
@@ -57,7 +57,7 @@ hello()    // Hello!
 welcome()  // Welcome!
 ~~~
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function parent (omega) {
@@ -79,7 +79,7 @@ child() // 18
 ...
 ~~~
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function first (firstArg) {
@@ -107,7 +107,7 @@ ___
 
 У цьому прикладі анонімна функція «загорнута» в круглі дужки:
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 (function (userName) {
@@ -205,7 +205,7 @@ ___
 
 Тепер посилання на змінну **_message_** існує лише в контексті функції, що повертається.
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var sayHello = (function (message) {
@@ -238,7 +238,7 @@ ___
 
 ![ico-20 err] Функції, створені конструктором **~Function~**, не створюють замикання
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 var __var__ = 'Global Scope'
@@ -267,7 +267,7 @@ ___
 
 Наступний код призведе до зупинки програми через переповнення пам’яті:
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 var globalFunc

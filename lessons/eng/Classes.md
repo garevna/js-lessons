@@ -648,16 +648,13 @@ sketch.history = [
 
 We are deliberately passing incorrect data to the setter, which does not match the data schema of the **~history~** object. Now let’s check what the value of this property will be; in other words, let’s use the getter:
 
-~~~js
-console.log(sketch.history)
-~~~
-
-~~~console
-▼ (2) [{…}, {…}]
-  ► 0: {path: Array(2), lineColor: 'red'}
-  ► 1: {path: Array(2), lineColor: 'green'}
-    length: 2
-  ► [[Prototype]]: Array(0)
+~~~demo
+> sketch.history
+< ▼ (2) [{…}, {…}]
+<   ► 0: {path: Array(2), lineColor: 'red'}
+<   ► 1: {path: Array(2), lineColor: 'green'}
+<     length: 2
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 Great, our setter has filtered the received values, preventing rubbish from getting into the **~history~** array.

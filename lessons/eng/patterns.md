@@ -47,7 +47,7 @@ Let’s create two objects: **proto** and **media**
 
 and make the **proto** object the prototype of the **media** object
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const proto = {
@@ -82,7 +82,7 @@ Therefore, the entire prototype chain is, in essence, a chain of delegation rath
 
 If we consider delegation as a design pattern in OOP, we can cite other examples as well
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 const media = {

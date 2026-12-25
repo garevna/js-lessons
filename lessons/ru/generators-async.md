@@ -11,7 +11,7 @@ ___
 Обычные итерабельные объекты мы итерируем с помощью обычного оператора ~for...of~
 Если мы имеем дело с итерабельным объектом промисов, мы можем его итерировать с помощью ~for await ...of~:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 ~~~js
 async function sample() {
   function sigma (resolve, message, index) {
@@ -33,7 +33,7 @@ sample()
 
 Уже знакомый нам пример:
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 ~~~js
 const promise = val => new Promise(resolve => setTimeout(() => resolve(val), 1000))
 
@@ -65,7 +65,7 @@ ___
 
 Создадим асинхронный генератор **randomNum ()**
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 ~~~js
 async function * randomNum () {
   const url = 'https://www.random.org/decimal-fractions/?num=1&dec=10&col=1&format=plain&rnd=new'
@@ -196,7 +196,7 @@ ___
 
 Создадим генератор, который выдает по одному символу в секунду из массива, переданного ему в качестве аргумента.
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 async function * messageGenerator (arr) {
@@ -237,7 +237,7 @@ showMessage('Привет, студент!')
 Примечание:
 Гораздо логичнее будет использовать вместо таймера **requestAnimationFrame**:
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 async function * messageGenerator (arr) {
@@ -557,7 +557,7 @@ const pictureSlider = new PictureSlider(pictures)
 
 ___
 
-◘◘![ico-25 cap] ** 11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 Object.assign(document.body.appendChild(document.createElement('button')), {

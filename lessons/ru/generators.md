@@ -66,12 +66,9 @@ for (const name of browsers) {
 
 ^^Теперь объект **browsers** можно деструктурировать и применять к нему оператор ~spread~:^^
 
-~~~js
-console.log(...browsers)
-~~~
-
-~~~console
-Google Mozilla Safari
+~~~demo
+> console.log(...browsers)
+< Google Mozilla Safari
 ~~~
 
 ^^Что мы, собственно говоря, сделали:^^

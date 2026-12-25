@@ -111,7 +111,7 @@ Clears storage
 
 ___
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 Let’s retrieve all the key names:
 
@@ -124,7 +124,7 @@ while (k < localStorage.length) {
 
 ___
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 ~~~js
 localStorage.setItem('url', location.href)
@@ -160,7 +160,7 @@ clear
 
 ___
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 We can add new methods to the ~localStorage~ object using the **~_prototype_~** property of the ~Storage~ constructor
 

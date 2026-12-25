@@ -12,7 +12,7 @@ ___
 
 If, in the middle of its part, a function calls another one, the new one steps onto the stage, and the first freezes and waits until the new one is done. The one who leaves the stage is always the one who came on last. Let’s see what it looks like:
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function greet (name) {
@@ -41,7 +41,7 @@ What happens on stage:
 
 The function **~echo~** calls itself by mistake. That one calls itself again, and so on without end. Every new **~echo~** steps onto the stage, and not one can leave: none has finished its part, each is waiting for an answer from the next.
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function echo () {
@@ -74,7 +74,7 @@ ___
 
 In the lesson [Data structures](page/data-structures) we said: when you pass on a list of students, you pass not the list itself but a reference to it. Now we can see why: the list is an object, it lives in the heap, and the variable holds only a reference. That is what the **reference data type** is. Let’s compare it with a primitive.
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var price = 100
@@ -90,7 +90,7 @@ var copy = price
 
 A primitive is copied whole. **~copy~** got its very own number 100, and whatever we do with it is none of **~price~**’s business.
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 var group = ['Ann', 'Bob']
@@ -112,7 +112,7 @@ An object is not copied — the reference is. **~group~** and **~sameGroup~** le
 
 That is why comparison works differently too. For objects the **~===~** operator compares not the contents but the references: do they lead to one and the same object? **~group~** and **~sameGroup~** lead to one array — **~_true_~**. But two identical **~[1, 2]~** are two different objects in different places of the heap, and the answer is **~_false_~**.
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function addStudent (list) {
@@ -146,7 +146,7 @@ ___
 
 Who clears the heap of objects nobody needs any more? The **garbage collector.** Every now and then it walks through the heap and checks: is there at least one reference to this object? If there is, the object is needed and stays. If there is none, nobody can reach the object any more, and the collector removes it.
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var group = ['Ann', 'Bob']

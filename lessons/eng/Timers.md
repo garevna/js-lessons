@@ -12,7 +12,7 @@ The ~setTimeout~ method of the **~window~** object takes two arguments:
 
 The function passed as the first argument will be called at the interval specified by the second argument.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 (function () {
@@ -30,7 +30,7 @@ and then, after about a second, the message 'One second has passed'.
 
 However, this does not mean that if you pass a ~_null_~ value to the ~setTimeout~ method, the callback function will be called immediately.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 (function () {
@@ -110,7 +110,7 @@ That is, the timer's callback may trigger several times, but it will only appear
 
 See how the counter value, which is incremented by the timer set to 1ms, is updated on the page:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 let counter = 0
@@ -182,7 +182,7 @@ const createFigure = () => document.body
 
 Now let's go directly to the animation.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const makeStep = figure => figure.offsetLeft < 416
@@ -221,7 +221,7 @@ The second is that it is completely unrealistic to match the frequency at which 
 
 As an argument, **~requestAnimationFrame~** gets a callback function that will be called before the next time the browser redraws the page.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 let stop = false
@@ -304,7 +304,7 @@ We will also declare the **~makeStep~** function:
 const makeStep = figure => figure.style.left = figure.offsetLeft + 1 + 'px'
 ~~~
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 let stopAnimation = false
@@ -330,7 +330,7 @@ figure2.move()
 
 ___
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const message = 'Old ECMAScript versions was named by numbers: ES5 and ES6.'
@@ -368,7 +368,7 @@ const messages = [
 
 Let's make these messages appear on the page at the same time, but one character at a time:
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function recurse (demo, message) {
@@ -426,7 +426,7 @@ function addElem (back = 'transparent') {
 
 Now we can write the ‘throttle’ code itself:
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 ~~~js
 const section = document.body
 
@@ -457,7 +457,7 @@ ___
 
 ## ![ico-25 icon] Examples⟪Examples⟫
 
-![ico-25 cap] **11**
+♦♦♦11♦♦♦
 
 ~~~~js
 function addElem (tagName, container = document.body) {
@@ -553,7 +553,7 @@ demo.dispatchEvent(new Event('click'))
 
 ___
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 function store () {
@@ -585,6 +585,6 @@ recurse(200)
 {{{Timers-requestAnimationFrame-1.js}}}
 ___
 
-![ico-25 cap] **13**
+♦♦♦13♦♦♦
 
 {{{Timers-requestAnimationFrame-2.js}}}

@@ -2,7 +2,7 @@
 
 ![ico-20 warn] Synchronising asynchronous processes increases their total execution time
 
-![ico-25 cap] **Example 1**
+♦♦♦1♦♦♦
 
 ^^Let’s assume there are two functions that return a Promise:^^
 
@@ -63,7 +63,7 @@ time: 1001.474365234375ms
 
 ___
 
-![ico-25 cap] **Example 2**
+♦♦♦2♦♦♦
 
 ~~~~js
 function getData (typ) {

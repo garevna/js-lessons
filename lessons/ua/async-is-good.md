@@ -27,7 +27,7 @@ const promise = sayHello()
 
 Наприклад, внаслідок виконання такого коду:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const sayHello = async () => 'Hello'

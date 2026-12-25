@@ -13,7 +13,7 @@
 
 ^^^[Вычисление факториала]
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 ~~~js
 function factorial (num, result) {
@@ -22,7 +22,7 @@ function factorial (num, result) {
 }
 ~~~
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 ~~~js
 function factorial (n, result = 1) {
@@ -31,7 +31,7 @@ function factorial (n, result = 1) {
 }
 ~~~
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 ~~~js
 function factorial (n, result) {
@@ -41,7 +41,7 @@ function factorial (n, result) {
 }
 ~~~
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 ~~~js
 function factorial (n, result = 1) {
@@ -53,7 +53,7 @@ function factorial (n, result = 1) {
 
 Для того, чтобы избавиться от опционального параметра, используем замыкание:
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function factor (num) {

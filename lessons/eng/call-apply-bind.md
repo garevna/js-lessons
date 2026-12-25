@@ -9,7 +9,7 @@ Functions can be created by explicitly calling the **~Function~** constructor wi
 ![ico-20 warn] However, it should be noted that functions created in this way will be anonymous
 ( "_anonymous_" )
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var func = new Function('x', 'y', `
@@ -132,7 +132,7 @@ A function in JS:
 
 ^^Let’s show that functions declared in the global scope are, by default, properties of the global object **window**^^
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function sample () {
@@ -169,7 +169,7 @@ As we already know, at the moment of invocation, each function receives a refere
 
 Explicit context specification occurs when accessing methods of a particular object:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var obj = {
@@ -204,7 +204,7 @@ ___
 
 Work out for yourself the context of the method call ~getName~ within the function ~getName~:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function getName () {
@@ -240,7 +240,7 @@ Furthermore, **~bind~** also allows arguments to be rigidly bound to the new ins
 
 The first mandatory argument of the method is a reference to the object in whose context the function will be called
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 window.name = 'window'
@@ -287,7 +287,7 @@ ___
 
 The **~apply()~** method differs from the **~call()~** method only in the way arguments are passed – they must now be passed as an array:
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function func () {
@@ -311,7 +311,7 @@ ___
 Passing an array of arguments rather than a list of their values provides a certain degree of flexibility
 as arrays are passed by reference, and the contents of the array may be dynamically updated from one call to the next
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 var args = [0]
@@ -365,7 +365,7 @@ Essentially, the **~bind~** method is a decorator, as it creates a wrapper for t
 
 The wrapper function, into which the original function is wrapped, calls it in the required context:
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function bindContext (func, context, args) {
@@ -410,7 +410,7 @@ That’s the whole mechanism behind the **~bind~** method
 
 ___
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 var test = (function () {
@@ -452,7 +452,7 @@ ___
 
 Let’s add another object **bloom** with the methods **~figure()~**, **~sample()~** and **~google()~**:
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 var bloom = { name: 'bloom' }

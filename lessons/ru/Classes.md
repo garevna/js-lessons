@@ -648,16 +648,13 @@ sketch.history = [
 
 Мы специально передаем сеттеру некорректные данные, не соответствующие схеме данных объекта **~history~**. Теперь проверим, что же теперь будет значением этого свойства, т.е. воспользуемся геттером:
 
-~~~js
-console.log(sketch.history)
-~~~
-
-~~~console
-▼ (2) [{…}, {…}]
-  ► 0: {path: Array(2), lineColor: 'red'}
-  ► 1: {path: Array(2), lineColor: 'green'}
-    length: 2
-  ► [[Prototype]]: Array(0)
+~~~demo
+> sketch.history
+< ▼ (2) [{…}, {…}]
+<   ► 0: {path: Array(2), lineColor: 'red'}
+<   ► 1: {path: Array(2), lineColor: 'green'}
+<     length: 2
+<   ► [[Prototype]]: Array(0)
 ~~~
 
 Отлично, наш сеттер отфильтровал полученные значения, блокируя попадание мусора в массив **~history~**.

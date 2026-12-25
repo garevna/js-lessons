@@ -8,7 +8,7 @@ ___
 
 ••Каррування (Currying) має однакову фундаментальну математичну суть як у чистокровних функціональних мовах (наприклад, Haskell), так і в JavaScript: це перетворення функції, яка приймає кілька аргументів, на послідовність функцій, кожна з яких приймає рівно один аргумент. У Haskell каррування вбудоване в саму природу мови. Функцій із кількома аргументами технічно взагалі не існує. У JavaScript функції за замовчуванням приймають список аргументів. Щоб зробити функцію каррованою, її потрібно спеціально спроектувати через замикання (closures).••
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 function reminder (arg) {
@@ -81,7 +81,7 @@ alpha,betta,figure,smile
 
 ___
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function currying (first, second) {
@@ -128,7 +128,7 @@ ___
 
 Скористаємося прийомом **_^^Currying^^_** для створення функцій із заданим контекстом і фіксованим значенням першого аргументу
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var test = function (args) {
@@ -157,7 +157,7 @@ var lineFunc = func.bind(figure, 'line')
 
 ___
 
-◘◘![ico-25 cap] **4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 function sample (first, second, third) {
@@ -185,7 +185,7 @@ var test = sample('Google', 'Mozilla', 'Safari')
 
 ___
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 function sample (first, second, third) {
@@ -211,7 +211,7 @@ for (var num of [0, 1, 2]) console.log(test[num]('IE'))
 
 ___
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 function func () {
@@ -239,7 +239,7 @@ function func () {
 
 ___
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function func () {
@@ -269,7 +269,7 @@ function func () {
 
 ___
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function test () {

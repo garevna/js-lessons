@@ -12,7 +12,7 @@
 
 Функция, переданная в качестве первого аргумента, будет вызвана через указанный вторым аргументом интервал.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 (function () {
@@ -30,7 +30,7 @@
 
 Однако это не означает, что если передать нулевое значение методу ~setTimeout~, то вызов коллбэк-функции произойдет немедленно.
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 (function () {
@@ -110,7 +110,7 @@ ___
 
 Посмотрите, как обновляется на странице значение счетчика, которое инкрементируется таймером, установленным на 1мс:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 let counter = 0
@@ -182,7 +182,7 @@ const createFigure = () => document.body
 
 Теперь перейдем непосредственно к анимации.
 
-◘◘![ico-25 cap] ** 5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const makeStep = figure => figure.offsetLeft < 416
@@ -221,7 +221,7 @@ ___
 
 В качестве аргумента **~requestAnimationFrame~** получает колбэк-функцию, которая будет вызвана перед следующей перерисовкой браузером страницы.
 
-◘◘![ico-25 cap] ** 6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 let stop = false
@@ -304,7 +304,7 @@ style.textContent = `
 const makeStep = figure => figure.style.left = figure.offsetLeft + 1 + 'px'
 ~~~
 
-◘◘![ico-25 cap] ** 7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 let stopAnimation = false
@@ -330,7 +330,7 @@ figure2.move()
 
 ___
 
-◘◘![ico-25 cap] ** 8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 const message = 'Old ECMAScript versions was named by numbers: ES5 and ES6.'
@@ -368,7 +368,7 @@ const messages = [
 
 Сделаем так, чтобы эти сообщения выводились на страницу одновременно, но по одному символу за раз:
 
-◘◘![ico-25 cap] ** 9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function recurse (demo, message) {
@@ -426,7 +426,7 @@ function addElem (back = 'transparent') {
 
 Теперь можно напилить сам код "дросселя":
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 ~~~js
 const section = document.body
 
@@ -457,7 +457,7 @@ ___
 
 ## ![ico-25 icon] Примеры⟪Examples⟫
 
-![ico-25 cap] **11**
+♦♦♦11♦♦♦
 
 ~~~~js
 function addElem (tagName, container = document.body) {
@@ -553,7 +553,7 @@ demo.dispatchEvent(new Event('click'))
 
 ___
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 function store () {
@@ -585,6 +585,6 @@ recurse(200)
 {{{Timers-requestAnimationFrame-1.js}}}
 ___
 
-![ico-25 cap] **13**
+♦♦♦13♦♦♦
 
 {{{Timers-requestAnimationFrame-2.js}}}

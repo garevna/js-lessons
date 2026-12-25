@@ -44,7 +44,7 @@ ___
 
 ![ico-20 warn] Следует помнить, что конструктор будет собирать в объект класса ~FormData~ из указанной формы только значения свойства ~value~ тех элементов, у которых указан атрибут **~name~**
 
-![ico-25 cap] ** 1**
+♦♦♦1♦♦♦
 
 ~~~~html
 <head>
@@ -265,7 +265,7 @@ formData.get('token')    // null
 
 Возвращает объект-итератор (будем изучать позже)
 
-![ico-25 cap] ** 2**
+♦♦♦2♦♦♦
 
 ~~~js
 const iterator = formData.keys()
@@ -278,7 +278,7 @@ iterator.next()
 
 Возвращает объект-итератор (будем изучать позже)
 
-![ico-25 cap] ** 3**
+♦♦♦3♦♦♦
 
 ~~~js
 const iterator = formData.entries()
@@ -287,7 +287,7 @@ iterator.next()
 ...
 ~~~
 
-![ico-25 cap] ** 4**
+♦♦♦4♦♦♦
 
 ~~~js
 const formData = new FormData()
@@ -329,7 +329,7 @@ ___
 
 ### ![ico-20 icon] fetch⟪fetch⟫
 
-![ico-25 cap] ** 5**
+♦♦♦5♦♦♦
 
 ~~~js
 const fileSelector = document.body
@@ -355,7 +355,7 @@ ___
 
 ### ![ico-20 icon] XMLHttpRequest⟪XMLHttpRequest⟫
 
-![ico-25 cap] ** 6**
+♦♦♦6♦♦♦
 
 ~~~js
 const fileSelector = document.body
@@ -392,7 +392,7 @@ data:[<media type>][;base64],<data>
 
 ___
 
-![ico-25 cap] ** 7**
+♦♦♦7♦♦♦
 
 ![ico-20 warn] Для выполнения упражнения перейдем на страницу ![ico-30 toilet] http://ptsv2.com
 

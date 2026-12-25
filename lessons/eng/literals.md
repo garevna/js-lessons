@@ -39,7 +39,7 @@ not a day without writing a line of code!
 
 A literal allows you to write multi-line text in a more convenient format:
 
-![ico-25 cap] **Example 1**
+♦♦♦1♦♦♦
 
 ~~~js
 var lit = `
@@ -104,7 +104,7 @@ The **~${varName}~** construct allows you to insert variable values directly int
 
 {{{template-literals.js}}}
 
-![ico-25 cap] **Example 2**
+♦♦♦2♦♦♦
 
 ~~~js
 var cities = ['Naples', 'Washington', 'Geneva']
@@ -124,7 +124,7 @@ ___
 
 You can use expressions whose values will be evaluated and inserted into the literal:
 
-![ico-25 cap] **Example 3**
+♦♦♦3♦♦♦
 
 ~~~js
 var cities = ['Kyiv', 'Lviv', 'Kharkiv', 'Odesa', 'Dnipro']
@@ -145,7 +145,7 @@ Last&colon; Dnipro (6 letters)
 
 ___
 
-![ico-25 cap] **Example 4**
+♦♦♦4♦♦♦
 
 You can generate a random colour value in hexadecimal format
 
@@ -171,7 +171,7 @@ The variable **~color~** will now contain a string representing the colour value
 
 ___
 
-![ico-25 cap] **Example 5**
+♦♦♦5♦♦♦
 
 You can generate a random colour value using the function **~rgb()~**
 

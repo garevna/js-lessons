@@ -54,7 +54,7 @@ ___
 
 To create an object in JS, we simply need to do the following:
 
-◘◘![ico-25 cap] **1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var sample = {
@@ -152,7 +152,7 @@ ___
 
 Let’s declare a function called **~User~** and call it using the keyword **~_new_~**:
 
-◘◘![ico-25 cap] **2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 function User () {}
@@ -241,7 +241,7 @@ So, the function participates in the creation of an instance in two ways:
 ![ico-20 green-ok] Active participation: it creates its _own properties_ on the instance.
 ••••
 
-◘◘![ico-25 cap] **3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 function User (name = 'Unknown', speciality = 'developer') {
@@ -351,7 +351,7 @@ ___
 
 ^^In the middle of the 2000s, Douglas Crockford (author of **JavaScript: The Good Parts**) proposed stopping to pretend that JavaScript has classes and instead linking objects directly. He popularized a pattern that in the ES5 standard became the **Object.create()** method:^^
 
-◘◘![ico-25 cap] **5**◘◘
+♦♦♦5♦♦♦
 
 ~~~js
 const proto = {
@@ -367,7 +367,7 @@ dev.name = 'Piter'
 ^^In the series of books _You Don't Know JS_, Kyle Simpson developed the idea of Crockford into a full-fledged architectural style **OLOO** (_Objects Linked to Other Objects_).^^
 ^^The essence of OLOO lies in abandoning the mental model of 'parent → child' in favor of behavior delegation (_Behavior Delegation_) between equal objects.^^
 
-◘◘![ico-25 cap] **6**◘◘
+♦♦♦6♦♦♦
 
 ~~~js
 var Employee = {
@@ -495,7 +495,7 @@ ___
 
 Anti-pattern of inheritance without **~_new_~**
 
-◘◘![ico-25 cap] **7**◘◘
+♦♦♦7♦♦♦
 
 ~~~js
 function Sigma () {}
@@ -537,7 +537,7 @@ Inherited methods of an instance also access the instance's properties through t
 
 That is, when creating prototype (or **inherited**) methods, we use the ~_this_~ keyword, understanding that it will be a reference to the instance that calls the method.
 
-◘◘![ico-25 cap] **8**◘◘
+♦♦♦8♦♦♦
 
 ~~~js
 function Post (author) {
@@ -706,7 +706,7 @@ Steps 1–4 and 6 are the engine’s work. Our code works in step 5 only.
 
 Let us repeat steps 4–6 by hand, with the means we already know. Step 5 goes like this: we put the function into the object for a moment and call it as a method — after all, ~_this_~ points at whoever made the call:
 
-◘◘![ico-25 cap] **9**◘◘
+♦♦♦9♦♦♦
 
 ~~~js
 function User (name) {
@@ -751,7 +751,7 @@ ___
 
 §§Step 6 has a proviso. If the function returns an object of its own, that object becomes the value of the expression, and the one made in step 4 is lost. A primitive, on the other hand, the engine simply ignores:§§
 
-◘◘![ico-25 cap] **10**◘◘
+♦♦♦10♦♦♦
 
 ~~~js
 function Strange () {
@@ -778,7 +778,7 @@ ___
 
 ![ico-20 warn] Note that what makes a function a constructor is ~_[[Construct]]_~, not the **~_prototype_~** property. **~_prototype_~** is only what the instances inherit. Take it away and **~_new_~** still works — the instance simply inherits from **~Object.prototype~**:
 
-◘◘![ico-25 cap] **11**◘◘
+♦♦♦11♦♦♦
 
 ~~~js
 function Delta () {
@@ -1034,7 +1034,7 @@ console['error']('Hi!')
 
 Let’s put this to use. Suppose we have a status summary of services: **~_true_~** means the service is up, **~_false_~** means it is down. We print the names of working services with **~console.info~** and the names of failed ones with **~console.error~**, so they catch the eye at once. The ternary operator picks the method name:
 
-◘◘![ico-25 cap] **12**◘◘
+♦♦♦12♦♦♦
 
 ~~~js
 var services = {

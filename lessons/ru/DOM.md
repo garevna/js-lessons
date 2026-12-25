@@ -155,16 +155,13 @@ new HTMLElement()
 В консоли браузера этих "инопланетян" (элементы DOM) мы будем видеть по-разному в зависимости от того, используем ли мы **~console.log~** или **~console.dir~**.
 Если мы воспользуемся методом **~console.log~**, то мы увидим их в консоли такими же, какими мы видим их во вкладке **Elements** консоли браузера.
 
-~~~js
-console.log(document)
-~~~
-
-~~~console
-▼ #document (about:blank#)
-  &lt;html>
-    &lt;head>&lt;/head>
-    &lt;body>&lt;/body>
-  &lt;/html>
+~~~demo
+> document
+< ▼ #document (about:blank#)
+<   <html>
+<     <head></head>
+<     <body></body>
+<   </html>
 ~~~
 
 **~console.dir~** будет показывать их нам как объекты, т.е. отображать нам модель, созданную браузером специально для нас.

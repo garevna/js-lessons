@@ -784,7 +784,7 @@ ___
 
 ^^^[добавление новых свойств к объекту]
 
-![ico-25 cap] **Пример 18**
+♦♦♦18♦♦♦
 
 ~~~js
 var provider = { name: 'Google' }
@@ -802,7 +802,7 @@ console.log(provider) // { name: "Google" }
 
 ^^^[удаление свойств объекта]
 
-![ico-25 cap] **Пример 19**
+♦♦♦19♦♦♦
 
 ~~~js
 var provider = { name: 'Google', service: 'API' }
@@ -818,7 +818,7 @@ console.log(provider) // { name: "Google", service: "API" }
 
 ^^^[изменение существующих свойств объекта]
 
-![ico-25 cap] **Пример 20**
+♦♦♦20♦♦♦
 
 ~~~js
 var provider = { name: "Google", service: "API" }
@@ -1061,13 +1061,9 @@ console.log(Object.keys(man))
 
 выведем перечислимые свойства прототипа:
 
-~~~js
-console.log(Object.keys(Human.prototype))
-~~~
-
-~~~console
-
-(2) [ "setSpeciality", "employed" ]
+~~~demo
+> Object.keys(Human.prototype)
+< (2) ['setSpeciality', 'employed']
 ~~~
 
 Выполним присваивание:

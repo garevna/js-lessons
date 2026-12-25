@@ -27,7 +27,7 @@ The **~Promise~** instance is a **microtask**, and microtasks have their own que
 
 For example, as a result of executing the following code:
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 const sayHello = async () => 'Hello'

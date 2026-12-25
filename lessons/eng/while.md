@@ -23,7 +23,7 @@ What will the engine do when faced with such an expression?
 2. If the condition is satisfied (i.e. the calculated value is **~_true_~**), the code inside the curly brackets will be executed (the next iteration of the loop).
 After that the engine will return to point 1.
 
-◘◘![ico-25 cap] ** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var n = 5
@@ -35,7 +35,7 @@ while (n < 5) {
 
 ^^This loop will not be executed once because the condition ~n < 5~ is not fulfilled initially, i.e. the value **_false_** will be obtained when evaluating the expression in parentheses.^^
 
-◘◘![ico-25 cap] ** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 var res = 0, n = 1
@@ -52,7 +52,7 @@ while (n) {
 
 In the following example, we will use the **~random~** function of the **~Math~** library, which generates a pseudo-random number from 0 to 1:
 
-◘◘![ico-25 cap] ** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var res = 0, n = 0
@@ -82,7 +82,7 @@ do {
 When is this loop preferable to the previous loop?
 For example, in a case like this:
 
-◘◘![ico-25 cap] ** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 do {

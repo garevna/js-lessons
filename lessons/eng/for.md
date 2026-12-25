@@ -128,7 +128,7 @@ ___
 
 ## ![ico-30 icon] Examples⟪Examples⟫
 
-◘◘![ico-25 cap]** 1**◘◘
+♦♦♦1♦♦♦
 
 ~~~js
 var res = 0
@@ -160,7 +160,7 @@ The condition on the loop variable is omitted here, which would result in an inf
 
 ___
 
-◘◘![ico-25 cap]** 2**◘◘
+♦♦♦2♦♦♦
 
 ~~~js
 for (var i = 1; i < 10;) {
@@ -175,7 +175,7 @@ Such ‘tricks’ work well for the **~_while_~** and **~do...while~** loop stat
 
 ___
 
-◘◘![ico-25 cap]** 3**◘◘
+♦♦♦3♦♦♦
 
 ~~~js
 var res = 0
@@ -188,7 +188,7 @@ console.log(res)
 ~~~
 ___
 
-◘◘![ico-25 cap]** 4**◘◘
+♦♦♦4♦♦♦
 
 ~~~js
 for (var i = 2; i < 100; i *= 2) {

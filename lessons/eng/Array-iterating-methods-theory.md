@@ -156,7 +156,7 @@ Each method can take two arguments: a function and a reference to it's call cont
 Besides the mandatory **function argument**, we can pass a second (optional) argument to the method - a reference to the call context of this function.
 In essence, the second argument frees us from the need to explicitly bind the call context of the function that is passed to the method as an argument.
 
-◘◘ ![ico-25 cap] ** 4** ◘◘
+♦♦♦4♦♦♦
 ~~~js
 const numbers = [8, 4, 9, 7]
 const alter = [7, 5, 0, 11]
@@ -180,7 +180,7 @@ console.log(sample)
 ► (4) [15, 9, 9, 18]
 ~~~
 
-◘◘ ![ico-25 cap] ** 5** ◘◘
+♦♦♦5♦♦♦
 ~~~js
 const numbers = [8, 4, 9, 7]
 const alter = [-4, 1, -2, 0]

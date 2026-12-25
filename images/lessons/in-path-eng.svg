@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 552" width="100%" role="img" aria-labelledby="title">
+  <title id="title">How the engine answers “is the property there?” for the object sample with the properties type, class and color. First column, 'valueOf' in sample: the engine looks for valueOf in sample itself and does not find it, then goes along the chain to Object.prototype and finds valueOf there; the answer is true. Second column, 'speed' in sample: the engine finds speed neither in sample nor in Object.prototype; next is null, the chain is over; the answer is false. Third column, sample.hasOwnProperty('valueOf'): the engine looks only into sample itself, there is no valueOf there, and it does not look into Object.prototype; the answer is false.</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+    </marker>
+  </defs>
+  <style>
+    .sans { font-family: Montserrat, system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
+    .mono { font-variant-ligatures: none; font-family: ui-monospace, 'Cascadia Code', Consolas, 'Liberation Mono', monospace; }
+  </style>
+  <rect x="1" y="1" width="998" height="550" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+
+  <text x="500" y="44" class="sans" text-anchor="middle" style="font-size:22px;fill:#1e293b;font-weight:700">How the engine answers “is the property there?”</text>
+  <rect x="280" y="64" width="440" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="500" y="90" class="mono" text-anchor="middle" style="font-size:16px;fill:#0f172a;font-weight:700">var sample = { type, class, color }</text>
+  <text x="180" y="148" class="mono" text-anchor="middle" style="font-size:15px;fill:#065f46;font-weight:700">'valueOf' in sample</text>
+  <text x="180" y="172" class="sans" text-anchor="middle" style="font-size:15px;fill:#475569;font-weight:400">searches the whole chain</text>
+  <rect x="32" y="192" width="296" height="84" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+  <circle cx="56" cy="220" r="12" fill="#059669" />
+  <text x="56" y="225" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">1</text>
+  <text x="76" y="225" class="mono" text-anchor="start" style="font-size:16px;fill:#065f46;font-weight:600">sample</text>
+  <text x="76" y="254" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">valueOf? no</text>
+  <path d="M 180 276 L 180 312" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="32" y="316" width="296" height="84" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" />
+  <circle cx="56" cy="344" r="12" fill="#059669" />
+  <text x="56" y="349" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">2</text>
+  <text x="76" y="349" class="mono" text-anchor="start" style="font-size:16px;fill:#065f46;font-weight:600">Object.prototype</text>
+  <text x="76" y="378" class="sans" text-anchor="start" style="font-size:16px;fill:#047857;font-weight:400">valueOf? yes!</text>
+  <path d="M 180 400 L 180 462" fill="none" stroke="#047857" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="100" y="464" width="160" height="56" rx="8" fill="#ffffff" stroke="#047857" stroke-width="2" />
+  <text x="180" y="500" class="mono" text-anchor="middle" style="font-size:22px;fill:#047857;font-weight:700">true</text>
+  <text x="500" y="148" class="mono" text-anchor="middle" style="font-size:15px;fill:#9a3412;font-weight:700">'speed' in sample</text>
+  <text x="500" y="172" class="sans" text-anchor="middle" style="font-size:15px;fill:#475569;font-weight:400">searches the whole chain</text>
+  <rect x="352" y="192" width="296" height="84" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <circle cx="376" cy="220" r="12" fill="#ea580c" />
+  <text x="376" y="225" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">1</text>
+  <text x="396" y="225" class="mono" text-anchor="start" style="font-size:16px;fill:#9a3412;font-weight:600">sample</text>
+  <text x="396" y="254" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">speed? no</text>
+  <path d="M 500 276 L 500 312" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="352" y="316" width="296" height="84" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5" />
+  <circle cx="376" cy="344" r="12" fill="#ea580c" />
+  <text x="376" y="349" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">2</text>
+  <text x="396" y="349" class="mono" text-anchor="start" style="font-size:16px;fill:#9a3412;font-weight:600">Object.prototype</text>
+  <text x="396" y="378" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">speed? no</text>
+  <path d="M 500 400 L 500 426" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow)" />
+  <text x="500" y="444" class="sans" text-anchor="middle" style="font-size:15px;fill:#64748b;font-weight:400">next is null: the chain is over</text>
+  <path d="M 500 452 L 500 462" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="420" y="464" width="160" height="56" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+  <text x="500" y="500" class="mono" text-anchor="middle" style="font-size:22px;fill:#b91c1c;font-weight:700">false</text>
+  <text x="820" y="148" class="mono" text-anchor="middle" style="font-size:15px;fill:#075985;font-weight:700">sample.hasOwnProperty('valueOf')</text>
+  <text x="820" y="172" class="sans" text-anchor="middle" style="font-size:15px;fill:#475569;font-weight:400">looks only into the object itself</text>
+  <rect x="672" y="192" width="296" height="84" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <circle cx="696" cy="220" r="12" fill="#0284c7" />
+  <text x="696" y="225" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">1</text>
+  <text x="716" y="225" class="mono" text-anchor="start" style="font-size:16px;fill:#075985;font-weight:600">sample</text>
+  <text x="716" y="254" class="sans" text-anchor="start" style="font-size:16px;fill:#334155;font-weight:400">valueOf? no</text>
+  <path d="M 820 276 L 820 312" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)" />
+  <rect x="672" y="316" width="296" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 4" />
+  <circle cx="696" cy="344" r="12" fill="#cbd5e1" />
+  <text x="696" y="349" class="sans" text-anchor="middle" style="font-size:14px;fill:#ffffff;font-weight:700">2</text>
+  <text x="716" y="349" class="mono" text-anchor="start" style="font-size:16px;fill:#94a3b8;font-weight:600">Object.prototype</text>
+  <text x="716" y="378" class="sans" text-anchor="start" style="font-size:16px;fill:#94a3b8;font-weight:400">does not look here</text>
+  <path d="M 964 234 C 984 312, 984 424, 902 492" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="740" y="464" width="160" height="56" rx="8" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+  <text x="820" y="500" class="mono" text-anchor="middle" style="font-size:22px;fill:#b91c1c;font-weight:700">false</text>
+</svg>
